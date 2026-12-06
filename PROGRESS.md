@@ -81,8 +81,14 @@ Stand: 6. Dezember 2026 (Abend)
 - Übereinstimmung schon auf dem Server berechnet (`value_match`), genau nach SPEC-Formel, Dealbreaker in beide Richtungen, unter 5 gemeinsamen Fragen kein Prozentwert. Die App darf das nicht selbst aufrufen – Etappe 3 nutzt es für die Vorschläge
 - Tests: 39 Datenbank-Tests (u. a. Formel 82 %-Beispiel, Dealbreaker, Datenschutz), 132 App-Tests
 
+### 🔎 2.6 Sicherheits-Check (Bericht fertig, Behebung wartet auf OK)
+- Bericht: `docs/sicherheits-check-etappe-2.md` – 13 Punkte (1× hoch, 6× mittel/später mittel, 6× tief)
+- Neue Testreihe `supabase/tests/090_sicherheit.sql`: prüft die ganze Datenbank (RLS überall, Besucher-Rechte, Schreibrechte, sichere Funktionen, private Ablagen, A sieht/ändert nichts von B)
+- Angriffe von aussen auf die laufende App: alle abgewehrt; nachgewiesen: App kann selbst lange gültige Foto-Links erzeugen (Punkt 3)
+- Tests: 48 Datenbank-Tests, 132 App-Tests
+
 ### Offen in Etappe 2
-- [ ] 2.6 Sicherheits-Check
+- [ ] Punkte aus dem Sicherheits-Check beheben (nach OK)
 
 ## ⏳ Offen – nächste Schritte
 - [ ] Apple Developer Program: Freigabe abwarten
