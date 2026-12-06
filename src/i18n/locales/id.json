@@ -1,0 +1,22 @@
+{
+  "welcome": {
+    "sloganStart": "Berkenalan dengan serius.",
+    "sloganEnd": "Dengan nilai-nilai.",
+    "pointMarriage": "Hanya niat yang serius – dengan tujuan menikah",
+    "pointPhotos": "Foto tetap terlindungi sampai ada ketertarikan dari kedua pihak",
+    "pointWali": "Mode wali: keluarga ikut serta jika Anda mau",
+    "pointVerified": "Profil diverifikasi dengan swafoto",
+    "iAmWoman": "Saya seorang perempuan",
+    "iAmMan": "Saya seorang laki-laki",
+    "getStarted": "Mulai",
+    "comingSoon": "Pendaftaran menyusul di tahap 2.",
+    "footer": "18+ · Seluruh dunia · Perlindungan data sesuai hukum Swiss, GDPR, dan hukum setempat",
+    "chooseLanguage": "Pilih bahasa"
+  },
+  "connection": {
+    "checking": "Memeriksa koneksi …",
+    "ok": "Koneksi OK",
+    "error": "Tidak ada koneksi",
+    "notConfigured": "belum diatur"
+  }
+}

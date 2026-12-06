@@ -1,0 +1,22 @@
+{
+  "welcome": {
+    "sloganStart": "Ernsthaft kennenlernen.",
+    "sloganEnd": "Mit Werten.",
+    "pointMarriage": "Nur ernsthafte Absichten – mit dem Ziel Ehe",
+    "pointPhotos": "Fotos bleiben geschützt bis zum gegenseitigen Interesse",
+    "pointWali": "Wali-Modus: Familie auf Wunsch dabei",
+    "pointVerified": "Profile mit Selfie verifiziert",
+    "iAmWoman": "Ich bin eine Frau",
+    "iAmMan": "Ich bin ein Mann",
+    "getStarted": "Loslegen",
+    "comingSoon": "Die Registrierung folgt in Etappe 2.",
+    "footer": "Ab 18 Jahren · Weltweit · Datenschutz nach DSG, DSGVO und lokalem Recht",
+    "chooseLanguage": "Sprache wählen"
+  },
+  "connection": {
+    "checking": "Verbindung wird geprüft …",
+    "ok": "Verbindung OK",
+    "error": "Keine Verbindung",
+    "notConfigured": "noch nicht eingerichtet"
+  }
+}

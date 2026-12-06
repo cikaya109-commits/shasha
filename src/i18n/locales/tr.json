@@ -1,0 +1,22 @@
+{
+  "welcome": {
+    "sloganStart": "Ciddi bir şekilde tanışın.",
+    "sloganEnd": "Değerlerle.",
+    "pointMarriage": "Yalnızca ciddi niyetler – hedef evlilik",
+    "pointPhotos": "Fotoğraflar karşılıklı ilgiye kadar korunur",
+    "pointWali": "Veli modu: dilerseniz aileniz de yanınızda",
+    "pointVerified": "Profiller selfie ile doğrulanır",
+    "iAmWoman": "Ben bir kadınım",
+    "iAmMan": "Ben bir erkeğim",
+    "getStarted": "Başla",
+    "comingSoon": "Kayıt 2. aşamada gelecek.",
+    "footer": "18 yaş ve üzeri · Dünya çapında · DSG, GDPR ve yerel yasalara göre veri koruma",
+    "chooseLanguage": "Dil seçin"
+  },
+  "connection": {
+    "checking": "Bağlantı kontrol ediliyor …",
+    "ok": "Bağlantı tamam",
+    "error": "Bağlantı yok",
+    "notConfigured": "henüz ayarlanmadı"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "welcome": {
+    "sloganStart": "Get to know each other seriously.",
+    "sloganEnd": "With values.",
+    "pointMarriage": "Only serious intentions – with marriage as the goal",
+    "pointPhotos": "Photos stay protected until interest is mutual",
+    "pointWali": "Wali mode: family involved if you wish",
+    "pointVerified": "Profiles verified with a selfie",
+    "iAmWoman": "I am a woman",
+    "iAmMan": "I am a man",
+    "getStarted": "Get started",
+    "comingSoon": "Sign-up follows in stage 2.",
+    "footer": "18+ · Worldwide · Data protection under Swiss FADP, GDPR and local law",
+    "chooseLanguage": "Choose language"
+  },
+  "connection": {
+    "checking": "Checking connection …",
+    "ok": "Connection OK",
+    "error": "No connection",
+    "notConfigured": "not set up yet"
+  }
+}

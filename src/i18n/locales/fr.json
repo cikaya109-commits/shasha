@@ -1,0 +1,22 @@
+{
+  "welcome": {
+    "sloganStart": "Faire connaissance sérieusement.",
+    "sloganEnd": "Avec des valeurs.",
+    "pointMarriage": "Uniquement des intentions sérieuses – en vue du mariage",
+    "pointPhotos": "Les photos restent protégées jusqu’à l’intérêt mutuel",
+    "pointWali": "Mode wali : la famille présente si vous le souhaitez",
+    "pointVerified": "Profils vérifiés par selfie",
+    "iAmWoman": "Je suis une femme",
+    "iAmMan": "Je suis un homme",
+    "getStarted": "Commencer",
+    "comingSoon": "L’inscription arrive à l’étape 2.",
+    "footer": "Dès 18 ans · Dans le monde entier · Protection des données selon la LPD, le RGPD et le droit local",
+    "chooseLanguage": "Choisir la langue"
+  },
+  "connection": {
+    "checking": "Vérification de la connexion …",
+    "ok": "Connexion OK",
+    "error": "Pas de connexion",
+    "notConfigured": "pas encore configuré"
+  }
+}
