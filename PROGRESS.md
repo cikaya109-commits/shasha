@@ -110,12 +110,20 @@ Stand: 6. Dezember 2026 (Abend)
 - Tests: 75 Datenbank-Tests, 141 App-Tests
 - Serverfunktion hochladen: `npm run fn:deploy photo-links`
 
+### ✅ 3.3 Testprofile
+- 20 erfundene Profile (10 Frauen, 10 Männer) in CH, DE, AT, FR, GB, AE, QA, mit gezeichneten Figuren (keine echten oder KI-Gesichter), Aufschrift «TESTPROFIL», Text beginnt mit «Testprofil –»
+- Angelegt über den echten Ablauf (Anmeldung mit Testnummern +41 79 999 00 01–20, Registrierung, Profil, Foto-Upload mit Server-Unschärfe, Fragebogen bei 16 von 20)
+- Sichtbar nur für Testkonten: die 4 Testnummern +41 79 000 00 01–04 (Liste in app_config `tester_phones`, für die App nicht lesbar)
+- Daten: `scripts/demo/profiles.json`, Zeichnungen: `python3 scripts/demo/draw.py <ordner>`, anlegen: `node scripts/demo/seed.mjs add <ordner>`
+- Tests: 76 Datenbank-Tests
+
 ### Eingeplant aus dem Sicherheits-Check
 - [x] Etappe 3: Foto-Links nur über eine Serverfunktion mit fester kurzer Dauer (Punkt 3) – erledigt in 3.2
 - [ ] Etappe 3: einfacher Filter gegen Telefonnummern, E-Mails und Links in Freitexten (Punkt 7)
 - [ ] Etappe 7: Konto löschen inkl. Fotodateien, Suche nach verwaisten Dateien (Punkt 4)
 - [ ] Etappe 7: Zustimmung für Glaubensangaben widerrufen → Angaben löschen (Punkt 5)
 - [ ] Vor dem Start: Test-Telefonnummern entfernen, nur Demo-Konto für Apple behalten (Punkt 2)
+- [ ] Vor dem Start: Testprofile löschen (`npm run demo:remove`) und `tester_phones` in app_config leeren
 - [ ] Vor dem Start: SMS-Betrugsschutz bei Twilio (Länder-Beschränkung, Verify), evtl. Captcha (Punkt 6)
 
 ## ⏳ Offen – nächste Schritte

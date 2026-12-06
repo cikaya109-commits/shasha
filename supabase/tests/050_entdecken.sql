@@ -303,3 +303,18 @@ begin
   update public.profiles set timezone = 'Asia/Karachi', show_photos_unblurred = true where id = w;
   perform tests.expect_error(format($q$update public.profiles set timezone = 'Mond/Basis' where id = %L$q$, w), 'invalid_timezone', 'erfundene Zeitzone');
 end $$;
+
+-- TEST: Entdecken: Testnummern aus app_config werden bei der Registrierung Testkonten; die Liste ist nicht lesbar
+do $$
+declare t uuid;
+        n uuid;
+begin
+  update public.app_config set value = '["41791000901"]' where key = 'tester_phones';
+  t := tests.registered('41791000901', 'female');
+  n := tests.registered('41791000902', 'female');
+  perform tests.expect_eq((select is_tester from public.profiles where id = t), true, 'Testnummer → Testkonto');
+  perform tests.expect_eq((select is_tester from public.profiles where id = n), false, 'andere Nummer → normal');
+  perform tests.as_user(n);
+  perform tests.expect_eq((select count(*) from public.app_config where key = 'tester_phones'), 0::bigint, 'App sieht die Liste nicht');
+  perform tests.expect_eq((select count(*) from public.app_config where key = 'daily_free'), 1::bigint, 'andere Einstellungen schon');
+end $$;
