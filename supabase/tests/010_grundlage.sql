@@ -15,19 +15,19 @@ end $$;
 
 -- TEST: Registrierung mit 18 Jahren klappt (genau am Geburtstag)
 do $$
-declare v_id uuid := tests.new_user('41790000001');
+declare v_id uuid := tests.new_user('41790000901');
 begin
   perform tests.as_user(v_id);
   perform public.complete_registration('female', (current_date - interval '18 years')::date,
           array['terms', 'privacy', 'faith_data']::public.consent_kind[]);
   perform tests.expect_eq((select count(*) from public.profiles where id = v_id), 1::bigint, 'Profil angelegt');
   perform tests.expect_eq((select count(*) from public.consents where user_id = v_id), 3::bigint, '3 Zustimmungen gespeichert');
-  perform tests.expect_eq((select phone from public.private_details where user_id = v_id), '41790000001', 'Telefon in privaten Angaben');
+  perform tests.expect_eq((select phone from public.private_details where user_id = v_id), '41790000901', 'Telefon in privaten Angaben');
 end $$;
 
 -- TEST: Registrierung mit 17 Jahren wird abgelehnt (ein Tag vor dem 18. Geburtstag)
 do $$
-declare v_id uuid := tests.new_user('41790000002');
+declare v_id uuid := tests.new_user('41790000902');
 begin
   perform tests.as_user(v_id);
   perform tests.expect_error(
@@ -38,7 +38,7 @@ end $$;
 
 -- TEST: Auch direkt in der Datenbank ist kein Profil unter 18 möglich
 do $$
-declare v_id uuid := tests.new_user('41790000003');
+declare v_id uuid := tests.new_user('41790000903');
 begin
   perform tests.expect_error(
     format($q$insert into public.profiles (id, gender, birthdate) values (%L, 'male', current_date - interval '10 years')$q$, v_id),
@@ -47,7 +47,7 @@ end $$;
 
 -- TEST: Ohne bestätigte Telefonnummer keine Registrierung
 do $$
-declare v_id uuid := tests.new_user('41790000004', false);
+declare v_id uuid := tests.new_user('41790000904', false);
 begin
   perform tests.as_user(v_id);
   perform tests.expect_error(
@@ -165,7 +165,7 @@ begin
   perform tests.expect_error(format($q$update public.profiles set cover = 'hijab' where id = %L$q$, m), 'profiles_cover_only_women', 'cover nur Frauen');
   perform tests.expect_error(format($q$update public.private_details set mahr_note = 'x' where user_id = %L$q$, m), 'mahr_only_women', 'Mahr nur Frauen');
   perform tests.as_user(w);
-  perform tests.expect_error(format($q$update public.profiles set income_range = '100k' where id = %L$q$, w), 'profiles_income_only_men', 'Einkommen nur Männer');
+  perform tests.expect_error(format($q$update public.profiles set income_range = '3k_5k' where id = %L$q$, w), 'profiles_income_only_men', 'Einkommen nur Männer');
   update public.profiles set cover = 'niqab' where id = w;
   update public.private_details set mahr_note = 'privat' where user_id = w;
 end $$;

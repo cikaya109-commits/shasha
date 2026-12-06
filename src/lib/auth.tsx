@@ -5,6 +5,7 @@ import { AppState } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import type { Gender } from '@/theme/tokens';
 
+import { isComplete, loadMyProfile, type Profile } from './profile';
 import { supabase } from './supabase';
 
 type AuthState = {
@@ -13,7 +14,12 @@ type AuthState = {
   session: Session | null;
   /** Hat diese Person die Registrierung abgeschlossen (Profil vorhanden)? */
   registered: boolean;
-  refreshProfile: () => Promise<void>;
+  /** Eigenes Profil (null, solange nicht registriert) */
+  profile: Profile | null;
+  /** Sind alle Pflichtfelder ausgefüllt? */
+  complete: boolean;
+  /** Profil neu laden (mit der aktuellen Anmeldung) und zurückgeben */
+  refreshProfile: () => Promise<Profile | null>;
   signOut: () => Promise<void>;
 };
 
@@ -22,19 +28,20 @@ const AuthContext = createContext<AuthState | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const { setGender } = useTheme();
   const [session, setSession] = useState<Session | null>(null);
-  const [registered, setRegistered] = useState(false);
+  const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(!!supabase);
 
   const loadProfile = useCallback(
-    async (s: Session | null) => {
+    async (s: Session | null): Promise<Profile | null> => {
       if (!supabase || !s) {
-        setRegistered(false);
-        return;
+        setProfile(null);
+        return null;
       }
-      const { data } = await supabase.from('profiles').select('gender').eq('id', s.user.id).maybeSingle();
-      setRegistered(!!data);
+      const data = await loadMyProfile(s.user.id);
+      setProfile(data);
       // Nach der Registrierung bestimmt das Profil das Farbschema
       if (data?.gender) setGender(data.gender as Gender);
+      return data;
     },
     [setGender],
   );
@@ -73,14 +80,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       loading,
       session,
-      registered,
-      refreshProfile: () => loadProfile(session),
+      registered: !!profile,
+      profile,
+      complete: !!profile && isComplete(profile),
+      refreshProfile: async () => {
+        const current = (await supabase?.auth.getSession())?.data.session ?? null;
+        return loadProfile(current);
+      },
       signOut: async () => {
         await supabase?.auth.signOut();
-        setRegistered(false);
+        setProfile(null);
       },
     }),
-    [loading, session, registered, loadProfile],
+    [loading, session, profile, loadProfile],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

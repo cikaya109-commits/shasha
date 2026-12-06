@@ -103,7 +103,122 @@ export function ErrorText({ children }: { children: ReactNode }) {
   );
 }
 
+/** Auswahl-Chips: eine (value) oder mehrere (values) Antworten. */
+export function Chips<T extends string>({
+  options,
+  value,
+  values,
+  onSelect,
+}: {
+  options: { value: T; label: string }[];
+  value?: T | null;
+  values?: T[];
+  onSelect: (v: T) => void;
+}) {
+  const { theme } = useTheme();
+  const multi = values !== undefined;
+  return (
+    <View style={styles.chips} accessibilityRole={multi ? undefined : 'radiogroup'}>
+      {options.map((o) => {
+        const on = multi ? values.includes(o.value) : o.value === value;
+        return (
+          <Pressable
+            key={o.value}
+            accessibilityRole={multi ? 'checkbox' : 'radio'}
+            accessibilityState={{ checked: on }}
+            onPress={() => onSelect(o.value)}
+            style={[
+              styles.chip,
+              { borderColor: on ? theme.app.accent : theme.app.border, backgroundColor: on ? theme.app.accent : theme.app.surface },
+            ]}
+          >
+            <Text style={[styles.chipText, { color: on ? '#FFFFFF' : theme.app.text }]}>{o.label}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+/** Zahl mit − und + innerhalb von Grenzen. */
+export function Stepper({ value, onChange, min, max, label }: { value: number; onChange: (v: number) => void; min: number; max: number; label: string }) {
+  const { theme } = useTheme();
+  const btn = (sign: -1 | 1, text: string) => {
+    const next = value + sign;
+    const disabled = next < min || next > max;
+    return (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${label} ${text}`}
+        disabled={disabled}
+        onPress={() => onChange(next)}
+        style={[styles.stepBtn, { borderColor: theme.app.border, backgroundColor: theme.app.surface, opacity: disabled ? 0.4 : 1 }]}
+      >
+        <Text style={[styles.stepBtnText, { color: theme.app.accent }]}>{text}</Text>
+      </Pressable>
+    );
+  };
+  return (
+    <View style={[styles.stepper, { direction: 'ltr' }]}>
+      {btn(-1, '−')}
+      <Text accessibilityLabel={label} style={[styles.stepValue, { color: theme.app.text }]}>{value}</Text>
+      {btn(1, '+')}
+    </View>
+  );
+}
+
+/** Mehrzeiliges Textfeld mit Zeichenzähler. */
+export function TextArea({ value, onChangeText, max, label, placeholder }: { value: string; onChangeText: (v: string) => void; max: number; label: string; placeholder?: string }) {
+  const { theme } = useTheme();
+  const align = useAlign();
+  return (
+    <View style={{ gap: 4 }}>
+      <Input
+        value={value}
+        onChangeText={(v) => onChangeText(v.slice(0, max))}
+        multiline
+        maxLength={max}
+        accessibilityLabel={label}
+        placeholder={placeholder}
+        textAlignVertical="top"
+        style={[styles.textArea, { textAlign: align }]}
+      />
+      <Text style={[styles.counter, { color: theme.app.textMuted }]}>{`${value.length}/${max}`}</Text>
+    </View>
+  );
+}
+
+/** Feld, das eine Auswahl-Liste öffnet (z. B. Land). */
+export function SelectButton({ text, placeholder, onPress, label }: { text?: string; placeholder: string; onPress: () => void; label: string }) {
+  const { theme } = useTheme();
+  const align = useAlign();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      style={[styles.input, styles.select, { borderColor: theme.app.border, backgroundColor: theme.app.surface }]}
+    >
+      <Text numberOfLines={1} style={[styles.selectText, { color: text ? theme.app.text : '#8A8D93', textAlign: align }]}>
+        {text ?? placeholder}
+      </Text>
+      <Text style={{ color: theme.app.textMuted, fontSize: 14 }}>▾</Text>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chip: { borderWidth: 1, borderRadius: 999, paddingVertical: 9, paddingHorizontal: 14 },
+  chipText: { fontFamily: fonts.bodyMedium, fontSize: 14 },
+  stepper: { flexDirection: 'row', alignItems: 'center', gap: 16 },
+  stepBtn: { width: 48, height: 48, borderRadius: 999, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  stepBtnText: { fontSize: 24, lineHeight: 28, fontFamily: fonts.bodySemiBold },
+  stepValue: { minWidth: 32, textAlign: 'center', fontFamily: fonts.bodySemiBold, fontSize: 20 },
+  textArea: { height: 140, paddingTop: 12, fontSize: 16, lineHeight: 22 },
+  counter: { alignSelf: 'flex-end', fontFamily: fonts.body, fontSize: 12 },
+  select: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  selectText: { flex: 1, fontFamily: fonts.body, fontSize: 17 },
   primary: { height: 52, borderRadius: 999, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
   primaryText: { fontFamily: fonts.bodySemiBold, fontSize: 16 },
   link: { alignSelf: 'center', paddingVertical: 8 },

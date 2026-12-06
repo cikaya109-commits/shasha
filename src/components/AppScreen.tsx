@@ -36,7 +36,7 @@ export function AppScreen({ title, children }: { title: string; children?: React
 }
 
 /** Hinweis-Karte für Funktionen, die erst in einer späteren Etappe kommen. */
-export function PlaceholderCard({ heading, text, stage }: { heading?: string; text: string; stage: number }) {
+export function PlaceholderCard({ heading, text, stage }: { heading?: string; text: string; stage?: number }) {
   const { theme } = useTheme();
   const { t, i18n } = useTranslation();
   const align = isRTL(i18n.language as Language) ? 'right' : 'left';
@@ -45,7 +45,7 @@ export function PlaceholderCard({ heading, text, stage }: { heading?: string; te
     <View style={[styles.card, { backgroundColor: app.surface, borderColor: app.border }]}>
       {heading ? <Text style={[styles.cardHeading, { color: app.accent, textAlign: align }]}>{heading}</Text> : null}
       <Text style={[styles.cardText, { color: app.text, textAlign: align }]}>{text}</Text>
-      <Text style={[styles.cardMeta, { color: app.textMuted, textAlign: align }]}>{t('common.comingInStage', { stage })}</Text>
+      {stage ? <Text style={[styles.cardMeta, { color: app.textMuted, textAlign: align }]}>{t('common.comingInStage', { stage })}</Text> : null}
     </View>
   );
 }

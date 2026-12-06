@@ -37,8 +37,9 @@
     "title": "My profile",
     "idealPartner_female": "My ideal partner",
     "idealPartner_male": "My ideal partner",
-    "comingSoon": "You will set up your profile in stage 2.",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "edit": "Edit profile",
+    "empty": "Still empty."
   },
   "meta": {
     "locale": "en"
@@ -93,5 +94,77 @@
     "termsTitle": "Terms of use",
     "privacyTitle": "Privacy policy",
     "draft": "This text is still a draft. The final version will be reviewed by an expert before launch."
+  },
+  "setup": {
+    "search": "Search",
+    "s3Hint": "These details are clearly visible on your profile.",
+    "firstName": "First name",
+    "firstNameHint": "Others only see your first name.",
+    "nationality": "Nationality",
+    "country": "Country of residence",
+    "city": "City",
+    "choose": "Choose",
+    "job": "Job",
+    "education": "Education",
+    "educationExample": "e.g. apprenticeship, bachelor, master",
+    "height": "Height (cm)",
+    "weight": "Weight (kg)",
+    "optional": "optional",
+    "invalidHeight": "Please enter a height between 120 and 230 cm.",
+    "invalidWeight": "Please enter a weight between 30 and 250 kg.",
+    "maritalStatus": "Marital status",
+    "children": "Children",
+    "noChildren": "None",
+    "marriageTiming": "When would you like to marry?",
+    "relocate": "Willing to relocate?",
+    "languages": "Languages you speak",
+    "languagesHint": "Choose up to 10 languages.",
+    "cover": "Headscarf / niqab",
+    "coverHint": "Your own statement. You can change it or leave it empty at any time.",
+    "mahr": "Mahr expectations",
+    "mahrHint": "Saved only for you. Nobody else sees this.",
+    "income": "Income",
+    "incomeHint": "Net per month, in CHF or EUR. You can leave it empty.",
+    "about": "About me",
+    "aboutHint": "Tell us something about yourself in at least {{min}} characters.",
+    "next": "Next",
+    "finish": "Save profile",
+    "saveError": "Saving did not work. Please try again.",
+    "s1Title": "About you",
+    "s2Title": "Work and education",
+    "s3Title": "Honest at a glance",
+    "s4Title": "Languages and more",
+    "s5Title": "In your own words",
+    "marital": {
+      "single_female": "single",
+      "single_male": "single",
+      "divorced_female": "divorced",
+      "divorced_male": "divorced",
+      "widowed_female": "widowed",
+      "widowed_male": "widowed"
+    },
+    "timing": {
+      "within_6_months": "In the next 6 months",
+      "within_1_year": "Within a year",
+      "within_2_years": "Within 2 years",
+      "not_sure": "Not sure yet"
+    },
+    "relocateOpt": {
+      "yes": "Yes",
+      "maybe": "Maybe",
+      "no": "No"
+    },
+    "coverOpt": {
+      "none": "None",
+      "hijab": "Headscarf",
+      "niqab": "Niqab"
+    },
+    "incomeOpt": {
+      "under_3k": "< 3000",
+      "3k_5k": "3000 – 5000",
+      "5k_8k": "5000 – 8000",
+      "8k_12k": "8000 – 12 000",
+      "over_12k": "> 12 000"
+    }
   }
 }

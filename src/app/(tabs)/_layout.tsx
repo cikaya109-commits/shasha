@@ -12,11 +12,12 @@ export default function TabsLayout() {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const app = theme.app;
-  const { loading, registered } = useAuth();
+  const { loading, registered, complete } = useAuth();
 
   // Die App-Seiten gibt es nur nach abgeschlossener Registrierung
   if (loading) return null;
   if (!registered) return <Redirect href="/" />;
+  if (!complete) return <Redirect href="/setup" />;
 
   return (
     <Tabs

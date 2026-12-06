@@ -16,10 +16,10 @@ import { fonts, type Gender } from '@/theme/tokens';
 export default function Welcome() {
   const { t, i18n } = useTranslation();
   const { theme, gender, setGender } = useTheme();
-  const { session, registered } = useAuth();
+  const { session, registered, complete } = useAuth();
 
-  // Loslegen: angemeldet → App; Code bestätigt, aber noch nicht fertig → letzter Schritt; sonst → Telefonnummer
-  const start = () => router.push(registered ? '/discover' : session ? '/register/details' : '/register/phone');
+  // Loslegen: angemeldet → App (oder Profil-Assistent, falls unvollständig); Code bestätigt, aber noch nicht fertig → letzter Schritt; sonst → Telefonnummer
+  const start = () => router.push(registered ? (complete ? '/discover' : '/setup') : session ? '/register/details' : '/register/phone');
 
   const language = i18n.language as Language;
   const rtl = isRTL(language);

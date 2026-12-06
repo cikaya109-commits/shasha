@@ -49,8 +49,18 @@ Stand: 6. Dezember 2026 (Abend)
 - Test-Nummern ohne SMS-Kosten: +41 79 000 00 01 bis 04, Code immer 123456 (gültig bis 30.06.2027)
 - Echter SMS-Versand (z. B. Twilio) fehlt noch – nötig vor dem Start
 
+### ✅ 2.3 Profil-Assistent
+- 5 Schritte, jeder wird sofort gespeichert: Das bist du · Beruf und Ausbildung · Ehrlich auf einen Blick · Sprachen und mehr · In deinen Worten
+- Länderliste mit Flaggen und Suche (alle Länder, Namen in allen 7 Sprachen); Sprachen in ihrem eigenen Namen (z. B. «Türkçe», «العربية»)
+- Frauen: Kopftuch/Niqab (freiwillig), Mahr-Vorstellung (freiwillig, privat, nur sie selbst sieht sie)
+- Männer: Einkommen in festen Stufen (freiwillig)
+- Pflichtfelder: Vorname, Nationalität, Wohnland, Wohnort, Beruf, Ausbildung, Grösse, Zivilstand, Kinder, Heiratszeitpunkt, Umzug, mind. 1 Sprache, «Über mich» (mind. 20 Zeichen). Freiwillig: Gewicht, Bedeckung, Mahr, Einkommen, idealer Partner/ideale Partnerin
+- Dieselbe Pflichtfeld-Regel in App und Datenbank (`profile_missing_fields`), beide getestet
+- Wer das Profil nicht fertig hat, landet beim Assistenten statt in der App
+- Profil-Tab zeigt «Über mich» und idealen Partner, mit «Profil bearbeiten»
+- Tests: 24 Datenbank-Tests, 106 App-Tests
+
 ### Offen in Etappe 2
-- [ ] 2.3 Profil-Assistent
 - [ ] 2.4 Fotos mit Unschärfe auf dem Server
 - [ ] 2.5 Werte-Fragebogen (Entwurf der 10 Fragen zur Freigabe)
 - [ ] 2.6 Sicherheits-Check
@@ -67,6 +77,8 @@ Stand: 6. Dezember 2026 (Abend)
 - [ ] Statuszeile «Supabase: …» wieder entfernen, sobald die Registrierung steht
 - [ ] SMS-Anbieter (z. B. Twilio) einrichten – vor dem Start
 - [ ] AGB und Datenschutzerklärung schreiben und prüfen lassen
+- [ ] Entscheiden: Einkommensstufen (im Moment netto pro Monat in CHF/EUR: unter 3000 … über 12 000) – passt das für Türkei, Pakistan, Indonesien?
+- [ ] Entscheiden: Soll Kopftuch/Niqab für Frauen Pflicht sein? (im Moment freiwillig)
 
 ## 📝 Notizen und Entscheidungen
 - Kernpunkt «Jedes Profil mit Ausweis und Selfie verifiziert» aus dem Prototyp geändert in «Profile mit Selfie verifiziert», weil die Ausweisprüfung laut SPEC erst in Phase 2 kommt.

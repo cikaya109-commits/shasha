@@ -37,8 +37,9 @@
     "title": "Mon profil",
     "idealPartner_female": "Mon partenaire idéal",
     "idealPartner_male": "Ma partenaire idéale",
-    "comingSoon": "Tu configureras ton profil à l’étape 2.",
-    "signOut": "Se déconnecter"
+    "signOut": "Se déconnecter",
+    "edit": "Modifier le profil",
+    "empty": "Encore vide."
   },
   "meta": {
     "locale": "fr"
@@ -93,5 +94,77 @@
     "termsTitle": "Conditions d'utilisation",
     "privacyTitle": "Politique de confidentialité",
     "draft": "Ce texte est encore un brouillon. La version finale sera vérifiée par un spécialiste avant le lancement."
+  },
+  "setup": {
+    "search": "Rechercher",
+    "s3Hint": "Ces informations sont bien visibles sur ton profil.",
+    "firstName": "Prénom",
+    "firstNameHint": "Les autres ne voient que ton prénom.",
+    "nationality": "Nationalité",
+    "country": "Pays de résidence",
+    "city": "Ville",
+    "choose": "Choisir",
+    "job": "Métier",
+    "education": "Formation",
+    "educationExample": "p. ex. apprentissage, bachelor, master",
+    "height": "Taille (cm)",
+    "weight": "Poids (kg)",
+    "optional": "facultatif",
+    "invalidHeight": "Indique une taille entre 120 et 230 cm.",
+    "invalidWeight": "Indique un poids entre 30 et 250 kg.",
+    "maritalStatus": "État civil",
+    "children": "Enfants",
+    "noChildren": "Aucun",
+    "marriageTiming": "Quand souhaites-tu te marier ?",
+    "relocate": "Prêt·e à déménager ?",
+    "languages": "Langues que tu parles",
+    "languagesHint": "Choisis jusqu’à 10 langues.",
+    "cover": "Foulard / niqab",
+    "coverHint": "Ta propre indication. Tu peux la modifier ou la laisser vide à tout moment.",
+    "mahr": "Attentes concernant la mahr",
+    "mahrHint": "Enregistré uniquement pour toi. Personne d’autre ne le voit.",
+    "income": "Revenu",
+    "incomeHint": "Net par mois, en CHF ou EUR. Tu peux laisser vide.",
+    "about": "À propos de moi",
+    "aboutHint": "Parle de toi en au moins {{min}} caractères.",
+    "next": "Suivant",
+    "finish": "Enregistrer le profil",
+    "saveError": "L’enregistrement a échoué. Réessaie.",
+    "s1Title": "Qui es-tu",
+    "s2Title": "Métier et formation",
+    "s3Title": "Honnête au premier regard",
+    "s4Title": "Langues et plus",
+    "s5Title": "Avec tes mots",
+    "marital": {
+      "single_female": "célibataire",
+      "single_male": "célibataire",
+      "divorced_female": "divorcée",
+      "divorced_male": "divorcé",
+      "widowed_female": "veuve",
+      "widowed_male": "veuf"
+    },
+    "timing": {
+      "within_6_months": "Dans les 6 prochains mois",
+      "within_1_year": "Dans l’année",
+      "within_2_years": "Dans les 2 ans",
+      "not_sure": "Pas encore décidé"
+    },
+    "relocateOpt": {
+      "yes": "Oui",
+      "maybe": "Peut-être",
+      "no": "Non"
+    },
+    "coverOpt": {
+      "none": "Aucun",
+      "hijab": "Foulard",
+      "niqab": "Niqab"
+    },
+    "incomeOpt": {
+      "under_3k": "< 3000",
+      "3k_5k": "3000 – 5000",
+      "5k_8k": "5000 – 8000",
+      "8k_12k": "8000 – 12 000",
+      "over_12k": "> 12 000"
+    }
   }
 }

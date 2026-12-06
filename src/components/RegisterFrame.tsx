@@ -11,8 +11,20 @@ import { isRTL, type Language } from '@/i18n/languages';
 import { useTheme } from '@/theme/ThemeContext';
 import { fonts } from '@/theme/tokens';
 
-/** Rahmen für die Registrierungs-Schritte: Zurück, «Schritt x von 3», Titel. */
-export function RegisterFrame({ step, title, children }: { step?: number; title: string; children: ReactNode }) {
+/** Rahmen für Schritt-Seiten: Zurück, «Schritt x von y», Titel. onBack = null blendet «Zurück» aus. */
+export function RegisterFrame({
+  step,
+  total = 3,
+  title,
+  onBack,
+  children,
+}: {
+  step?: number;
+  total?: number;
+  title: string;
+  onBack?: (() => void) | null;
+  children: ReactNode;
+}) {
   const { theme } = useTheme();
   const { t, i18n } = useTranslation();
   const rtl = isRTL(i18n.language as Language);
@@ -24,22 +36,22 @@ export function RegisterFrame({ step, title, children }: { step?: number; title:
       <Background colors={app.background} diagonal />
       <SafeAreaView style={{ flex: 1 }}>
         <View style={styles.top}>
-          <Pressable
+          {onBack === null ? <View style={styles.back} /> : <Pressable
             accessibilityRole="button"
             accessibilityLabel={t('register.back')}
             hitSlop={10}
-            onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+            onPress={onBack ?? (() => (router.canGoBack() ? router.back() : router.replace('/')))}
             style={styles.back}
           >
             <Svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke={app.text} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={rtl ? { transform: [{ scaleX: -1 }] } : undefined}>
               <Path d="M19 12H5M12 19l-7-7 7-7" />
             </Svg>
-          </Pressable>
-          {step ? <Text style={[styles.step, { color: app.textMuted }]}>{t('register.stepOf', { current: step, total: 3 })}</Text> : null}
+          </Pressable>}
+          {step ? <Text style={[styles.step, { color: app.textMuted }]}>{t('register.stepOf', { current: step, total })}</Text> : null}
         </View>
         {step ? (
           <View style={[styles.track, { backgroundColor: '#EAE7EA' }]}>
-            <View style={[styles.bar, { width: `${(step / 3) * 100}%`, backgroundColor: app.accent }]} />
+            <View style={[styles.bar, { width: `${(step / total) * 100}%`, backgroundColor: app.accent }]} />
           </View>
         ) : null}
         <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>

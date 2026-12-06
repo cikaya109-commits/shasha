@@ -11,10 +11,18 @@ import { fonts } from '@/theme/tokens';
 export default function Profile() {
   const { t } = useTranslation();
   const { theme, gender } = useTheme();
-  const { signOut } = useAuth();
+  const { signOut, profile } = useAuth();
   return (
     <AppScreen title={t('profile.title')}>
-      <PlaceholderCard heading={t('profile.idealPartner', aboutMe(gender))} text={t('profile.comingSoon')} stage={2} />
+      <PlaceholderCard heading={t('setup.about')} text={profile?.about || t('profile.empty')} />
+      <PlaceholderCard heading={t('profile.idealPartner', aboutMe(gender))} text={profile?.ideal_partner || t('profile.empty')} />
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => router.push('/setup')}
+        style={({ pressed }) => [styles.link, { borderColor: theme.app.border, backgroundColor: theme.app.surface, opacity: pressed ? 0.7 : 1 }]}
+      >
+        <Text style={[styles.linkText, { color: theme.app.accent }]}>{t('profile.edit')}</Text>
+      </Pressable>
       <Pressable
         accessibilityRole="button"
         onPress={async () => {

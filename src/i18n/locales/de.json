@@ -37,8 +37,9 @@
     "title": "Mein Profil",
     "idealPartner_female": "Mein idealer Partner",
     "idealPartner_male": "Meine ideale Partnerin",
-    "comingSoon": "Dein Profil richtest du in Etappe 2 ein.",
-    "signOut": "Abmelden"
+    "signOut": "Abmelden",
+    "edit": "Profil bearbeiten",
+    "empty": "Noch leer."
   },
   "meta": {
     "locale": "de-CH"
@@ -93,5 +94,77 @@
     "termsTitle": "Nutzungsbedingungen",
     "privacyTitle": "Datenschutzerklärung",
     "draft": "Dieser Text ist noch ein Entwurf. Die endgültige Fassung wird vor dem Start von einer Fachperson geprüft."
+  },
+  "setup": {
+    "search": "Suchen",
+    "s3Hint": "Diese Angaben stehen gut sichtbar in deinem Profil.",
+    "firstName": "Vorname",
+    "firstNameHint": "Andere sehen nur deinen Vornamen.",
+    "nationality": "Nationalität",
+    "country": "Wohnland",
+    "city": "Wohnort",
+    "choose": "Auswählen",
+    "job": "Beruf",
+    "education": "Ausbildung",
+    "educationExample": "z. B. Lehre, Bachelor, Master",
+    "height": "Grösse (cm)",
+    "weight": "Gewicht (kg)",
+    "optional": "freiwillig",
+    "invalidHeight": "Bitte gib eine Grösse zwischen 120 und 230 cm ein.",
+    "invalidWeight": "Bitte gib ein Gewicht zwischen 30 und 250 kg ein.",
+    "maritalStatus": "Zivilstand",
+    "children": "Kinder",
+    "noChildren": "Keine",
+    "marriageTiming": "Wann möchtest du heiraten?",
+    "relocate": "Bereit umzuziehen?",
+    "languages": "Sprachen, die du sprichst",
+    "languagesHint": "Wähle bis zu 10 Sprachen.",
+    "cover": "Kopftuch / Niqab",
+    "coverHint": "Deine eigene Angabe. Du kannst sie jederzeit ändern oder leer lassen.",
+    "mahr": "Vorstellung zur Mahr",
+    "mahrHint": "Nur für dich gespeichert. Niemand sonst sieht diese Angabe.",
+    "income": "Einkommen",
+    "incomeHint": "Netto pro Monat, in CHF oder EUR. Du kannst es leer lassen.",
+    "about": "Über mich",
+    "aboutHint": "Erzähl in mindestens {{min}} Zeichen etwas über dich.",
+    "next": "Weiter",
+    "finish": "Profil speichern",
+    "saveError": "Speichern hat nicht geklappt. Bitte versuche es erneut.",
+    "s1Title": "Das bist du",
+    "s2Title": "Beruf und Ausbildung",
+    "s3Title": "Ehrlich auf einen Blick",
+    "s4Title": "Sprachen und mehr",
+    "s5Title": "In deinen Worten",
+    "marital": {
+      "single_female": "ledig",
+      "single_male": "ledig",
+      "divorced_female": "geschieden",
+      "divorced_male": "geschieden",
+      "widowed_female": "verwitwet",
+      "widowed_male": "verwitwet"
+    },
+    "timing": {
+      "within_6_months": "In den nächsten 6 Monaten",
+      "within_1_year": "Innerhalb eines Jahres",
+      "within_2_years": "Innerhalb von 2 Jahren",
+      "not_sure": "Noch offen"
+    },
+    "relocateOpt": {
+      "yes": "Ja",
+      "maybe": "Vielleicht",
+      "no": "Nein"
+    },
+    "coverOpt": {
+      "none": "Keines",
+      "hijab": "Kopftuch",
+      "niqab": "Niqab"
+    },
+    "incomeOpt": {
+      "under_3k": "< 3000",
+      "3k_5k": "3000 – 5000",
+      "5k_8k": "5000 – 8000",
+      "8k_12k": "8000 – 12 000",
+      "over_12k": "> 12 000"
+    }
   }
 }

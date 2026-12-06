@@ -6,7 +6,6 @@ import { RegisterFrame } from '@/components/RegisterFrame';
 import { Body, ErrorText, Field, Input, LinkButton, PrimaryButton } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { sendCode, verifyCode, type RegistrationError } from '@/lib/registration';
-import { supabase } from '@/lib/supabase';
 
 const RESEND_AFTER = 60;
 
@@ -36,11 +35,9 @@ export default function CodeStep() {
       return;
     }
     // Schon registriert (z. B. neues Handy)? Dann direkt in die App.
-    const uid = (await supabase?.auth.getUser())?.data.user?.id;
-    const { data } = uid ? await supabase!.from('profiles').select('id').eq('id', uid).maybeSingle() : { data: null };
-    await refreshProfile();
+    const profile = await refreshProfile();
     setBusy(false);
-    router.replace(data ? '/discover' : '/register/details');
+    router.replace(profile ? '/discover' : '/register/details');
   }
 
   async function resend() {

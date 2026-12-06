@@ -37,8 +37,9 @@
     "title": "Profilim",
     "idealPartner_female": "Hayalimdeki eş",
     "idealPartner_male": "Hayalimdeki eş",
-    "comingSoon": "Profilini 2. aşamada oluşturacaksın.",
-    "signOut": "Çıkış yap"
+    "signOut": "Çıkış yap",
+    "edit": "Profili düzenle",
+    "empty": "Henüz boş."
   },
   "meta": {
     "locale": "tr"
@@ -93,5 +94,77 @@
     "termsTitle": "Kullanım koşulları",
     "privacyTitle": "Gizlilik politikası",
     "draft": "Bu metin henüz bir taslaktır. Nihai sürüm, yayından önce bir uzman tarafından kontrol edilecektir."
+  },
+  "setup": {
+    "search": "Ara",
+    "s3Hint": "Bu bilgiler profilinde açıkça görünür.",
+    "firstName": "Ad",
+    "firstNameHint": "Diğerleri yalnızca adını görür.",
+    "nationality": "Uyruk",
+    "country": "Yaşadığın ülke",
+    "city": "Şehir",
+    "choose": "Seç",
+    "job": "Meslek",
+    "education": "Eğitim",
+    "educationExample": "ör. çıraklık, lisans, yüksek lisans",
+    "height": "Boy (cm)",
+    "weight": "Kilo (kg)",
+    "optional": "isteğe bağlı",
+    "invalidHeight": "Lütfen 120 ile 230 cm arasında bir boy gir.",
+    "invalidWeight": "Lütfen 30 ile 250 kg arasında bir kilo gir.",
+    "maritalStatus": "Medeni durum",
+    "children": "Çocuk",
+    "noChildren": "Yok",
+    "marriageTiming": "Ne zaman evlenmek istiyorsun?",
+    "relocate": "Taşınmaya hazır mısın?",
+    "languages": "Konuştuğun diller",
+    "languagesHint": "En fazla 10 dil seç.",
+    "cover": "Başörtüsü / peçe",
+    "coverHint": "Kendi beyanın. İstediğin zaman değiştirebilir veya boş bırakabilirsin.",
+    "mahr": "Mehir beklentisi",
+    "mahrHint": "Yalnızca senin için kaydedilir. Başka kimse görmez.",
+    "income": "Gelir",
+    "incomeHint": "Aylık net, CHF veya EUR olarak. Boş bırakabilirsin.",
+    "about": "Hakkımda",
+    "aboutHint": "En az {{min}} karakterle kendinden bahset.",
+    "next": "İleri",
+    "finish": "Profili kaydet",
+    "saveError": "Kaydetme başarısız oldu. Lütfen tekrar dene.",
+    "s1Title": "Sen kimsin",
+    "s2Title": "Meslek ve eğitim",
+    "s3Title": "İlk bakışta dürüstlük",
+    "s4Title": "Diller ve daha fazlası",
+    "s5Title": "Kendi sözlerinle",
+    "marital": {
+      "single_female": "bekâr",
+      "single_male": "bekâr",
+      "divorced_female": "boşanmış",
+      "divorced_male": "boşanmış",
+      "widowed_female": "dul",
+      "widowed_male": "dul"
+    },
+    "timing": {
+      "within_6_months": "6 ay içinde",
+      "within_1_year": "1 yıl içinde",
+      "within_2_years": "2 yıl içinde",
+      "not_sure": "Henüz belli değil"
+    },
+    "relocateOpt": {
+      "yes": "Evet",
+      "maybe": "Belki",
+      "no": "Hayır"
+    },
+    "coverOpt": {
+      "none": "Yok",
+      "hijab": "Başörtüsü",
+      "niqab": "Peçe (nikap)"
+    },
+    "incomeOpt": {
+      "under_3k": "< 3000",
+      "3k_5k": "3000 – 5000",
+      "5k_8k": "5000 – 8000",
+      "8k_12k": "8000 – 12 000",
+      "over_12k": "> 12 000"
+    }
   }
 }

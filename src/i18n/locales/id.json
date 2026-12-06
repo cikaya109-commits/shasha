@@ -37,8 +37,9 @@
     "title": "Profil saya",
     "idealPartner_female": "Pasangan ideal saya",
     "idealPartner_male": "Pasangan ideal saya",
-    "comingSoon": "Kamu akan mengatur profil di tahap 2.",
-    "signOut": "Keluar"
+    "signOut": "Keluar",
+    "edit": "Ubah profil",
+    "empty": "Masih kosong."
   },
   "meta": {
     "locale": "id"
@@ -93,5 +94,77 @@
     "termsTitle": "Ketentuan penggunaan",
     "privacyTitle": "Kebijakan privasi",
     "draft": "Teks ini masih berupa draf. Versi akhir akan diperiksa oleh ahli sebelum peluncuran."
+  },
+  "setup": {
+    "search": "Cari",
+    "s3Hint": "Data ini terlihat jelas di profilmu.",
+    "firstName": "Nama depan",
+    "firstNameHint": "Orang lain hanya melihat nama depanmu.",
+    "nationality": "Kewarganegaraan",
+    "country": "Negara tempat tinggal",
+    "city": "Kota",
+    "choose": "Pilih",
+    "job": "Pekerjaan",
+    "education": "Pendidikan",
+    "educationExample": "mis. pelatihan kerja, S1, S2",
+    "height": "Tinggi (cm)",
+    "weight": "Berat (kg)",
+    "optional": "opsional",
+    "invalidHeight": "Masukkan tinggi antara 120 dan 230 cm.",
+    "invalidWeight": "Masukkan berat antara 30 dan 250 kg.",
+    "maritalStatus": "Status pernikahan",
+    "children": "Anak",
+    "noChildren": "Tidak ada",
+    "marriageTiming": "Kapan kamu ingin menikah?",
+    "relocate": "Bersedia pindah?",
+    "languages": "Bahasa yang kamu kuasai",
+    "languagesHint": "Pilih hingga 10 bahasa.",
+    "cover": "Jilbab / cadar",
+    "coverHint": "Keteranganmu sendiri. Kamu bisa mengubahnya atau mengosongkannya kapan saja.",
+    "mahr": "Harapan mahar",
+    "mahrHint": "Hanya disimpan untukmu. Tidak ada orang lain yang melihatnya.",
+    "income": "Penghasilan",
+    "incomeHint": "Bersih per bulan, dalam CHF atau EUR. Boleh dikosongkan.",
+    "about": "Tentang saya",
+    "aboutHint": "Ceritakan tentang dirimu minimal {{min}} karakter.",
+    "next": "Lanjut",
+    "finish": "Simpan profil",
+    "saveError": "Penyimpanan gagal. Silakan coba lagi.",
+    "s1Title": "Tentang kamu",
+    "s2Title": "Pekerjaan dan pendidikan",
+    "s3Title": "Jujur sejak awal",
+    "s4Title": "Bahasa dan lainnya",
+    "s5Title": "Dengan kata-katamu",
+    "marital": {
+      "single_female": "lajang",
+      "single_male": "lajang",
+      "divorced_female": "cerai",
+      "divorced_male": "cerai",
+      "widowed_female": "janda",
+      "widowed_male": "duda"
+    },
+    "timing": {
+      "within_6_months": "Dalam 6 bulan ke depan",
+      "within_1_year": "Dalam setahun",
+      "within_2_years": "Dalam 2 tahun",
+      "not_sure": "Belum pasti"
+    },
+    "relocateOpt": {
+      "yes": "Ya",
+      "maybe": "Mungkin",
+      "no": "Tidak"
+    },
+    "coverOpt": {
+      "none": "Tidak ada",
+      "hijab": "Jilbab",
+      "niqab": "Cadar"
+    },
+    "incomeOpt": {
+      "under_3k": "< 3000",
+      "3k_5k": "3000 – 5000",
+      "5k_8k": "5000 – 8000",
+      "8k_12k": "8000 – 12 000",
+      "over_12k": "> 12 000"
+    }
   }
 }

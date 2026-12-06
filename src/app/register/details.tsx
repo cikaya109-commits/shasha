@@ -49,7 +49,7 @@ export default function DetailsStep() {
     }
     await refreshProfile();
     setBusy(false);
-    router.replace('/discover');
+    router.replace('/setup');
   }
 
   const genders: { value: Gender; label: string }[] = [
