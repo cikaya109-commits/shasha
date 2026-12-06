@@ -59,7 +59,7 @@ export function Logo({ size = 64, tileColor, inkColor, animated = true }: Props)
   return (
     <View
       accessibilityRole="image"
-      accessibilityLabel="Shasha"
+      accessibilityLabel="shayra."
       style={[styles.tile, { width: size, height: size, borderRadius: size / 4, backgroundColor: tileColor }]}
     >
       <View style={{ width: glyph, height: glyph }}>

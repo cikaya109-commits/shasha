@@ -1,10 +1,12 @@
-# Shasha – Funktionsbeschreibung und Bauplan
+# shayra. – Funktionsbeschreibung und Bauplan
+
+> Name geändert am 6.12.2026: aus «shayra» wird «shayra.» (klein geschrieben, mit Punkt als Schriftzug; im Fliesstext «shayra»). Stil, Farben und Schriften bleiben; ein neues Logo folgt.
 
 Dec 6, 2026 · @Jenna
 
 ## Überblick
 
-Shasha ist eine Heirats-App für Musliminnen und Muslime weltweit: wenige, sorgfältig ausgewählte Vorschläge statt endlosem Swipen, geschützte Fotos und die Familie auf Wunsch dabei. Diese Beschreibung ist der Bauplan für die erste echte Version im App Store und bei Google Play.
+shayra ist eine Heirats-App für Musliminnen und Muslime weltweit: wenige, sorgfältig ausgewählte Vorschläge statt endlosem Swipen, geschützte Fotos und die Familie auf Wunsch dabei. Diese Beschreibung ist der Bauplan für die erste echte Version im App Store und bei Google Play.
 
 | Punkt | Festlegung |
 | --- | --- |
@@ -12,7 +14,7 @@ Shasha ist eine Heirats-App für Musliminnen und Muslime weltweit: wenige, sorgf
 | Erste Märkte | Schweiz, dann EU, GCC-Raum und weltweit |
 | Sprachen | Deutsch, Englisch, Französisch, Türkisch, Arabisch, Urdu, Indonesisch (Arabisch und Urdu von rechts nach links) |
 | Plattformen | iPhone und Android aus einem gemeinsamen Code |
-| Anbieterin | UniCKat Aesthetics GmbH oder eine eigene Gesellschaft für Shasha (offene Frage) |
+| Anbieterin | UniCKat Aesthetics GmbH oder eine eigene Gesellschaft für shayra (offene Frage) |
 | Design | Stitch-Prototyp: Navy #1B2A41 und Weiss für Männer, Hellrosa #F2B8C6 und Weiss für Frauen mit Altrosa #B5657E als Akzent (Logo-Feld, Chips, Auswahl; für Text auf Weiss das dunklere #9A4F67), Gelb #F6C445 für Hauptbuttons, Gold #C9A24A für das Abo, Rot #E5484D für das Interesse-Herz; Ghost-Button: weisser Geist mit blauen Augen auf Navy (Männer) bzw. mit rosa Augen auf Rosa #E596AE (Frauen); Schriften Afacad Flux und Instrument Sans |
 | Vorlagen | [Stitch-Prototyp](https://claude.ai/artifact/Nf4rvt57KnwfY5mfJeEZbA) (Design und Demo: Startseite «Demo – hier starten» mit Wahl Frau/Mann und Rundgang durch alle Funktionen) und [erster Prototyp](https://claude.ai/artifact/6FCND6rRSnzPbJ9dkP6V4w) (alle Funktionen) [Demo direkt im Prototyp-Modus starten](https://claude.ai/artifact/Nf4rvt57KnwfY5mfJeEZbA#play-Demo) |
 
@@ -31,7 +33,7 @@ Claude Code schreibt den Code, startet ihn und behebt Fehler. Du entscheidest, t
 ### Einmalige Einrichtung (ca. 1 Tag)
 
 1. **Claude Code** öffnen: im Browser unter claude.ai/code oder in der Claude-Desktop-App. Ein Pro- oder Max-Abo ist nötig; für ein Projekt dieser Grösse ist Max angenehmer.
-2. **GitHub-Konto** erstellen (gratis) und ein privates Repository «shasha-app» anlegen. Dort liegt der Code mit allen Versionen, nichts geht verloren.
+2. **GitHub-Konto** erstellen (gratis) und ein privates Repository «shasha-app» (Repository-Name bleibt) anlegen. Dort liegt der Code mit allen Versionen, nichts geht verloren.
 3. **Expo-Konto** erstellen (gratis). Expo baut die App in der Cloud, du brauchst keinen Mac.
 4. **Expo Go** auf dein iPhone und ein Android-Handy laden. Damit siehst du jede Änderung sofort live.
 5. **Supabase-Konto** erstellen, Projekt in der Region **Frankfurt (eu-central-1)** anlegen.
@@ -51,7 +53,7 @@ Claude Code schreibt den Code, startet ihn und behebt Fehler. Du entscheidest, t
 
 ```
 Du bist mein technischer Mitgründer. Ich bin keine Entwicklerin.
-Wir bauen die App «Shasha» nach SPEC.md im Repository.
+Wir bauen die App «shayra» nach SPEC.md im Repository.
 
 Technik (nicht abweichen ohne mich zu fragen):
 - React Native mit Expo (TypeScript, Expo Router), Builds über EAS
@@ -256,7 +258,7 @@ Preise werden in App Store Connect und Google Play pro Land hinterlegt; RevenueC
 
 - Die Zahl am Tab «Matches» zeigt ungelesene Nachrichten plus neue Matches; sie verschwindet, sobald das Gespräch geöffnet wurde.
 - In der App: Einblendung oben, höchstens eine gleichzeitig, verschwindet nach 6 Sekunden von selbst. Nicht während eines Anrufs.
-- Ausserhalb der App: Push-Nachricht. Standard ohne Nachrichtentext («Neue Nachricht auf Shasha»), damit niemand am Sperrbildschirm mitliest; Vorschau kann man in den Einstellungen einschalten.
+- Ausserhalb der App: Push-Nachricht. Standard ohne Nachrichtentext («Neue Nachricht auf shayra»), damit niemand am Sperrbildschirm mitliest; Vorschau kann man in den Einstellungen einschalten.
 - Ruhezeiten einstellbar (z. B. nachts und zu Gebetszeiten).
 
 ## Datenmodell
@@ -284,7 +286,7 @@ Die wichtigsten Tabellen in Supabase. Claude Code legt sie als Migrationen an; j
 
 - Glaubensangaben (value\_answers, cover) sind besonders schützenswerte Daten: separat speichern, nie an Analyse-Dienste senden.
 - Profile anderer werden nur über eine Serverfunktion `get_daily_suggestions()` geholt, die alle Regeln aus dem Abschnitt Regeln anwendet. Die App fragt nie direkt «alle Profile» ab.
-- Ausweisbilder speichert der Verifizierungsanbieter, nicht Shasha. Bei Shasha liegt nur das Ergebnis (bestanden/nicht bestanden).
+- Ausweisbilder speichert der Verifizierungsanbieter, nicht shayra. Bei shayra liegt nur das Ergebnis (bestanden/nicht bestanden).
 
 **Zusätzliche Tabellen für Tazkiya und Fokus**
 
@@ -340,7 +342,7 @@ Behebe nichts, bevor ich OK sage.
 
 ### Was Apple bei einer Dating-App prüft
 
-| Regel | Was Shasha dafür hat |
+| Regel | Was shayra dafür hat |
 | --- | --- |
 | 1.2 Inhalte von Nutzenden: Filter, Melden mit rascher Reaktion, Blockieren, veröffentlichte Kontaktangaben | Bild- und Textprüfung, Melden-Screen, Blockieren, Support-Adresse in App und auf der Webseite |
 | 4.3 Spam: Dating ist eine übersättigte Kategorie, nötig ist ein eigenständiges Angebot | In der Review-Notiz erklären: Heirat statt Dating, Wali-Modus, Fotoschutz, Werte-Übereinstimmung, Niqab-Verifizierung |
@@ -350,12 +352,12 @@ Behebe nichts, bevor ich OK sage.
 | 5.1.1 Datenschutz | Datenschutz-Link, Privacy-Angaben («Nutrition Label») in App Store Connect korrekt ausgefüllt |
 | Altersfreigabe | 18+ bzw. höchste Altersstufe, Altersabfrage bei Registrierung |
 
-Quelle: [App Store Review Guidelines](https://developer.apple.com/app-store/review/guidelines/). Vor der Einreichung die aktuelle Fassung lesen lassen: «Lies die aktuellen Apple-Richtlinien und prüfe Shasha Punkt für Punkt.»
+Quelle: [App Store Review Guidelines](https://developer.apple.com/app-store/review/guidelines/). Vor der Einreichung die aktuelle Fassung lesen lassen: «Lies die aktuellen Apple-Richtlinien und prüfe shayra Punkt für Punkt.»
 
 ### Google Play
 
 - **Datensicherheit-Formular** ausfüllen (welche Daten, wofür, verschlüsselt, löschbar).
-- **Konto-Löschung** zusätzlich über einen Web-Link anbieten (Seite auf der Shasha-Webseite).
+- **Konto-Löschung** zusätzlich über einen Web-Link anbieten (Seite auf der shayra-Webseite).
 - Als **Organisation** registrieren: Neue private Entwicklerkonten müssen vor dem Start zuerst einen geschlossenen Test mit mehreren Testpersonen über zwei Wochen machen.
 - Inhaltsbewertung-Fragebogen: Dating, Kontakt mit Fremden, In-App-Käufe.
 - Quelle: [Google Play Developer Policy Center](https://play.google.com/about/developer-content-policy/).
@@ -495,9 +497,9 @@ Etappe 8: Store-Vorbereitung.
 
 ### Vor dem Start
 
-- [ ] Firma für Shasha festgelegt, D-U-N-S-Nummer beantragt
+- [ ] Firma für shayra festgelegt, D-U-N-S-Nummer beantragt
 - [ ] Apple Developer und Google Play Console als Organisation registriert
-- [ ] Marke «Shasha» beim IGE (Schweiz) geprüft und angemeldet; Domain gesichert
+- [ ] Marke «shayra.» beim IGE (Schweiz) geprüft und angemeldet; Domain gesichert
 - [ ] Datenschutzerklärung und AGB von einer Fachperson geprüft (inkl. Frage OR 406a ff.)
 - [ ] Datenverarbeitungsverträge mit allen Diensten abgeschlossen
 - [ ] Alle Tabellen mit RLS und Tests, Sicherheits-Prompt ohne offene «hoch»-Punkte

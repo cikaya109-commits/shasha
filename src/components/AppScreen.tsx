@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Background } from '@/components/Background';
 import { Logo } from '@/components/Logo';
+import { BRAND_WORDMARK } from '@/lib/brand';
 import { isRTL, type Language } from '@/i18n/languages';
 import { useTheme } from '@/theme/ThemeContext';
 import { fonts } from '@/theme/tokens';
@@ -25,7 +26,7 @@ export function AppScreen({ title, children, action, scrollRef }: { title: strin
       <SafeAreaView edges={['top']} style={{ backgroundColor: app.surface }}>
         <View style={[styles.header, { borderBottomColor: app.border }]}>
           <Logo size={44} tileColor={app.logoTile} inkColor="#FFFFFF" animated={false} />
-          <Text style={[styles.wordmark, { color: app.accent }]}>shasha</Text>
+          <Text style={[styles.wordmark, { color: app.accent }]}>{BRAND_WORDMARK}</Text>
         </View>
       </SafeAreaView>
       <ScrollView ref={scrollRef} contentContainerStyle={styles.content}>

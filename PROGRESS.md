@@ -1,4 +1,4 @@
-# Shasha – Fortschritt
+# shayra. – Fortschritt
 
 Stand: 6. Dezember 2026 (Abend)
 
@@ -127,6 +127,12 @@ Stand: 6. Dezember 2026 (Abend)
 - Foto-Links werden für die aktuelle und die nächste Karte geholt und nach 4 Minuten aufgefrischt
 - Alle Texte in 7 Sprachen; Tests: 151 App-Tests
 
+### ✅ Name geändert: «shayra.»
+- Schriftzug überall «shayra.» (klein, mit Punkt), im Fliesstext «shayra»; Stil, Farben und Schriften (Afacad Flux, Instrument Sans) bleiben
+- App-Name «shayra.», App-Kennung `ch.unickat.shayra`, Link-Schema `shayra://`, SMS-Text «shayra: Dein Code ist …»
+- Bleibt intern beim alten Namen (für Nutzer unsichtbar): Expo-Projekt «shasha», Repository, Supabase-Projekt
+- Neues Logo folgt (aktuell noch Schirm mit zwei Herzen)
+
 ### Eingeplant aus dem Sicherheits-Check
 - [x] Etappe 3: Foto-Links nur über eine Serverfunktion mit fester kurzer Dauer (Punkt 3) – erledigt in 3.2
 - [ ] Etappe 3: einfacher Filter gegen Telefonnummern, E-Mails und Links in Freitexten (Punkt 7)
@@ -137,8 +143,10 @@ Stand: 6. Dezember 2026 (Abend)
 - [ ] Vor dem Start: SMS-Betrugsschutz bei Twilio (Länder-Beschränkung, Verify), evtl. Captcha (Punkt 6)
 
 ## ⏳ Offen – nächste Schritte
+- [ ] Neues Logo für «shayra.» (danach App-Symbol und Startbild ersetzen)
+- [ ] Marke «shayra.» im Markenregister prüfen und anmelden, Domain sichern
 - [ ] Apple Developer Program: Freigabe abwarten
-- [x] App-Kennung festgelegt: `ch.unickat.shasha`
+- [x] App-Kennung festgelegt: `ch.unickat.shayra` (am 6.12.2026 von `ch.unickat.shasha` geändert, vor der ersten Einreichung)
 - [ ] App Store Connect API-Schlüssel erstellen und bei Expo hinterlegen
 - [ ] Erste iPhone-Test-App über TestFlight
 - [ ] Arabisch/Urdu: Tab-Leiste und Navigation ganz spiegeln (braucht einen Neustart der App beim Sprachwechsel)

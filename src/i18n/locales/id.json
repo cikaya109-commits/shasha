@@ -135,7 +135,7 @@
     "birthdateHint": "Kamu harus berusia minimal 18 tahun. Yang ditampilkan usiamu, bukan tanggal lahirmu.",
     "consentTerms": "Saya menerima ketentuan penggunaan.",
     "consentPrivacy": "Saya telah membaca kebijakan privasi.",
-    "consentFaith": "Saya secara tegas setuju bahwa Shasha menyimpan informasi tentang keyakinan saya untuk menyarankan profil yang cocok. Saya dapat menarik persetujuan ini kapan saja.",
+    "consentFaith": "Saya secara tegas setuju bahwa shayra menyimpan informasi tentang keyakinan saya untuk menyarankan profil yang cocok. Saya dapat menarik persetujuan ini kapan saja.",
     "read": "Baca",
     "finish": "Selesaikan pendaftaran",
     "errors": {
@@ -143,7 +143,7 @@
       "invalidPhone": "Silakan periksa nomor ponselmu.",
       "tooManyRequests": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
       "codeInvalid": "Kode salah atau sudah kedaluwarsa.",
-      "under18": "Shasha hanya untuk usia 18 tahun ke atas.",
+      "under18": "shayra hanya untuk usia 18 tahun ke atas.",
       "phoneNotConfirmed": "Silakan konfirmasi nomor ponselmu terlebih dahulu.",
       "consentsMissing": "Silakan konfirmasi ketiga poin.",
       "alreadyRegistered": "Kamu sudah terdaftar.",
@@ -240,7 +240,7 @@
     "preview": "Begini orang lain melihatmu sebelum match",
     "previewHint": "Diburamkan di server – bukan hanya di aplikasi.",
     "errors": {
-      "permission": "Izinkan Shasha mengakses fotomu di pengaturan.",
+      "permission": "Izinkan shayra mengakses fotomu di pengaturan.",
       "too_small": "Foto terlalu kecil. Pilih foto yang lebih besar.",
       "too_large": "Foto terlalu besar (maks. 12 MB).",
       "unsupported_type": "Format gambar ini tidak didukung. Pilih foto lain.",

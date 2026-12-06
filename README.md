@@ -1,4 +1,4 @@
-# Shasha
+# shayra.
 
 Heirats-App für Musliminnen und Muslime. Bauplan: [SPEC.md](SPEC.md) · Stand: [PROGRESS.md](PROGRESS.md)
 

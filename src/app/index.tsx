@@ -4,10 +4,12 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
+
 import { Background } from '@/components/Background';
 import { ConnectionBadge } from '@/components/ConnectionBadge';
 import { FamilyIcon, HeartIcon, LockIcon, ShieldIcon } from '@/components/icons';
 import { Logo } from '@/components/Logo';
+import { BRAND_WORDMARK } from '@/lib/brand';
 import { LANGUAGES, isRTL, type Language } from '@/i18n/languages';
 import { useAuth } from '@/lib/auth';
 import { useTheme } from '@/theme/ThemeContext';
@@ -77,7 +79,7 @@ export default function Welcome() {
             <View style={styles.brandBlock}>
               <Logo key={gender} tileColor={theme.logoTile} inkColor={theme.logoInk} />
               <Text style={[styles.wordmark, { color: gender === 'female' ? theme.accent : theme.text, textAlign }]}>
-                shasha
+                {BRAND_WORDMARK}
               </Text>
               <Text style={[styles.slogan, { color: theme.slogan, textAlign }]}>
                 {t('welcome.sloganStart')} <Text style={{ color: theme.sloganHighlight }}>{t('welcome.sloganEnd')}</Text>

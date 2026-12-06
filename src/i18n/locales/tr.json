@@ -135,7 +135,7 @@
     "birthdateHint": "En az 18 yaşında olmalısın. Doğum tarihin değil, yaşın gösterilir.",
     "consentTerms": "Kullanım koşullarını kabul ediyorum.",
     "consentPrivacy": "Gizlilik politikasını okudum.",
-    "consentFaith": "Shasha’nın uygun profiller önermek için inancımla ilgili bilgileri saklamasına açıkça izin veriyorum. Bu izni istediğim zaman geri alabilirim.",
+    "consentFaith": "shayra’nın uygun profiller önermek için inancımla ilgili bilgileri saklamasına açıkça izin veriyorum. Bu izni istediğim zaman geri alabilirim.",
     "read": "Oku",
     "finish": "Kaydı tamamla",
     "errors": {
@@ -143,7 +143,7 @@
       "invalidPhone": "Lütfen cep telefonu numaranı kontrol et.",
       "tooManyRequests": "Çok fazla deneme. Lütfen biraz bekleyip tekrar dene.",
       "codeInvalid": "Kod yanlış veya süresi dolmuş.",
-      "under18": "Shasha yalnızca 18 yaş ve üzeri içindir.",
+      "under18": "shayra yalnızca 18 yaş ve üzeri içindir.",
       "phoneNotConfirmed": "Lütfen önce cep telefonu numaranı onayla.",
       "consentsMissing": "Lütfen üç maddenin hepsini onayla.",
       "alreadyRegistered": "Zaten kayıtlısın.",
@@ -240,7 +240,7 @@
     "preview": "Eşleşmeden önce diğerleri seni böyle görür",
     "previewHint": "Sunucuda bulanıklaştırılır – sadece uygulamada değil.",
     "errors": {
-      "permission": "Lütfen ayarlardan Shasha’nın fotoğraflarına erişmesine izin ver.",
+      "permission": "Lütfen ayarlardan shayra’nın fotoğraflarına erişmesine izin ver.",
       "too_small": "Fotoğraf çok küçük. Lütfen daha büyük bir fotoğraf seç.",
       "too_large": "Fotoğraf çok büyük (en fazla 12 MB).",
       "unsupported_type": "Bu görüntü biçimi desteklenmiyor. Lütfen başka bir fotoğraf seç.",

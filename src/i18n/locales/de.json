@@ -135,7 +135,7 @@
     "birthdateHint": "Du musst mindestens 18 Jahre alt sein. Dein Alter wird angezeigt, nicht dein Geburtsdatum.",
     "consentTerms": "Ich akzeptiere die Nutzungsbedingungen.",
     "consentPrivacy": "Ich habe die Datenschutzerklärung gelesen.",
-    "consentFaith": "Ich willige ausdrücklich ein, dass Shasha Angaben zu meinem Glauben speichert, um passende Profile vorzuschlagen. Ich kann das jederzeit widerrufen.",
+    "consentFaith": "Ich willige ausdrücklich ein, dass shayra Angaben zu meinem Glauben speichert, um passende Profile vorzuschlagen. Ich kann das jederzeit widerrufen.",
     "read": "Lesen",
     "finish": "Registrierung abschliessen",
     "errors": {
@@ -143,7 +143,7 @@
       "invalidPhone": "Bitte prüfe deine Handynummer.",
       "tooManyRequests": "Zu viele Versuche. Bitte warte kurz und versuche es dann erneut.",
       "codeInvalid": "Der Code stimmt nicht oder ist abgelaufen.",
-      "under18": "Shasha ist erst ab 18 Jahren.",
+      "under18": "shayra ist erst ab 18 Jahren.",
       "phoneNotConfirmed": "Bitte bestätige zuerst deine Handynummer.",
       "consentsMissing": "Bitte bestätige alle drei Punkte.",
       "alreadyRegistered": "Du bist bereits registriert.",
@@ -240,7 +240,7 @@
     "preview": "So sehen andere dich vor dem Match",
     "previewHint": "Unscharf, vom Server erzeugt – nicht nur in der App verschwommen.",
     "errors": {
-      "permission": "Bitte erlaube Shasha in den Einstellungen den Zugriff auf deine Fotos.",
+      "permission": "Bitte erlaube shayra in den Einstellungen den Zugriff auf deine Fotos.",
       "too_small": "Das Foto ist zu klein. Bitte wähle ein grösseres.",
       "too_large": "Das Foto ist zu gross (höchstens 12 MB).",
       "unsupported_type": "Dieses Bildformat geht leider nicht. Bitte wähle ein anderes Foto.",

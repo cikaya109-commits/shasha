@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Shasha",
+    "name": "shayra.",
     "slug": "shasha",
     "owner": "unickat-aesthetics",
     "version": "1.0.0",
@@ -9,7 +9,7 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "ch.unickat.shasha"
+      "bundleIdentifier": "ch.unickat.shayra"
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +19,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "ch.unickat.shasha"
+      "package": "ch.unickat.shayra"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -41,13 +41,13 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Shasha needs access to your photos so you can choose your profile pictures.",
+          "photosPermission": "shayra needs access to your photos so you can choose your profile pictures.",
           "cameraPermission": false,
           "microphonePermission": false
         }
       ]
     ],
-    "scheme": "shasha",
+    "scheme": "shayra",
     "experiments": {
       "typedRoutes": true
     },
