@@ -54,7 +54,7 @@ export function CountryPicker({
                 setQuery('');
                 onClose();
               }}
-              style={[styles.row, { borderColor: theme.app.border }, item.iso === selected && { backgroundColor: '#F4F1F4' }]}
+              style={[styles.row, { borderColor: theme.app.border }, item.iso === selected && { backgroundColor: theme.app.selected }]}
             >
               <Text style={styles.flag}>{item.flag}</Text>
               <Text style={[styles.name, { color: theme.app.text, textAlign: rtl ? 'right' : 'left' }]}>{item.name}</Text>

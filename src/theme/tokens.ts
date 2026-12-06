@@ -60,7 +60,16 @@ export type Theme = {
     logoTile: string;
     tabActive: string;
     tabInactive: string;
+    /** Schrift auf Akzent-Flächen (gewählter Chip, Häkchen). */
+    onAccent: string;
+    placeholder: string;
+    error: string;
+    /** Hinterlegung einer gewählten Zeile in Listen. */
+    selected: string;
+    switchOff: string;
   };
+  /** Registrierung, Profil-Assistent und Fragen: ganz in Navy bzw. Rosa wie die frühere Willkommensseite. */
+  register: Theme['app'];
 };
 
 const appShared = {
@@ -69,6 +78,11 @@ const appShared = {
   text: '#1B1B1D',
   textMuted: '#44474D',
   tabInactive: '#44474D',
+  onAccent: brand.white,
+  placeholder: '#8A8D93',
+  error: '#C2373C',
+  selected: '#F4F1F4',
+  switchOff: '#D5D3D8',
 } as const;
 
 const male: Theme = {
@@ -103,6 +117,22 @@ const male: Theme = {
     logoTile: brand.navy,
     tabActive: brand.navy,
   },
+  register: {
+    background: [brand.navy],
+    surface: '#24354F',
+    border: 'rgba(255,255,255,0.28)',
+    text: brand.white,
+    textMuted: 'rgba(255,255,255,0.8)',
+    accent: brand.yellow,
+    logoTile: 'rgba(255,255,255,0.1)',
+    tabActive: brand.yellow,
+    tabInactive: 'rgba(255,255,255,0.8)',
+    onAccent: brand.navy,
+    placeholder: 'rgba(255,255,255,0.55)',
+    error: '#FF9A9D',
+    selected: 'rgba(246,196,69,0.18)',
+    switchOff: 'rgba(255,255,255,0.3)',
+  },
 };
 
 const female: Theme = {
@@ -136,6 +166,22 @@ const female: Theme = {
     accent: brand.roseDeep,
     logoTile: brand.roseDeep,
     tabActive: brand.roseDeep,
+  },
+  register: {
+    background: [brand.pinkLight, '#FFD9E3', '#FBF9FB'],
+    surface: '#FFF6F8',
+    border: 'rgba(56,8,31,0.22)',
+    text: '#38081F',
+    textMuted: 'rgba(56,8,31,0.75)',
+    accent: brand.roseAccentText,
+    logoTile: brand.roseAccent,
+    tabActive: brand.roseDeep,
+    tabInactive: 'rgba(56,8,31,0.75)',
+    onAccent: brand.white,
+    placeholder: 'rgba(56,8,31,0.5)',
+    error: '#B0262B',
+    selected: '#FBE3EA',
+    switchOff: '#E3C9D1',
   },
 };
 

@@ -36,6 +36,13 @@ export function ThemeProvider({ children, initialGender = 'male' }: { children: 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
+/** Ersetzt für einen Bereich die Innenseiten-Farben (theme.app), z. B. durch theme.register. */
+export function AppPalette({ palette, children }: { palette: Theme['app']; children: ReactNode }) {
+  const outer = useTheme();
+  const value = useMemo(() => ({ ...outer, theme: { ...outer.theme, app: palette } }), [outer, palette]);
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+}
+
 export function useTheme(): ThemeState {
   const ctx = useContext(ThemeContext);
   if (!ctx) throw new Error('useTheme muss innerhalb von <ThemeProvider> verwendet werden');

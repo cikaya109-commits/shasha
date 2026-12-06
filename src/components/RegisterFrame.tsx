@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Background } from '@/components/Background';
 import { isRTL, type Language } from '@/i18n/languages';
-import { useTheme } from '@/theme/ThemeContext';
+import { AppPalette, useTheme } from '@/theme/ThemeContext';
 import { fonts } from '@/theme/tokens';
 
 /** Rahmen für Schritt-Seiten: Zurück, «Schritt x von y», Titel. onBack = null blendet «Zurück» aus. */
@@ -31,12 +31,12 @@ export function RegisterFrame({
   const { theme } = useTheme();
   const { t, i18n } = useTranslation();
   const rtl = isRTL(i18n.language as Language);
-  const app = theme.app;
+  const app = theme.register;
 
   return (
     <View style={[styles.root, { direction: rtl ? 'rtl' : 'ltr' }]}>
-      <StatusBar style="dark" />
-      <Background colors={app.background} diagonal />
+      <StatusBar style={theme.statusBar} />
+      <Background colors={app.background} />
       <SafeAreaView style={{ flex: 1 }}>
         <View style={styles.top}>
           {onBack === null ? <View style={styles.back} /> : <Pressable
@@ -53,14 +53,14 @@ export function RegisterFrame({
           {step ? <Text style={[styles.step, { color: app.textMuted }]}>{stepText ?? t('register.stepOf', { current: step, total })}</Text> : null}
         </View>
         {step ? (
-          <View style={[styles.track, { backgroundColor: '#EAE7EA' }]}>
+          <View style={[styles.track, { backgroundColor: app.border }]}>
             <View style={[styles.bar, { width: `${(step / total) * 100}%`, backgroundColor: app.accent }]} />
           </View>
         ) : null}
         <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
           <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
             <Text style={[styles.title, { color: app.text, textAlign: rtl ? 'right' : 'left' }]}>{title}</Text>
-            {children}
+            <AppPalette palette={app}>{children}</AppPalette>
           </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>

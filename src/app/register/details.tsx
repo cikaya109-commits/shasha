@@ -62,7 +62,7 @@ export default function DetailsStep() {
   return (
     <RegisterFrame step={3} title={t('register.detailsTitle')}>
       <Field label={t('register.iAm')}>
-        <View style={[styles.segment, { borderColor: theme.app.border, backgroundColor: theme.app.surface }]} accessibilityRole="radiogroup">
+        <View style={[styles.segment, { borderColor: theme.register.border, backgroundColor: theme.register.surface }]} accessibilityRole="radiogroup">
           {genders.map(({ value, label }) => {
             const on = value === gender;
             return (
@@ -71,9 +71,9 @@ export default function DetailsStep() {
                 accessibilityRole="radio"
                 accessibilityState={{ checked: on }}
                 onPress={() => setGender(value)}
-                style={[styles.segmentItem, on && { backgroundColor: theme.app.accent }]}
+                style={[styles.segmentItem, on && { backgroundColor: theme.register.accent }]}
               >
-                <Text numberOfLines={1} adjustsFontSizeToFit style={[styles.segmentText, { color: on ? '#FFFFFF' : theme.app.text }]}>
+                <Text numberOfLines={1} adjustsFontSizeToFit style={[styles.segmentText, { color: on ? theme.register.onAccent : theme.register.text }]}>
                   {label}
                 </Text>
               </Pressable>

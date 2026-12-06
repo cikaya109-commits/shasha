@@ -167,3 +167,8 @@ Stand: 6. Dezember 2026 (Abend)
 - Kernpunkt «Jedes Profil mit Ausweis und Selfie verifiziert» aus dem Prototyp geändert in «Profile mit Selfie verifiziert», weil die Ausweisprüfung laut SPEC erst in Phase 2 kommt.
 - Etappe 2.2: Die Anmeldung liegt jetzt verschlüsselt im Schlüsselbund des Handys (vorher normaler App-Speicher).
 - Etappe 1 (Rest): Pronomen er/sie über Sprach-Platzhalter, Tabs Entdecken/Matches/Profil, ausführliche Logo-Animation.
+
+### Registrierung ganz in Navy / Rosa
+- Nach «Ich bin ein Mann» sind Handynummer, Code, Angaben, Profil-Assistent und Fragebogen ganz in Navy (gelbe Akzente), nach «Ich bin eine Frau» in Rosa – wie die frühere Willkommensseite.
+- Eigene Farbpalette `theme.register`; die Bausteine (Eingabefelder, Häkchen, Auswahl) passen sich automatisch an.
+- Fehler behoben: Im Web übernahm eine Seite den Hintergrund der vorherigen Seite (gleiche Verlaufs-ID).

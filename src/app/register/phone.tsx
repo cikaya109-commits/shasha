@@ -54,9 +54,9 @@ export default function PhoneStep() {
             accessibilityRole="button"
             accessibilityLabel={`${t('register.country')}: ${regionName(country.iso)} +${country.dial}`}
             onPress={() => setPicker(true)}
-            style={[styles.countryBtn, { borderColor: theme.app.border, backgroundColor: theme.app.surface }]}
+            style={[styles.countryBtn, { borderColor: theme.register.border, backgroundColor: theme.register.surface }]}
           >
-            <Text style={styles.countryText}>
+            <Text style={[styles.countryText, { color: theme.register.text }]}>
               {country.flag} +{country.dial}
             </Text>
           </Pressable>
@@ -80,9 +80,9 @@ export default function PhoneStep() {
       <PrimaryButton label={t('register.sendCode')} onPress={submit} loading={busy} disabled={!number.trim()} />
 
       <Modal visible={picker} animationType="slide" onRequestClose={() => setPicker(false)}>
-        <SafeAreaView style={{ flex: 1, backgroundColor: theme.app.surface }}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: theme.register.surface }}>
           <View style={styles.modalHead}>
-            <Text style={[styles.modalTitle, { color: theme.app.text }]}>{t('register.country')}</Text>
+            <Text style={[styles.modalTitle, { color: theme.register.text }]}>{t('register.country')}</Text>
             <LinkButton label={t('register.close')} onPress={() => setPicker(false)} />
           </View>
           <FlatList
@@ -95,11 +95,11 @@ export default function PhoneStep() {
                   setCountry(item);
                   setPicker(false);
                 }}
-                style={[styles.countryRow, { borderBottomColor: theme.app.border }]}
+                style={[styles.countryRow, { borderBottomColor: theme.register.border }]}
               >
                 <Text style={styles.countryText}>{item.flag}</Text>
-                <Text style={[styles.countryName, { color: theme.app.text }]}>{regionName(item.iso)}</Text>
-                <Text style={[styles.countryText, { color: theme.app.textMuted }]}>+{item.dial}</Text>
+                <Text style={[styles.countryName, { color: theme.register.text }]}>{regionName(item.iso)}</Text>
+                <Text style={[styles.countryText, { color: theme.register.textMuted }]}>+{item.dial}</Text>
               </Pressable>
             )}
           />

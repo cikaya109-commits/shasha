@@ -57,7 +57,7 @@ export function Input(props: TextInputProps) {
   const { theme } = useTheme();
   return (
     <TextInput
-      placeholderTextColor="#8A8D93"
+      placeholderTextColor={theme.app.placeholder}
       {...props}
       style={[styles.input, { borderColor: theme.app.border, color: theme.app.text, backgroundColor: theme.app.surface }, props.style]}
     />
@@ -77,10 +77,10 @@ export function Checkbox({ checked, onToggle, children, testID }: { checked: boo
       <View
         style={[
           styles.box,
-          { borderColor: checked ? theme.app.accent : '#8A8D93', backgroundColor: checked ? theme.app.accent : theme.app.surface },
+          { borderColor: checked ? theme.app.accent : theme.app.placeholder, backgroundColor: checked ? theme.app.accent : theme.app.surface },
         ]}
       >
-        {checked ? <Text style={styles.tick}>✓</Text> : null}
+        {checked ? <Text style={[styles.tick, { color: theme.app.onAccent }]}>✓</Text> : null}
       </View>
       <View style={{ flex: 1 }}>{children}</View>
     </Pressable>
@@ -94,10 +94,11 @@ export function Body({ children, muted, style }: { children: ReactNode; muted?: 
 }
 
 export function ErrorText({ children }: { children: ReactNode }) {
+  const { theme } = useTheme();
   const align = useAlign();
   if (!children) return null;
   return (
-    <Text accessibilityLiveRegion="polite" accessibilityRole="alert" style={[styles.error, { textAlign: align }]}>
+    <Text accessibilityLiveRegion="polite" accessibilityRole="alert" style={[styles.error, { color: theme.app.error, textAlign: align }]}>
       {children}
     </Text>
   );
@@ -132,7 +133,7 @@ export function Chips<T extends string>({
               { borderColor: on ? theme.app.accent : theme.app.border, backgroundColor: on ? theme.app.accent : theme.app.surface },
             ]}
           >
-            <Text style={[styles.chipText, { color: on ? '#FFFFFF' : theme.app.text }]}>{o.label}</Text>
+            <Text style={[styles.chipText, { color: on ? theme.app.onAccent : theme.app.text }]}>{o.label}</Text>
           </Pressable>
         );
       })}
@@ -154,7 +155,7 @@ export function RadioRow({ selected, onPress, label }: { selected: boolean; onPr
         { borderColor: selected ? theme.app.accent : theme.app.border, backgroundColor: theme.app.surface },
       ]}
     >
-      <View style={[styles.radio, { borderColor: selected ? theme.app.accent : '#8A8D93' }]}>
+      <View style={[styles.radio, { borderColor: selected ? theme.app.accent : theme.app.placeholder }]}>
         {selected ? <View style={[styles.radioDot, { backgroundColor: theme.app.accent }]} /> : null}
       </View>
       <Text style={[styles.body, { flex: 1, color: theme.app.text, textAlign: align }]}>{label}</Text>
@@ -221,7 +222,7 @@ export function SelectButton({ text, placeholder, onPress, label }: { text?: str
       onPress={onPress}
       style={[styles.input, styles.select, { borderColor: theme.app.border, backgroundColor: theme.app.surface }]}
     >
-      <Text numberOfLines={1} style={[styles.selectText, { color: text ? theme.app.text : '#8A8D93', textAlign: align }]}>
+      <Text numberOfLines={1} style={[styles.selectText, { color: text ? theme.app.text : theme.app.placeholder, textAlign: align }]}>
         {text ?? placeholder}
       </Text>
       <Text style={{ color: theme.app.textMuted, fontSize: 14 }}>▾</Text>
@@ -244,7 +245,7 @@ export function SwitchRow({ title, hint, value, onChange, disabled }: { title: s
         onValueChange={onChange}
         disabled={disabled}
         accessibilityLabel={title}
-        trackColor={{ true: app.accent, false: '#D5D3D8' }}
+        trackColor={{ true: app.accent, false: app.switchOff }}
         thumbColor="#FFFFFF"
         {...({ activeThumbColor: '#FFFFFF' } as object)}
       />
