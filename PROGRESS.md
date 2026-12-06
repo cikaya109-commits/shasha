@@ -88,6 +88,19 @@ Stand: 6. Dezember 2026 (Abend)
 - Behoben: alter Signatur-Schlüssel widerrufen und alte API-Schlüssel abgeschaltet (nur noch neue Schlüssel), SMS-Mindestabstand 60 s, Schutz vor Bild-Bomben, max. 30 Foto-Uploads pro Tag, keine technischen Fehlerdetails, Foto-Prüfung nicht mehr öffentlich aufrufbar
 - Tests: 49 Datenbank-Tests, 135 App-Tests
 
+## 🚧 Etappe 3 – Entdecken und Match (Branch `etappe-3/entdecken`)
+
+### ✅ 3.1 Regeln in der Datenbank
+- Neue Tabellen: Bewertungen (Interesse/Überspringen), Matches, Blockierungen, Tagesvorschläge – alle mit RLS; die App kann dort nichts direkt schreiben
+- `get_daily_suggestions()`: Tagesvorschläge genau nach «Wer wen sieht» (anderes Geschlecht, ab 18, Telefon bestätigt, vollständig mit Foto, nicht pausiert/gesperrt, Ghost nur nach dessen Interesse, keine Blockierung in beide Richtungen, kein Dealbreaker, nicht in den letzten 30 Tagen bewertet, kein bestehender Match)
+- 5 gratis / 25 Gold (aus app_config); gleicher Tag = gleiche Auswahl, neu um Mitternacht Ortszeit
+- Reihenfolge: höchste Werte-Übereinstimmung zuerst (ohne Fragebogen zählt 50 %), etwas Zufall, kleiner Vorteil für neue Profile
+- Karten enthalten Alter, aber nie Geburtsdatum, Telefon, Mahr
+- Filter Alter, Länder (mehrere), Zivilstand – vom Server geprüft
+- Interesse/Überspringen nur für heutige offene Vorschläge; gegenseitiges Interesse → Match; Blockieren beendet einen Match
+- Testprofile nur für Testkonten sichtbar
+- Tests: 69 Datenbank-Tests (20 neue), 135 App-Tests
+
 ### Eingeplant aus dem Sicherheits-Check
 - [ ] Etappe 3: Foto-Links nur über eine Serverfunktion mit fester kurzer Dauer (Punkt 3)
 - [ ] Etappe 3: einfacher Filter gegen Telefonnummern, E-Mails und Links in Freitexten (Punkt 7)

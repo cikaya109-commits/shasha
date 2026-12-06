@@ -91,4 +91,34 @@ returns void language sql as $$
   on conflict (user_id, question_id) do update set answer = excluded.answer, accepted = excluded.accepted, importance = excluded.importance;
 $$;
 
+-- Vollständiges Profil (alle Pflichtfelder + 1 geprüftes Foto), gibt die ID zurück
+create function tests.complete_user(p_phone text, p_gender public.gender,
+  p_birthdate date default date '1995-05-05', p_country text default 'CH',
+  p_marital public.marital_status default 'single')
+returns uuid language plpgsql as $$
+declare v_id uuid := tests.registered(p_phone, p_gender, p_birthdate);
+begin
+  update public.profiles set first_name = 'Test', nationality = 'CH', country = p_country, city = 'Zürich',
+         job = 'Pflege', education = 'Bachelor', height_cm = 170, marital_status = p_marital, children = 0,
+         marriage_timing = 'within_1_year', relocate = 'maybe', languages = array['de'],
+         about = 'Ich bin ein ehrlicher Mensch und suche Ernsthaftigkeit.'
+   where id = v_id;
+  perform tests.add_photo(v_id, 'approved');
+  return v_id;
+end $$;
+
+-- IDs der heutigen Vorschläge für eine Person (ruft die echte Funktion als diese Person auf)
+create function tests.suggested(p_user uuid) returns uuid[] language plpgsql as $$
+declare r uuid[];
+begin
+  perform tests.as_user(p_user);
+  select coalesce(array_agg(id order by rank), '{}') into r from public.get_daily_suggestions();
+  perform tests.as_admin();
+  return r;
+end $$;
+
 grant execute on all functions in schema tests to anon, authenticated, service_role;
+
+-- Bestehende (echte) Profile während des Tests ausblenden, damit nur die
+-- Testpersonen vorgeschlagen werden. Wird mit der Transaktion zurückgedreht.
+update public.profiles set is_paused = true;
