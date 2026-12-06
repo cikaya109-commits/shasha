@@ -9,7 +9,6 @@
     "iAmWoman": "I am a woman",
     "iAmMan": "I am a man",
     "getStarted": "Get started",
-    "comingSoon": "Sign-up follows in stage 2.",
     "footer": "18+ · Worldwide · Data protection under Swiss FADP, GDPR and local law",
     "chooseLanguage": "Choose language"
   },
@@ -18,5 +17,27 @@
     "ok": "Connection OK",
     "error": "No connection",
     "notConfigured": "not set up yet"
+  },
+  "tabs": {
+    "discover": "Discover",
+    "matches": "Matches",
+    "profile": "Profile"
+  },
+  "common": {
+    "comingInStage": "Preview · coming in stage {{stage}}"
+  },
+  "discover": {
+    "placeholder": "Your daily suggestions will appear here soon."
+  },
+  "matches": {
+    "empty_female": "No matches yet. Show interest – if she is interested too, she will appear here.",
+    "empty_male": "No matches yet. Show interest – if he is interested too, he will appear here."
+  },
+  "profile": {
+    "title": "My profile",
+    "idealPartner_female": "My ideal partner",
+    "idealPartner_male": "My ideal partner",
+    "comingSoon": "You will set up your profile in stage 2.",
+    "backToWelcome": "Back to the welcome screen"
   }
 }

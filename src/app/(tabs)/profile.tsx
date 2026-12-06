@@ -1,0 +1,30 @@
+import { router } from 'expo-router';
+import { Pressable, StyleSheet, Text } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
+import { aboutMe } from '@/i18n/gender';
+import { useTheme } from '@/theme/ThemeContext';
+import { fonts } from '@/theme/tokens';
+
+export default function Profile() {
+  const { t } = useTranslation();
+  const { theme, gender } = useTheme();
+  return (
+    <AppScreen title={t('profile.title')}>
+      <PlaceholderCard heading={t('profile.idealPartner', aboutMe(gender))} text={t('profile.comingSoon')} stage={2} />
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => router.replace('/')}
+        style={({ pressed }) => [styles.link, { borderColor: theme.app.border, backgroundColor: theme.app.surface, opacity: pressed ? 0.7 : 1 }]}
+      >
+        <Text style={[styles.linkText, { color: theme.app.accent }]}>{t('profile.backToWelcome')}</Text>
+      </Pressable>
+    </AppScreen>
+  );
+}
+
+const styles = StyleSheet.create({
+  link: { height: 48, borderRadius: 999, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
+  linkText: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
+});

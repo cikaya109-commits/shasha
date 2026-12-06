@@ -1,6 +1,6 @@
 # Shasha – Fortschritt
 
-Stand: 6. Dezember 2026
+Stand: 6. Dezember 2026 (Abend)
 
 ## ✅ Erledigt
 
@@ -15,9 +15,21 @@ Stand: 6. Dezember 2026
 - App-Icon (iPhone und Android), Startbild und Browser-Symbol aus deinem Logo; Original-Logodateien liegen in `assets/brand/`
 - Automatische Tests (`npm test`): Sprachdateien vollständig, Rechts-nach-links, Farben, Verbindungstest, keine Geheimnisse im App-Code
 
+### Etappe 1: Rest
+- Tab-Leiste unten: Entdecken, Matches, Profil (vorerst Platzhalter-Seiten im Stil des Prototyps)
+- «Loslegen» führt in die App, «Zurück zum Willkommens-Screen» im Profil
+- Wahl «Ich bin eine Frau / ein Mann» bleibt auf dem Handy gespeichert
+- Texte mit er/sie in allen 7 Sprachen (z. B. «wenn sie/er auch Interesse zeigt», «Mein idealer Partner» / «Meine ideale Partnerin»)
+- Supabase-Verbindung bestätigt («Verbindung OK»)
+- Projekt bei Expo angelegt (Konto unickat-aesthetics, Projekt «shasha»)
+- Tests: jetzt 62, neu für er/sie und «Frauen sehen Männer, Männer sehen Frauen»
+
 ## ⏳ Offen – nächste Schritte
-- [ ] Supabase-Projekt (Frankfurt) verbinden: URL + öffentlichen Schlüssel in `.env` eintragen
-- [ ] Expo-Konto verbinden, damit die App per Expo Go aufs Handy kommt
+- [ ] Apple Developer Program: Freigabe abwarten
+- [ ] App-Kennung festlegen (Vorschlag `ch.unickat.shasha`) – danach nicht mehr änderbar
+- [ ] App Store Connect API-Schlüssel erstellen und bei Expo hinterlegen
+- [ ] Erste iPhone-Test-App über TestFlight
+- [ ] Arabisch/Urdu: Tab-Leiste und Navigation ganz spiegeln (braucht einen Neustart der App beim Sprachwechsel)
 - [ ] Übersetzungen von Muttersprachler·innen prüfen lassen (v. a. ar, ur, tr, id)
 - [ ] Schrift für Arabisch und Urdu wählen (Afacad Flux/Instrument Sans haben keine arabischen Buchstaben; im Moment springt die Handy-Schrift ein)
 - [ ] Code-Prüfung (Lint) einrichten – das Werkzeug liess sich in der Cloud-Umgebung nicht nachladen

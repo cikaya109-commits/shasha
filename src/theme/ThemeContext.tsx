@@ -1,18 +1,38 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
+import { loadGender, saveGender } from './genderStorage';
 import { themeFor, type Gender, type Theme } from './tokens';
 
-type ThemeState = { theme: Theme; gender: Gender; setGender: (g: Gender) => void };
+type ThemeState = { theme: Theme; gender: Gender; setGender: (g: Gender) => void; ready: boolean };
 
 const ThemeContext = createContext<ThemeState | null>(null);
 
 /**
- * Hält das Farbschema der App. Später kommt das Geschlecht aus dem Profil;
- * auf dem Willkommens-Screen wählt man es mit «Ich bin eine Frau / ein Mann».
+ * Hält das Farbschema der App. Die Wahl «Ich bin eine Frau / ein Mann»
+ * wird auf dem Handy gespeichert und beim nächsten Start wieder geladen.
  */
 export function ThemeProvider({ children, initialGender = 'male' }: { children: ReactNode; initialGender?: Gender }) {
-  const [gender, setGender] = useState<Gender>(initialGender);
-  const value = useMemo(() => ({ theme: themeFor(gender), gender, setGender }), [gender]);
+  const [gender, setGenderState] = useState<Gender>(initialGender);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    loadGender().then((saved) => {
+      if (!active) return;
+      if (saved) setGenderState(saved);
+      setReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const setGender = useCallback((g: Gender) => {
+    setGenderState(g);
+    saveGender(g);
+  }, []);
+
+  const value = useMemo(() => ({ theme: themeFor(gender), gender, setGender, ready }), [gender, setGender, ready]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 

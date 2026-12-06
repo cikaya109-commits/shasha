@@ -1,5 +1,5 @@
+import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -15,7 +15,6 @@ import { fonts, type Gender } from '@/theme/tokens';
 export default function Welcome() {
   const { t, i18n } = useTranslation();
   const { theme, gender, setGender } = useTheme();
-  const [showComingSoon, setShowComingSoon] = useState(false);
 
   const language = i18n.language as Language;
   const rtl = isRTL(language);
@@ -119,7 +118,7 @@ export default function Welcome() {
             </View>
 
             <Pressable
-              onPress={() => setShowComingSoon(true)}
+              onPress={() => router.replace('/discover')}
               accessibilityRole="button"
               style={({ pressed }) => [
                 styles.primary,
@@ -128,12 +127,6 @@ export default function Welcome() {
             >
               <Text style={[styles.primaryText, { color: theme.primaryButton.text }]}>{t('welcome.getStarted')}</Text>
             </Pressable>
-
-            {showComingSoon && (
-              <Text style={[styles.small, { color: theme.text }]} accessibilityLiveRegion="polite">
-                {t('welcome.comingSoon')}
-              </Text>
-            )}
 
             <Text style={[styles.small, { color: theme.textMuted }]}>{t('welcome.footer')}</Text>
 

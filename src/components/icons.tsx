@@ -1,6 +1,7 @@
+import type { ColorValue } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
-type IconProps = { color: string; size?: number };
+type IconProps = { color: ColorValue; size?: number };
 
 function Base({ color, size = 18, children }: IconProps & { children: React.ReactNode }) {
   return (
@@ -35,5 +36,25 @@ export const ShieldIcon = (p: IconProps) => (
   <Base {...p}>
     <Path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z" />
     <Path d="M9 12l2 2 4-4" />
+  </Base>
+);
+
+export const CompassIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Circle cx="12" cy="12" r="9" />
+    <Path d="M15.5 8.5l-2 5-5 2 2-5z" />
+  </Base>
+);
+
+export const ChatIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Path d="M4 5h16v11H9l-5 4z" />
+  </Base>
+);
+
+export const PersonIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Circle cx="12" cy="8" r="4" />
+    <Path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
   </Base>
 );

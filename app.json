@@ -2,6 +2,7 @@
   "expo": {
     "name": "Shasha",
     "slug": "shasha",
+    "owner": "unickat-aesthetics",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -39,6 +40,11 @@
     "scheme": "shasha",
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "62b6c7f4-8cac-492f-87a6-ec0bc01285f7"
+      }
     }
   }
 }

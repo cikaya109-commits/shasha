@@ -49,7 +49,27 @@ export type Theme = {
     inactiveText: string;
   };
   statusBar: 'light' | 'dark';
+  /** Innenseiten der App (Entdecken, Matches, Profil) laut Stitch-Prototyp. */
+  app: {
+    background: readonly string[];
+    surface: string;
+    border: string;
+    text: string;
+    textMuted: string;
+    accent: string;
+    logoTile: string;
+    tabActive: string;
+    tabInactive: string;
+  };
 };
+
+const appShared = {
+  surface: brand.white,
+  border: '#E2E1E6',
+  text: '#1B1B1D',
+  textMuted: '#44474D',
+  tabInactive: '#44474D',
+} as const;
 
 const male: Theme = {
   gender: 'male',
@@ -76,6 +96,13 @@ const male: Theme = {
     inactiveText: brand.white,
   },
   statusBar: 'light',
+  app: {
+    ...appShared,
+    background: ['#ECF1FF', '#FBF9FB', '#FFD9E3'],
+    accent: brand.navy,
+    logoTile: brand.navy,
+    tabActive: brand.navy,
+  },
 };
 
 const female: Theme = {
@@ -103,6 +130,13 @@ const female: Theme = {
     inactiveText: '#38081F',
   },
   statusBar: 'dark',
+  app: {
+    ...appShared,
+    background: ['#FDF0F3', '#FBF9FB', '#FFD9E3'],
+    accent: brand.roseDeep,
+    logoTile: brand.roseDeep,
+    tabActive: brand.roseDeep,
+  },
 };
 
 export const themes: Record<Gender, Theme> = { male, female };

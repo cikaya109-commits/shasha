@@ -9,7 +9,6 @@
     "iAmWoman": "Ben bir kadınım",
     "iAmMan": "Ben bir erkeğim",
     "getStarted": "Başla",
-    "comingSoon": "Kayıt 2. aşamada gelecek.",
     "footer": "18 yaş ve üzeri · Dünya çapında · DSG, GDPR ve yerel yasalara göre veri koruma",
     "chooseLanguage": "Dil seçin"
   },
@@ -18,5 +17,27 @@
     "ok": "Bağlantı tamam",
     "error": "Bağlantı yok",
     "notConfigured": "henüz ayarlanmadı"
+  },
+  "tabs": {
+    "discover": "Keşfet",
+    "matches": "Eşleşmeler",
+    "profile": "Profil"
+  },
+  "common": {
+    "comingInStage": "Önizleme · {{stage}}. aşamada geliyor"
+  },
+  "discover": {
+    "placeholder": "Günlük önerilerin yakında burada görünecek."
+  },
+  "matches": {
+    "empty_female": "Henüz eşleşme yok. İlgini göster – o da ilgi gösterirse burada görünecek.",
+    "empty_male": "Henüz eşleşme yok. İlgini göster – o da ilgi gösterirse burada görünecek."
+  },
+  "profile": {
+    "title": "Profilim",
+    "idealPartner_female": "Hayalimdeki eş",
+    "idealPartner_male": "Hayalimdeki eş",
+    "comingSoon": "Profilini 2. aşamada oluşturacaksın.",
+    "backToWelcome": "Karşılama ekranına dön"
   }
 }

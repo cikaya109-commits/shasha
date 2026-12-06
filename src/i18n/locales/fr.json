@@ -9,7 +9,6 @@
     "iAmWoman": "Je suis une femme",
     "iAmMan": "Je suis un homme",
     "getStarted": "Commencer",
-    "comingSoon": "L’inscription arrive à l’étape 2.",
     "footer": "Dès 18 ans · Dans le monde entier · Protection des données selon la LPD, le RGPD et le droit local",
     "chooseLanguage": "Choisir la langue"
   },
@@ -18,5 +17,27 @@
     "ok": "Connexion OK",
     "error": "Pas de connexion",
     "notConfigured": "pas encore configuré"
+  },
+  "tabs": {
+    "discover": "Découvrir",
+    "matches": "Matchs",
+    "profile": "Profil"
+  },
+  "common": {
+    "comingInStage": "Aperçu · arrive à l’étape {{stage}}"
+  },
+  "discover": {
+    "placeholder": "Tes suggestions du jour apparaîtront bientôt ici."
+  },
+  "matches": {
+    "empty_female": "Pas encore de match. Montre ton intérêt – si elle est aussi intéressée, elle apparaîtra ici.",
+    "empty_male": "Pas encore de match. Montre ton intérêt – s’il est aussi intéressé, il apparaîtra ici."
+  },
+  "profile": {
+    "title": "Mon profil",
+    "idealPartner_female": "Mon partenaire idéal",
+    "idealPartner_male": "Ma partenaire idéale",
+    "comingSoon": "Tu configureras ton profil à l’étape 2.",
+    "backToWelcome": "Retour à l’écran d’accueil"
   }
 }

@@ -22,3 +22,10 @@ describe('Design-Tokens aus SPEC.md', () => {
     expect(brand.roseAccentText).toBe('#9A4F67');
   });
 });
+
+describe('Innenseiten (Tabs)', () => {
+  it('aktiver Tab: Navy für Männer, Altrosa für Frauen', () => {
+    expect(themeFor('male').app.tabActive).toBe('#1B2A41');
+    expect(themeFor('female').app.tabActive).toBe('#8E4A61');
+  });
+});
