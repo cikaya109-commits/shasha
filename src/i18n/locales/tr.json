@@ -188,5 +188,117 @@
       "unknown": "Bir şeyler ters gitti. Lütfen tekrar dene.",
       "saveFailed": "Kaydetme başarısız oldu. Lütfen tekrar dene."
     }
+  },
+  "values": {
+    "intro": {
+      "title": "Değerlerin",
+      "text": "İnanç, aile, roller, gelecek, yaşam tarzı ve iletişim hakkında 10 kısa soru. Bunlarla ne kadar uyumlu olduğunuzu hesaplıyoruz. Her soruyu atlayabilirsin.",
+      "privacy": "Cevaplarını kimse görmez. Diğerleri yalnızca uyum yüzdenizi ve ortak konuları görür.",
+      "start": "Başlayalım",
+      "later": "Sonra"
+    },
+    "categories": {
+      "faith": "İnanç",
+      "family": "Aile",
+      "roles": "Roller",
+      "future": "Gelecek",
+      "lifestyle": "Yaşam tarzı",
+      "communication": "İletişim"
+    },
+    "myAnswer": "Benim cevabım",
+    "accepted": "Karşı tarafta bana uyan",
+    "acceptedHint": "Sana uymayanların işaretini kaldır.",
+    "importance": "Bu senin için ne kadar önemli?",
+    "imp": {
+      "low": "Biraz",
+      "important": "Önemli",
+      "very_important": "Çok önemli",
+      "dealbreaker": "Vazgeçilmez"
+    },
+    "dealbreakerHint": "Burada uymayan profiller seni görmez – sen de onları görmezsin.",
+    "ownNotAccepted": "Not: Kendi cevabın seçili değil.",
+    "skip": "Soruyu atla",
+    "next": "İleri",
+    "finish": "Bitti",
+    "saveError": "Kaydetme başarısız oldu. Lütfen tekrar dene.",
+    "card": {
+      "title": "Değerler anketi",
+      "answered": "{{total}} sorudan {{count}} tanesi cevaplandı",
+      "fill": "Anketi doldur",
+      "edit": "Cevapları değiştir"
+    },
+    "q": {
+      "prayer": {
+        "question": "Namazını nasıl tarif edersin?",
+        "o0": "Beş vakit namazı düzenli kılarım",
+        "o1": "Çoğunlukla kılarım",
+        "o2": "Bazen kılarım",
+        "o3": "İnançta hâlâ yoldayım"
+      },
+      "denomination": {
+        "question": "Kendini hangi mezhebe ait hissediyorsun?",
+        "o0": "Sünni",
+        "o1": "Şii",
+        "o2": "Sadece Müslüman, mezhep belirtmeden",
+        "o3": "Bunu yüz yüze konuşmayı tercih ederim"
+      },
+      "children": {
+        "question": "Çocuk istiyor musun?",
+        "o0": "Evet, evlilikten kısa süre sonra",
+        "o1": "Evet, ama daha sonra",
+        "o2": "Açığım",
+        "o3": "Hayır"
+      },
+      "living": {
+        "question": "Evlilikten sonra nasıl yaşamak istersin?",
+        "o0": "Kendi evimiz, sadece ikimiz",
+        "o1": "Kendi evimiz, aileye yakın",
+        "o2": "Aileyle birlikte (ör. anne babanın yanında)",
+        "o3": "Açığım"
+      },
+      "work_family": {
+        "question": "Evlilikten sonra eşin (kadının) çalışmasını nasıl düşünüyorsun?",
+        "o0": "Eskisi gibi çalışmaya devam eder",
+        "o1": "Yarı zamanlı çalışır",
+        "o2": "Özellikle çocuklarla birlikte çoğunlukla evdedir",
+        "o3": "Buna kendisi karar verir"
+      },
+      "household": {
+        "question": "Masraflar ve ev işleri nasıl paylaşılmalı?",
+        "o0": "Masrafları erkek karşılar, ev işlerini paylaşırız",
+        "o1": "İkimiz de masraflara katkı sağlarız, ev işlerini paylaşırız",
+        "o2": "Erkek kazanır, kadın evi çekip çevirir",
+        "o3": "Birlikte karar veririz"
+      },
+      "future_place": {
+        "question": "Uzun vadede geleceğinizi nerede görüyorsun?",
+        "o0": "Şu an yaşadığım ülkede",
+        "o1": "Birimizin memleketinde",
+        "o2": "Müslüman çoğunluklu bir ülkede",
+        "o3": "Açığım"
+      },
+      "education": {
+        "question": "Çocuklarınız nasıl eğitim almalı?",
+        "o0": "Devlet okulu ve ek olarak Kuran ve din dersi",
+        "o1": "İslami okul",
+        "o2": "Evde eğitim",
+        "o3": "Henüz belli değil"
+      },
+      "mixed_company": {
+        "question": "Karma ortamlara (kutlamalar, kadın ve erkek arkadaşlar) bakışın nasıl?",
+        "o0": "Hayatımın doğal bir parçası",
+        "o1": "Ölçülü, net sınırlarla",
+        "o2": "Ayrı ortamları tercih ederim",
+        "o3": "Tamamen kaçınırım"
+      },
+      "conflict": {
+        "question": "Bir anlaşmazlık olduğunda nasıl çözmeyi tercih edersiniz?",
+        "o0": "Hemen ve sakince konuşarak",
+        "o1": "Önce biraz uzaklaşıp sonra konuşarak",
+        "o2": "Aileden güvenilir birinin yardımıyla",
+        "o3": "Bir imam veya evlilik danışmanıyla"
+      }
+    },
+    "questionOf": "Soru {{current}} / {{total}}"
   }
 }

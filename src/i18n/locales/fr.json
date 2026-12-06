@@ -188,5 +188,117 @@
       "unknown": "Une erreur est survenue. Réessaie.",
       "saveFailed": "L’enregistrement a échoué. Réessaie."
     }
+  },
+  "values": {
+    "intro": {
+      "title": "Tes valeurs",
+      "text": "10 courtes questions sur la foi, la famille, les rôles, l’avenir, le mode de vie et la communication. Elles nous servent à calculer votre compatibilité. Tu peux passer chaque question.",
+      "privacy": "Personne ne voit tes réponses. Les autres voient seulement votre pourcentage de compatibilité et les thèmes en commun.",
+      "start": "C’est parti",
+      "later": "Plus tard"
+    },
+    "categories": {
+      "faith": "Foi",
+      "family": "Famille",
+      "roles": "Rôles",
+      "future": "Avenir",
+      "lifestyle": "Mode de vie",
+      "communication": "Communication"
+    },
+    "myAnswer": "Ma réponse",
+    "accepted": "Ce qui me convient chez l’autre",
+    "acceptedHint": "Décoche ce qui ne te convient pas.",
+    "importance": "À quel point est-ce important pour toi ?",
+    "imp": {
+      "low": "Un peu",
+      "important": "Important",
+      "very_important": "Très important",
+      "dealbreaker": "Rédhibitoire"
+    },
+    "dealbreakerHint": "Les profils qui ne correspondent pas ici ne te verront pas – et tu ne les verras pas.",
+    "ownNotAccepted": "Remarque : ta propre réponse n’est pas cochée.",
+    "skip": "Passer la question",
+    "next": "Suivant",
+    "finish": "Terminé",
+    "saveError": "L’enregistrement a échoué. Réessaie.",
+    "card": {
+      "title": "Questionnaire des valeurs",
+      "answered": "{{count}} questions sur {{total}} répondues",
+      "fill": "Remplir le questionnaire",
+      "edit": "Modifier les réponses"
+    },
+    "q": {
+      "prayer": {
+        "question": "Comment décrirais-tu ta prière ?",
+        "o0": "Je fais les cinq prières régulièrement",
+        "o1": "Je prie la plupart du temps",
+        "o2": "Je prie parfois",
+        "o3": "Je suis encore en chemin dans ma foi"
+      },
+      "denomination": {
+        "question": "À quelle branche de l’islam te sens-tu appartenir ?",
+        "o0": "Sunnite",
+        "o1": "Chiite",
+        "o2": "Simplement musulman·e, sans étiquette",
+        "o3": "J’en parle plutôt en personne"
+      },
+      "children": {
+        "question": "Souhaites-tu avoir des enfants ?",
+        "o0": "Oui, bientôt après le mariage",
+        "o1": "Oui, mais plus tard",
+        "o2": "Je suis ouvert·e",
+        "o3": "Non"
+      },
+      "living": {
+        "question": "Comment souhaites-tu vivre après le mariage ?",
+        "o0": "Notre propre logement, rien que nous deux",
+        "o1": "Notre propre logement, près de la famille",
+        "o2": "Avec la famille (p. ex. chez les parents)",
+        "o3": "Je suis ouvert·e"
+      },
+      "work_family": {
+        "question": "Comment vois-tu le travail de l’épouse après le mariage ?",
+        "o0": "Elle continue à travailler comme avant",
+        "o1": "Elle travaille à temps partiel",
+        "o2": "Elle est surtout à la maison, notamment avec les enfants",
+        "o3": "Elle décide elle-même"
+      },
+      "household": {
+        "question": "Comment partager les dépenses et les tâches ménagères ?",
+        "o0": "Le mari assume les dépenses, nous partageons les tâches",
+        "o1": "Les deux contribuent aux dépenses, nous partageons les tâches",
+        "o2": "Le mari gagne l’argent, la femme tient le foyer",
+        "o3": "Nous en décidons ensemble"
+      },
+      "future_place": {
+        "question": "Où vois-tu votre avenir à long terme ?",
+        "o0": "Dans le pays où je vis actuellement",
+        "o1": "Dans le pays d’origine de l’un de nous",
+        "o2": "Dans un pays à majorité musulmane",
+        "o3": "Je suis ouvert·e"
+      },
+      "education": {
+        "question": "Comment vos enfants devraient-ils apprendre ?",
+        "o0": "École publique plus cours de Coran et de religion",
+        "o1": "École islamique",
+        "o2": "Instruction à la maison",
+        "o3": "Pas encore décidé"
+      },
+      "mixed_company": {
+        "question": "Que penses-tu de la mixité (fêtes, cercle d’amis hommes et femmes) ?",
+        "o0": "Cela fait normalement partie de ma vie",
+        "o1": "Avec modération et des limites claires",
+        "o2": "Je préfère la séparation",
+        "o3": "Je l’évite complètement"
+      },
+      "conflict": {
+        "question": "En cas de désaccord, comment préférez-vous le résoudre ?",
+        "o0": "En parler calmement tout de suite",
+        "o1": "Prendre d’abord un peu de recul, puis en parler",
+        "o2": "Avec l’aide d’une personne de confiance de la famille",
+        "o3": "Avec un imam ou un conseiller conjugal"
+      }
+    },
+    "questionOf": "Question {{current}} sur {{total}}"
   }
 }

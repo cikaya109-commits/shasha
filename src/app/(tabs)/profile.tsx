@@ -1,10 +1,12 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
 import { aboutMe } from '@/i18n/gender';
 import { useAuth } from '@/lib/auth';
+import { loadMyAnswers, QUESTIONS } from '@/lib/values';
 import { useTheme } from '@/theme/ThemeContext';
 import { fonts } from '@/theme/tokens';
 
@@ -12,6 +14,12 @@ export default function Profile() {
   const { t } = useTranslation();
   const { theme, gender } = useTheme();
   const { signOut, profile } = useAuth();
+  const [answered, setAnswered] = useState<number | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      loadMyAnswers().then((list) => setAnswered(list.length));
+    }, []),
+  );
   return (
     <AppScreen title={t('profile.title')}>
       <PlaceholderCard heading={t('setup.about')} text={profile?.about || t('profile.empty')} />
@@ -22,6 +30,17 @@ export default function Profile() {
         style={({ pressed }) => [styles.link, { borderColor: theme.app.border, backgroundColor: theme.app.surface, opacity: pressed ? 0.7 : 1 }]}
       >
         <Text style={[styles.linkText, { color: theme.app.accent }]}>{t('profile.edit')}</Text>
+      </Pressable>
+      <PlaceholderCard
+        heading={t('values.card.title')}
+        text={answered === null ? '…' : t('values.card.answered', { count: answered, total: QUESTIONS.length })}
+      />
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => router.push({ pathname: '/values', params: { from: 'profile' } })}
+        style={({ pressed }) => [styles.link, { borderColor: theme.app.border, backgroundColor: theme.app.surface, opacity: pressed ? 0.7 : 1 }]}
+      >
+        <Text style={[styles.linkText, { color: theme.app.accent }]}>{answered ? t('values.card.edit') : t('values.card.fill')}</Text>
       </Pressable>
       <Pressable
         accessibilityRole="button"

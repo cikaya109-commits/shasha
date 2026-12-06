@@ -83,4 +83,12 @@ begin
   return v_id;
 end $$;
 
+-- Antwort im Werte-Fragebogen setzen (als Verwaltung)
+create function tests.answer(p_user uuid, p_q smallint, p_answer smallint, p_accepted smallint[], p_imp public.value_importance default 'important')
+returns void language sql as $$
+  insert into public.value_answers (user_id, question_id, answer, accepted, importance)
+  values (p_user, p_q, p_answer, p_accepted, p_imp)
+  on conflict (user_id, question_id) do update set answer = excluded.answer, accepted = excluded.accepted, importance = excluded.importance;
+$$;
+
 grant execute on all functions in schema tests to anon, authenticated, service_role;

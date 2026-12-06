@@ -188,5 +188,117 @@
       "unknown": "Terjadi kesalahan. Silakan coba lagi.",
       "saveFailed": "Penyimpanan gagal. Silakan coba lagi."
     }
+  },
+  "values": {
+    "intro": {
+      "title": "Nilai-nilaimu",
+      "text": "10 pertanyaan singkat tentang iman, keluarga, peran, masa depan, gaya hidup, dan komunikasi. Dari sini kami menghitung seberapa cocok kalian. Kamu bisa melewati pertanyaan mana pun.",
+      "privacy": "Tidak ada yang melihat jawabanmu. Orang lain hanya melihat persentase kecocokan dan topik yang sama.",
+      "start": "Mulai",
+      "later": "Nanti"
+    },
+    "categories": {
+      "faith": "Iman",
+      "family": "Keluarga",
+      "roles": "Peran",
+      "future": "Masa depan",
+      "lifestyle": "Gaya hidup",
+      "communication": "Komunikasi"
+    },
+    "myAnswer": "Jawabanku",
+    "accepted": "Yang cocok bagiku pada pasangan",
+    "acceptedHint": "Hapus centang pada yang tidak cocok bagimu.",
+    "importance": "Seberapa penting ini bagimu?",
+    "imp": {
+      "low": "Sedikit",
+      "important": "Penting",
+      "very_important": "Sangat penting",
+      "dealbreaker": "Syarat mutlak"
+    },
+    "dealbreakerHint": "Profil yang tidak cocok di sini tidak akan melihatmu – dan kamu tidak akan melihat mereka.",
+    "ownNotAccepted": "Catatan: jawabanmu sendiri tidak dicentang.",
+    "skip": "Lewati pertanyaan",
+    "next": "Lanjut",
+    "finish": "Selesai",
+    "saveError": "Penyimpanan gagal. Silakan coba lagi.",
+    "card": {
+      "title": "Kuesioner nilai",
+      "answered": "{{count}} dari {{total}} pertanyaan dijawab",
+      "fill": "Isi kuesioner",
+      "edit": "Ubah jawaban"
+    },
+    "q": {
+      "prayer": {
+        "question": "Bagaimana kamu menggambarkan salatmu?",
+        "o0": "Saya salat lima waktu dengan teratur",
+        "o1": "Saya salat hampir selalu",
+        "o2": "Saya kadang-kadang salat",
+        "o3": "Saya masih dalam perjalanan iman"
+      },
+      "denomination": {
+        "question": "Kamu merasa termasuk aliran mana?",
+        "o0": "Sunni",
+        "o1": "Syiah",
+        "o2": "Muslim saja, tanpa label",
+        "o3": "Lebih suka membicarakannya langsung"
+      },
+      "children": {
+        "question": "Apakah kamu ingin punya anak?",
+        "o0": "Ya, segera setelah menikah",
+        "o1": "Ya, tapi nanti",
+        "o2": "Terbuka",
+        "o3": "Tidak"
+      },
+      "living": {
+        "question": "Bagaimana kamu ingin tinggal setelah menikah?",
+        "o0": "Rumah sendiri, hanya kami berdua",
+        "o1": "Rumah sendiri, dekat keluarga",
+        "o2": "Bersama keluarga (mis. dengan orang tua)",
+        "o3": "Terbuka"
+      },
+      "work_family": {
+        "question": "Bagaimana pandanganmu tentang pekerjaan istri setelah menikah?",
+        "o0": "Tetap bekerja seperti sebelumnya",
+        "o1": "Bekerja paruh waktu",
+        "o2": "Lebih banyak di rumah, terutama bersama anak",
+        "o3": "Ia memutuskan sendiri"
+      },
+      "household": {
+        "question": "Bagaimana pembagian biaya dan pekerjaan rumah?",
+        "o0": "Suami menanggung biaya, pekerjaan rumah dibagi",
+        "o1": "Keduanya ikut menanggung biaya, pekerjaan rumah dibagi",
+        "o2": "Suami mencari nafkah, istri mengurus rumah tangga",
+        "o3": "Kami putuskan bersama"
+      },
+      "future_place": {
+        "question": "Di mana kamu melihat masa depan kalian dalam jangka panjang?",
+        "o0": "Di negara tempat saya tinggal sekarang",
+        "o1": "Di negara asal salah satu dari kami",
+        "o2": "Di negara mayoritas Muslim",
+        "o3": "Terbuka"
+      },
+      "education": {
+        "question": "Bagaimana anak-anak kalian sebaiknya belajar?",
+        "o0": "Sekolah negeri plus pelajaran Al-Qur’an dan agama",
+        "o1": "Sekolah Islam",
+        "o2": "Belajar di rumah (homeschooling)",
+        "o3": "Belum diputuskan"
+      },
+      "mixed_company": {
+        "question": "Bagaimana sikapmu terhadap pergaulan campur (acara, teman laki-laki dan perempuan)?",
+        "o0": "Bagian biasa dari hidup saya",
+        "o1": "Secukupnya, dengan batasan jelas",
+        "o2": "Lebih suka terpisah",
+        "o3": "Saya menghindarinya sama sekali"
+      },
+      "conflict": {
+        "question": "Jika ada perselisihan, bagaimana kalian lebih suka menyelesaikannya?",
+        "o0": "Langsung bicara dengan tenang",
+        "o1": "Beri jarak dulu, lalu bicara",
+        "o2": "Dengan bantuan orang kepercayaan dari keluarga",
+        "o3": "Dengan imam atau konselor pernikahan"
+      }
+    },
+    "questionOf": "Pertanyaan {{current}} dari {{total}}"
   }
 }

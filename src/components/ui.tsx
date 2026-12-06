@@ -140,6 +140,28 @@ export function Chips<T extends string>({
   );
 }
 
+/** Eine Antwort aus einer Liste (Radio-Knopf mit ganzer Zeile zum Antippen). */
+export function RadioRow({ selected, onPress, label }: { selected: boolean; onPress: () => void; label: string }) {
+  const { theme } = useTheme();
+  const align = useAlign();
+  return (
+    <Pressable
+      accessibilityRole="radio"
+      accessibilityState={{ checked: selected }}
+      onPress={onPress}
+      style={[
+        styles.radioRow,
+        { borderColor: selected ? theme.app.accent : theme.app.border, backgroundColor: theme.app.surface },
+      ]}
+    >
+      <View style={[styles.radio, { borderColor: selected ? theme.app.accent : '#8A8D93' }]}>
+        {selected ? <View style={[styles.radioDot, { backgroundColor: theme.app.accent }]} /> : null}
+      </View>
+      <Text style={[styles.body, { flex: 1, color: theme.app.text, textAlign: align }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
 /** Zahl mit − und + innerhalb von Grenzen. */
 export function Stepper({ value, onChange, min, max, label }: { value: number; onChange: (v: number) => void; min: number; max: number; label: string }) {
   const { theme } = useTheme();
@@ -208,6 +230,9 @@ export function SelectButton({ text, placeholder, onPress, label }: { text?: str
 }
 
 const styles = StyleSheet.create({
+  radioRow: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 14 },
+  radio: { width: 22, height: 22, borderRadius: 999, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  radioDot: { width: 10, height: 10, borderRadius: 999 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { borderWidth: 1, borderRadius: 999, paddingVertical: 9, paddingHorizontal: 14 },
   chipText: { fontFamily: fonts.bodyMedium, fontSize: 14 },

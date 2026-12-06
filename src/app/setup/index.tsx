@@ -10,6 +10,7 @@ import { Body, Chips, ErrorText, Field, Input, PrimaryButton, SelectButton, Step
 import { aboutMe } from '@/i18n/gender';
 import { useAuth } from '@/lib/auth';
 import { countryName, flagOf, LANGUAGE_OPTIONS } from '@/lib/places';
+import { loadMyAnswers } from '@/lib/values';
 import {
   ABOUT_MIN,
   CHILDREN_MAX,
@@ -123,8 +124,10 @@ function Wizard({ profile }: { profile: Profile }) {
       return;
     }
     await refreshProfile();
+    // Fragebogen direkt anbieten, solange noch keine Frage beantwortet ist
+    const answered = (await loadMyAnswers()).length;
     setBusy(false);
-    router.replace('/discover');
+    router.replace(answered > 0 ? '/discover' : '/values');
   }
 
   const title = (t as unknown as (key: string) => string)(`setup.s${step}Title`);

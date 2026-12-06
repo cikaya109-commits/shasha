@@ -188,5 +188,117 @@
       "unknown": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
       "saveFailed": "Speichern hat nicht geklappt. Bitte versuche es erneut."
     }
+  },
+  "values": {
+    "intro": {
+      "title": "Deine Werte",
+      "text": "10 kurze Fragen zu Glaube, Familie, Rollen, Zukunft, Lebensstil und Kommunikation. Daraus berechnen wir, wie gut ihr zusammenpasst. Du kannst jede Frage überspringen.",
+      "privacy": "Deine Antworten sieht niemand. Andere sehen nur, wie viel Prozent ihr übereinstimmt und bei welchen Themen.",
+      "start": "Los geht's",
+      "later": "Später"
+    },
+    "categories": {
+      "faith": "Glaube",
+      "family": "Familie",
+      "roles": "Rollen",
+      "future": "Zukunft",
+      "lifestyle": "Lebensstil",
+      "communication": "Kommunikation"
+    },
+    "myAnswer": "Meine Antwort",
+    "accepted": "Das passt für mich beim Gegenüber",
+    "acceptedHint": "Wähle ab, was für dich nicht passt.",
+    "importance": "Wie wichtig ist dir das?",
+    "imp": {
+      "low": "Wenig",
+      "important": "Wichtig",
+      "very_important": "Sehr wichtig",
+      "dealbreaker": "Dealbreaker"
+    },
+    "dealbreakerHint": "Profile, die hier nicht passen, siehst du gar nicht – und sie dich auch nicht.",
+    "ownNotAccepted": "Hinweis: Deine eigene Antwort ist nicht ausgewählt.",
+    "skip": "Frage überspringen",
+    "next": "Weiter",
+    "finish": "Fertig",
+    "saveError": "Speichern hat nicht geklappt. Bitte versuche es erneut.",
+    "card": {
+      "title": "Werte-Fragebogen",
+      "answered": "{{count}} von {{total}} Fragen beantwortet",
+      "fill": "Fragebogen ausfüllen",
+      "edit": "Antworten ändern"
+    },
+    "q": {
+      "prayer": {
+        "question": "Wie würdest du dein Gebet beschreiben?",
+        "o0": "Ich bete die fünf Gebete regelmässig",
+        "o1": "Ich bete meistens",
+        "o2": "Ich bete manchmal",
+        "o3": "Ich bin im Glauben noch auf dem Weg"
+      },
+      "denomination": {
+        "question": "Welcher Glaubensrichtung fühlst du dich zugehörig?",
+        "o0": "Sunnitisch",
+        "o1": "Schiitisch",
+        "o2": "Einfach muslimisch, ohne Zuordnung",
+        "o3": "Das bespreche ich lieber persönlich"
+      },
+      "children": {
+        "question": "Wünschst du dir Kinder?",
+        "o0": "Ja, gern bald nach der Heirat",
+        "o1": "Ja, aber später",
+        "o2": "Bin offen",
+        "o3": "Nein"
+      },
+      "living": {
+        "question": "Wie möchtest du nach der Heirat wohnen?",
+        "o0": "Eigene Wohnung, nur wir zwei",
+        "o1": "Eigene Wohnung, nahe bei der Familie",
+        "o2": "Zusammen mit der Familie (z. B. bei den Eltern)",
+        "o3": "Bin offen"
+      },
+      "work_family": {
+        "question": "Wie stellst du dir den Beruf der Ehefrau nach der Heirat vor?",
+        "o0": "Sie arbeitet weiter wie bisher",
+        "o1": "Sie arbeitet Teilzeit",
+        "o2": "Sie ist vor allem zu Hause, besonders mit Kindern",
+        "o3": "Das entscheidet sie selbst"
+      },
+      "household": {
+        "question": "Wie sollen Ausgaben und Haushalt aufgeteilt sein?",
+        "o0": "Der Mann trägt die Ausgaben, den Haushalt teilen wir",
+        "o1": "Beide tragen zu den Ausgaben bei, den Haushalt teilen wir",
+        "o2": "Der Mann verdient, die Frau führt den Haushalt",
+        "o3": "Das besprechen wir gemeinsam"
+      },
+      "future_place": {
+        "question": "Wo siehst du eure Zukunft langfristig?",
+        "o0": "Im Land, in dem ich jetzt lebe",
+        "o1": "Im Herkunftsland von einem von uns",
+        "o2": "In einem muslimisch geprägten Land",
+        "o3": "Bin offen"
+      },
+      "education": {
+        "question": "Wie sollen eure Kinder lernen?",
+        "o0": "Öffentliche Schule und zusätzlich Koran- und Religionsunterricht",
+        "o1": "Islamische Schule",
+        "o2": "Zu Hause unterrichtet",
+        "o3": "Noch offen"
+      },
+      "mixed_company": {
+        "question": "Wie hältst du es mit gemischter Gesellschaft (Feiern, Freundeskreis mit Männern und Frauen)?",
+        "o0": "Gehört für mich normal dazu",
+        "o1": "In Massen, mit klaren Grenzen",
+        "o2": "Lieber getrennt",
+        "o3": "Meide ich ganz"
+      },
+      "conflict": {
+        "question": "Wenn es einmal Streit gibt, wie löst ihr ihn am liebsten?",
+        "o0": "Sofort und in Ruhe miteinander reden",
+        "o1": "Erst etwas Abstand, dann reden",
+        "o2": "Mit Hilfe einer Vertrauensperson aus der Familie",
+        "o3": "Mit einem Imam oder einer Eheberatung"
+      }
+    },
+    "questionOf": "Frage {{current}} von {{total}}"
   }
 }

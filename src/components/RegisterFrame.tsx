@@ -17,12 +17,15 @@ export function RegisterFrame({
   total = 3,
   title,
   onBack,
+  stepText,
   children,
 }: {
   step?: number;
   total?: number;
   title: string;
   onBack?: (() => void) | null;
+  /** Eigener Text für «Schritt x von y», z. B. «Frage x von y» */
+  stepText?: string;
   children: ReactNode;
 }) {
   const { theme } = useTheme();
@@ -47,7 +50,7 @@ export function RegisterFrame({
               <Path d="M19 12H5M12 19l-7-7 7-7" />
             </Svg>
           </Pressable>}
-          {step ? <Text style={[styles.step, { color: app.textMuted }]}>{t('register.stepOf', { current: step, total })}</Text> : null}
+          {step ? <Text style={[styles.step, { color: app.textMuted }]}>{stepText ?? t('register.stepOf', { current: step, total })}</Text> : null}
         </View>
         {step ? (
           <View style={[styles.track, { backgroundColor: '#EAE7EA' }]}>

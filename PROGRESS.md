@@ -73,8 +73,15 @@ Stand: 6. Dezember 2026 (Abend)
 - Tests: 32 Datenbank-Tests, 123 App-Tests
 - Serverfunktion hochladen: `npm run fn:deploy photos`
 
+### ✅ 2.5 Werte-Fragebogen
+- 10 Fragen in 6 Kategorien wie im freigegebenen Entwurf (`docs/werte-fragebogen-entwurf.md`), in allen 7 Sprachen
+- Pro Frage: eigene Antwort, akzeptierte Antworten (anfangs alle ausgewählt), Wichtigkeit (wenig / wichtig / sehr wichtig / Dealbreaker)
+- Freiwillig: wird direkt nach dem Profil angeboten («Später» möglich), jede Frage überspringbar; im Profil-Tab «x von 10 beantwortet» mit Knopf zum Ausfüllen/Ändern
+- Antworten privat: nur die Person selbst sieht sie (Glaubensangaben)
+- Übereinstimmung schon auf dem Server berechnet (`value_match`), genau nach SPEC-Formel, Dealbreaker in beide Richtungen, unter 5 gemeinsamen Fragen kein Prozentwert. Die App darf das nicht selbst aufrufen – Etappe 3 nutzt es für die Vorschläge
+- Tests: 39 Datenbank-Tests (u. a. Formel 82 %-Beispiel, Dealbreaker, Datenschutz), 132 App-Tests
+
 ### Offen in Etappe 2
-- [ ] 2.5 Werte-Fragebogen (Entwurf der 10 Fragen zur Freigabe)
 - [ ] 2.6 Sicherheits-Check
 
 ## ⏳ Offen – nächste Schritte

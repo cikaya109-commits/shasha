@@ -188,5 +188,117 @@
       "unknown": "Something went wrong. Please try again.",
       "saveFailed": "Saving did not work. Please try again."
     }
+  },
+  "values": {
+    "intro": {
+      "title": "Your values",
+      "text": "10 short questions about faith, family, roles, future, lifestyle and communication. We use them to calculate how well you match. You can skip any question.",
+      "privacy": "Nobody sees your answers. Others only see your match percentage and the topics you agree on.",
+      "start": "Let's go",
+      "later": "Later"
+    },
+    "categories": {
+      "faith": "Faith",
+      "family": "Family",
+      "roles": "Roles",
+      "future": "Future",
+      "lifestyle": "Lifestyle",
+      "communication": "Communication"
+    },
+    "myAnswer": "My answer",
+    "accepted": "What works for me in a partner",
+    "acceptedHint": "Untick what does not work for you.",
+    "importance": "How important is this to you?",
+    "imp": {
+      "low": "A little",
+      "important": "Important",
+      "very_important": "Very important",
+      "dealbreaker": "Dealbreaker"
+    },
+    "dealbreakerHint": "Profiles that do not match here will not see you – and you will not see them.",
+    "ownNotAccepted": "Note: your own answer is not selected.",
+    "skip": "Skip question",
+    "next": "Next",
+    "finish": "Done",
+    "saveError": "Saving did not work. Please try again.",
+    "card": {
+      "title": "Values questionnaire",
+      "answered": "{{count}} of {{total}} questions answered",
+      "fill": "Fill in questionnaire",
+      "edit": "Change answers"
+    },
+    "q": {
+      "prayer": {
+        "question": "How would you describe your prayer?",
+        "o0": "I pray the five prayers regularly",
+        "o1": "I pray most of the time",
+        "o2": "I pray sometimes",
+        "o3": "I am still on my journey in faith"
+      },
+      "denomination": {
+        "question": "Which branch of Islam do you belong to?",
+        "o0": "Sunni",
+        "o1": "Shia",
+        "o2": "Simply Muslim, no label",
+        "o3": "I prefer to discuss this in person"
+      },
+      "children": {
+        "question": "Would you like to have children?",
+        "o0": "Yes, soon after marriage",
+        "o1": "Yes, but later",
+        "o2": "I am open",
+        "o3": "No"
+      },
+      "living": {
+        "question": "How would you like to live after marriage?",
+        "o0": "Our own home, just the two of us",
+        "o1": "Our own home, close to family",
+        "o2": "Together with family (e.g. with parents)",
+        "o3": "I am open"
+      },
+      "work_family": {
+        "question": "How do you see the wife's work after marriage?",
+        "o0": "She keeps working as before",
+        "o1": "She works part-time",
+        "o2": "She is mainly at home, especially with children",
+        "o3": "She decides for herself"
+      },
+      "household": {
+        "question": "How should expenses and housework be shared?",
+        "o0": "The husband covers expenses, we share the housework",
+        "o1": "Both contribute to expenses, we share the housework",
+        "o2": "The husband earns, the wife runs the household",
+        "o3": "We decide together"
+      },
+      "future_place": {
+        "question": "Where do you see your future in the long term?",
+        "o0": "In the country where I live now",
+        "o1": "In the home country of one of us",
+        "o2": "In a Muslim-majority country",
+        "o3": "I am open"
+      },
+      "education": {
+        "question": "How should your children be educated?",
+        "o0": "Public school plus Quran and religious classes",
+        "o1": "Islamic school",
+        "o2": "Homeschooling",
+        "o3": "Not decided yet"
+      },
+      "mixed_company": {
+        "question": "How do you feel about mixed company (gatherings, friends of both genders)?",
+        "o0": "It is a normal part of my life",
+        "o1": "In moderation, with clear limits",
+        "o2": "I prefer separate settings",
+        "o3": "I avoid it completely"
+      },
+      "conflict": {
+        "question": "If there is a disagreement, how do you prefer to resolve it?",
+        "o0": "Talk calmly right away",
+        "o1": "Take some space first, then talk",
+        "o2": "With help from a trusted family member",
+        "o3": "With an imam or a marriage counsellor"
+      }
+    },
+    "questionOf": "Question {{current}} of {{total}}"
   }
 }
