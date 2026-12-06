@@ -38,6 +38,60 @@
     "idealPartner_female": "Mein idealer Partner",
     "idealPartner_male": "Meine ideale Partnerin",
     "comingSoon": "Dein Profil richtest du in Etappe 2 ein.",
-    "backToWelcome": "Zurück zum Willkommens-Screen"
+    "signOut": "Abmelden"
+  },
+  "meta": {
+    "locale": "de-CH"
+  },
+  "register": {
+    "stepOf": "Schritt {{current}} von {{total}}",
+    "back": "Zurück",
+    "phoneTitle": "Deine Handynummer",
+    "phoneHint": "Wir schicken dir einen Code per SMS. Deine Nummer sieht niemand.",
+    "country": "Land",
+    "phoneLabel": "Handynummer",
+    "sendCode": "Code senden",
+    "close": "Schliessen",
+    "codeTitle": "Code eingeben",
+    "codeHint": "Wir haben einen 6-stelligen Code an {{phone}} geschickt.",
+    "codeLabel": "Code",
+    "confirm": "Bestätigen",
+    "resend": "Code erneut senden",
+    "resendIn": "Neuer Code in {{seconds}} Sek.",
+    "changeNumber": "Nummer ändern",
+    "detailsTitle": "Fast geschafft",
+    "iAm": "Ich bin",
+    "genderFinal": "Diese Angabe kann später nicht mehr geändert werden.",
+    "birthdate": "Geburtsdatum",
+    "day": "TT",
+    "month": "MM",
+    "year": "JJJJ",
+    "dayLabel": "Tag",
+    "monthLabel": "Monat",
+    "yearLabel": "Jahr",
+    "birthdateHint": "Du musst mindestens 18 Jahre alt sein. Dein Alter wird angezeigt, nicht dein Geburtsdatum.",
+    "consentTerms": "Ich akzeptiere die Nutzungsbedingungen.",
+    "consentPrivacy": "Ich habe die Datenschutzerklärung gelesen.",
+    "consentFaith": "Ich willige ausdrücklich ein, dass Shasha Angaben zu meinem Glauben speichert, um passende Profile vorzuschlagen. Ich kann das jederzeit widerrufen.",
+    "read": "Lesen",
+    "finish": "Registrierung abschliessen",
+    "errors": {
+      "notConfigured": "Die App ist noch nicht mit dem Server verbunden.",
+      "invalidPhone": "Bitte prüfe deine Handynummer.",
+      "tooManyRequests": "Zu viele Versuche. Bitte warte kurz und versuche es dann erneut.",
+      "codeInvalid": "Der Code stimmt nicht oder ist abgelaufen.",
+      "under18": "Shasha ist erst ab 18 Jahren.",
+      "phoneNotConfirmed": "Bitte bestätige zuerst deine Handynummer.",
+      "consentsMissing": "Bitte bestätige alle drei Punkte.",
+      "alreadyRegistered": "Du bist bereits registriert.",
+      "network": "Keine Verbindung. Bitte prüfe dein Internet.",
+      "unknown": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+      "invalidBirthdate": "Bitte gib ein gültiges Datum ein."
+    }
+  },
+  "legal": {
+    "termsTitle": "Nutzungsbedingungen",
+    "privacyTitle": "Datenschutzerklärung",
+    "draft": "Dieser Text ist noch ein Entwurf. Die endgültige Fassung wird vor dem Start von einer Fachperson geprüft."
   }
 }

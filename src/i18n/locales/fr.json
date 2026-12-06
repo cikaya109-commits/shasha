@@ -38,6 +38,60 @@
     "idealPartner_female": "Mon partenaire idéal",
     "idealPartner_male": "Ma partenaire idéale",
     "comingSoon": "Tu configureras ton profil à l’étape 2.",
-    "backToWelcome": "Retour à l’écran d’accueil"
+    "signOut": "Se déconnecter"
+  },
+  "meta": {
+    "locale": "fr"
+  },
+  "register": {
+    "stepOf": "Étape {{current}} sur {{total}}",
+    "back": "Retour",
+    "phoneTitle": "Ton numéro de portable",
+    "phoneHint": "Nous t’envoyons un code par SMS. Personne ne voit ton numéro.",
+    "country": "Pays",
+    "phoneLabel": "Numéro de portable",
+    "sendCode": "Envoyer le code",
+    "close": "Fermer",
+    "codeTitle": "Saisir le code",
+    "codeHint": "Nous avons envoyé un code à 6 chiffres au {{phone}}.",
+    "codeLabel": "Code",
+    "confirm": "Confirmer",
+    "resend": "Renvoyer le code",
+    "resendIn": "Nouveau code dans {{seconds}} s",
+    "changeNumber": "Changer de numéro",
+    "detailsTitle": "Presque fini",
+    "iAm": "Je suis",
+    "genderFinal": "Ce choix ne pourra plus être modifié.",
+    "birthdate": "Date de naissance",
+    "day": "JJ",
+    "month": "MM",
+    "year": "AAAA",
+    "dayLabel": "Jour",
+    "monthLabel": "Mois",
+    "yearLabel": "Année",
+    "birthdateHint": "Tu dois avoir au moins 18 ans. Ton âge est affiché, pas ta date de naissance.",
+    "consentTerms": "J’accepte les conditions d’utilisation.",
+    "consentPrivacy": "J’ai lu la politique de confidentialité.",
+    "consentFaith": "J’accepte expressément que Shasha enregistre des informations sur ma foi afin de proposer des profils adaptés. Je peux retirer ce consentement à tout moment.",
+    "read": "Lire",
+    "finish": "Terminer l’inscription",
+    "errors": {
+      "notConfigured": "L’application n’est pas encore connectée au serveur.",
+      "invalidPhone": "Vérifie ton numéro de portable.",
+      "tooManyRequests": "Trop de tentatives. Patiente un instant puis réessaie.",
+      "codeInvalid": "Le code est faux ou a expiré.",
+      "under18": "Shasha est réservé aux personnes de 18 ans et plus.",
+      "phoneNotConfirmed": "Confirme d’abord ton numéro de portable.",
+      "consentsMissing": "Merci de confirmer les trois points.",
+      "alreadyRegistered": "Tu es déjà inscrit·e.",
+      "network": "Pas de connexion. Vérifie ton accès internet.",
+      "unknown": "Une erreur est survenue. Réessaie.",
+      "invalidBirthdate": "Saisis une date valide."
+    }
+  },
+  "legal": {
+    "termsTitle": "Conditions d'utilisation",
+    "privacyTitle": "Politique de confidentialité",
+    "draft": "Ce texte est encore un brouillon. La version finale sera vérifiée par un spécialiste avant le lancement."
   }
 }

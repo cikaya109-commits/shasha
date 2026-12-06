@@ -38,6 +38,60 @@
     "idealPartner_female": "My ideal partner",
     "idealPartner_male": "My ideal partner",
     "comingSoon": "You will set up your profile in stage 2.",
-    "backToWelcome": "Back to the welcome screen"
+    "signOut": "Sign out"
+  },
+  "meta": {
+    "locale": "en"
+  },
+  "register": {
+    "stepOf": "Step {{current}} of {{total}}",
+    "back": "Back",
+    "phoneTitle": "Your mobile number",
+    "phoneHint": "We'll send you a code by SMS. Nobody else sees your number.",
+    "country": "Country",
+    "phoneLabel": "Mobile number",
+    "sendCode": "Send code",
+    "close": "Close",
+    "codeTitle": "Enter code",
+    "codeHint": "We sent a 6-digit code to {{phone}}.",
+    "codeLabel": "Code",
+    "confirm": "Confirm",
+    "resend": "Resend code",
+    "resendIn": "New code in {{seconds}} s",
+    "changeNumber": "Change number",
+    "detailsTitle": "Almost done",
+    "iAm": "I am",
+    "genderFinal": "This cannot be changed later.",
+    "birthdate": "Date of birth",
+    "day": "DD",
+    "month": "MM",
+    "year": "YYYY",
+    "dayLabel": "Day",
+    "monthLabel": "Month",
+    "yearLabel": "Year",
+    "birthdateHint": "You must be at least 18. Your age is shown, not your date of birth.",
+    "consentTerms": "I accept the terms of use.",
+    "consentPrivacy": "I have read the privacy policy.",
+    "consentFaith": "I explicitly agree that Shasha stores information about my faith to suggest suitable profiles. I can withdraw this at any time.",
+    "read": "Read",
+    "finish": "Complete registration",
+    "errors": {
+      "notConfigured": "The app is not yet connected to the server.",
+      "invalidPhone": "Please check your mobile number.",
+      "tooManyRequests": "Too many attempts. Please wait a moment and try again.",
+      "codeInvalid": "The code is wrong or has expired.",
+      "under18": "Shasha is only for people aged 18 and over.",
+      "phoneNotConfirmed": "Please confirm your mobile number first.",
+      "consentsMissing": "Please confirm all three points.",
+      "alreadyRegistered": "You are already registered.",
+      "network": "No connection. Please check your internet.",
+      "unknown": "Something went wrong. Please try again.",
+      "invalidBirthdate": "Please enter a valid date."
+    }
+  },
+  "legal": {
+    "termsTitle": "Terms of use",
+    "privacyTitle": "Privacy policy",
+    "draft": "This text is still a draft. The final version will be reviewed by an expert before launch."
   }
 }

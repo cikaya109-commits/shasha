@@ -1,7 +1,9 @@
+import { Redirect } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
 
 import { ChatIcon, CompassIcon, PersonIcon } from '@/components/icons';
+import { useAuth } from '@/lib/auth';
 import { useTheme } from '@/theme/ThemeContext';
 import { fonts } from '@/theme/tokens';
 
@@ -10,6 +12,11 @@ export default function TabsLayout() {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const app = theme.app;
+  const { loading, registered } = useAuth();
+
+  // Die App-Seiten gibt es nur nach abgeschlossener Registrierung
+  if (loading) return null;
+  if (!registered) return <Redirect href="/" />;
 
   return (
     <Tabs

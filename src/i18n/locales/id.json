@@ -38,6 +38,60 @@
     "idealPartner_female": "Pasangan ideal saya",
     "idealPartner_male": "Pasangan ideal saya",
     "comingSoon": "Kamu akan mengatur profil di tahap 2.",
-    "backToWelcome": "Kembali ke layar sambutan"
+    "signOut": "Keluar"
+  },
+  "meta": {
+    "locale": "id"
+  },
+  "register": {
+    "stepOf": "Langkah {{current}} dari {{total}}",
+    "back": "Kembali",
+    "phoneTitle": "Nomor ponselmu",
+    "phoneHint": "Kami akan mengirimkan kode lewat SMS. Tidak ada yang melihat nomormu.",
+    "country": "Negara",
+    "phoneLabel": "Nomor ponsel",
+    "sendCode": "Kirim kode",
+    "close": "Tutup",
+    "codeTitle": "Masukkan kode",
+    "codeHint": "Kami telah mengirim kode 6 digit ke {{phone}}.",
+    "codeLabel": "Kode",
+    "confirm": "Konfirmasi",
+    "resend": "Kirim ulang kode",
+    "resendIn": "Kode baru dalam {{seconds}} dtk",
+    "changeNumber": "Ganti nomor",
+    "detailsTitle": "Hampir selesai",
+    "iAm": "Saya",
+    "genderFinal": "Data ini tidak bisa diubah nanti.",
+    "birthdate": "Tanggal lahir",
+    "day": "HH",
+    "month": "BB",
+    "year": "TTTT",
+    "dayLabel": "Hari",
+    "monthLabel": "Bulan",
+    "yearLabel": "Tahun",
+    "birthdateHint": "Kamu harus berusia minimal 18 tahun. Yang ditampilkan usiamu, bukan tanggal lahirmu.",
+    "consentTerms": "Saya menerima ketentuan penggunaan.",
+    "consentPrivacy": "Saya telah membaca kebijakan privasi.",
+    "consentFaith": "Saya secara tegas setuju bahwa Shasha menyimpan informasi tentang keyakinan saya untuk menyarankan profil yang cocok. Saya dapat menarik persetujuan ini kapan saja.",
+    "read": "Baca",
+    "finish": "Selesaikan pendaftaran",
+    "errors": {
+      "notConfigured": "Aplikasi belum terhubung ke server.",
+      "invalidPhone": "Silakan periksa nomor ponselmu.",
+      "tooManyRequests": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
+      "codeInvalid": "Kode salah atau sudah kedaluwarsa.",
+      "under18": "Shasha hanya untuk usia 18 tahun ke atas.",
+      "phoneNotConfirmed": "Silakan konfirmasi nomor ponselmu terlebih dahulu.",
+      "consentsMissing": "Silakan konfirmasi ketiga poin.",
+      "alreadyRegistered": "Kamu sudah terdaftar.",
+      "network": "Tidak ada koneksi. Periksa internetmu.",
+      "unknown": "Terjadi kesalahan. Silakan coba lagi.",
+      "invalidBirthdate": "Masukkan tanggal yang valid."
+    }
+  },
+  "legal": {
+    "termsTitle": "Ketentuan penggunaan",
+    "privacyTitle": "Kebijakan privasi",
+    "draft": "Teks ini masih berupa draf. Versi akhir akan diperiksa oleh ahli sebelum peluncuran."
   }
 }

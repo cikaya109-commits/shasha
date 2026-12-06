@@ -9,12 +9,17 @@ import { ConnectionBadge } from '@/components/ConnectionBadge';
 import { FamilyIcon, HeartIcon, LockIcon, ShieldIcon } from '@/components/icons';
 import { Logo } from '@/components/Logo';
 import { LANGUAGES, isRTL, type Language } from '@/i18n/languages';
+import { useAuth } from '@/lib/auth';
 import { useTheme } from '@/theme/ThemeContext';
 import { fonts, type Gender } from '@/theme/tokens';
 
 export default function Welcome() {
   const { t, i18n } = useTranslation();
   const { theme, gender, setGender } = useTheme();
+  const { session, registered } = useAuth();
+
+  // Loslegen: angemeldet → App; Code bestätigt, aber noch nicht fertig → letzter Schritt; sonst → Telefonnummer
+  const start = () => router.push(registered ? '/discover' : session ? '/register/details' : '/register/phone');
 
   const language = i18n.language as Language;
   const rtl = isRTL(language);
@@ -118,7 +123,7 @@ export default function Welcome() {
             </View>
 
             <Pressable
-              onPress={() => router.replace('/discover')}
+              onPress={start}
               accessibilityRole="button"
               style={({ pressed }) => [
                 styles.primary,

@@ -38,8 +38,18 @@ Stand: 6. Dezember 2026 (Abend)
 - 19 Datenbank-Sicherheitstests (`npm run db:test`), alle bestanden
 - Gegenprobe von aussen mit dem öffentlichen Schlüssel: Profile und private Angaben gesperrt, Einstellungen lesbar
 
+### ✅ 2.2 Anmeldung per Telefon
+- 3 Schritte: Handynummer (Länderwahl, Schweiz zuerst) → 6-stelliger SMS-Code → Geschlecht, Geburtsdatum, 3 Zustimmungen
+- Geschlecht ist nach der Registrierung fest (Hinweis auf dem Bildschirm, Server erlaubt keine Änderung)
+- Unter 18 wird schon in der App und nochmals auf dem Server abgelehnt
+- Ausdrückliche, widerrufbare Zustimmung für Glaubensangaben (besondere Daten)
+- Anmeldung bleibt verschlüsselt auf dem Handy gespeichert (iPhone-Schlüsselbund); «Abmelden» im Profil
+- App-Seiten nur nach abgeschlossener Registrierung erreichbar
+- Alle Texte in 7 Sprachen; AGB/Datenschutz vorerst als Platzhalter-Seite «Entwurf»
+- Test-Nummern ohne SMS-Kosten: +41 79 000 00 01 bis 04, Code immer 123456 (gültig bis 30.06.2027)
+- Echter SMS-Versand (z. B. Twilio) fehlt noch – nötig vor dem Start
+
 ### Offen in Etappe 2
-- [ ] 2.2 Anmeldung per Telefon (zuerst mit Test-Nummern ohne SMS-Kosten)
 - [ ] 2.3 Profil-Assistent
 - [ ] 2.4 Fotos mit Unschärfe auf dem Server
 - [ ] 2.5 Werte-Fragebogen (Entwurf der 10 Fragen zur Freigabe)
@@ -55,8 +65,10 @@ Stand: 6. Dezember 2026 (Abend)
 - [ ] Schrift für Arabisch und Urdu wählen (Afacad Flux/Instrument Sans haben keine arabischen Buchstaben; im Moment springt die Handy-Schrift ein)
 - [ ] Code-Prüfung (Lint) einrichten – das Werkzeug liess sich in der Cloud-Umgebung nicht nachladen
 - [ ] Statuszeile «Supabase: …» wieder entfernen, sobald die Registrierung steht
+- [ ] SMS-Anbieter (z. B. Twilio) einrichten – vor dem Start
+- [ ] AGB und Datenschutzerklärung schreiben und prüfen lassen
 
 ## 📝 Notizen und Entscheidungen
 - Kernpunkt «Jedes Profil mit Ausweis und Selfie verifiziert» aus dem Prototyp geändert in «Profile mit Selfie verifiziert», weil die Ausweisprüfung laut SPEC erst in Phase 2 kommt.
-- Etappe 2 (Sicherheit): Die Anmeldung wird im Moment im normalen App-Speicher gehalten. Vor dem Start prüfen, ob sie verschlüsselt gespeichert werden soll.
+- Etappe 2.2: Die Anmeldung liegt jetzt verschlüsselt im Schlüsselbund des Handys (vorher normaler App-Speicher).
 - Etappe 1 (Rest): Pronomen er/sie über Sprach-Platzhalter, Tabs Entdecken/Matches/Profil, ausführliche Logo-Animation.

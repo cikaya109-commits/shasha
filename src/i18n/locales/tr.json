@@ -38,6 +38,60 @@
     "idealPartner_female": "Hayalimdeki eş",
     "idealPartner_male": "Hayalimdeki eş",
     "comingSoon": "Profilini 2. aşamada oluşturacaksın.",
-    "backToWelcome": "Karşılama ekranına dön"
+    "signOut": "Çıkış yap"
+  },
+  "meta": {
+    "locale": "tr"
+  },
+  "register": {
+    "stepOf": "Adım {{current}} / {{total}}",
+    "back": "Geri",
+    "phoneTitle": "Cep telefonu numaran",
+    "phoneHint": "Sana SMS ile bir kod göndereceğiz. Numaranı kimse görmez.",
+    "country": "Ülke",
+    "phoneLabel": "Cep telefonu",
+    "sendCode": "Kodu gönder",
+    "close": "Kapat",
+    "codeTitle": "Kodu gir",
+    "codeHint": "{{phone}} numarasına 6 haneli bir kod gönderdik.",
+    "codeLabel": "Kod",
+    "confirm": "Onayla",
+    "resend": "Kodu tekrar gönder",
+    "resendIn": "{{seconds}} sn sonra yeni kod",
+    "changeNumber": "Numarayı değiştir",
+    "detailsTitle": "Neredeyse bitti",
+    "iAm": "Ben",
+    "genderFinal": "Bu bilgi daha sonra değiştirilemez.",
+    "birthdate": "Doğum tarihi",
+    "day": "GG",
+    "month": "AA",
+    "year": "YYYY",
+    "dayLabel": "Gün",
+    "monthLabel": "Ay",
+    "yearLabel": "Yıl",
+    "birthdateHint": "En az 18 yaşında olmalısın. Doğum tarihin değil, yaşın gösterilir.",
+    "consentTerms": "Kullanım koşullarını kabul ediyorum.",
+    "consentPrivacy": "Gizlilik politikasını okudum.",
+    "consentFaith": "Shasha’nın uygun profiller önermek için inancımla ilgili bilgileri saklamasına açıkça izin veriyorum. Bu izni istediğim zaman geri alabilirim.",
+    "read": "Oku",
+    "finish": "Kaydı tamamla",
+    "errors": {
+      "notConfigured": "Uygulama henüz sunucuya bağlı değil.",
+      "invalidPhone": "Lütfen cep telefonu numaranı kontrol et.",
+      "tooManyRequests": "Çok fazla deneme. Lütfen biraz bekleyip tekrar dene.",
+      "codeInvalid": "Kod yanlış veya süresi dolmuş.",
+      "under18": "Shasha yalnızca 18 yaş ve üzeri içindir.",
+      "phoneNotConfirmed": "Lütfen önce cep telefonu numaranı onayla.",
+      "consentsMissing": "Lütfen üç maddenin hepsini onayla.",
+      "alreadyRegistered": "Zaten kayıtlısın.",
+      "network": "Bağlantı yok. Lütfen internetini kontrol et.",
+      "unknown": "Bir şeyler ters gitti. Lütfen tekrar dene.",
+      "invalidBirthdate": "Lütfen geçerli bir tarih gir."
+    }
+  },
+  "legal": {
+    "termsTitle": "Kullanım koşulları",
+    "privacyTitle": "Gizlilik politikası",
+    "draft": "Bu metin henüz bir taslaktır. Nihai sürüm, yayından önce bir uzman tarafından kontrol edilecektir."
   }
 }

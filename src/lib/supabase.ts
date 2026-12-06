@@ -1,7 +1,7 @@
 import 'react-native-url-polyfill/auto';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { Platform } from 'react-native';
+
+import { sessionStorage } from './secureStorage';
 
 /**
  * Nur öffentliche Werte aus .env (EXPO_PUBLIC_…).
@@ -15,8 +15,8 @@ export const isSupabaseConfigured = supabaseUrl.length > 0 && supabaseAnonKey.le
 export const supabase: SupabaseClient | null = isSupabaseConfigured
   ? createClient(supabaseUrl, supabaseAnonKey, {
       auth: {
-        // TODO Etappe 2: Speicherort der Anmeldung absichern (siehe PROGRESS.md)
-        storage: Platform.OS === 'web' ? undefined : AsyncStorage,
+        // Anmeldung verschlüsselt im Schlüsselbund des Handys
+        storage: sessionStorage,
         autoRefreshToken: true,
         persistSession: true,
         detectSessionInUrl: false,
