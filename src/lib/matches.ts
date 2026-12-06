@@ -35,3 +35,10 @@ export async function loadMatches(): Promise<{ ok: true; matches: Match[] } | { 
   if (error) return { ok: false, error: mapServerError(error.message) };
   return { ok: true, matches: sortMatches((data ?? []) as Match[]) };
 }
+
+/** Blockieren: beendet den Match; beide sehen sich danach nirgends mehr. */
+export async function blockUser(id: string): Promise<boolean> {
+  if (!supabase) return false;
+  const { error } = await supabase.rpc('block_user', { p_id: id });
+  return !error;
+}

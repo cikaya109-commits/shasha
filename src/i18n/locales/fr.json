@@ -105,6 +105,14 @@
     "write": "Écrire un message",
     "later": "Plus tard"
   },
+  "block": {
+    "button": "Bloquer {{name}}",
+    "title": "Bloquer {{name}} ?",
+    "text": "Le match prend fin et vous ne vous verrez plus – même pas dans les suggestions. {{name}} ne sera pas prévenu·e. Cette action est définitive.",
+    "confirm": "Bloquer",
+    "cancel": "Annuler",
+    "error": "Le blocage n’a pas fonctionné. Merci de réessayer."
+  },
   "profile": {
     "title": "Mon profil",
     "idealPartner_female": "Mon partenaire idéal",

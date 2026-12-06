@@ -105,6 +105,14 @@
     "write": "Write a message",
     "later": "Later"
   },
+  "block": {
+    "button": "Block {{name}}",
+    "title": "Block {{name}}?",
+    "text": "The match ends and you will no longer see each other – not even in suggestions. {{name}} will not be notified. This cannot be undone.",
+    "confirm": "Block",
+    "cancel": "Cancel",
+    "error": "Blocking did not work. Please try again."
+  },
   "profile": {
     "title": "My profile",
     "idealPartner_female": "My ideal partner",

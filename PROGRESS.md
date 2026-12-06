@@ -185,3 +185,8 @@ Stand: 6. Dezember 2026 (Abend)
 - Erlaubt bleiben normale Zahlen, Jahre (2010-2015) und Daten (12.03.1990).
 - App: gleiche Regeln in src/lib/contact.ts, rote Warnung direkt unter dem Feld, «Weiter» gesperrt.
 - Tests: 3 neue DB-Tests (82 total), 25 neue Jest-Tests (184 total).
+
+### Sicherheits-Check Etappe 3 – behoben (Punkte 1 und 2)
+- 1 Testnummern: Ablaufdatum der festen SMS-Codes von 30.06.2027 auf 31.01.2027 vorgezogen. Neues Werkzeug `npm run testphones -- status | until JJJJ-MM-TT | off` (höchstens 90 Tage voraus; `off` entfernt alle Testnummern – vor dem Start ausführen, zusammen mit `npm run demo:remove`).
+- 2 Blockieren: Knopf «Name blockieren» im Profil eines Matches, mit Bestätigung. Beendet den Match; beide sehen sich nirgends mehr (Server-Regeln und Tests gab es schon). «Melden» folgt in Etappe 6.
+- Offen gelassen (auf Wunsch): 3 Textfilter austricksbar → Etappe 6; 4 Match beenden → Etappe 5; 5 Bremse für Foto-Links → später; 6 Passwort-Warnung → nicht relevant.

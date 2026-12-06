@@ -105,6 +105,14 @@
     "write": "Nachricht schreiben",
     "later": "Später"
   },
+  "block": {
+    "button": "{{name}} blockieren",
+    "title": "{{name}} blockieren?",
+    "text": "Der Match wird beendet und ihr seht euch nicht mehr – auch nicht in Vorschlägen. {{name}} wird nicht benachrichtigt. Das lässt sich nicht rückgängig machen.",
+    "confirm": "Blockieren",
+    "cancel": "Abbrechen",
+    "error": "Blockieren hat nicht geklappt. Bitte versuche es erneut."
+  },
   "profile": {
     "title": "Mein Profil",
     "idealPartner_female": "Mein idealer Partner",

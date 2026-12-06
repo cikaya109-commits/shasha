@@ -105,6 +105,14 @@
     "write": "Tulis pesan",
     "later": "Nanti"
   },
+  "block": {
+    "button": "Blokir {{name}}",
+    "title": "Blokir {{name}}?",
+    "text": "Kecocokan berakhir dan kalian tidak akan saling melihat lagi – juga tidak di saran. {{name}} tidak akan diberi tahu. Ini tidak bisa dibatalkan.",
+    "confirm": "Blokir",
+    "cancel": "Batal",
+    "error": "Pemblokiran gagal. Silakan coba lagi."
+  },
   "profile": {
     "title": "Profil saya",
     "idealPartner_female": "Pasangan ideal saya",

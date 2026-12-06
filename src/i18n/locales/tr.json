@@ -105,6 +105,14 @@
     "write": "Mesaj yaz",
     "later": "Sonra"
   },
+  "block": {
+    "button": "{{name}} kişisini engelle",
+    "title": "{{name}} engellensin mi?",
+    "text": "Eşleşme sona erer ve artık birbirinizi görmezsiniz – önerilerde de. {{name}} bilgilendirilmez. Bu işlem geri alınamaz.",
+    "confirm": "Engelle",
+    "cancel": "Vazgeç",
+    "error": "Engelleme olmadı. Lütfen tekrar dene."
+  },
   "profile": {
     "title": "Profilim",
     "idealPartner_female": "Hayalimdeki eş",
