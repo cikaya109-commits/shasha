@@ -132,6 +132,7 @@ Stand: 6. Dezember 2026 (Abend)
 - App-Name «shayra.», App-Kennung `ch.unickat.shayra`, Link-Schema `shayra://`, SMS-Text «shayra: Dein Code ist …»
 - Bleibt intern beim alten Namen (für Nutzer unsichtbar): Expo-Projekt «shasha», Repository, Supabase-Projekt
 - Neues Logo folgt (aktuell noch Schirm mit zwei Herzen)
+- Willkommensseite neutral (weiss, Navy, Logo und Name nebeneinander gross oben); zwei Knöpfe «Ich bin eine Frau» (dunkles Rosa #9A4F67) und «Ich bin ein Mann» (Hellblau #93C5FD wie im Herz) führen direkt zur Anmeldung; erst danach bekommt die App die Farben der Version. Registrierte behalten ihre Farben aus dem Profil.
 
 ### Eingeplant aus dem Sicherheits-Check
 - [x] Etappe 3: Foto-Links nur über eine Serverfunktion mit fester kurzer Dauer (Punkt 3) – erledigt in 3.2

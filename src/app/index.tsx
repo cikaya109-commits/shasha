@@ -13,15 +13,30 @@ import { BRAND_WORDMARK } from '@/lib/brand';
 import { LANGUAGES, isRTL, type Language } from '@/i18n/languages';
 import { useAuth } from '@/lib/auth';
 import { useTheme } from '@/theme/ThemeContext';
-import { fonts, type Gender } from '@/theme/tokens';
+import { brand, fonts, type Gender } from '@/theme/tokens';
+
+/** Neutrale Farben: die Willkommensseite sieht für alle gleich aus.
+ *  Erst nach der Wahl Frau/Mann bekommt die App ihre Farben. */
+const neutral = {
+  background: ['#FFFFFF', '#F4F2F6'] as const,
+  text: brand.navy,
+  textMuted: '#44474D',
+  border: '#D5D3D8',
+  highlight: brand.roseAccent,
+};
 
 export default function Welcome() {
   const { t, i18n } = useTranslation();
-  const { theme, gender, setGender } = useTheme();
+  const { setGender } = useTheme();
   const { session, registered, complete } = useAuth();
 
   // Loslegen: angemeldet → App (oder Profil-Assistent, falls unvollständig); Code bestätigt, aber noch nicht fertig → letzter Schritt; sonst → Telefonnummer
   const start = () => router.push(registered ? (complete ? '/discover' : '/setup') : session ? '/register/details' : '/register/phone');
+  // Wer schon registriert ist, behält die Farben aus dem Profil
+  const choose = (g: Gender) => {
+    if (!registered) setGender(g);
+    start();
+  };
 
   const language = i18n.language as Language;
   const rtl = isRTL(language);
@@ -41,8 +56,8 @@ export default function Welcome() {
 
   return (
     <View style={styles.root}>
-      <StatusBar style={theme.statusBar} />
-      <Background colors={theme.background} />
+      <StatusBar style="dark" />
+      <Background colors={neutral.background} />
       <SafeAreaView style={styles.safe}>
         <ScrollView
           contentContainerStyle={[styles.content, { direction: rtl ? 'rtl' : 'ltr' }]}
@@ -61,12 +76,10 @@ export default function Welcome() {
                   hitSlop={6}
                   style={[
                     styles.chip,
-                    on
-                      ? { backgroundColor: theme.chip.onBackground, borderColor: theme.chip.onBackground }
-                      : { borderColor: theme.chip.offBorder },
+                    on ? { backgroundColor: neutral.text, borderColor: neutral.text } : { borderColor: neutral.border },
                   ]}
                 >
-                  <Text style={[styles.chipText, { color: on ? theme.chip.onText : theme.chip.offText }]}>
+                  <Text style={[styles.chipText, { color: on ? '#FFFFFF' : neutral.text }]}>
                     {code.toUpperCase()}
                   </Text>
                 </Pressable>
@@ -76,21 +89,21 @@ export default function Welcome() {
 
           {/* Logo und Name nebeneinander, oben und gross */}
           <View style={styles.brandRow}>
-            <Logo key={gender} size={84} tileColor={theme.logoTile} inkColor={theme.logoInk} />
-            <Text style={[styles.wordmark, { color: gender === 'female' ? theme.accent : theme.text }]}>{BRAND_WORDMARK}</Text>
+            <Logo size={84} tileColor={brand.navy} inkColor="#FFFFFF" />
+            <Text style={[styles.wordmark, { color: neutral.text }]}>{BRAND_WORDMARK}</Text>
           </View>
 
           {/* Slogan und Punkte */}
           <View style={styles.main}>
-            <Text style={[styles.slogan, { color: theme.slogan, textAlign }]}>
-              {t('welcome.sloganStart')} <Text style={{ color: theme.sloganHighlight }}>{t('welcome.sloganEnd')}</Text>
+            <Text style={[styles.slogan, { color: neutral.text, textAlign }]}>
+              {t('welcome.sloganStart')} <Text style={{ color: neutral.highlight }}>{t('welcome.sloganEnd')}</Text>
             </Text>
 
             <View style={styles.points}>
               {points.map(({ Icon, key }) => (
                 <View key={key} style={styles.point}>
-                  <Icon color={theme.accent} />
-                  <Text style={[styles.pointText, { color: theme.text, textAlign }]}>{t(key)}</Text>
+                  <Icon color={neutral.text} />
+                  <Text style={[styles.pointText, { color: neutral.text, textAlign }]}>{t(key)}</Text>
                 </View>
               ))}
             </View>
@@ -100,46 +113,23 @@ export default function Welcome() {
 
           {/* Frau / Mann, Loslegen */}
           <View style={styles.footer}>
-            <View
-              style={[styles.segment, { backgroundColor: theme.segment.trackBackground, borderColor: theme.segment.trackBorder }]}
-              accessibilityRole="radiogroup"
-            >
-              {genders.map(({ value, label }) => {
-                const on = value === gender;
-                return (
-                  <Pressable
-                    key={value}
-                    onPress={() => setGender(value)}
-                    accessibilityRole="radio"
-                    accessibilityState={{ checked: on }}
-                    style={[styles.segmentItem, on && { backgroundColor: theme.segment.activeBackground }]}
-                  >
-                    <Text
-                      numberOfLines={1}
-                      adjustsFontSizeToFit
-                      style={[styles.segmentText, { color: on ? theme.segment.activeText : theme.segment.inactiveText }]}
-                    >
-                      {label}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
+            {genders.map(({ value, label }) => (
+              <Pressable
+                key={value}
+                onPress={() => choose(value)}
+                accessibilityRole="button"
+                style={({ pressed }) => [
+                  styles.genderButton,
+                  { backgroundColor: value === 'female' ? brand.roseAccentText : brand.heartBlue, opacity: pressed ? 0.85 : 1 },
+                ]}
+              >
+                <Text style={[styles.genderText, { color: value === 'female' ? '#FFFFFF' : brand.navy }]}>{label}</Text>
+              </Pressable>
+            ))}
 
-            <Pressable
-              onPress={start}
-              accessibilityRole="button"
-              style={({ pressed }) => [
-                styles.primary,
-                { backgroundColor: theme.primaryButton.background, opacity: pressed ? 0.85 : 1 },
-              ]}
-            >
-              <Text style={[styles.primaryText, { color: theme.primaryButton.text }]}>{t('welcome.getStarted')}</Text>
-            </Pressable>
+            <Text style={[styles.small, { color: neutral.textMuted }]}>{t('welcome.footer')}</Text>
 
-            <Text style={[styles.small, { color: theme.textMuted }]}>{t('welcome.footer')}</Text>
-
-            <ConnectionBadge textColor={theme.textMuted} />
+            <ConnectionBadge textColor={neutral.textMuted} />
           </View>
         </ScrollView>
       </SafeAreaView>
@@ -163,10 +153,7 @@ const styles = StyleSheet.create({
   point: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   pointText: { flex: 1, fontFamily: fonts.body, fontSize: 14, lineHeight: 21 },
   footer: { gap: 16 },
-  segment: { flexDirection: 'row', borderRadius: 999, borderWidth: 1, padding: 4, gap: 4 },
-  segmentItem: { flex: 1, borderRadius: 999, paddingVertical: 10, paddingHorizontal: 12, alignItems: 'center' },
-  segmentText: { fontFamily: fonts.bodySemiBold, fontSize: 14, lineHeight: 20 },
-  primary: { height: 48, borderRadius: 999, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
-  primaryText: { fontFamily: fonts.bodySemiBold, fontSize: 15, lineHeight: 20 },
+  genderButton: { height: 56, borderRadius: 999, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
+  genderText: { fontFamily: fonts.bodySemiBold, fontSize: 19, lineHeight: 24 },
   small: { fontFamily: fonts.bodyMedium, fontSize: 12, lineHeight: 16, letterSpacing: 0.2, textAlign: 'center' },
 });
