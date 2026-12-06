@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
+import type { ScrollViewInstance } from 'react-native';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -11,7 +12,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { fonts } from '@/theme/tokens';
 
 /** Rahmen für die Innenseiten: weisse Kopfzeile mit Logo, heller Verlauf, Titel. */
-export function AppScreen({ title, children }: { title: string; children?: ReactNode }) {
+export function AppScreen({ title, children, action, scrollRef }: { title: string; children?: ReactNode; action?: ReactNode; scrollRef?: RefObject<ScrollViewInstance | null> }) {
   const { theme } = useTheme();
   const { i18n } = useTranslation();
   const rtl = isRTL(i18n.language as Language);
@@ -27,8 +28,11 @@ export function AppScreen({ title, children }: { title: string; children?: React
           <Text style={[styles.wordmark, { color: app.accent }]}>shasha</Text>
         </View>
       </SafeAreaView>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={[styles.title, { color: app.text, textAlign: rtl ? 'right' : 'left' }]}>{title}</Text>
+      <ScrollView ref={scrollRef} contentContainerStyle={styles.content}>
+        <View style={styles.titleRow}>
+          <Text style={[styles.title, { color: app.text, textAlign: rtl ? 'right' : 'left', flex: 1 }]}>{title}</Text>
+          {action}
+        </View>
         {children}
       </ScrollView>
     </View>
@@ -55,6 +59,7 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 20, paddingVertical: 12, borderBottomWidth: 1 },
   wordmark: { fontFamily: fonts.heading, fontSize: 28, lineHeight: 34, letterSpacing: -0.7 },
   content: { padding: 20, gap: 20 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   title: { fontFamily: fonts.heading, fontSize: 28, lineHeight: 34, letterSpacing: -0.4 },
   card: { borderRadius: 16, borderWidth: 1, padding: 16, gap: 8 },
   cardHeading: { fontFamily: fonts.heading, fontSize: 20, lineHeight: 26 },

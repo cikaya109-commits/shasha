@@ -117,6 +117,16 @@ Stand: 6. Dezember 2026 (Abend)
 - Daten: `scripts/demo/profiles.json`, Zeichnungen: `python3 scripts/demo/draw.py <ordner>`, anlegen: `node scripts/demo/seed.mjs add <ordner>`
 - Tests: 76 Datenbank-Tests
 
+### ✅ 3.4 Entdecken-Bildschirm
+- Eine Karte nach der anderen mit Zähler («2 von 5»), unscharfem Foto (antippen = nächstes Foto), Abzeichen «Testprofil» / «Neu»
+- Name, Alter, Werte-Übereinstimmung in % mit gemeinsamen Themen (ab 5 gemeinsamen Fragen), Eckdaten (Wohnort mit Flagge, Nationalität, Zivilstand, Kinder, Heiraten, Umzug, Grösse, Beruf, Ausbildung, Sprachen, Kopftuch/Niqab bzw. Einkommen), Über mich, ideale Partnerin / idealer Partner
+- Rotes, leise pochendes Herz an der unteren Fotokante (scrollt mit), unten dezent «✕ Überspringen»
+- Gegenseitiges Interesse → einfache Meldung (die Animation laut SPEC folgt in 3.5)
+- Filter: Alter von–bis, Wohnländer (mehrere, Standard alle), Zivilstand; Knopf zeigt «Filter aktiv»
+- Leer-Zustände: «Für heute bist du durch» bzw. «Gerade keine passenden Profile»
+- Foto-Links werden für die aktuelle und die nächste Karte geholt und nach 4 Minuten aufgefrischt
+- Alle Texte in 7 Sprachen; Tests: 151 App-Tests
+
 ### Eingeplant aus dem Sicherheits-Check
 - [x] Etappe 3: Foto-Links nur über eine Serverfunktion mit fester kurzer Dauer (Punkt 3) – erledigt in 3.2
 - [ ] Etappe 3: einfacher Filter gegen Telefonnummern, E-Mails und Links in Freitexten (Punkt 7)
