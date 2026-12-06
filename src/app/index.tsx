@@ -74,17 +74,17 @@ export default function Welcome() {
             })}
           </View>
 
-          {/* Logo, Name, Slogan, Punkte */}
+          {/* Logo und Name nebeneinander, oben und gross */}
+          <View style={styles.brandRow}>
+            <Logo key={gender} size={84} tileColor={theme.logoTile} inkColor={theme.logoInk} />
+            <Text style={[styles.wordmark, { color: gender === 'female' ? theme.accent : theme.text }]}>{BRAND_WORDMARK}</Text>
+          </View>
+
+          {/* Slogan und Punkte */}
           <View style={styles.main}>
-            <View style={styles.brandBlock}>
-              <Logo key={gender} tileColor={theme.logoTile} inkColor={theme.logoInk} />
-              <Text style={[styles.wordmark, { color: gender === 'female' ? theme.accent : theme.text, textAlign }]}>
-                {BRAND_WORDMARK}
-              </Text>
-              <Text style={[styles.slogan, { color: theme.slogan, textAlign }]}>
-                {t('welcome.sloganStart')} <Text style={{ color: theme.sloganHighlight }}>{t('welcome.sloganEnd')}</Text>
-              </Text>
-            </View>
+            <Text style={[styles.slogan, { color: theme.slogan, textAlign }]}>
+              {t('welcome.sloganStart')} <Text style={{ color: theme.sloganHighlight }}>{t('welcome.sloganEnd')}</Text>
+            </Text>
 
             <View style={styles.points}>
               {points.map(({ Icon, key }) => (
@@ -95,6 +95,8 @@ export default function Welcome() {
               ))}
             </View>
           </View>
+
+          <View style={styles.spacer} />
 
           {/* Frau / Mann, Loslegen */}
           <View style={styles.footer}>
@@ -148,14 +150,15 @@ export default function Welcome() {
 const styles = StyleSheet.create({
   root: { flex: 1 },
   safe: { flex: 1 },
-  content: { flexGrow: 1, padding: 20, gap: 24, justifyContent: 'space-between' },
+  content: { flexGrow: 1, padding: 20, gap: 24 },
   languages: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 6 },
   chip: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, borderWidth: 1, minWidth: 40, alignItems: 'center' },
   chipText: { fontFamily: fonts.bodySemiBold, fontSize: 12, lineHeight: 16, letterSpacing: 0.1 },
   main: { gap: 24 },
-  brandBlock: { alignItems: 'flex-start', gap: 12 },
-  wordmark: { fontFamily: fonts.heading, fontSize: 32, lineHeight: 38, letterSpacing: -0.8, alignSelf: 'stretch' },
-  slogan: { fontFamily: fonts.heading, fontSize: 22, lineHeight: 28, letterSpacing: -0.25, marginTop: -8, alignSelf: 'stretch' },
+  brandRow: { flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: 28 },
+  wordmark: { fontFamily: fonts.heading, fontSize: 56, lineHeight: 64, letterSpacing: -1.4 },
+  slogan: { fontFamily: fonts.heading, fontSize: 22, lineHeight: 28, letterSpacing: -0.25 },
+  spacer: { flexGrow: 1 },
   points: { gap: 16 },
   point: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   pointText: { flex: 1, fontFamily: fonts.body, fontSize: 14, lineHeight: 21 },
