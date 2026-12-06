@@ -39,7 +39,9 @@
     "idealPartner_male": "Ma partenaire idéale",
     "signOut": "Se déconnecter",
     "edit": "Modifier le profil",
-    "empty": "Encore vide."
+    "empty": "Encore vide.",
+    "unblurTitle": "Ne pas flouter mes photos",
+    "unblurHint": "Les personnes à qui ton profil est proposé verront tes photos nettes tout de suite. Par défaut : floues jusqu'à l'intérêt mutuel."
   },
   "meta": {
     "locale": "fr"

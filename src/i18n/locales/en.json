@@ -39,7 +39,9 @@
     "idealPartner_male": "My ideal partner",
     "signOut": "Sign out",
     "edit": "Edit profile",
-    "empty": "Still empty."
+    "empty": "Still empty.",
+    "unblurTitle": "Don't blur my photos",
+    "unblurHint": "People you are suggested to will see your photos clearly right away. Default: blurred until there is mutual interest."
   },
   "meta": {
     "locale": "en"

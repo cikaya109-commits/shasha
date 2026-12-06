@@ -39,7 +39,9 @@
     "idealPartner_male": "Pasangan ideal saya",
     "signOut": "Keluar",
     "edit": "Ubah profil",
-    "empty": "Masih kosong."
+    "empty": "Masih kosong.",
+    "unblurTitle": "Jangan buramkan fotoku",
+    "unblurHint": "Orang yang menerima profilmu sebagai saran akan langsung melihat fotomu dengan jelas. Bawaan: buram sampai ada ketertarikan timbal balik."
   },
   "meta": {
     "locale": "id"

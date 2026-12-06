@@ -4,8 +4,10 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
+import { SwitchRow } from '@/components/ui';
 import { aboutMe } from '@/i18n/gender';
 import { useAuth } from '@/lib/auth';
+import { saveProfile } from '@/lib/profile';
 import { loadMyAnswers, QUESTIONS } from '@/lib/values';
 import { useTheme } from '@/theme/ThemeContext';
 import { fonts } from '@/theme/tokens';
@@ -13,8 +15,20 @@ import { fonts } from '@/theme/tokens';
 export default function Profile() {
   const { t } = useTranslation();
   const { theme, gender } = useTheme();
-  const { signOut, profile } = useAuth();
+  const { signOut, profile, refreshProfile } = useAuth();
   const [answered, setAnswered] = useState<number | null>(null);
+  const [unblurred, setUnblurred] = useState<boolean | null>(null);
+  const [savingUnblur, setSavingUnblur] = useState(false);
+  const showUnblurred = unblurred ?? profile?.show_photos_unblurred ?? false;
+  const toggleUnblur = async (value: boolean) => {
+    if (!profile) return;
+    setUnblurred(value);
+    setSavingUnblur(true);
+    const ok = await saveProfile(profile.id, profile.gender, { show_photos_unblurred: value });
+    if (!ok) setUnblurred(!value);
+    else await refreshProfile();
+    setSavingUnblur(false);
+  };
   useFocusEffect(
     useCallback(() => {
       loadMyAnswers().then((list) => setAnswered(list.length));
@@ -31,6 +45,7 @@ export default function Profile() {
       >
         <Text style={[styles.linkText, { color: theme.app.accent }]}>{t('profile.edit')}</Text>
       </Pressable>
+      <SwitchRow title={t('profile.unblurTitle')} hint={t('profile.unblurHint')} value={showUnblurred} onChange={toggleUnblur} disabled={savingUnblur} />
       <PlaceholderCard
         heading={t('values.card.title')}
         text={answered === null ? '…' : t('values.card.answered', { count: answered, total: QUESTIONS.length })}

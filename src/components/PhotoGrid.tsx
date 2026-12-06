@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Image, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { ActivityIndicator, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { Body, ErrorText } from '@/components/ui';
+import { Body, ErrorText, SwitchRow } from '@/components/ui';
 import {
   deletePhoto,
   listMyPhotos,
@@ -139,20 +139,7 @@ export function PhotoGrid({ onCountChange }: { onCountChange?: (count: number) =
       </View>
 
       {photos.length > 0 ? (
-        <View style={[styles.previewRow, { borderColor: app.border, backgroundColor: app.surface }]}>
-          <View style={{ flex: 1 }}>
-            <Text style={[styles.previewTitle, { color: app.text }]}>{t('photos.preview')}</Text>
-            <Text style={[styles.previewText, { color: app.textMuted }]}>{t('photos.previewHint')}</Text>
-          </View>
-          <Switch
-            value={preview}
-            onValueChange={setPreview}
-            accessibilityLabel={t('photos.preview')}
-            trackColor={{ true: app.accent, false: '#D5D3D8' }}
-            thumbColor="#FFFFFF"
-            {...({ activeThumbColor: '#FFFFFF' } as object)}
-          />
-        </View>
+        <SwitchRow title={t('photos.preview')} hint={t('photos.previewHint')} value={preview} onChange={setPreview} />
       ) : null}
 
       <ErrorText>{error ? t(`photos.errors.${error}`) : null}</ErrorText>
@@ -175,7 +162,4 @@ const styles = StyleSheet.create({
   action: { minWidth: 30, height: 30, borderRadius: 999, backgroundColor: 'rgba(27,42,65,0.75)', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
   confirm: { backgroundColor: brand.red },
   actionText: { color: '#FFFFFF', fontFamily: fonts.bodySemiBold, fontSize: 14 },
-  previewRow: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 14, padding: 14 },
-  previewTitle: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
-  previewText: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
 });

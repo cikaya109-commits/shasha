@@ -39,7 +39,9 @@
     "idealPartner_male": "Meine ideale Partnerin",
     "signOut": "Abmelden",
     "edit": "Profil bearbeiten",
-    "empty": "Noch leer."
+    "empty": "Noch leer.",
+    "unblurTitle": "Fotos nicht unscharf zeigen",
+    "unblurHint": "Dann sehen Personen, denen du vorgeschlagen wirst, deine Fotos sofort scharf. Normal: unscharf bis zum gegenseitigen Interesse."
   },
   "meta": {
     "locale": "de-CH"

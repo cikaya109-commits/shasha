@@ -1,16 +1,17 @@
 /**
  * Eigene Fotos: auswählen, vorbereiten, hochladen, löschen, Reihenfolge.
- * Hochladen und Löschen laufen über die Serverfunktion «photos»; die App
- * bekommt zum Anzeigen nur kurz gültige Links (10 Minuten).
+ * Hochladen und Löschen laufen über die Serverfunktion «photos». Links zum
+ * Anzeigen (eigene und fremde Fotos) stellt nur die Serverfunktion «photo-links»
+ * aus: 5 Minuten gültig, scharf oder unscharf entscheidet der Server.
  */
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 
+import type { PhotoLink } from '../../supabase/functions/photo-links/logic';
 import { FULL_MAX_SIDE, fitWithin } from '../../supabase/functions/photos/logic';
 import { supabase } from './supabase';
 
 export const MAX_PHOTOS = 6;
-const LINK_SECONDS = 600;
 
 export type MyPhoto = { id: string; position: number; status: string; fullUrl: string | null; blurUrl: string | null };
 
@@ -57,22 +58,27 @@ export function moveToFront(ids: string[], id: string): string[] {
   return ids.includes(id) ? [id, ...ids.filter((x) => x !== id)] : ids;
 }
 
+/** Kurz gültige Foto-Links vom Server für diese Profile (nur, was man sehen darf). */
+export async function loadPhotoLinks(owners: string[]): Promise<PhotoLink[]> {
+  if (!supabase || owners.length === 0) return [];
+  const { data, error } = await supabase.functions.invoke('photo-links', { method: 'POST', body: { owners } });
+  if (error || !data?.photos) return [];
+  return data.photos as PhotoLink[];
+}
+
+/** Eigene Fotos nach Position, mit scharfem und unscharfem Link. */
 export async function listMyPhotos(): Promise<MyPhoto[]> {
   if (!supabase) return [];
-  const { data } = await supabase.from('photos').select('id, position, moderation_status, path_full, path_blur').order('position');
-  const rows = data ?? [];
-  if (rows.length === 0) return [];
-  const [full, blur] = await Promise.all([
-    supabase.storage.from('photos-full').createSignedUrls(rows.map((r) => r.path_full), LINK_SECONDS),
-    supabase.storage.from('photos-blur').createSignedUrls(rows.map((r) => r.path_blur), LINK_SECONDS),
-  ]);
-  return rows.map((r, i) => ({
-    id: r.id,
-    position: r.position,
-    status: r.moderation_status,
-    fullUrl: full.data?.[i]?.signedUrl ?? null,
-    blurUrl: blur.data?.[i]?.signedUrl ?? null,
-  }));
+  const uid = (await supabase.auth.getSession()).data.session?.user.id;
+  if (!uid) return [];
+  return toMyPhotos(await loadPhotoLinks([uid]), uid);
+}
+
+export function toMyPhotos(links: PhotoLink[], uid: string): MyPhoto[] {
+  return links
+    .filter((l) => l.owner === uid)
+    .sort((a, b) => a.position - b.position)
+    .map((l) => ({ id: l.id, position: l.position, status: l.status, fullUrl: l.full, blurUrl: l.blur }));
 }
 
 /** Foto aus der Mediathek wählen, verkleinern und als JPEG vorbereiten. null = abgebrochen. */

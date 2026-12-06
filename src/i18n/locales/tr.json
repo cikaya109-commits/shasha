@@ -39,7 +39,9 @@
     "idealPartner_male": "Hayalimdeki eş",
     "signOut": "Çıkış yap",
     "edit": "Profili düzenle",
-    "empty": "Henüz boş."
+    "empty": "Henüz boş.",
+    "unblurTitle": "Fotoğraflarımı bulanık gösterme",
+    "unblurHint": "Önerildiğin kişiler fotoğraflarını hemen net görür. Varsayılan: karşılıklı ilgiye kadar bulanık."
   },
   "meta": {
     "locale": "tr"

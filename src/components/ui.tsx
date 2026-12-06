@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Switch, Text, TextInput, View, type TextInputProps } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { isRTL, type Language } from '@/i18n/languages';
@@ -229,7 +229,33 @@ export function SelectButton({ text, placeholder, onPress, label }: { text?: str
   );
 }
 
+/** Zeile mit Titel, Erklärung und Schalter (z. B. Foto-Einstellungen). */
+export function SwitchRow({ title, hint, value, onChange, disabled }: { title: string; hint?: string; value: boolean; onChange: (v: boolean) => void; disabled?: boolean }) {
+  const { theme } = useTheme();
+  const app = theme.app;
+  return (
+    <View style={[styles.switchRow, { borderColor: app.border, backgroundColor: app.surface }]}>
+      <View style={{ flex: 1 }}>
+        <Text style={[styles.switchTitle, { color: app.text }]}>{title}</Text>
+        {hint ? <Text style={[styles.switchHint, { color: app.textMuted }]}>{hint}</Text> : null}
+      </View>
+      <Switch
+        value={value}
+        onValueChange={onChange}
+        disabled={disabled}
+        accessibilityLabel={title}
+        trackColor={{ true: app.accent, false: '#D5D3D8' }}
+        thumbColor="#FFFFFF"
+        {...({ activeThumbColor: '#FFFFFF' } as object)}
+      />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  switchRow: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 14, padding: 14 },
+  switchTitle: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
+  switchHint: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
   radioRow: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 14 },
   radio: { width: 22, height: 22, borderRadius: 999, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   radioDot: { width: 10, height: 10, borderRadius: 999 },

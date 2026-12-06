@@ -101,8 +101,17 @@ Stand: 6. Dezember 2026 (Abend)
 - Testprofile nur für Testkonten sichtbar
 - Tests: 69 Datenbank-Tests (20 neue), 135 App-Tests
 
+### ✅ 3.2 Foto-Links nur über den Server
+- Neue Serverfunktion `photo-links`: gibt Links nur für Fotos, die man sehen darf, gültig fest 5 Minuten
+- Regel in der Datenbank (`photo_access`, nur für den Server aufrufbar): selbst = scharf + unscharf; aktiver Match = scharf; heutiger Vorschlag = unscharf (scharf, wenn die Person die Unschärfe abgeschaltet hat); alle anderen = nichts; abgelehnte Fotos nur für sich selbst
+- Direkter Zugriff auf die Foto-Ablagen abgeschaltet – auch eigene Links mit langer Dauer sind nicht mehr möglich (Sicherheits-Check Punkt 3 behoben)
+- Profil-Tab: Schalter «Fotos nicht unscharf zeigen» (alle 7 Sprachen)
+- Getestet von aussen: eigene Links ok, fremde leer, Unsinn 400, falscher Login 401, 1-Jahres-Link 400
+- Tests: 75 Datenbank-Tests, 141 App-Tests
+- Serverfunktion hochladen: `npm run fn:deploy photo-links`
+
 ### Eingeplant aus dem Sicherheits-Check
-- [ ] Etappe 3: Foto-Links nur über eine Serverfunktion mit fester kurzer Dauer (Punkt 3)
+- [x] Etappe 3: Foto-Links nur über eine Serverfunktion mit fester kurzer Dauer (Punkt 3) – erledigt in 3.2
 - [ ] Etappe 3: einfacher Filter gegen Telefonnummern, E-Mails und Links in Freitexten (Punkt 7)
 - [ ] Etappe 7: Konto löschen inkl. Fotodateien, Suche nach verwaisten Dateien (Punkt 4)
 - [ ] Etappe 7: Zustimmung für Glaubensangaben widerrufen → Angaben löschen (Punkt 5)
@@ -123,7 +132,7 @@ Stand: 6. Dezember 2026 (Abend)
 - [ ] AGB und Datenschutzerklärung schreiben und prüfen lassen
 - [ ] Entscheiden: Einkommensstufen (im Moment netto pro Monat in CHF/EUR: unter 3000 … über 12 000) – passt das für Türkei, Pakistan, Indonesien?
 - [ ] Bildprüfung (Nacktheit, kein Gesicht im Hauptfoto) – Etappe 5; bis dahin haben neue Fotos den Status «wartet»
-- [ ] Unschärfe ganz abschalten (Einstellung laut SPEC) – kommt mit Etappe 3 / Einstellungen
+- [x] Unschärfe ganz abschalten (Einstellung laut SPEC) – Schalter im Profil-Tab (3.2)
 - [ ] Text der iPhone-Berechtigung für Fotos in alle Sprachen übersetzen (im Moment Englisch)
 - [ ] Entscheiden: Soll Kopftuch/Niqab für Frauen Pflicht sein? (im Moment freiwillig)
 

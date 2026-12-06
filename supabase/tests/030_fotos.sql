@@ -13,17 +13,15 @@ begin
   perform tests.expect_error('select * from public.photos', 'permission denied', 'Besucher gesperrt');
 end $$;
 
--- TEST: Fotoschutz in der Ablage: scharfe und unscharfe Dateien nur für die Person selbst (bis Etappe 3)
+-- TEST: Fotoschutz in der Ablage: niemand liest die Dateien direkt, auch nicht die eigenen (nur über den Server)
 do $$
 declare a uuid := tests.registered('41790000063', 'female');
         b uuid := tests.registered('41790000064', 'male');
 begin
   perform tests.add_photo(a);
   perform tests.as_user(a);
-  perform tests.expect_eq((select count(*) from storage.objects where bucket_id = 'photos-full'
-    and name like a::text || '/%'), 1::bigint, 'A sieht eigene scharfe Datei');
-  perform tests.expect_eq((select count(*) from storage.objects where bucket_id = 'photos-blur'
-    and name like a::text || '/%'), 1::bigint, 'A sieht eigene unscharfe Datei');
+  perform tests.expect_eq((select count(*) from storage.objects where bucket_id in ('photos-full', 'photos-blur')
+    and name like a::text || '/%'), 0::bigint, 'A liest eigene Dateien nicht direkt');
   perform tests.as_user(b);
   perform tests.expect_eq((select count(*) from storage.objects where bucket_id in ('photos-full', 'photos-blur')
     and name like a::text || '/%'), 0::bigint, 'B sieht keine Datei von A');

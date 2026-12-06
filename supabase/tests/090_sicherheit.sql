@@ -85,9 +85,8 @@ begin
   perform tests.expect_eq((select count(*) from public.photos where user_id = b), 0::bigint, 'Fotos von B');
   perform tests.expect_eq((select count(*) from storage.objects where name like b::text || '/%'), 0::bigint, 'Dateien von B');
   perform tests.expect_eq((select count(*) from public.value_answers where user_id = b), 0::bigint, 'Werte von B');
-  -- Auch nicht über die Pflichtfeld-Prüfung oder die Foto-Prüfung
-  perform tests.expect_eq((select private.can_view_photo('photos-full', path_full) from public.photos where user_id = a limit 1), null::boolean, 'A hat kein Foto');
-  perform tests.expect_eq(private.can_view_photo('photos-full', (b::text || '/x.jpg')), false, 'Foto-Prüfung für B-Pfad');
+  -- Auch nicht über die Foto-Freigabe (nur der Server darf sie aufrufen)
+  perform tests.expect_error(format('select * from public.photo_access(%L, array[%L]::uuid[])', a, b), 'permission denied', 'Foto-Freigabe');
 end $$;
 
 -- TEST: Sicherheit: Nutzer A kann bei Nutzer B nichts ändern oder löschen
