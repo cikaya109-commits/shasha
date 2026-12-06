@@ -1,0 +1,394 @@
+{
+  "welcome": {
+    "sloganStart": "Ernsthaft kennenlernen.",
+    "sloganEnd": "Mit Werten.",
+    "pointMarriage": "Nur ernsthafte Absichten – mit dem Ziel Ehe",
+    "pointPhotos": "Fotos bleiben geschützt bis zum gegenseitigen Interesse",
+    "pointWali": "Wali-Modus: Familie auf Wunsch dabei",
+    "pointVerified": "Profile mit Selfie verifiziert",
+    "iAmWoman": "Ich bin eine Frau",
+    "iAmMan": "Ich bin ein Mann",
+    "getStarted": "Loslegen",
+    "footer": "Ab 18 Jahren · Weltweit · Datenschutz nach DSG, DSGVO und lokalem Recht",
+    "chooseLanguage": "Sprache wählen"
+  },
+  "connection": {
+    "checking": "Verbindung wird geprüft …",
+    "ok": "Verbindung OK",
+    "error": "Keine Verbindung",
+    "notConfigured": "noch nicht eingerichtet"
+  },
+  "tabs": {
+    "discover": "Entdecken",
+    "matches": "Matches",
+    "profile": "Profil"
+  },
+  "common": {
+    "comingInStage": "Vorschau · kommt in Etappe {{stage}}"
+  },
+  "discover": {
+    "counter": "{{n}} von {{total}}",
+    "interest": "Interesse zeigen",
+    "skip": "Überspringen",
+    "percent": "{{percent}} % Werte-Übereinstimmung",
+    "common": "Gemeinsam: {{topics}}",
+    "demo": "Testprofil",
+    "new": "Neu",
+    "blurHint": "Fotos werden scharf, wenn ihr beide Interesse zeigt.",
+    "photoOf": "Foto {{n}} von {{total}}",
+    "doneTitle": "Für heute bist du durch",
+    "doneText": "Um Mitternacht gibt es neue Vorschläge.",
+    "emptyTitle": "Gerade keine passenden Profile",
+    "emptyText": "Versuch es mit anderen Filtern oder schau morgen wieder vorbei.",
+    "filters": "Filter",
+    "filtersActive": "Filter aktiv",
+    "filterTitle": "Wen möchtest du sehen?",
+    "age": "Alter",
+    "ageFrom": "von",
+    "ageTo": "bis",
+    "countries": "Wohnland",
+    "allCountries": "Alle Länder",
+    "addCountry": "Land hinzufügen",
+    "removeCountry": "{{country}} entfernen",
+    "marital": "Zivilstand",
+    "allMarital": "Alle",
+    "apply": "Anwenden",
+    "reset": "Zurücksetzen",
+    "filterHint": "Neue Filter ersetzen die heutigen Vorschläge, die du noch nicht angeschaut hast.",
+    "error": "Das hat nicht geklappt. Bitte versuche es erneut.",
+    "retry": "Erneut versuchen",
+    "facts": "Eckdaten",
+    "livesIn": "Wohnt in",
+    "nationality": "Nationalität",
+    "height": "{{cm}} cm",
+    "childrenCount": "{{count}} Kinder",
+    "childrenNone": "Keine Kinder",
+    "wantsToMarry": "Heiraten",
+    "relocate": "Umzug",
+    "languages": "Sprachen",
+    "job": "Beruf",
+    "education": "Ausbildung",
+    "cover": "Kopftuch / Niqab",
+    "income": "Einkommen",
+    "idealPartner_female": "Ihr idealer Partner",
+    "idealPartner_male": "Seine ideale Partnerin",
+    "about": "Über mich",
+    "topics": {
+      "prayer": "Gebet",
+      "denomination": "Glaubensrichtung",
+      "children": "Kinderwunsch",
+      "living": "Wohnen nach der Heirat",
+      "work_family": "Beruf und Familie",
+      "household": "Haushalt und Ausgaben",
+      "future_place": "Zukunftsort",
+      "education": "Bildung der Kinder",
+      "mixed_company": "Gemischte Gesellschaft",
+      "conflict": "Umgang mit Streit"
+    }
+  },
+  "matches": {
+    "empty_female": "Noch keine Matches. Zeig Interesse – wenn sie es auch tut, erscheint sie hier.",
+    "empty_male": "Noch keine Matches. Zeig Interesse – wenn er es auch tut, erscheint er hier.",
+    "new": "Neu",
+    "waiting": "Wartet auf einen freien Platz",
+    "waitingLong": "Ihr habt gegenseitiges Interesse. Das Gespräch wartet, bis bei euch beiden ein Platz frei ist.",
+    "error": "Die Matches konnten nicht geladen werden.",
+    "open": "Profil von {{name}} öffnen",
+    "notFound": "Dieses Match gibt es nicht mehr.",
+    "chatSoon": "Der Chat kommt im nächsten Schritt. Dann könnt ihr euch hier schreiben."
+  },
+  "match": {
+    "title": "Gegenseitiges Interesse!",
+    "text": "Du und {{name}} habt beide Interesse gezeigt.",
+    "values": "Werte-Match {{percent}} %",
+    "photos": "Eure Fotos sind jetzt füreinander scharf sichtbar.",
+    "write": "Nachricht schreiben",
+    "later": "Später"
+  },
+  "block": {
+    "button": "{{name}} blockieren",
+    "title": "{{name}} blockieren?",
+    "text": "Der Match wird beendet und ihr seht euch nicht mehr – auch nicht in Vorschlägen. {{name}} wird nicht benachrichtigt. Das lässt sich nicht rückgängig machen.",
+    "confirm": "Blockieren",
+    "cancel": "Abbrechen",
+    "error": "Blockieren hat nicht geklappt. Bitte versuche es erneut."
+  },
+  "profile": {
+    "title": "Mein Profil",
+    "idealPartner_female": "Mein idealer Partner",
+    "idealPartner_male": "Meine ideale Partnerin",
+    "signOut": "Abmelden",
+    "edit": "Profil bearbeiten",
+    "empty": "Noch leer.",
+    "unblurTitle": "Fotos nicht unscharf zeigen",
+    "unblurHint": "Dann sehen Personen, denen du vorgeschlagen wirst, deine Fotos sofort scharf. Normal: unscharf bis zum gegenseitigen Interesse."
+  },
+  "meta": {
+    "locale": "de-CH"
+  },
+  "register": {
+    "stepOf": "Schritt {{current}} von {{total}}",
+    "back": "Zurück",
+    "phoneTitle": "Deine Handynummer",
+    "phoneHint": "Wir schicken dir einen Code per SMS. Deine Nummer sieht niemand.",
+    "country": "Land",
+    "phoneLabel": "Handynummer",
+    "sendCode": "Code senden",
+    "close": "Schliessen",
+    "codeTitle": "Code eingeben",
+    "codeHint": "Wir haben einen 6-stelligen Code an {{phone}} geschickt.",
+    "codeLabel": "Code",
+    "confirm": "Bestätigen",
+    "resend": "Code erneut senden",
+    "resendIn": "Neuer Code in {{seconds}} Sek.",
+    "changeNumber": "Nummer ändern",
+    "detailsTitle": "Fast geschafft",
+    "iAm": "Ich bin",
+    "genderFinal": "Diese Angabe kann später nicht mehr geändert werden.",
+    "birthdate": "Geburtsdatum",
+    "day": "TT",
+    "month": "MM",
+    "year": "JJJJ",
+    "dayLabel": "Tag",
+    "monthLabel": "Monat",
+    "yearLabel": "Jahr",
+    "birthdateHint": "Du musst mindestens 18 Jahre alt sein. Dein Alter wird angezeigt, nicht dein Geburtsdatum.",
+    "consentTerms": "Ich akzeptiere die Nutzungsbedingungen.",
+    "consentPrivacy": "Ich habe die Datenschutzerklärung gelesen.",
+    "consentFaith": "Ich willige ausdrücklich ein, dass shayra Angaben zu meinem Glauben speichert, um passende Profile vorzuschlagen. Ich kann das jederzeit widerrufen.",
+    "read": "Lesen",
+    "finish": "Registrierung abschliessen",
+    "errors": {
+      "notConfigured": "Die App ist noch nicht mit dem Server verbunden.",
+      "invalidPhone": "Bitte prüfe deine Handynummer.",
+      "tooManyRequests": "Zu viele Versuche. Bitte warte kurz und versuche es dann erneut.",
+      "codeInvalid": "Der Code stimmt nicht oder ist abgelaufen.",
+      "under18": "shayra ist erst ab 18 Jahren.",
+      "phoneNotConfirmed": "Bitte bestätige zuerst deine Handynummer.",
+      "consentsMissing": "Bitte bestätige alle drei Punkte.",
+      "alreadyRegistered": "Du bist bereits registriert.",
+      "network": "Keine Verbindung. Bitte prüfe dein Internet.",
+      "unknown": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+      "invalidBirthdate": "Bitte gib ein gültiges Datum ein."
+    }
+  },
+  "legal": {
+    "termsTitle": "Nutzungsbedingungen",
+    "privacyTitle": "Datenschutzerklärung",
+    "draft": "Dieser Text ist noch ein Entwurf. Die endgültige Fassung wird vor dem Start von einer Fachperson geprüft."
+  },
+  "setup": {
+    "search": "Suchen",
+    "s3Hint": "Diese Angaben stehen gut sichtbar in deinem Profil.",
+    "firstName": "Vorname",
+    "firstNameHint": "Andere sehen nur deinen Vornamen.",
+    "nationality": "Nationalität",
+    "country": "Wohnland",
+    "city": "Wohnort",
+    "choose": "Auswählen",
+    "job": "Beruf",
+    "education": "Ausbildung",
+    "educationExample": "z. B. Lehre, Bachelor, Master",
+    "height": "Grösse (cm)",
+    "weight": "Gewicht (kg)",
+    "optional": "freiwillig",
+    "invalidHeight": "Bitte gib eine Grösse zwischen 120 und 230 cm ein.",
+    "invalidWeight": "Bitte gib ein Gewicht zwischen 30 und 250 kg ein.",
+    "maritalStatus": "Zivilstand",
+    "children": "Kinder",
+    "noChildren": "Keine",
+    "marriageTiming": "Wann möchtest du heiraten?",
+    "relocate": "Bereit umzuziehen?",
+    "languages": "Sprachen, die du sprichst",
+    "languagesHint": "Wähle bis zu 10 Sprachen.",
+    "cover": "Kopftuch / Niqab",
+    "coverHint": "Deine eigene Angabe. Du kannst sie jederzeit ändern oder leer lassen.",
+    "mahr": "Vorstellung zur Mahr",
+    "mahrHint": "Nur für dich gespeichert. Niemand sonst sieht diese Angabe.",
+    "income": "Einkommen",
+    "incomeHint": "Netto pro Monat, in CHF oder EUR. Du kannst es leer lassen.",
+    "about": "Über mich",
+    "aboutHint": "Erzähl in mindestens {{min}} Zeichen etwas über dich.",
+    "next": "Weiter",
+    "finish": "Profil speichern",
+    "saveError": "Speichern hat nicht geklappt. Bitte versuche es erneut.",
+    "s1Title": "Das bist du",
+    "s2Title": "Beruf und Ausbildung",
+    "s3Title": "Ehrlich auf einen Blick",
+    "s4Title": "Sprachen und mehr",
+    "s5Title": "In deinen Worten",
+    "marital": {
+      "single_female": "ledig",
+      "single_male": "ledig",
+      "divorced_female": "geschieden",
+      "divorced_male": "geschieden",
+      "widowed_female": "verwitwet",
+      "widowed_male": "verwitwet"
+    },
+    "timing": {
+      "within_6_months": "In den nächsten 6 Monaten",
+      "within_1_year": "Innerhalb eines Jahres",
+      "within_2_years": "Innerhalb von 2 Jahren",
+      "not_sure": "Noch offen"
+    },
+    "relocateOpt": {
+      "yes": "Ja",
+      "maybe": "Vielleicht",
+      "no": "Nein"
+    },
+    "coverOpt": {
+      "none": "Keines",
+      "hijab": "Kopftuch",
+      "niqab": "Niqab"
+    },
+    "incomeOpt": {
+      "under_3k": "< 3000",
+      "3k_5k": "3000 – 5000",
+      "5k_8k": "5000 – 8000",
+      "8k_12k": "8000 – 12 000",
+      "over_12k": "> 12 000"
+    },
+    "s6Title": "Deine Fotos",
+    "contactError": "Bitte entferne Telefonnummern, E-Mail-Adressen und Links. Kontakt entsteht erst nach gegenseitigem Interesse im Chat.",
+    "contact": {
+      "phone": "Bitte keine Telefonnummer – Kontakt gibt es erst nach gegenseitigem Interesse.",
+      "email": "Bitte keine E-Mail-Adresse – Kontakt gibt es erst nach gegenseitigem Interesse.",
+      "link": "Bitte keine Links oder Profilnamen (z. B. @name) – Kontakt gibt es erst nach gegenseitigem Interesse."
+    }
+  },
+  "photos": {
+    "hint": "Bis zu 6 Fotos. Das erste ist dein Hauptfoto. Andere sehen deine Fotos unscharf, bis ihr beide Interesse gezeigt habt.",
+    "add": "Foto hinzufügen",
+    "main": "Hauptfoto",
+    "makeMain": "Als Hauptfoto",
+    "delete": "Foto löschen",
+    "confirmDelete": "Löschen?",
+    "preview": "So sehen andere dich vor dem Match",
+    "previewHint": "Unscharf, vom Server erzeugt – nicht nur in der App verschwommen.",
+    "errors": {
+      "permission": "Bitte erlaube shayra in den Einstellungen den Zugriff auf deine Fotos.",
+      "too_small": "Das Foto ist zu klein. Bitte wähle ein grösseres.",
+      "too_large": "Das Foto ist zu gross (höchstens 12 MB).",
+      "unsupported_type": "Dieses Bildformat geht leider nicht. Bitte wähle ein anderes Foto.",
+      "unreadable": "Das Foto konnte nicht gelesen werden. Bitte wähle ein anderes.",
+      "max_6_photos": "Du hast schon 6 Fotos.",
+      "network": "Keine Verbindung. Bitte prüfe dein Internet.",
+      "unknown": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+      "saveFailed": "Speichern hat nicht geklappt. Bitte versuche es erneut.",
+      "too_many_pixels": "Das Foto hat zu viele Bildpunkte. Bitte wähle ein kleineres.",
+      "rate_limited": "Du hast heute schon viele Fotos hochgeladen. Bitte versuche es morgen wieder."
+    }
+  },
+  "values": {
+    "intro": {
+      "title": "Deine Werte",
+      "text": "10 kurze Fragen zu Glaube, Familie, Rollen, Zukunft, Lebensstil und Kommunikation. Daraus berechnen wir, wie gut ihr zusammenpasst. Du kannst jede Frage überspringen.",
+      "privacy": "Deine Antworten sieht niemand. Andere sehen nur, wie viel Prozent ihr übereinstimmt und bei welchen Themen.",
+      "start": "Los geht's",
+      "later": "Später"
+    },
+    "categories": {
+      "faith": "Glaube",
+      "family": "Familie",
+      "roles": "Rollen",
+      "future": "Zukunft",
+      "lifestyle": "Lebensstil",
+      "communication": "Kommunikation"
+    },
+    "myAnswer": "Meine Antwort",
+    "accepted": "Das passt für mich beim Gegenüber",
+    "acceptedHint": "Wähle ab, was für dich nicht passt.",
+    "importance": "Wie wichtig ist dir das?",
+    "imp": {
+      "low": "Wenig",
+      "important": "Wichtig",
+      "very_important": "Sehr wichtig",
+      "dealbreaker": "Dealbreaker"
+    },
+    "dealbreakerHint": "Profile, die hier nicht passen, siehst du gar nicht – und sie dich auch nicht.",
+    "ownNotAccepted": "Hinweis: Deine eigene Antwort ist nicht ausgewählt.",
+    "skip": "Frage überspringen",
+    "next": "Weiter",
+    "finish": "Fertig",
+    "saveError": "Speichern hat nicht geklappt. Bitte versuche es erneut.",
+    "card": {
+      "title": "Werte-Fragebogen",
+      "answered": "{{count}} von {{total}} Fragen beantwortet",
+      "fill": "Fragebogen ausfüllen",
+      "edit": "Antworten ändern"
+    },
+    "q": {
+      "prayer": {
+        "question": "Wie würdest du dein Gebet beschreiben?",
+        "o0": "Ich bete die fünf Gebete regelmässig",
+        "o1": "Ich bete meistens",
+        "o2": "Ich bete manchmal",
+        "o3": "Ich bin im Glauben noch auf dem Weg"
+      },
+      "denomination": {
+        "question": "Welcher Glaubensrichtung fühlst du dich zugehörig?",
+        "o0": "Sunnitisch",
+        "o1": "Schiitisch",
+        "o2": "Einfach muslimisch, ohne Zuordnung",
+        "o3": "Das bespreche ich lieber persönlich"
+      },
+      "children": {
+        "question": "Wünschst du dir Kinder?",
+        "o0": "Ja, gern bald nach der Heirat",
+        "o1": "Ja, aber später",
+        "o2": "Bin offen",
+        "o3": "Nein"
+      },
+      "living": {
+        "question": "Wie möchtest du nach der Heirat wohnen?",
+        "o0": "Eigene Wohnung, nur wir zwei",
+        "o1": "Eigene Wohnung, nahe bei der Familie",
+        "o2": "Zusammen mit der Familie (z. B. bei den Eltern)",
+        "o3": "Bin offen"
+      },
+      "work_family": {
+        "question": "Wie stellst du dir den Beruf der Ehefrau nach der Heirat vor?",
+        "o0": "Sie arbeitet weiter wie bisher",
+        "o1": "Sie arbeitet Teilzeit",
+        "o2": "Sie ist vor allem zu Hause, besonders mit Kindern",
+        "o3": "Das entscheidet sie selbst"
+      },
+      "household": {
+        "question": "Wie sollen Ausgaben und Haushalt aufgeteilt sein?",
+        "o0": "Der Mann trägt die Ausgaben, den Haushalt teilen wir",
+        "o1": "Beide tragen zu den Ausgaben bei, den Haushalt teilen wir",
+        "o2": "Der Mann verdient, die Frau führt den Haushalt",
+        "o3": "Das besprechen wir gemeinsam"
+      },
+      "future_place": {
+        "question": "Wo siehst du eure Zukunft langfristig?",
+        "o0": "Im Land, in dem ich jetzt lebe",
+        "o1": "Im Herkunftsland von einem von uns",
+        "o2": "In einem muslimisch geprägten Land",
+        "o3": "Bin offen"
+      },
+      "education": {
+        "question": "Wie sollen eure Kinder lernen?",
+        "o0": "Öffentliche Schule und zusätzlich Koran- und Religionsunterricht",
+        "o1": "Islamische Schule",
+        "o2": "Zu Hause unterrichtet",
+        "o3": "Noch offen"
+      },
+      "mixed_company": {
+        "question": "Wie hältst du es mit gemischter Gesellschaft (Feiern, Freundeskreis mit Männern und Frauen)?",
+        "o0": "Gehört für mich normal dazu",
+        "o1": "In Massen, mit klaren Grenzen",
+        "o2": "Lieber getrennt",
+        "o3": "Meide ich ganz"
+      },
+      "conflict": {
+        "question": "Wenn es einmal Streit gibt, wie löst ihr ihn am liebsten?",
+        "o0": "Sofort und in Ruhe miteinander reden",
+        "o1": "Erst etwas Abstand, dann reden",
+        "o2": "Mit Hilfe einer Vertrauensperson aus der Familie",
+        "o3": "Mit einem Imam oder einer Eheberatung"
+      }
+    },
+    "questionOf": "Frage {{current}} von {{total}}"
+  }
+}

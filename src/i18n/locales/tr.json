@@ -1,0 +1,394 @@
+{
+  "welcome": {
+    "sloganStart": "Ciddi bir şekilde tanışın.",
+    "sloganEnd": "Değerlerle.",
+    "pointMarriage": "Yalnızca ciddi niyetler – hedef evlilik",
+    "pointPhotos": "Fotoğraflar karşılıklı ilgiye kadar korunur",
+    "pointWali": "Veli modu: dilerseniz aileniz de yanınızda",
+    "pointVerified": "Profiller selfie ile doğrulanır",
+    "iAmWoman": "Ben bir kadınım",
+    "iAmMan": "Ben bir erkeğim",
+    "getStarted": "Başla",
+    "footer": "18 yaş ve üzeri · Dünya çapında · DSG, GDPR ve yerel yasalara göre veri koruma",
+    "chooseLanguage": "Dil seçin"
+  },
+  "connection": {
+    "checking": "Bağlantı kontrol ediliyor …",
+    "ok": "Bağlantı tamam",
+    "error": "Bağlantı yok",
+    "notConfigured": "henüz ayarlanmadı"
+  },
+  "tabs": {
+    "discover": "Keşfet",
+    "matches": "Eşleşmeler",
+    "profile": "Profil"
+  },
+  "common": {
+    "comingInStage": "Önizleme · {{stage}}. aşamada geliyor"
+  },
+  "discover": {
+    "counter": "{{n}} / {{total}}",
+    "interest": "İlgi göster",
+    "skip": "Geç",
+    "percent": "%{{percent}} değer uyumu",
+    "common": "Ortak: {{topics}}",
+    "demo": "Test profili",
+    "new": "Yeni",
+    "blurHint": "İkiniz de ilgi gösterdiğinizde fotoğraflar netleşir.",
+    "photoOf": "Fotoğraf {{n}} / {{total}}",
+    "doneTitle": "Bugünlük bu kadar",
+    "doneText": "Yeni öneriler gece yarısı gelir.",
+    "emptyTitle": "Şu anda uygun profil yok",
+    "emptyText": "Başka filtreler dene ya da yarın tekrar bak.",
+    "filters": "Filtreler",
+    "filtersActive": "Filtre açık",
+    "filterTitle": "Kimi görmek istersin?",
+    "age": "Yaş",
+    "ageFrom": "en az",
+    "ageTo": "en çok",
+    "countries": "Yaşadığı ülke",
+    "allCountries": "Tüm ülkeler",
+    "addCountry": "Ülke ekle",
+    "removeCountry": "{{country}} kaldır",
+    "marital": "Medeni durum",
+    "allMarital": "Hepsi",
+    "apply": "Uygula",
+    "reset": "Sıfırla",
+    "filterHint": "Yeni filtreler, bugün henüz bakmadığın önerilerin yerine geçer.",
+    "error": "Olmadı. Lütfen tekrar dene.",
+    "retry": "Tekrar dene",
+    "facts": "Temel bilgiler",
+    "livesIn": "Yaşadığı yer",
+    "nationality": "Uyruk",
+    "height": "{{cm}} cm",
+    "childrenCount": "{{count}} çocuk",
+    "childrenNone": "Çocuk yok",
+    "wantsToMarry": "Evlilik",
+    "relocate": "Taşınma",
+    "languages": "Diller",
+    "job": "Meslek",
+    "education": "Eğitim",
+    "cover": "Başörtüsü / peçe",
+    "income": "Gelir",
+    "idealPartner_female": "İdeal eşi",
+    "idealPartner_male": "İdeal eşi",
+    "about": "Hakkımda",
+    "topics": {
+      "prayer": "Namaz",
+      "denomination": "Mezhep",
+      "children": "Çocuk isteği",
+      "living": "Evlilik sonrası yaşam",
+      "work_family": "İş ve aile",
+      "household": "Ev ve harcamalar",
+      "future_place": "Gelecekte yaşanacak yer",
+      "education": "Çocukların eğitimi",
+      "mixed_company": "Karma ortamlar",
+      "conflict": "Tartışmaları çözme"
+    }
+  },
+  "matches": {
+    "empty_female": "Henüz eşleşme yok. İlgini göster – o da ilgi gösterirse burada görünecek.",
+    "empty_male": "Henüz eşleşme yok. İlgini göster – o da ilgi gösterirse burada görünecek.",
+    "new": "Yeni",
+    "waiting": "Boş yer bekleniyor",
+    "waitingLong": "Karşılıklı ilginiz var. Sohbet, ikinizde de yer açılana kadar bekliyor.",
+    "error": "Eşleşmeler yüklenemedi.",
+    "open": "{{name}} profilini aç",
+    "notFound": "Bu eşleşme artık yok.",
+    "chatSoon": "Sohbet bir sonraki adımda geliyor. O zaman burada yazışabilirsiniz."
+  },
+  "match": {
+    "title": "Karşılıklı ilgi!",
+    "text": "Sen ve {{name}} ikiniz de ilgi gösterdiniz.",
+    "values": "Değer uyumu %{{percent}}",
+    "photos": "Fotoğraflarınız artık birbirinize net görünüyor.",
+    "write": "Mesaj yaz",
+    "later": "Sonra"
+  },
+  "block": {
+    "button": "{{name}} kişisini engelle",
+    "title": "{{name}} engellensin mi?",
+    "text": "Eşleşme sona erer ve artık birbirinizi görmezsiniz – önerilerde de. {{name}} bilgilendirilmez. Bu işlem geri alınamaz.",
+    "confirm": "Engelle",
+    "cancel": "Vazgeç",
+    "error": "Engelleme olmadı. Lütfen tekrar dene."
+  },
+  "profile": {
+    "title": "Profilim",
+    "idealPartner_female": "Hayalimdeki eş",
+    "idealPartner_male": "Hayalimdeki eş",
+    "signOut": "Çıkış yap",
+    "edit": "Profili düzenle",
+    "empty": "Henüz boş.",
+    "unblurTitle": "Fotoğraflarımı bulanık gösterme",
+    "unblurHint": "Önerildiğin kişiler fotoğraflarını hemen net görür. Varsayılan: karşılıklı ilgiye kadar bulanık."
+  },
+  "meta": {
+    "locale": "tr"
+  },
+  "register": {
+    "stepOf": "Adım {{current}} / {{total}}",
+    "back": "Geri",
+    "phoneTitle": "Cep telefonu numaran",
+    "phoneHint": "Sana SMS ile bir kod göndereceğiz. Numaranı kimse görmez.",
+    "country": "Ülke",
+    "phoneLabel": "Cep telefonu",
+    "sendCode": "Kodu gönder",
+    "close": "Kapat",
+    "codeTitle": "Kodu gir",
+    "codeHint": "{{phone}} numarasına 6 haneli bir kod gönderdik.",
+    "codeLabel": "Kod",
+    "confirm": "Onayla",
+    "resend": "Kodu tekrar gönder",
+    "resendIn": "{{seconds}} sn sonra yeni kod",
+    "changeNumber": "Numarayı değiştir",
+    "detailsTitle": "Neredeyse bitti",
+    "iAm": "Ben",
+    "genderFinal": "Bu bilgi daha sonra değiştirilemez.",
+    "birthdate": "Doğum tarihi",
+    "day": "GG",
+    "month": "AA",
+    "year": "YYYY",
+    "dayLabel": "Gün",
+    "monthLabel": "Ay",
+    "yearLabel": "Yıl",
+    "birthdateHint": "En az 18 yaşında olmalısın. Doğum tarihin değil, yaşın gösterilir.",
+    "consentTerms": "Kullanım koşullarını kabul ediyorum.",
+    "consentPrivacy": "Gizlilik politikasını okudum.",
+    "consentFaith": "shayra’nın uygun profiller önermek için inancımla ilgili bilgileri saklamasına açıkça izin veriyorum. Bu izni istediğim zaman geri alabilirim.",
+    "read": "Oku",
+    "finish": "Kaydı tamamla",
+    "errors": {
+      "notConfigured": "Uygulama henüz sunucuya bağlı değil.",
+      "invalidPhone": "Lütfen cep telefonu numaranı kontrol et.",
+      "tooManyRequests": "Çok fazla deneme. Lütfen biraz bekleyip tekrar dene.",
+      "codeInvalid": "Kod yanlış veya süresi dolmuş.",
+      "under18": "shayra yalnızca 18 yaş ve üzeri içindir.",
+      "phoneNotConfirmed": "Lütfen önce cep telefonu numaranı onayla.",
+      "consentsMissing": "Lütfen üç maddenin hepsini onayla.",
+      "alreadyRegistered": "Zaten kayıtlısın.",
+      "network": "Bağlantı yok. Lütfen internetini kontrol et.",
+      "unknown": "Bir şeyler ters gitti. Lütfen tekrar dene.",
+      "invalidBirthdate": "Lütfen geçerli bir tarih gir."
+    }
+  },
+  "legal": {
+    "termsTitle": "Kullanım koşulları",
+    "privacyTitle": "Gizlilik politikası",
+    "draft": "Bu metin henüz bir taslaktır. Nihai sürüm, yayından önce bir uzman tarafından kontrol edilecektir."
+  },
+  "setup": {
+    "search": "Ara",
+    "s3Hint": "Bu bilgiler profilinde açıkça görünür.",
+    "firstName": "Ad",
+    "firstNameHint": "Diğerleri yalnızca adını görür.",
+    "nationality": "Uyruk",
+    "country": "Yaşadığın ülke",
+    "city": "Şehir",
+    "choose": "Seç",
+    "job": "Meslek",
+    "education": "Eğitim",
+    "educationExample": "ör. çıraklık, lisans, yüksek lisans",
+    "height": "Boy (cm)",
+    "weight": "Kilo (kg)",
+    "optional": "isteğe bağlı",
+    "invalidHeight": "Lütfen 120 ile 230 cm arasında bir boy gir.",
+    "invalidWeight": "Lütfen 30 ile 250 kg arasında bir kilo gir.",
+    "maritalStatus": "Medeni durum",
+    "children": "Çocuk",
+    "noChildren": "Yok",
+    "marriageTiming": "Ne zaman evlenmek istiyorsun?",
+    "relocate": "Taşınmaya hazır mısın?",
+    "languages": "Konuştuğun diller",
+    "languagesHint": "En fazla 10 dil seç.",
+    "cover": "Başörtüsü / peçe",
+    "coverHint": "Kendi beyanın. İstediğin zaman değiştirebilir veya boş bırakabilirsin.",
+    "mahr": "Mehir beklentisi",
+    "mahrHint": "Yalnızca senin için kaydedilir. Başka kimse görmez.",
+    "income": "Gelir",
+    "incomeHint": "Aylık net, CHF veya EUR olarak. Boş bırakabilirsin.",
+    "about": "Hakkımda",
+    "aboutHint": "En az {{min}} karakterle kendinden bahset.",
+    "next": "İleri",
+    "finish": "Profili kaydet",
+    "saveError": "Kaydetme başarısız oldu. Lütfen tekrar dene.",
+    "s1Title": "Sen kimsin",
+    "s2Title": "Meslek ve eğitim",
+    "s3Title": "İlk bakışta dürüstlük",
+    "s4Title": "Diller ve daha fazlası",
+    "s5Title": "Kendi sözlerinle",
+    "marital": {
+      "single_female": "bekâr",
+      "single_male": "bekâr",
+      "divorced_female": "boşanmış",
+      "divorced_male": "boşanmış",
+      "widowed_female": "dul",
+      "widowed_male": "dul"
+    },
+    "timing": {
+      "within_6_months": "6 ay içinde",
+      "within_1_year": "1 yıl içinde",
+      "within_2_years": "2 yıl içinde",
+      "not_sure": "Henüz belli değil"
+    },
+    "relocateOpt": {
+      "yes": "Evet",
+      "maybe": "Belki",
+      "no": "Hayır"
+    },
+    "coverOpt": {
+      "none": "Yok",
+      "hijab": "Başörtüsü",
+      "niqab": "Peçe (nikap)"
+    },
+    "incomeOpt": {
+      "under_3k": "< 3000",
+      "3k_5k": "3000 – 5000",
+      "5k_8k": "5000 – 8000",
+      "8k_12k": "8000 – 12 000",
+      "over_12k": "> 12 000"
+    },
+    "s6Title": "Fotoğrafların",
+    "contactError": "Lütfen telefon numaralarını, e-posta adreslerini ve bağlantıları kaldır. İletişim, karşılıklı ilgiden sonra sohbette başlar.",
+    "contact": {
+      "phone": "Lütfen telefon numarası yazma – iletişim ancak karşılıklı ilgiden sonra mümkün.",
+      "email": "Lütfen e-posta adresi yazma – iletişim ancak karşılıklı ilgiden sonra mümkün.",
+      "link": "Lütfen bağlantı veya kullanıcı adı (ör. @isim) yazma – iletişim ancak karşılıklı ilgiden sonra mümkün."
+    }
+  },
+  "photos": {
+    "hint": "En fazla 6 fotoğraf. İlki ana fotoğrafındır. İkiniz de ilgi gösterene kadar diğerleri fotoğraflarını bulanık görür.",
+    "add": "Fotoğraf ekle",
+    "main": "Ana fotoğraf",
+    "makeMain": "Ana fotoğraf yap",
+    "delete": "Fotoğrafı sil",
+    "confirmDelete": "Silinsin mi?",
+    "preview": "Eşleşmeden önce diğerleri seni böyle görür",
+    "previewHint": "Sunucuda bulanıklaştırılır – sadece uygulamada değil.",
+    "errors": {
+      "permission": "Lütfen ayarlardan shayra’nın fotoğraflarına erişmesine izin ver.",
+      "too_small": "Fotoğraf çok küçük. Lütfen daha büyük bir fotoğraf seç.",
+      "too_large": "Fotoğraf çok büyük (en fazla 12 MB).",
+      "unsupported_type": "Bu görüntü biçimi desteklenmiyor. Lütfen başka bir fotoğraf seç.",
+      "unreadable": "Fotoğraf okunamadı. Lütfen başka bir fotoğraf seç.",
+      "max_6_photos": "Zaten 6 fotoğrafın var.",
+      "network": "Bağlantı yok. Lütfen internetini kontrol et.",
+      "unknown": "Bir şeyler ters gitti. Lütfen tekrar dene.",
+      "saveFailed": "Kaydetme başarısız oldu. Lütfen tekrar dene.",
+      "too_many_pixels": "Fotoğrafta çok fazla piksel var. Lütfen daha küçük bir fotoğraf seç.",
+      "rate_limited": "Bugün çok sayıda fotoğraf yükledin. Lütfen yarın tekrar dene."
+    }
+  },
+  "values": {
+    "intro": {
+      "title": "Değerlerin",
+      "text": "İnanç, aile, roller, gelecek, yaşam tarzı ve iletişim hakkında 10 kısa soru. Bunlarla ne kadar uyumlu olduğunuzu hesaplıyoruz. Her soruyu atlayabilirsin.",
+      "privacy": "Cevaplarını kimse görmez. Diğerleri yalnızca uyum yüzdenizi ve ortak konuları görür.",
+      "start": "Başlayalım",
+      "later": "Sonra"
+    },
+    "categories": {
+      "faith": "İnanç",
+      "family": "Aile",
+      "roles": "Roller",
+      "future": "Gelecek",
+      "lifestyle": "Yaşam tarzı",
+      "communication": "İletişim"
+    },
+    "myAnswer": "Benim cevabım",
+    "accepted": "Karşı tarafta bana uyan",
+    "acceptedHint": "Sana uymayanların işaretini kaldır.",
+    "importance": "Bu senin için ne kadar önemli?",
+    "imp": {
+      "low": "Biraz",
+      "important": "Önemli",
+      "very_important": "Çok önemli",
+      "dealbreaker": "Vazgeçilmez"
+    },
+    "dealbreakerHint": "Burada uymayan profiller seni görmez – sen de onları görmezsin.",
+    "ownNotAccepted": "Not: Kendi cevabın seçili değil.",
+    "skip": "Soruyu atla",
+    "next": "İleri",
+    "finish": "Bitti",
+    "saveError": "Kaydetme başarısız oldu. Lütfen tekrar dene.",
+    "card": {
+      "title": "Değerler anketi",
+      "answered": "{{total}} sorudan {{count}} tanesi cevaplandı",
+      "fill": "Anketi doldur",
+      "edit": "Cevapları değiştir"
+    },
+    "q": {
+      "prayer": {
+        "question": "Namazını nasıl tarif edersin?",
+        "o0": "Beş vakit namazı düzenli kılarım",
+        "o1": "Çoğunlukla kılarım",
+        "o2": "Bazen kılarım",
+        "o3": "İnançta hâlâ yoldayım"
+      },
+      "denomination": {
+        "question": "Kendini hangi mezhebe ait hissediyorsun?",
+        "o0": "Sünni",
+        "o1": "Şii",
+        "o2": "Sadece Müslüman, mezhep belirtmeden",
+        "o3": "Bunu yüz yüze konuşmayı tercih ederim"
+      },
+      "children": {
+        "question": "Çocuk istiyor musun?",
+        "o0": "Evet, evlilikten kısa süre sonra",
+        "o1": "Evet, ama daha sonra",
+        "o2": "Açığım",
+        "o3": "Hayır"
+      },
+      "living": {
+        "question": "Evlilikten sonra nasıl yaşamak istersin?",
+        "o0": "Kendi evimiz, sadece ikimiz",
+        "o1": "Kendi evimiz, aileye yakın",
+        "o2": "Aileyle birlikte (ör. anne babanın yanında)",
+        "o3": "Açığım"
+      },
+      "work_family": {
+        "question": "Evlilikten sonra eşin (kadının) çalışmasını nasıl düşünüyorsun?",
+        "o0": "Eskisi gibi çalışmaya devam eder",
+        "o1": "Yarı zamanlı çalışır",
+        "o2": "Özellikle çocuklarla birlikte çoğunlukla evdedir",
+        "o3": "Buna kendisi karar verir"
+      },
+      "household": {
+        "question": "Masraflar ve ev işleri nasıl paylaşılmalı?",
+        "o0": "Masrafları erkek karşılar, ev işlerini paylaşırız",
+        "o1": "İkimiz de masraflara katkı sağlarız, ev işlerini paylaşırız",
+        "o2": "Erkek kazanır, kadın evi çekip çevirir",
+        "o3": "Birlikte karar veririz"
+      },
+      "future_place": {
+        "question": "Uzun vadede geleceğinizi nerede görüyorsun?",
+        "o0": "Şu an yaşadığım ülkede",
+        "o1": "Birimizin memleketinde",
+        "o2": "Müslüman çoğunluklu bir ülkede",
+        "o3": "Açığım"
+      },
+      "education": {
+        "question": "Çocuklarınız nasıl eğitim almalı?",
+        "o0": "Devlet okulu ve ek olarak Kuran ve din dersi",
+        "o1": "İslami okul",
+        "o2": "Evde eğitim",
+        "o3": "Henüz belli değil"
+      },
+      "mixed_company": {
+        "question": "Karma ortamlara (kutlamalar, kadın ve erkek arkadaşlar) bakışın nasıl?",
+        "o0": "Hayatımın doğal bir parçası",
+        "o1": "Ölçülü, net sınırlarla",
+        "o2": "Ayrı ortamları tercih ederim",
+        "o3": "Tamamen kaçınırım"
+      },
+      "conflict": {
+        "question": "Bir anlaşmazlık olduğunda nasıl çözmeyi tercih edersiniz?",
+        "o0": "Hemen ve sakince konuşarak",
+        "o1": "Önce biraz uzaklaşıp sonra konuşarak",
+        "o2": "Aileden güvenilir birinin yardımıyla",
+        "o3": "Bir imam veya evlilik danışmanıyla"
+      }
+    },
+    "questionOf": "Soru {{current}} / {{total}}"
+  }
+}

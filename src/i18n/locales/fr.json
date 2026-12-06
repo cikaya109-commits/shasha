@@ -1,0 +1,394 @@
+{
+  "welcome": {
+    "sloganStart": "Faire connaissance sérieusement.",
+    "sloganEnd": "Avec des valeurs.",
+    "pointMarriage": "Uniquement des intentions sérieuses – en vue du mariage",
+    "pointPhotos": "Les photos restent protégées jusqu’à l’intérêt mutuel",
+    "pointWali": "Mode wali : la famille présente si vous le souhaitez",
+    "pointVerified": "Profils vérifiés par selfie",
+    "iAmWoman": "Je suis une femme",
+    "iAmMan": "Je suis un homme",
+    "getStarted": "Commencer",
+    "footer": "Dès 18 ans · Dans le monde entier · Protection des données selon la LPD, le RGPD et le droit local",
+    "chooseLanguage": "Choisir la langue"
+  },
+  "connection": {
+    "checking": "Vérification de la connexion …",
+    "ok": "Connexion OK",
+    "error": "Pas de connexion",
+    "notConfigured": "pas encore configuré"
+  },
+  "tabs": {
+    "discover": "Découvrir",
+    "matches": "Matchs",
+    "profile": "Profil"
+  },
+  "common": {
+    "comingInStage": "Aperçu · arrive à l’étape {{stage}}"
+  },
+  "discover": {
+    "counter": "{{n}} sur {{total}}",
+    "interest": "Montrer de l'intérêt",
+    "skip": "Passer",
+    "percent": "{{percent}} % de valeurs en commun",
+    "common": "En commun : {{topics}}",
+    "demo": "Profil test",
+    "new": "Nouveau",
+    "blurHint": "Les photos deviennent nettes quand vous montrez tous les deux de l'intérêt.",
+    "photoOf": "Photo {{n}} sur {{total}}",
+    "doneTitle": "C'est tout pour aujourd'hui",
+    "doneText": "De nouvelles suggestions arrivent à minuit.",
+    "emptyTitle": "Aucun profil correspondant pour le moment",
+    "emptyText": "Essaie d'autres filtres ou reviens demain.",
+    "filters": "Filtres",
+    "filtersActive": "Filtres actifs",
+    "filterTitle": "Qui aimerais-tu voir ?",
+    "age": "Âge",
+    "ageFrom": "de",
+    "ageTo": "à",
+    "countries": "Pays de résidence",
+    "allCountries": "Tous les pays",
+    "addCountry": "Ajouter un pays",
+    "removeCountry": "Retirer {{country}}",
+    "marital": "État civil",
+    "allMarital": "Tous",
+    "apply": "Appliquer",
+    "reset": "Réinitialiser",
+    "filterHint": "Les nouveaux filtres remplacent les suggestions du jour que tu n'as pas encore vues.",
+    "error": "Cela n'a pas fonctionné. Réessaie, s'il te plaît.",
+    "retry": "Réessayer",
+    "facts": "L'essentiel",
+    "livesIn": "Habite à",
+    "nationality": "Nationalité",
+    "height": "{{cm}} cm",
+    "childrenCount": "{{count}} enfants",
+    "childrenNone": "Pas d'enfants",
+    "wantsToMarry": "Mariage",
+    "relocate": "Déménagement",
+    "languages": "Langues",
+    "job": "Métier",
+    "education": "Formation",
+    "cover": "Foulard / niqab",
+    "income": "Revenu",
+    "idealPartner_female": "Son partenaire idéal",
+    "idealPartner_male": "Sa partenaire idéale",
+    "about": "À propos de moi",
+    "topics": {
+      "prayer": "Prière",
+      "denomination": "Courant religieux",
+      "children": "Désir d'enfants",
+      "living": "Logement après le mariage",
+      "work_family": "Travail et famille",
+      "household": "Foyer et dépenses",
+      "future_place": "Lieu de vie futur",
+      "education": "Éducation des enfants",
+      "mixed_company": "Réunions mixtes",
+      "conflict": "Gestion des conflits"
+    }
+  },
+  "matches": {
+    "empty_female": "Pas encore de match. Montre ton intérêt – si elle est aussi intéressée, elle apparaîtra ici.",
+    "empty_male": "Pas encore de match. Montre ton intérêt – s’il est aussi intéressé, il apparaîtra ici.",
+    "new": "Nouveau",
+    "waiting": "En attente d’une place libre",
+    "waitingLong": "Vous êtes intéressés l’un par l’autre. La conversation attend qu’une place se libère chez vous deux.",
+    "error": "Impossible de charger tes matchs.",
+    "open": "Ouvrir le profil de {{name}}",
+    "notFound": "Ce match n’existe plus.",
+    "chatSoon": "Le chat arrive à la prochaine étape. Vous pourrez alors vous écrire ici."
+  },
+  "match": {
+    "title": "Intérêt mutuel !",
+    "text": "{{name}} et toi avez tous les deux montré de l’intérêt.",
+    "values": "Valeurs en commun : {{percent}} %",
+    "photos": "Vos photos sont maintenant nettes l’un pour l’autre.",
+    "write": "Écrire un message",
+    "later": "Plus tard"
+  },
+  "block": {
+    "button": "Bloquer {{name}}",
+    "title": "Bloquer {{name}} ?",
+    "text": "Le match prend fin et vous ne vous verrez plus – même pas dans les suggestions. {{name}} ne sera pas prévenu·e. Cette action est définitive.",
+    "confirm": "Bloquer",
+    "cancel": "Annuler",
+    "error": "Le blocage n’a pas fonctionné. Merci de réessayer."
+  },
+  "profile": {
+    "title": "Mon profil",
+    "idealPartner_female": "Mon partenaire idéal",
+    "idealPartner_male": "Ma partenaire idéale",
+    "signOut": "Se déconnecter",
+    "edit": "Modifier le profil",
+    "empty": "Encore vide.",
+    "unblurTitle": "Ne pas flouter mes photos",
+    "unblurHint": "Les personnes à qui ton profil est proposé verront tes photos nettes tout de suite. Par défaut : floues jusqu'à l'intérêt mutuel."
+  },
+  "meta": {
+    "locale": "fr"
+  },
+  "register": {
+    "stepOf": "Étape {{current}} sur {{total}}",
+    "back": "Retour",
+    "phoneTitle": "Ton numéro de portable",
+    "phoneHint": "Nous t’envoyons un code par SMS. Personne ne voit ton numéro.",
+    "country": "Pays",
+    "phoneLabel": "Numéro de portable",
+    "sendCode": "Envoyer le code",
+    "close": "Fermer",
+    "codeTitle": "Saisir le code",
+    "codeHint": "Nous avons envoyé un code à 6 chiffres au {{phone}}.",
+    "codeLabel": "Code",
+    "confirm": "Confirmer",
+    "resend": "Renvoyer le code",
+    "resendIn": "Nouveau code dans {{seconds}} s",
+    "changeNumber": "Changer de numéro",
+    "detailsTitle": "Presque fini",
+    "iAm": "Je suis",
+    "genderFinal": "Ce choix ne pourra plus être modifié.",
+    "birthdate": "Date de naissance",
+    "day": "JJ",
+    "month": "MM",
+    "year": "AAAA",
+    "dayLabel": "Jour",
+    "monthLabel": "Mois",
+    "yearLabel": "Année",
+    "birthdateHint": "Tu dois avoir au moins 18 ans. Ton âge est affiché, pas ta date de naissance.",
+    "consentTerms": "J’accepte les conditions d’utilisation.",
+    "consentPrivacy": "J’ai lu la politique de confidentialité.",
+    "consentFaith": "J’accepte expressément que shayra enregistre des informations sur ma foi afin de proposer des profils adaptés. Je peux retirer ce consentement à tout moment.",
+    "read": "Lire",
+    "finish": "Terminer l’inscription",
+    "errors": {
+      "notConfigured": "L’application n’est pas encore connectée au serveur.",
+      "invalidPhone": "Vérifie ton numéro de portable.",
+      "tooManyRequests": "Trop de tentatives. Patiente un instant puis réessaie.",
+      "codeInvalid": "Le code est faux ou a expiré.",
+      "under18": "shayra est réservé aux personnes de 18 ans et plus.",
+      "phoneNotConfirmed": "Confirme d’abord ton numéro de portable.",
+      "consentsMissing": "Merci de confirmer les trois points.",
+      "alreadyRegistered": "Tu es déjà inscrit·e.",
+      "network": "Pas de connexion. Vérifie ton accès internet.",
+      "unknown": "Une erreur est survenue. Réessaie.",
+      "invalidBirthdate": "Saisis une date valide."
+    }
+  },
+  "legal": {
+    "termsTitle": "Conditions d'utilisation",
+    "privacyTitle": "Politique de confidentialité",
+    "draft": "Ce texte est encore un brouillon. La version finale sera vérifiée par un spécialiste avant le lancement."
+  },
+  "setup": {
+    "search": "Rechercher",
+    "s3Hint": "Ces informations sont bien visibles sur ton profil.",
+    "firstName": "Prénom",
+    "firstNameHint": "Les autres ne voient que ton prénom.",
+    "nationality": "Nationalité",
+    "country": "Pays de résidence",
+    "city": "Ville",
+    "choose": "Choisir",
+    "job": "Métier",
+    "education": "Formation",
+    "educationExample": "p. ex. apprentissage, bachelor, master",
+    "height": "Taille (cm)",
+    "weight": "Poids (kg)",
+    "optional": "facultatif",
+    "invalidHeight": "Indique une taille entre 120 et 230 cm.",
+    "invalidWeight": "Indique un poids entre 30 et 250 kg.",
+    "maritalStatus": "État civil",
+    "children": "Enfants",
+    "noChildren": "Aucun",
+    "marriageTiming": "Quand souhaites-tu te marier ?",
+    "relocate": "Prêt·e à déménager ?",
+    "languages": "Langues que tu parles",
+    "languagesHint": "Choisis jusqu’à 10 langues.",
+    "cover": "Foulard / niqab",
+    "coverHint": "Ta propre indication. Tu peux la modifier ou la laisser vide à tout moment.",
+    "mahr": "Attentes concernant la mahr",
+    "mahrHint": "Enregistré uniquement pour toi. Personne d’autre ne le voit.",
+    "income": "Revenu",
+    "incomeHint": "Net par mois, en CHF ou EUR. Tu peux laisser vide.",
+    "about": "À propos de moi",
+    "aboutHint": "Parle de toi en au moins {{min}} caractères.",
+    "next": "Suivant",
+    "finish": "Enregistrer le profil",
+    "saveError": "L’enregistrement a échoué. Réessaie.",
+    "s1Title": "Qui es-tu",
+    "s2Title": "Métier et formation",
+    "s3Title": "Honnête au premier regard",
+    "s4Title": "Langues et plus",
+    "s5Title": "Avec tes mots",
+    "marital": {
+      "single_female": "célibataire",
+      "single_male": "célibataire",
+      "divorced_female": "divorcée",
+      "divorced_male": "divorcé",
+      "widowed_female": "veuve",
+      "widowed_male": "veuf"
+    },
+    "timing": {
+      "within_6_months": "Dans les 6 prochains mois",
+      "within_1_year": "Dans l’année",
+      "within_2_years": "Dans les 2 ans",
+      "not_sure": "Pas encore décidé"
+    },
+    "relocateOpt": {
+      "yes": "Oui",
+      "maybe": "Peut-être",
+      "no": "Non"
+    },
+    "coverOpt": {
+      "none": "Aucun",
+      "hijab": "Foulard",
+      "niqab": "Niqab"
+    },
+    "incomeOpt": {
+      "under_3k": "< 3000",
+      "3k_5k": "3000 – 5000",
+      "5k_8k": "5000 – 8000",
+      "8k_12k": "8000 – 12 000",
+      "over_12k": "> 12 000"
+    },
+    "s6Title": "Tes photos",
+    "contactError": "Merci de retirer les numéros de téléphone, adresses e-mail et liens. Le contact se fait dans le chat après un intérêt mutuel.",
+    "contact": {
+      "phone": "Pas de numéro de téléphone – le contact n’est possible qu’après un intérêt mutuel.",
+      "email": "Pas d’adresse e-mail – le contact n’est possible qu’après un intérêt mutuel.",
+      "link": "Pas de liens ni de pseudos (ex. @nom) – le contact n’est possible qu’après un intérêt mutuel."
+    }
+  },
+  "photos": {
+    "hint": "Jusqu’à 6 photos. La première est ta photo principale. Les autres voient tes photos floues jusqu’à ce que vous ayez tous les deux montré de l’intérêt.",
+    "add": "Ajouter une photo",
+    "main": "Photo principale",
+    "makeMain": "Définir comme principale",
+    "delete": "Supprimer la photo",
+    "confirmDelete": "Supprimer ?",
+    "preview": "Ce que les autres voient avant un match",
+    "previewHint": "Floutée sur le serveur – pas seulement dans l’app.",
+    "errors": {
+      "permission": "Autorise shayra à accéder à tes photos dans les réglages.",
+      "too_small": "La photo est trop petite. Choisis-en une plus grande.",
+      "too_large": "La photo est trop lourde (12 Mo max.).",
+      "unsupported_type": "Ce format d’image n’est pas pris en charge. Choisis une autre photo.",
+      "unreadable": "La photo n’a pas pu être lue. Choisis-en une autre.",
+      "max_6_photos": "Tu as déjà 6 photos.",
+      "network": "Pas de connexion. Vérifie ton accès internet.",
+      "unknown": "Une erreur est survenue. Réessaie.",
+      "saveFailed": "L’enregistrement a échoué. Réessaie.",
+      "too_many_pixels": "La photo a trop de pixels. Choisis-en une plus petite.",
+      "rate_limited": "Tu as déjà téléchargé beaucoup de photos aujourd’hui. Réessaie demain."
+    }
+  },
+  "values": {
+    "intro": {
+      "title": "Tes valeurs",
+      "text": "10 courtes questions sur la foi, la famille, les rôles, l’avenir, le mode de vie et la communication. Elles nous servent à calculer votre compatibilité. Tu peux passer chaque question.",
+      "privacy": "Personne ne voit tes réponses. Les autres voient seulement votre pourcentage de compatibilité et les thèmes en commun.",
+      "start": "C’est parti",
+      "later": "Plus tard"
+    },
+    "categories": {
+      "faith": "Foi",
+      "family": "Famille",
+      "roles": "Rôles",
+      "future": "Avenir",
+      "lifestyle": "Mode de vie",
+      "communication": "Communication"
+    },
+    "myAnswer": "Ma réponse",
+    "accepted": "Ce qui me convient chez l’autre",
+    "acceptedHint": "Décoche ce qui ne te convient pas.",
+    "importance": "À quel point est-ce important pour toi ?",
+    "imp": {
+      "low": "Un peu",
+      "important": "Important",
+      "very_important": "Très important",
+      "dealbreaker": "Rédhibitoire"
+    },
+    "dealbreakerHint": "Les profils qui ne correspondent pas ici ne te verront pas – et tu ne les verras pas.",
+    "ownNotAccepted": "Remarque : ta propre réponse n’est pas cochée.",
+    "skip": "Passer la question",
+    "next": "Suivant",
+    "finish": "Terminé",
+    "saveError": "L’enregistrement a échoué. Réessaie.",
+    "card": {
+      "title": "Questionnaire des valeurs",
+      "answered": "{{count}} questions sur {{total}} répondues",
+      "fill": "Remplir le questionnaire",
+      "edit": "Modifier les réponses"
+    },
+    "q": {
+      "prayer": {
+        "question": "Comment décrirais-tu ta prière ?",
+        "o0": "Je fais les cinq prières régulièrement",
+        "o1": "Je prie la plupart du temps",
+        "o2": "Je prie parfois",
+        "o3": "Je suis encore en chemin dans ma foi"
+      },
+      "denomination": {
+        "question": "À quelle branche de l’islam te sens-tu appartenir ?",
+        "o0": "Sunnite",
+        "o1": "Chiite",
+        "o2": "Simplement musulman·e, sans étiquette",
+        "o3": "J’en parle plutôt en personne"
+      },
+      "children": {
+        "question": "Souhaites-tu avoir des enfants ?",
+        "o0": "Oui, bientôt après le mariage",
+        "o1": "Oui, mais plus tard",
+        "o2": "Je suis ouvert·e",
+        "o3": "Non"
+      },
+      "living": {
+        "question": "Comment souhaites-tu vivre après le mariage ?",
+        "o0": "Notre propre logement, rien que nous deux",
+        "o1": "Notre propre logement, près de la famille",
+        "o2": "Avec la famille (p. ex. chez les parents)",
+        "o3": "Je suis ouvert·e"
+      },
+      "work_family": {
+        "question": "Comment vois-tu le travail de l’épouse après le mariage ?",
+        "o0": "Elle continue à travailler comme avant",
+        "o1": "Elle travaille à temps partiel",
+        "o2": "Elle est surtout à la maison, notamment avec les enfants",
+        "o3": "Elle décide elle-même"
+      },
+      "household": {
+        "question": "Comment partager les dépenses et les tâches ménagères ?",
+        "o0": "Le mari assume les dépenses, nous partageons les tâches",
+        "o1": "Les deux contribuent aux dépenses, nous partageons les tâches",
+        "o2": "Le mari gagne l’argent, la femme tient le foyer",
+        "o3": "Nous en décidons ensemble"
+      },
+      "future_place": {
+        "question": "Où vois-tu votre avenir à long terme ?",
+        "o0": "Dans le pays où je vis actuellement",
+        "o1": "Dans le pays d’origine de l’un de nous",
+        "o2": "Dans un pays à majorité musulmane",
+        "o3": "Je suis ouvert·e"
+      },
+      "education": {
+        "question": "Comment vos enfants devraient-ils apprendre ?",
+        "o0": "École publique plus cours de Coran et de religion",
+        "o1": "École islamique",
+        "o2": "Instruction à la maison",
+        "o3": "Pas encore décidé"
+      },
+      "mixed_company": {
+        "question": "Que penses-tu de la mixité (fêtes, cercle d’amis hommes et femmes) ?",
+        "o0": "Cela fait normalement partie de ma vie",
+        "o1": "Avec modération et des limites claires",
+        "o2": "Je préfère la séparation",
+        "o3": "Je l’évite complètement"
+      },
+      "conflict": {
+        "question": "En cas de désaccord, comment préférez-vous le résoudre ?",
+        "o0": "En parler calmement tout de suite",
+        "o1": "Prendre d’abord un peu de recul, puis en parler",
+        "o2": "Avec l’aide d’une personne de confiance de la famille",
+        "o3": "Avec un imam ou un conseiller conjugal"
+      }
+    },
+    "questionOf": "Question {{current}} sur {{total}}"
+  }
+}

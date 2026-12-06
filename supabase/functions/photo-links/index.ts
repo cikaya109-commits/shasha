@@ -1,0 +1,71 @@
+// Serverfunktion «photo-links»: gibt kurz gültige Links zu Fotos zurück.
+// Welche Fotos und welche Version (scharf/unscharf) entscheidet allein die
+// Datenbank (photo_access). Die App kann keine Links mehr selbst erzeugen.
+import { createClient } from 'npm:@supabase/supabase-js@2';
+
+import { AccessRow, combine, LINK_SECONDS, parseOwners, pickKey } from './logic.ts';
+
+const cors = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+};
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
+
+const url = Deno.env.get('SUPABASE_URL')!;
+const anonKey = pickKey(Deno.env.get('SUPABASE_PUBLISHABLE_KEYS'), Deno.env.get('SUPABASE_ANON_KEY'))!;
+const serviceKey = pickKey(Deno.env.get('SUPABASE_SECRET_KEYS'), Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'))!;
+const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
+
+async function currentUser(req: Request): Promise<string | null> {
+  const token = req.headers.get('Authorization')?.replace(/^Bearer\s+/i, '');
+  if (!token) return null;
+  const client = createClient(url, anonKey, { auth: { persistSession: false } });
+  const { data, error } = await client.auth.getUser(token);
+  return error ? null : data.user?.id ?? null;
+}
+
+async function sign(bucket: string, paths: string[]): Promise<Map<string, string> | null> {
+  const map = new Map<string, string>();
+  if (paths.length === 0) return map;
+  const { data, error } = await admin.storage.from(bucket).createSignedUrls(paths, LINK_SECONDS);
+  if (error || !data) {
+    console.error('sign', bucket, error);
+    return null;
+  }
+  for (const d of data) if (d.path && d.signedUrl) map.set(d.path, d.signedUrl);
+  return map;
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
+  if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+
+  const uid = await currentUser(req);
+  if (!uid) return json({ error: 'not_authenticated' }, 401);
+
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return json({ error: 'invalid_request' }, 400);
+  }
+  const parsed = parseOwners(body);
+  if (!parsed.ok) return json({ error: parsed.error }, 400);
+
+  const { data, error } = await admin.rpc('photo_access', { p_viewer: uid, p_owners: parsed.owners });
+  if (error) {
+    console.error('photo_access', error);
+    return json({ error: 'db_failed' }, 500);
+  }
+  const rows = (data ?? []) as AccessRow[];
+  const [full, blur] = await Promise.all([
+    sign('photos-full', rows.flatMap((r) => (r.full_path ? [r.full_path] : []))),
+    sign('photos-blur', rows.flatMap((r) => (r.blur_path ? [r.blur_path] : []))),
+  ]);
+  if (!full || !blur) return json({ error: 'sign_failed' }, 500);
+
+  return json({ photos: combine(rows, full, blur), expires_in: LINK_SECONDS });
+});

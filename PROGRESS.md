@@ -1,0 +1,192 @@
+# shayra. – Fortschritt
+
+Stand: 6. Dezember 2026 (Abend)
+
+## ✅ Erledigt
+
+### Erste Aufgabe: Projekt aufsetzen
+- Expo-App (TypeScript, Expo Router) angelegt, Bildschirme liegen in `src/app/`
+- Design-Tokens aus SPEC.md: **ein** Theme mit zwei Varianten (Männer Navy, Frauen Hellrosa/Altrosa), Gelb für Hauptbuttons, Gold, Rot fürs Herz (`src/theme/tokens.ts`)
+- Schriften Afacad Flux (Überschriften) und Instrument Sans (Text)
+- Logo aus dem Stitch-Prototyp (Schirm mit blauem und rosa Herz), die Herzen gleiten aufeinander zu und pochen leise
+- Willkommens-Screen: Sprachwahl, Slogan, 4 Kernpunkte, «Ich bin eine Frau / ein Mann» (wechselt die Farben sofort), «Loslegen» (noch ohne Funktion)
+- 7 Sprachen (de, en, fr, tr, ar, ur, id), Startsprache = Handysprache, sonst Englisch; Arabisch/Urdu von rechts nach links
+- Supabase-Verbindung vorbereitet: Schlüssel nur aus `.env` (Vorlage: `.env.example`), Statuszeile auf dem Willkommens-Screen
+- App-Icon (iPhone und Android), Startbild und Browser-Symbol aus deinem Logo; Original-Logodateien liegen in `assets/brand/`
+- Automatische Tests (`npm test`): Sprachdateien vollständig, Rechts-nach-links, Farben, Verbindungstest, keine Geheimnisse im App-Code
+
+### Etappe 1: Rest
+- Tab-Leiste unten: Entdecken, Matches, Profil (vorerst Platzhalter-Seiten im Stil des Prototyps)
+- «Loslegen» führt in die App, «Zurück zum Willkommens-Screen» im Profil
+- Wahl «Ich bin eine Frau / ein Mann» bleibt auf dem Handy gespeichert
+- Texte mit er/sie in allen 7 Sprachen (z. B. «wenn sie/er auch Interesse zeigt», «Mein idealer Partner» / «Meine ideale Partnerin»)
+- Supabase-Verbindung bestätigt («Verbindung OK»)
+- Projekt bei Expo angelegt (Konto unickat-aesthetics, Projekt «shasha»)
+- Tests: jetzt 62, neu für er/sie und «Frauen sehen Männer, Männer sehen Frauen»
+
+### Supabase umgezogen
+- Neues Supabase-Projekt «shasha» in **Frankfurt (eu-central-1)** wie in der SPEC; das erste Projekt lag versehentlich in Irland und ist ersetzt
+- Verbindung zum neuen Projekt geprüft
+
+## ✅ Etappe 2: Registrierung und Profil
+
+### ✅ 2.1 Datenbank-Grundlage
+- Tabellen `profiles`, `private_details` (Telefon, Mahr), `consents` (Zustimmungen mit Version), `app_config` (5 / 25 / 3)
+- Zugriffsregeln (RLS) auf jeder Tabelle; zusätzlich darf die App nur ausgewählte Felder ändern
+- Gesperrt für die App: Geschlecht, Geburtsdatum, Telefon, Gold, Verifizierung, Ghost, Markt
+- Registrierung nur über Serverfunktion: angemeldet, Telefon bestätigt, ab 18, alle 3 Zustimmungen, nur einmal
+- 19 Datenbank-Sicherheitstests (`npm run db:test`), alle bestanden
+- Gegenprobe von aussen mit dem öffentlichen Schlüssel: Profile und private Angaben gesperrt, Einstellungen lesbar
+
+### ✅ 2.2 Anmeldung per Telefon
+- 3 Schritte: Handynummer (Länderwahl, Schweiz zuerst) → 6-stelliger SMS-Code → Geschlecht, Geburtsdatum, 3 Zustimmungen
+- Geschlecht ist nach der Registrierung fest (Hinweis auf dem Bildschirm, Server erlaubt keine Änderung)
+- Unter 18 wird schon in der App und nochmals auf dem Server abgelehnt
+- Ausdrückliche, widerrufbare Zustimmung für Glaubensangaben (besondere Daten)
+- Anmeldung bleibt verschlüsselt auf dem Handy gespeichert (iPhone-Schlüsselbund); «Abmelden» im Profil
+- App-Seiten nur nach abgeschlossener Registrierung erreichbar
+- Alle Texte in 7 Sprachen; AGB/Datenschutz vorerst als Platzhalter-Seite «Entwurf»
+- Test-Nummern ohne SMS-Kosten: +41 79 000 00 01 bis 04, Code immer 123456 (gültig bis 30.06.2027)
+- Echter SMS-Versand (z. B. Twilio) fehlt noch – nötig vor dem Start
+
+### ✅ 2.3 Profil-Assistent
+- 5 Schritte, jeder wird sofort gespeichert: Das bist du · Beruf und Ausbildung · Ehrlich auf einen Blick · Sprachen und mehr · In deinen Worten
+- Länderliste mit Flaggen und Suche (alle Länder, Namen in allen 7 Sprachen); Sprachen in ihrem eigenen Namen (z. B. «Türkçe», «العربية»)
+- Frauen: Kopftuch/Niqab (freiwillig), Mahr-Vorstellung (freiwillig, privat, nur sie selbst sieht sie)
+- Männer: Einkommen in festen Stufen (freiwillig)
+- Pflichtfelder: Vorname, Nationalität, Wohnland, Wohnort, Beruf, Ausbildung, Grösse, Zivilstand, Kinder, Heiratszeitpunkt, Umzug, mind. 1 Sprache, «Über mich» (mind. 20 Zeichen). Freiwillig: Gewicht, Bedeckung, Mahr, Einkommen, idealer Partner/ideale Partnerin
+- Dieselbe Pflichtfeld-Regel in App und Datenbank (`profile_missing_fields`), beide getestet
+- Wer das Profil nicht fertig hat, landet beim Assistenten statt in der App
+- Profil-Tab zeigt «Über mich» und idealen Partner, mit «Profil bearbeiten»
+- Tests: 24 Datenbank-Tests, 106 App-Tests
+
+### ✅ 2.4 Fotos mit Unschärfe auf dem Server
+- Schritt 6 im Assistenten: bis 6 Fotos, erstes = Hauptfoto, ★ macht ein anderes zum Hauptfoto, ✕ löscht (mit Rückfrage)
+- Schalter «So sehen andere dich vor dem Match» zeigt die unscharfe Version
+- Serverfunktion `photos` (Supabase Edge Function): prüft Format/Grösse, entfernt versteckte Angaben (z. B. Aufnahmeort), verkleinert auf max. 1600 px und erzeugt selbst die unscharfe Version (auf 16 Bildpunkte Breite gemittelt und weichgezeichnet – Gesicht nicht mehr erkennbar)
+- Zwei private Ablagen (scharf/unscharf), die App bekommt nur 10 Minuten gültige Links; öffentliche Links gehen nicht
+- Hochladen/Löschen nur über die Serverfunktion; die App kann nicht selbst in die Ablagen schreiben
+- Wer welches Foto sehen darf, regelt eine einzige Funktion (`can_view_photo`). Heute: nur die Person selbst. Etappe 3: unscharf für Vorschläge, scharf nach Match
+- Profil ist erst mit mind. 1 Foto vollständig (App und Datenbank)
+- Server-Rolle hat nur die nötigen Rechte (Profile lesen, Fotos verwalten)
+- Getestet von aussen: Fremde bekommen keinen Link, können nicht herunterladen und nicht löschen
+- Tests: 32 Datenbank-Tests, 123 App-Tests
+- Serverfunktion hochladen: `npm run fn:deploy photos`
+
+### ✅ 2.5 Werte-Fragebogen
+- 10 Fragen in 6 Kategorien wie im freigegebenen Entwurf (`docs/werte-fragebogen-entwurf.md`), in allen 7 Sprachen
+- Pro Frage: eigene Antwort, akzeptierte Antworten (anfangs alle ausgewählt), Wichtigkeit (wenig / wichtig / sehr wichtig / Dealbreaker)
+- Freiwillig: wird direkt nach dem Profil angeboten («Später» möglich), jede Frage überspringbar; im Profil-Tab «x von 10 beantwortet» mit Knopf zum Ausfüllen/Ändern
+- Antworten privat: nur die Person selbst sieht sie (Glaubensangaben)
+- Übereinstimmung schon auf dem Server berechnet (`value_match`), genau nach SPEC-Formel, Dealbreaker in beide Richtungen, unter 5 gemeinsamen Fragen kein Prozentwert. Die App darf das nicht selbst aufrufen – Etappe 3 nutzt es für die Vorschläge
+- Tests: 39 Datenbank-Tests (u. a. Formel 82 %-Beispiel, Dealbreaker, Datenschutz), 132 App-Tests
+
+### ✅ 2.6 Sicherheits-Check
+- Bericht: `docs/sicherheits-check-etappe-2.md` – 13 Punkte (1× hoch, 6× mittel/später mittel, 6× tief)
+- Neue Testreihe `supabase/tests/090_sicherheit.sql`: prüft die ganze Datenbank (RLS überall, Besucher-Rechte, Schreibrechte, sichere Funktionen, private Ablagen, A sieht/ändert nichts von B)
+- Angriffe von aussen auf die laufende App: alle abgewehrt; nachgewiesen: App kann selbst lange gültige Foto-Links erzeugen (Punkt 3)
+- Behoben: alter Signatur-Schlüssel widerrufen und alte API-Schlüssel abgeschaltet (nur noch neue Schlüssel), SMS-Mindestabstand 60 s, Schutz vor Bild-Bomben, max. 30 Foto-Uploads pro Tag, keine technischen Fehlerdetails, Foto-Prüfung nicht mehr öffentlich aufrufbar
+- Tests: 49 Datenbank-Tests, 135 App-Tests
+
+## 🚧 Etappe 3 – Entdecken und Match (Branch `etappe-3/entdecken`)
+
+### ✅ 3.1 Regeln in der Datenbank
+- Neue Tabellen: Bewertungen (Interesse/Überspringen), Matches, Blockierungen, Tagesvorschläge – alle mit RLS; die App kann dort nichts direkt schreiben
+- `get_daily_suggestions()`: Tagesvorschläge genau nach «Wer wen sieht» (anderes Geschlecht, ab 18, Telefon bestätigt, vollständig mit Foto, nicht pausiert/gesperrt, Ghost nur nach dessen Interesse, keine Blockierung in beide Richtungen, kein Dealbreaker, nicht in den letzten 30 Tagen bewertet, kein bestehender Match)
+- 5 gratis / 25 Gold (aus app_config); gleicher Tag = gleiche Auswahl, neu um Mitternacht Ortszeit
+- Reihenfolge: höchste Werte-Übereinstimmung zuerst (ohne Fragebogen zählt 50 %), etwas Zufall, kleiner Vorteil für neue Profile
+- Karten enthalten Alter, aber nie Geburtsdatum, Telefon, Mahr
+- Filter Alter, Länder (mehrere), Zivilstand – vom Server geprüft
+- Interesse/Überspringen nur für heutige offene Vorschläge; gegenseitiges Interesse → Match; Blockieren beendet einen Match
+- Testprofile nur für Testkonten sichtbar
+- Tests: 69 Datenbank-Tests (20 neue), 135 App-Tests
+
+### ✅ 3.2 Foto-Links nur über den Server
+- Neue Serverfunktion `photo-links`: gibt Links nur für Fotos, die man sehen darf, gültig fest 5 Minuten
+- Regel in der Datenbank (`photo_access`, nur für den Server aufrufbar): selbst = scharf + unscharf; aktiver Match = scharf; heutiger Vorschlag = unscharf (scharf, wenn die Person die Unschärfe abgeschaltet hat); alle anderen = nichts; abgelehnte Fotos nur für sich selbst
+- Direkter Zugriff auf die Foto-Ablagen abgeschaltet – auch eigene Links mit langer Dauer sind nicht mehr möglich (Sicherheits-Check Punkt 3 behoben)
+- Profil-Tab: Schalter «Fotos nicht unscharf zeigen» (alle 7 Sprachen)
+- Getestet von aussen: eigene Links ok, fremde leer, Unsinn 400, falscher Login 401, 1-Jahres-Link 400
+- Tests: 75 Datenbank-Tests, 141 App-Tests
+- Serverfunktion hochladen: `npm run fn:deploy photo-links`
+
+### ✅ 3.3 Testprofile
+- 20 erfundene Profile (10 Frauen, 10 Männer) in CH, DE, AT, FR, GB, AE, QA, mit gezeichneten Figuren (keine echten oder KI-Gesichter), Aufschrift «TESTPROFIL», Text beginnt mit «Testprofil –»
+- Angelegt über den echten Ablauf (Anmeldung mit Testnummern +41 79 999 00 01–20, Registrierung, Profil, Foto-Upload mit Server-Unschärfe, Fragebogen bei 16 von 20)
+- Sichtbar nur für Testkonten: die 4 Testnummern +41 79 000 00 01–04 (Liste in app_config `tester_phones`, für die App nicht lesbar)
+- Daten: `scripts/demo/profiles.json`, Zeichnungen: `python3 scripts/demo/draw.py <ordner>`, anlegen: `node scripts/demo/seed.mjs add <ordner>`
+- Tests: 76 Datenbank-Tests
+
+### ✅ 3.4 Entdecken-Bildschirm
+- Eine Karte nach der anderen mit Zähler («2 von 5»), unscharfem Foto (antippen = nächstes Foto), Abzeichen «Testprofil» / «Neu»
+- Name, Alter, Werte-Übereinstimmung in % mit gemeinsamen Themen (ab 5 gemeinsamen Fragen), Eckdaten (Wohnort mit Flagge, Nationalität, Zivilstand, Kinder, Heiraten, Umzug, Grösse, Beruf, Ausbildung, Sprachen, Kopftuch/Niqab bzw. Einkommen), Über mich, ideale Partnerin / idealer Partner
+- Rotes, leise pochendes Herz an der unteren Fotokante (scrollt mit), unten dezent «✕ Überspringen»
+- Gegenseitiges Interesse → Match-Animation (seit 3.5)
+- Filter: Alter von–bis, Wohnländer (mehrere, Standard alle), Zivilstand; Knopf zeigt «Filter aktiv»
+- Leer-Zustände: «Für heute bist du durch» bzw. «Gerade keine passenden Profile»
+- Foto-Links werden für die aktuelle und die nächste Karte geholt und nach 4 Minuten aufgefrischt
+- Alle Texte in 7 Sprachen; Tests: 151 App-Tests
+
+### ✅ Name geändert: «shayra.»
+- Schriftzug überall «shayra.» (klein, mit Punkt), im Fliesstext «shayra»; Stil, Farben und Schriften (Afacad Flux, Instrument Sans) bleiben
+- App-Name «shayra.», App-Kennung `ch.unickat.shayra`, Link-Schema `shayra://`, SMS-Text «shayra: Dein Code ist …»
+- Bleibt intern beim alten Namen (für Nutzer unsichtbar): Expo-Projekt «shasha», Repository, Supabase-Projekt
+- Neues Logo folgt (aktuell noch Schirm mit zwei Herzen)
+- Willkommensseite neutral (weiss, Navy, Logo und Name nebeneinander gross oben); zwei Knöpfe «Ich bin eine Frau» (dunkles Rosa #9A4F67) und «Ich bin ein Mann» (Hellblau #93C5FD wie im Herz) führen direkt zur Anmeldung; erst danach bekommt die App die Farben der Version. Registrierte behalten ihre Farben aus dem Profil.
+
+### Eingeplant aus dem Sicherheits-Check
+- [x] Etappe 3: Foto-Links nur über eine Serverfunktion mit fester kurzer Dauer (Punkt 3) – erledigt in 3.2
+- [ ] Etappe 3: einfacher Filter gegen Telefonnummern, E-Mails und Links in Freitexten (Punkt 7)
+- [ ] Etappe 7: Konto löschen inkl. Fotodateien, Suche nach verwaisten Dateien (Punkt 4)
+- [ ] Etappe 7: Zustimmung für Glaubensangaben widerrufen → Angaben löschen (Punkt 5)
+- [ ] Vor dem Start: Test-Telefonnummern entfernen, nur Demo-Konto für Apple behalten (Punkt 2)
+- [ ] Vor dem Start: Testprofile löschen (`npm run demo:remove`) und `tester_phones` in app_config leeren
+- [ ] Vor dem Start: SMS-Betrugsschutz bei Twilio (Länder-Beschränkung, Verify), evtl. Captcha (Punkt 6)
+
+## ⏳ Offen – nächste Schritte
+- [ ] Neues Logo für «shayra.» (danach App-Symbol und Startbild ersetzen)
+- [ ] Marke «shayra.» im Markenregister prüfen und anmelden, Domain sichern
+- [ ] Apple Developer Program: Freigabe abwarten
+- [x] App-Kennung festgelegt: `ch.unickat.shayra` (am 6.12.2026 von `ch.unickat.shasha` geändert, vor der ersten Einreichung)
+- [ ] App Store Connect API-Schlüssel erstellen und bei Expo hinterlegen
+- [ ] Erste iPhone-Test-App über TestFlight
+- [ ] Arabisch/Urdu: Tab-Leiste und Navigation ganz spiegeln (braucht einen Neustart der App beim Sprachwechsel)
+- [ ] Übersetzungen von Muttersprachler·innen prüfen lassen (v. a. ar, ur, tr, id)
+- [ ] Schrift für Arabisch und Urdu wählen (Afacad Flux/Instrument Sans haben keine arabischen Buchstaben; im Moment springt die Handy-Schrift ein)
+- [ ] Code-Prüfung (Lint) einrichten – das Werkzeug liess sich in der Cloud-Umgebung nicht nachladen
+- [ ] Statuszeile «Supabase: …» wieder entfernen, sobald die Registrierung steht
+- [ ] SMS-Anbieter (z. B. Twilio) einrichten – vor dem Start
+- [ ] AGB und Datenschutzerklärung schreiben und prüfen lassen
+- [ ] Entscheiden: Einkommensstufen (im Moment netto pro Monat in CHF/EUR: unter 3000 … über 12 000) – passt das für Türkei, Pakistan, Indonesien?
+- [ ] Bildprüfung (Nacktheit, kein Gesicht im Hauptfoto) – Etappe 5; bis dahin haben neue Fotos den Status «wartet»
+- [x] Unschärfe ganz abschalten (Einstellung laut SPEC) – Schalter im Profil-Tab (3.2)
+- [ ] Text der iPhone-Berechtigung für Fotos in alle Sprachen übersetzen (im Moment Englisch)
+- [ ] Entscheiden: Soll Kopftuch/Niqab für Frauen Pflicht sein? (im Moment freiwillig)
+
+## 📝 Notizen und Entscheidungen
+- Kernpunkt «Jedes Profil mit Ausweis und Selfie verifiziert» aus dem Prototyp geändert in «Profile mit Selfie verifiziert», weil die Ausweisprüfung laut SPEC erst in Phase 2 kommt.
+- Etappe 2.2: Die Anmeldung liegt jetzt verschlüsselt im Schlüsselbund des Handys (vorher normaler App-Speicher).
+- Etappe 1 (Rest): Pronomen er/sie über Sprach-Platzhalter, Tabs Entdecken/Matches/Profil, ausführliche Logo-Animation.
+
+### Registrierung ganz in Navy / Rosa
+- Nach «Ich bin ein Mann» sind Handynummer, Code, Angaben, Profil-Assistent und Fragebogen ganz in Navy (gelbe Akzente), nach «Ich bin eine Frau» in Rosa – wie die frühere Willkommensseite.
+- Eigene Farbpalette `theme.register`; die Bausteine (Eingabefelder, Häkchen, Auswahl) passen sich automatisch an.
+- Fehler behoben: Im Web übernahm eine Seite den Hintergrund der vorherigen Seite (gleiche Verlaufs-ID).
+
+### 3.5 Match-Animation, Matches-Liste, Profil eines Matches
+- Match-Animation laut SPEC: Schirm schwebt ein, blaues Herz von links und rosa Herz von rechts treffen sich und pochen, danach ca. 3,5 s Konfetti mit Sternen. Ganz in Navy bzw. Rosa. Mit Titelbild (jetzt scharf), Werte-Match, «Nachricht schreiben» und «Später». Bei «Bewegung reduzieren» nur das ruhige Endbild.
+- Matches-Tab: Liste aller Matches, neueste oben, scharfes Titelbild, Ort, Werte-Match, rotes «Neu» (48 Stunden), «Wartet auf einen freien Platz» bei wartenden Matches.
+- Profil eines Matches: ganzes Profil mit scharfen Fotos; «Nachricht schreiben» zeigt vorerst den Hinweis, dass der Chat in Etappe 4 kommt.
+- Keine neuen Serverfunktionen nötig: get_matches und photo-links (scharf nur bei Match) gab es schon und sind getestet.
+- Tests: 159 Jest-Tests (neu: «Neu»-Regel, Sortierung, nur eigene Matches auffindbar).
+
+### 3.6 Textfilter für Kontaktangaben
+- Server (Trigger, Migration 20261207100000_kontakt_filter.sql): Vorname, Ort, Beruf, Ausbildung, «Über mich», «Idealer Partner» und Mahr-Notiz dürfen keine Telefonnummern (ab 8 Ziffern, auch arabische Ziffern), E-Mail-Adressen (auch «(at)/(dot)»), Links, Domains oder Profilnamen (@name) enthalten → Fehler contact_not_allowed.
+- Erlaubt bleiben normale Zahlen, Jahre (2010-2015) und Daten (12.03.1990).
+- App: gleiche Regeln in src/lib/contact.ts, rote Warnung direkt unter dem Feld, «Weiter» gesperrt.
+- Tests: 3 neue DB-Tests (82 total), 25 neue Jest-Tests (184 total).
+
+### Sicherheits-Check Etappe 3 – behoben (Punkte 1 und 2)
+- 1 Testnummern: Ablaufdatum der festen SMS-Codes von 30.06.2027 auf 31.01.2027 vorgezogen. Neues Werkzeug `npm run testphones -- status | until JJJJ-MM-TT | off` (höchstens 90 Tage voraus; `off` entfernt alle Testnummern – vor dem Start ausführen, zusammen mit `npm run demo:remove`).
+- 2 Blockieren: Knopf «Name blockieren» im Profil eines Matches, mit Bestätigung. Beendet den Match; beide sehen sich nirgends mehr (Server-Regeln und Tests gab es schon). «Melden» folgt in Etappe 6.
+- Offen gelassen (auf Wunsch): 3 Textfilter austricksbar → Etappe 6; 4 Match beenden → Etappe 5; 5 Bremse für Foto-Links → später; 6 Passwort-Warnung → nicht relevant.

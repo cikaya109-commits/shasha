@@ -1,0 +1,46 @@
+import { Redirect } from 'expo-router';
+import { Tabs } from 'expo-router/js-tabs';
+import { useTranslation } from 'react-i18next';
+
+import { ChatIcon, CompassIcon, PersonIcon } from '@/components/icons';
+import { useAuth } from '@/lib/auth';
+import { useTheme } from '@/theme/ThemeContext';
+import { fonts } from '@/theme/tokens';
+
+/** Tab-Leiste unten: Entdecken, Matches, Profil (Stitch-Prototyp). */
+export default function TabsLayout() {
+  const { t } = useTranslation();
+  const { theme } = useTheme();
+  const app = theme.app;
+  const { loading, registered, complete } = useAuth();
+
+  // Die App-Seiten gibt es nur nach abgeschlossener Registrierung
+  if (loading) return null;
+  if (!registered) return <Redirect href="/" />;
+  if (!complete) return <Redirect href="/setup" />;
+
+  return (
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: app.tabActive,
+        tabBarInactiveTintColor: app.tabInactive,
+        tabBarStyle: { backgroundColor: app.surface, borderTopColor: app.border, minHeight: 60 },
+        tabBarLabelStyle: { fontFamily: fonts.bodySemiBold, fontSize: 12, lineHeight: 16 },
+      }}
+    >
+      <Tabs.Screen
+        name="discover"
+        options={{ title: t('tabs.discover'), tabBarIcon: ({ color }) => <CompassIcon color={color} size={20} /> }}
+      />
+      <Tabs.Screen
+        name="matches"
+        options={{ title: t('tabs.matches'), tabBarIcon: ({ color }) => <ChatIcon color={color} size={20} /> }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{ title: t('tabs.profile'), tabBarIcon: ({ color }) => <PersonIcon color={color} size={20} /> }}
+      />
+    </Tabs>
+  );
+}

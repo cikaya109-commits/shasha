@@ -1,0 +1,138 @@
+/**
+ * Profilangaben: Auswahlmöglichkeiten, Pflichtfeld-Regel und Speichern.
+ * Die Pflichtfeld-Regel ist dieselbe wie in der Datenbank
+ * (public.profile_missing_fields) – beide werden getestet.
+ */
+import type { Gender } from '@/theme/tokens';
+
+import { supabase } from './supabase';
+
+export const MARITAL = ['single', 'divorced', 'widowed'] as const;
+export const TIMING = ['within_6_months', 'within_1_year', 'within_2_years', 'not_sure'] as const;
+export const RELOCATE = ['yes', 'maybe', 'no'] as const;
+export const COVER = ['none', 'hijab', 'niqab'] as const;
+export const INCOME = ['under_3k', '3k_5k', '5k_8k', '8k_12k', 'over_12k'] as const;
+
+export type Profile = {
+  id: string;
+  gender: Gender;
+  first_name: string | null;
+  nationality: string | null;
+  country: string | null;
+  city: string | null;
+  job: string | null;
+  education: string | null;
+  height_cm: number | null;
+  weight_kg: number | null;
+  marital_status: (typeof MARITAL)[number] | null;
+  children: number | null;
+  marriage_timing: (typeof TIMING)[number] | null;
+  relocate: (typeof RELOCATE)[number] | null;
+  languages: string[];
+  about: string | null;
+  ideal_partner: string | null;
+  cover: (typeof COVER)[number] | null;
+  income_range: (typeof INCOME)[number] | null;
+  /** Fotos für Vorschläge scharf zeigen (Unschärfe abgeschaltet) */
+  show_photos_unblurred: boolean;
+  /** Anzahl Fotos, die nicht abgelehnt wurden (nur in der App berechnet) */
+  photo_count: number;
+};
+
+/** Felder, die der Profil-Assistent bearbeiten darf (entspricht den Datenbank-Rechten). */
+export type ProfilePatch = Partial<Omit<Profile, 'id' | 'gender' | 'photo_count'>>;
+
+export const TEXT_MAX = 500;
+export const ABOUT_MIN = 20;
+export const MAX_LANGUAGES = 10;
+export const HEIGHT = { min: 120, max: 230 };
+export const WEIGHT = { min: 30, max: 250 };
+export const CHILDREN_MAX = 20;
+
+const blank = (s: string | null | undefined) => !s || s.trim() === '';
+
+/** Welche Pflichtfelder fehlen noch? Reihenfolge wie in der Datenbank. */
+export function missingFields(p: Omit<Profile, 'id' | 'gender'>): string[] {
+  const m: string[] = [];
+  if (blank(p.first_name)) m.push('first_name');
+  if (!p.nationality) m.push('nationality');
+  if (!p.country) m.push('country');
+  if (blank(p.city)) m.push('city');
+  if (blank(p.job)) m.push('job');
+  if (blank(p.education)) m.push('education');
+  if (p.height_cm == null) m.push('height_cm');
+  if (!p.marital_status) m.push('marital_status');
+  if (p.children == null) m.push('children');
+  if (!p.marriage_timing) m.push('marriage_timing');
+  if (!p.relocate) m.push('relocate');
+  if (!p.languages || p.languages.length === 0) m.push('languages');
+  if (!p.about || p.about.trim().length < ABOUT_MIN) m.push('about');
+  if (!p.photo_count || p.photo_count < 1) m.push('photos');
+  return m;
+}
+
+export const isComplete = (p: Omit<Profile, 'id' | 'gender'>) => missingFields(p).length === 0;
+
+/** Ganze Zahl innerhalb der Grenzen, sonst null («leer» ist erlaubt → undefined). */
+export function parseIntInRange(input: string, min: number, max: number): number | null | undefined {
+  const v = input.trim();
+  if (v === '') return undefined;
+  if (!/^\d+$/.test(v)) return null;
+  const n = Number(v);
+  return n >= min && n <= max ? n : null;
+}
+
+/** Sprache an- oder abwählen, höchstens 10. */
+export function toggleLanguage(list: string[], code: string): string[] {
+  if (list.includes(code)) return list.filter((c) => c !== code);
+  if (list.length >= MAX_LANGUAGES) return list;
+  return [...list, code];
+}
+
+/** Felder, die nur ein Geschlecht hat, für das andere leeren. */
+export function cleanForGender(patch: ProfilePatch, gender: Gender): ProfilePatch {
+  const out = { ...patch };
+  if (gender === 'male') delete out.cover;
+  if (gender === 'female') delete out.income_range;
+  return out;
+}
+
+const COLUMNS =
+  'id, gender, first_name, nationality, country, city, job, education, height_cm, weight_kg, marital_status, children, marriage_timing, relocate, languages, about, ideal_partner, cover, income_range, show_photos_unblurred';
+
+export async function loadMyProfile(userId: string): Promise<Profile | null> {
+  if (!supabase) return null;
+  const [{ data }, { count }] = await Promise.all([
+    supabase.from('profiles').select(COLUMNS).eq('id', userId).maybeSingle(),
+    supabase.from('photos').select('id', { count: 'exact', head: true }).eq('user_id', userId).neq('moderation_status', 'rejected'),
+  ]);
+  if (!data) return null;
+  return { ...(data as Omit<Profile, 'photo_count'>), photo_count: count ?? 0 };
+}
+
+/** Ergebnis beim Speichern: 'contact' = Server hat Telefon/E-Mail/Link im Text abgelehnt. */
+export type SaveResult = 'ok' | 'contact' | 'error';
+
+const toSaveResult = (error: { message?: string } | null): SaveResult =>
+  !error ? 'ok' : (error.message ?? '').includes('contact_not_allowed') ? 'contact' : 'error';
+
+export async function saveProfile(userId: string, gender: Gender, patch: ProfilePatch): Promise<SaveResult> {
+  if (!supabase) return 'error';
+  if (Object.keys(patch).length === 0) return 'ok';
+  const { error } = await supabase.from('profiles').update(cleanForGender(patch, gender)).eq('id', userId);
+  return toSaveResult(error);
+}
+
+/** Mahr-Vorstellung: privat, nur Frauen, eigene Tabelle. */
+export async function loadMahr(userId: string): Promise<string> {
+  if (!supabase) return '';
+  const { data } = await supabase.from('private_details').select('mahr_note').eq('user_id', userId).maybeSingle();
+  return (data?.mahr_note as string | null) ?? '';
+}
+
+export async function saveMahr(userId: string, note: string): Promise<SaveResult> {
+  if (!supabase) return 'error';
+  const value = note.trim() === '' ? null : note.trim();
+  const { error } = await supabase.from('private_details').update({ mahr_note: value }).eq('user_id', userId);
+  return toSaveResult(error);
+}

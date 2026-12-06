@@ -1,0 +1,394 @@
+{
+  "welcome": {
+    "sloganStart": "Berkenalan dengan serius.",
+    "sloganEnd": "Dengan nilai-nilai.",
+    "pointMarriage": "Hanya niat yang serius – dengan tujuan menikah",
+    "pointPhotos": "Foto tetap terlindungi sampai ada ketertarikan dari kedua pihak",
+    "pointWali": "Mode wali: keluarga ikut serta jika Anda mau",
+    "pointVerified": "Profil diverifikasi dengan swafoto",
+    "iAmWoman": "Saya seorang perempuan",
+    "iAmMan": "Saya seorang laki-laki",
+    "getStarted": "Mulai",
+    "footer": "18+ · Seluruh dunia · Perlindungan data sesuai hukum Swiss, GDPR, dan hukum setempat",
+    "chooseLanguage": "Pilih bahasa"
+  },
+  "connection": {
+    "checking": "Memeriksa koneksi …",
+    "ok": "Koneksi OK",
+    "error": "Tidak ada koneksi",
+    "notConfigured": "belum diatur"
+  },
+  "tabs": {
+    "discover": "Jelajahi",
+    "matches": "Kecocokan",
+    "profile": "Profil"
+  },
+  "common": {
+    "comingInStage": "Pratinjau · hadir di tahap {{stage}}"
+  },
+  "discover": {
+    "counter": "{{n}} dari {{total}}",
+    "interest": "Tunjukkan ketertarikan",
+    "skip": "Lewati",
+    "percent": "{{percent}}% kecocokan nilai",
+    "common": "Kesamaan: {{topics}}",
+    "demo": "Profil uji",
+    "new": "Baru",
+    "blurHint": "Foto menjadi jelas setelah kalian berdua menunjukkan ketertarikan.",
+    "photoOf": "Foto {{n}} dari {{total}}",
+    "doneTitle": "Cukup untuk hari ini",
+    "doneText": "Saran baru datang tengah malam.",
+    "emptyTitle": "Belum ada profil yang cocok",
+    "emptyText": "Coba filter lain atau kembali besok.",
+    "filters": "Filter",
+    "filtersActive": "Filter aktif",
+    "filterTitle": "Siapa yang ingin kamu lihat?",
+    "age": "Usia",
+    "ageFrom": "dari",
+    "ageTo": "sampai",
+    "countries": "Negara tempat tinggal",
+    "allCountries": "Semua negara",
+    "addCountry": "Tambah negara",
+    "removeCountry": "Hapus {{country}}",
+    "marital": "Status pernikahan",
+    "allMarital": "Semua",
+    "apply": "Terapkan",
+    "reset": "Atur ulang",
+    "filterHint": "Filter baru menggantikan saran hari ini yang belum kamu lihat.",
+    "error": "Tidak berhasil. Silakan coba lagi.",
+    "retry": "Coba lagi",
+    "facts": "Info utama",
+    "livesIn": "Tinggal di",
+    "nationality": "Kewarganegaraan",
+    "height": "{{cm}} cm",
+    "childrenCount": "{{count}} anak",
+    "childrenNone": "Tidak punya anak",
+    "wantsToMarry": "Menikah",
+    "relocate": "Pindah",
+    "languages": "Bahasa",
+    "job": "Pekerjaan",
+    "education": "Pendidikan",
+    "cover": "Jilbab / niqab",
+    "income": "Penghasilan",
+    "idealPartner_female": "Pasangan idealnya",
+    "idealPartner_male": "Pasangan idealnya",
+    "about": "Tentang saya",
+    "topics": {
+      "prayer": "Salat",
+      "denomination": "Mazhab",
+      "children": "Keinginan punya anak",
+      "living": "Tempat tinggal setelah menikah",
+      "work_family": "Kerja dan keluarga",
+      "household": "Rumah tangga dan pengeluaran",
+      "future_place": "Tempat tinggal di masa depan",
+      "education": "Pendidikan anak",
+      "mixed_company": "Pergaulan campur",
+      "conflict": "Menyelesaikan konflik"
+    }
+  },
+  "matches": {
+    "empty_female": "Belum ada kecocokan. Tunjukkan minatmu – jika dia juga tertarik, dia akan muncul di sini.",
+    "empty_male": "Belum ada kecocokan. Tunjukkan minatmu – jika dia juga tertarik, dia akan muncul di sini.",
+    "new": "Baru",
+    "waiting": "Menunggu tempat kosong",
+    "waitingLong": "Kalian saling tertarik. Percakapan menunggu sampai kalian berdua punya tempat kosong.",
+    "error": "Kecocokan tidak dapat dimuat.",
+    "open": "Buka profil {{name}}",
+    "notFound": "Kecocokan ini sudah tidak ada.",
+    "chatSoon": "Chat hadir di langkah berikutnya. Nanti kalian bisa saling menulis di sini."
+  },
+  "match": {
+    "title": "Saling tertarik!",
+    "text": "Kamu dan {{name}} sama-sama menunjukkan ketertarikan.",
+    "values": "Kecocokan nilai {{percent}}%",
+    "photos": "Foto kalian sekarang terlihat jelas satu sama lain.",
+    "write": "Tulis pesan",
+    "later": "Nanti"
+  },
+  "block": {
+    "button": "Blokir {{name}}",
+    "title": "Blokir {{name}}?",
+    "text": "Kecocokan berakhir dan kalian tidak akan saling melihat lagi – juga tidak di saran. {{name}} tidak akan diberi tahu. Ini tidak bisa dibatalkan.",
+    "confirm": "Blokir",
+    "cancel": "Batal",
+    "error": "Pemblokiran gagal. Silakan coba lagi."
+  },
+  "profile": {
+    "title": "Profil saya",
+    "idealPartner_female": "Pasangan ideal saya",
+    "idealPartner_male": "Pasangan ideal saya",
+    "signOut": "Keluar",
+    "edit": "Ubah profil",
+    "empty": "Masih kosong.",
+    "unblurTitle": "Jangan buramkan fotoku",
+    "unblurHint": "Orang yang menerima profilmu sebagai saran akan langsung melihat fotomu dengan jelas. Bawaan: buram sampai ada ketertarikan timbal balik."
+  },
+  "meta": {
+    "locale": "id"
+  },
+  "register": {
+    "stepOf": "Langkah {{current}} dari {{total}}",
+    "back": "Kembali",
+    "phoneTitle": "Nomor ponselmu",
+    "phoneHint": "Kami akan mengirimkan kode lewat SMS. Tidak ada yang melihat nomormu.",
+    "country": "Negara",
+    "phoneLabel": "Nomor ponsel",
+    "sendCode": "Kirim kode",
+    "close": "Tutup",
+    "codeTitle": "Masukkan kode",
+    "codeHint": "Kami telah mengirim kode 6 digit ke {{phone}}.",
+    "codeLabel": "Kode",
+    "confirm": "Konfirmasi",
+    "resend": "Kirim ulang kode",
+    "resendIn": "Kode baru dalam {{seconds}} dtk",
+    "changeNumber": "Ganti nomor",
+    "detailsTitle": "Hampir selesai",
+    "iAm": "Saya",
+    "genderFinal": "Data ini tidak bisa diubah nanti.",
+    "birthdate": "Tanggal lahir",
+    "day": "HH",
+    "month": "BB",
+    "year": "TTTT",
+    "dayLabel": "Hari",
+    "monthLabel": "Bulan",
+    "yearLabel": "Tahun",
+    "birthdateHint": "Kamu harus berusia minimal 18 tahun. Yang ditampilkan usiamu, bukan tanggal lahirmu.",
+    "consentTerms": "Saya menerima ketentuan penggunaan.",
+    "consentPrivacy": "Saya telah membaca kebijakan privasi.",
+    "consentFaith": "Saya secara tegas setuju bahwa shayra menyimpan informasi tentang keyakinan saya untuk menyarankan profil yang cocok. Saya dapat menarik persetujuan ini kapan saja.",
+    "read": "Baca",
+    "finish": "Selesaikan pendaftaran",
+    "errors": {
+      "notConfigured": "Aplikasi belum terhubung ke server.",
+      "invalidPhone": "Silakan periksa nomor ponselmu.",
+      "tooManyRequests": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
+      "codeInvalid": "Kode salah atau sudah kedaluwarsa.",
+      "under18": "shayra hanya untuk usia 18 tahun ke atas.",
+      "phoneNotConfirmed": "Silakan konfirmasi nomor ponselmu terlebih dahulu.",
+      "consentsMissing": "Silakan konfirmasi ketiga poin.",
+      "alreadyRegistered": "Kamu sudah terdaftar.",
+      "network": "Tidak ada koneksi. Periksa internetmu.",
+      "unknown": "Terjadi kesalahan. Silakan coba lagi.",
+      "invalidBirthdate": "Masukkan tanggal yang valid."
+    }
+  },
+  "legal": {
+    "termsTitle": "Ketentuan penggunaan",
+    "privacyTitle": "Kebijakan privasi",
+    "draft": "Teks ini masih berupa draf. Versi akhir akan diperiksa oleh ahli sebelum peluncuran."
+  },
+  "setup": {
+    "search": "Cari",
+    "s3Hint": "Data ini terlihat jelas di profilmu.",
+    "firstName": "Nama depan",
+    "firstNameHint": "Orang lain hanya melihat nama depanmu.",
+    "nationality": "Kewarganegaraan",
+    "country": "Negara tempat tinggal",
+    "city": "Kota",
+    "choose": "Pilih",
+    "job": "Pekerjaan",
+    "education": "Pendidikan",
+    "educationExample": "mis. pelatihan kerja, S1, S2",
+    "height": "Tinggi (cm)",
+    "weight": "Berat (kg)",
+    "optional": "opsional",
+    "invalidHeight": "Masukkan tinggi antara 120 dan 230 cm.",
+    "invalidWeight": "Masukkan berat antara 30 dan 250 kg.",
+    "maritalStatus": "Status pernikahan",
+    "children": "Anak",
+    "noChildren": "Tidak ada",
+    "marriageTiming": "Kapan kamu ingin menikah?",
+    "relocate": "Bersedia pindah?",
+    "languages": "Bahasa yang kamu kuasai",
+    "languagesHint": "Pilih hingga 10 bahasa.",
+    "cover": "Jilbab / cadar",
+    "coverHint": "Keteranganmu sendiri. Kamu bisa mengubahnya atau mengosongkannya kapan saja.",
+    "mahr": "Harapan mahar",
+    "mahrHint": "Hanya disimpan untukmu. Tidak ada orang lain yang melihatnya.",
+    "income": "Penghasilan",
+    "incomeHint": "Bersih per bulan, dalam CHF atau EUR. Boleh dikosongkan.",
+    "about": "Tentang saya",
+    "aboutHint": "Ceritakan tentang dirimu minimal {{min}} karakter.",
+    "next": "Lanjut",
+    "finish": "Simpan profil",
+    "saveError": "Penyimpanan gagal. Silakan coba lagi.",
+    "s1Title": "Tentang kamu",
+    "s2Title": "Pekerjaan dan pendidikan",
+    "s3Title": "Jujur sejak awal",
+    "s4Title": "Bahasa dan lainnya",
+    "s5Title": "Dengan kata-katamu",
+    "marital": {
+      "single_female": "lajang",
+      "single_male": "lajang",
+      "divorced_female": "cerai",
+      "divorced_male": "cerai",
+      "widowed_female": "janda",
+      "widowed_male": "duda"
+    },
+    "timing": {
+      "within_6_months": "Dalam 6 bulan ke depan",
+      "within_1_year": "Dalam setahun",
+      "within_2_years": "Dalam 2 tahun",
+      "not_sure": "Belum pasti"
+    },
+    "relocateOpt": {
+      "yes": "Ya",
+      "maybe": "Mungkin",
+      "no": "Tidak"
+    },
+    "coverOpt": {
+      "none": "Tidak ada",
+      "hijab": "Jilbab",
+      "niqab": "Cadar"
+    },
+    "incomeOpt": {
+      "under_3k": "< 3000",
+      "3k_5k": "3000 – 5000",
+      "5k_8k": "5000 – 8000",
+      "8k_12k": "8000 – 12 000",
+      "over_12k": "> 12 000"
+    },
+    "s6Title": "Fotomu",
+    "contactError": "Harap hapus nomor telepon, alamat email, dan tautan. Kontak dimulai di chat setelah saling tertarik.",
+    "contact": {
+      "phone": "Jangan tulis nomor telepon – kontak hanya bisa setelah saling tertarik.",
+      "email": "Jangan tulis alamat email – kontak hanya bisa setelah saling tertarik.",
+      "link": "Jangan tulis tautan atau nama pengguna (mis. @nama) – kontak hanya bisa setelah saling tertarik."
+    }
+  },
+  "photos": {
+    "hint": "Hingga 6 foto. Foto pertama adalah foto utamamu. Orang lain melihat fotomu buram sampai kalian berdua saling tertarik.",
+    "add": "Tambah foto",
+    "main": "Foto utama",
+    "makeMain": "Jadikan foto utama",
+    "delete": "Hapus foto",
+    "confirmDelete": "Hapus?",
+    "preview": "Begini orang lain melihatmu sebelum match",
+    "previewHint": "Diburamkan di server – bukan hanya di aplikasi.",
+    "errors": {
+      "permission": "Izinkan shayra mengakses fotomu di pengaturan.",
+      "too_small": "Foto terlalu kecil. Pilih foto yang lebih besar.",
+      "too_large": "Foto terlalu besar (maks. 12 MB).",
+      "unsupported_type": "Format gambar ini tidak didukung. Pilih foto lain.",
+      "unreadable": "Foto tidak dapat dibaca. Pilih foto lain.",
+      "max_6_photos": "Kamu sudah punya 6 foto.",
+      "network": "Tidak ada koneksi. Periksa internetmu.",
+      "unknown": "Terjadi kesalahan. Silakan coba lagi.",
+      "saveFailed": "Penyimpanan gagal. Silakan coba lagi.",
+      "too_many_pixels": "Foto memiliki terlalu banyak piksel. Pilih foto yang lebih kecil.",
+      "rate_limited": "Kamu sudah mengunggah banyak foto hari ini. Coba lagi besok."
+    }
+  },
+  "values": {
+    "intro": {
+      "title": "Nilai-nilaimu",
+      "text": "10 pertanyaan singkat tentang iman, keluarga, peran, masa depan, gaya hidup, dan komunikasi. Dari sini kami menghitung seberapa cocok kalian. Kamu bisa melewati pertanyaan mana pun.",
+      "privacy": "Tidak ada yang melihat jawabanmu. Orang lain hanya melihat persentase kecocokan dan topik yang sama.",
+      "start": "Mulai",
+      "later": "Nanti"
+    },
+    "categories": {
+      "faith": "Iman",
+      "family": "Keluarga",
+      "roles": "Peran",
+      "future": "Masa depan",
+      "lifestyle": "Gaya hidup",
+      "communication": "Komunikasi"
+    },
+    "myAnswer": "Jawabanku",
+    "accepted": "Yang cocok bagiku pada pasangan",
+    "acceptedHint": "Hapus centang pada yang tidak cocok bagimu.",
+    "importance": "Seberapa penting ini bagimu?",
+    "imp": {
+      "low": "Sedikit",
+      "important": "Penting",
+      "very_important": "Sangat penting",
+      "dealbreaker": "Syarat mutlak"
+    },
+    "dealbreakerHint": "Profil yang tidak cocok di sini tidak akan melihatmu – dan kamu tidak akan melihat mereka.",
+    "ownNotAccepted": "Catatan: jawabanmu sendiri tidak dicentang.",
+    "skip": "Lewati pertanyaan",
+    "next": "Lanjut",
+    "finish": "Selesai",
+    "saveError": "Penyimpanan gagal. Silakan coba lagi.",
+    "card": {
+      "title": "Kuesioner nilai",
+      "answered": "{{count}} dari {{total}} pertanyaan dijawab",
+      "fill": "Isi kuesioner",
+      "edit": "Ubah jawaban"
+    },
+    "q": {
+      "prayer": {
+        "question": "Bagaimana kamu menggambarkan salatmu?",
+        "o0": "Saya salat lima waktu dengan teratur",
+        "o1": "Saya salat hampir selalu",
+        "o2": "Saya kadang-kadang salat",
+        "o3": "Saya masih dalam perjalanan iman"
+      },
+      "denomination": {
+        "question": "Kamu merasa termasuk aliran mana?",
+        "o0": "Sunni",
+        "o1": "Syiah",
+        "o2": "Muslim saja, tanpa label",
+        "o3": "Lebih suka membicarakannya langsung"
+      },
+      "children": {
+        "question": "Apakah kamu ingin punya anak?",
+        "o0": "Ya, segera setelah menikah",
+        "o1": "Ya, tapi nanti",
+        "o2": "Terbuka",
+        "o3": "Tidak"
+      },
+      "living": {
+        "question": "Bagaimana kamu ingin tinggal setelah menikah?",
+        "o0": "Rumah sendiri, hanya kami berdua",
+        "o1": "Rumah sendiri, dekat keluarga",
+        "o2": "Bersama keluarga (mis. dengan orang tua)",
+        "o3": "Terbuka"
+      },
+      "work_family": {
+        "question": "Bagaimana pandanganmu tentang pekerjaan istri setelah menikah?",
+        "o0": "Tetap bekerja seperti sebelumnya",
+        "o1": "Bekerja paruh waktu",
+        "o2": "Lebih banyak di rumah, terutama bersama anak",
+        "o3": "Ia memutuskan sendiri"
+      },
+      "household": {
+        "question": "Bagaimana pembagian biaya dan pekerjaan rumah?",
+        "o0": "Suami menanggung biaya, pekerjaan rumah dibagi",
+        "o1": "Keduanya ikut menanggung biaya, pekerjaan rumah dibagi",
+        "o2": "Suami mencari nafkah, istri mengurus rumah tangga",
+        "o3": "Kami putuskan bersama"
+      },
+      "future_place": {
+        "question": "Di mana kamu melihat masa depan kalian dalam jangka panjang?",
+        "o0": "Di negara tempat saya tinggal sekarang",
+        "o1": "Di negara asal salah satu dari kami",
+        "o2": "Di negara mayoritas Muslim",
+        "o3": "Terbuka"
+      },
+      "education": {
+        "question": "Bagaimana anak-anak kalian sebaiknya belajar?",
+        "o0": "Sekolah negeri plus pelajaran Al-Qur’an dan agama",
+        "o1": "Sekolah Islam",
+        "o2": "Belajar di rumah (homeschooling)",
+        "o3": "Belum diputuskan"
+      },
+      "mixed_company": {
+        "question": "Bagaimana sikapmu terhadap pergaulan campur (acara, teman laki-laki dan perempuan)?",
+        "o0": "Bagian biasa dari hidup saya",
+        "o1": "Secukupnya, dengan batasan jelas",
+        "o2": "Lebih suka terpisah",
+        "o3": "Saya menghindarinya sama sekali"
+      },
+      "conflict": {
+        "question": "Jika ada perselisihan, bagaimana kalian lebih suka menyelesaikannya?",
+        "o0": "Langsung bicara dengan tenang",
+        "o1": "Beri jarak dulu, lalu bicara",
+        "o2": "Dengan bantuan orang kepercayaan dari keluarga",
+        "o3": "Dengan imam atau konselor pernikahan"
+      }
+    },
+    "questionOf": "Pertanyaan {{current}} dari {{total}}"
+  }
+}
