@@ -240,7 +240,13 @@
       "8k_12k": "8000 – 12 000",
       "over_12k": "> 12 000"
     },
-    "s6Title": "Tes photos"
+    "s6Title": "Tes photos",
+    "contactError": "Merci de retirer les numéros de téléphone, adresses e-mail et liens. Le contact se fait dans le chat après un intérêt mutuel.",
+    "contact": {
+      "phone": "Pas de numéro de téléphone – le contact n’est possible qu’après un intérêt mutuel.",
+      "email": "Pas d’adresse e-mail – le contact n’est possible qu’après un intérêt mutuel.",
+      "link": "Pas de liens ni de pseudos (ex. @nom) – le contact n’est possible qu’après un intérêt mutuel."
+    }
   },
   "photos": {
     "hint": "Jusqu’à 6 photos. La première est ta photo principale. Les autres voient tes photos floues jusqu’à ce que vous ayez tous les deux montré de l’intérêt.",

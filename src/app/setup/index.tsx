@@ -6,7 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { CountryPicker } from '@/components/CountryPicker';
 import { PhotoGrid } from '@/components/PhotoGrid';
 import { RegisterFrame } from '@/components/RegisterFrame';
-import { Body, Chips, ErrorText, Field, Input, PrimaryButton, SelectButton, Stepper, TextArea } from '@/components/ui';
+import { Body, Chips, ContactWarning, ErrorText, Field, Input, PrimaryButton, SelectButton, Stepper, TextArea } from '@/components/ui';
+import { hasContact } from '@/lib/contact';
 import { aboutMe } from '@/i18n/gender';
 import { useAuth } from '@/lib/auth';
 import { countryName, flagOf, LANGUAGE_OPTIONS } from '@/lib/places';
@@ -82,12 +83,15 @@ function Wizard({ profile }: { profile: Profile }) {
   const heightN = parseIntInRange(height, HEIGHT.min, HEIGHT.max);
   const weightN = parseIntInRange(weight, WEIGHT.min, WEIGHT.max);
 
+  // Keine Telefonnummern, E-Mails oder Links in Texten (prüft auch der Server)
+  const clean = (...texts: string[]) => texts.every((x) => !hasContact(x));
+
   const valid: Record<number, boolean> = {
-    1: firstName.trim() !== '' && !!nationality && !!country && city.trim() !== '',
-    2: job.trim() !== '' && education.trim() !== '' && typeof heightN === 'number' && weightN !== null,
+    1: firstName.trim() !== '' && !!nationality && !!country && city.trim() !== '' && clean(firstName, city),
+    2: job.trim() !== '' && education.trim() !== '' && typeof heightN === 'number' && weightN !== null && clean(job, education),
     3: !!marital && children != null && !!timing && !!relocate,
-    4: languages.length > 0,
-    5: about.trim().length >= ABOUT_MIN,
+    4: languages.length > 0 && clean(mahr),
+    5: about.trim().length >= ABOUT_MIN && clean(about, ideal),
     6: photoCount > 0,
   };
 
@@ -111,11 +115,11 @@ function Wizard({ profile }: { profile: Profile }) {
   async function next() {
     setBusy(true);
     setError(null);
-    let ok = await saveProfile(profile.id, g, patchFor(step));
-    if (ok && step === 4 && g === 'female') ok = await saveMahr(profile.id, mahr);
-    if (!ok) {
+    let res = await saveProfile(profile.id, g, patchFor(step));
+    if (res === 'ok' && step === 4 && g === 'female') res = await saveMahr(profile.id, mahr);
+    if (res !== 'ok') {
       setBusy(false);
-      setError(t('setup.saveError'));
+      setError(res === 'contact' ? t('setup.contactError') : t('setup.saveError'));
       return;
     }
     if (step < STEPS) {
@@ -142,6 +146,7 @@ function Wizard({ profile }: { profile: Profile }) {
         <>
           <Field label={t('setup.firstName')}>
             <Input value={firstName} onChangeText={(v) => setFirstName(v.slice(0, 40))} autoComplete="given-name" textContentType="givenName" accessibilityLabel={t('setup.firstName')} />
+            <ContactWarning text={firstName} />
             <Body muted style={styles.hint}>{t('setup.firstNameHint')}</Body>
           </Field>
           <Field label={t('setup.nationality')}>
@@ -162,6 +167,7 @@ function Wizard({ profile }: { profile: Profile }) {
           </Field>
           <Field label={t('setup.city')}>
             <Input value={city} onChangeText={(v) => setCity(v.slice(0, 80))} autoComplete="postal-address-locality" accessibilityLabel={t('setup.city')} />
+            <ContactWarning text={city} />
           </Field>
           <CountryPicker
             visible={picker !== null}
@@ -177,9 +183,11 @@ function Wizard({ profile }: { profile: Profile }) {
         <>
           <Field label={t('setup.job')}>
             <Input value={job} onChangeText={(v) => setJob(v.slice(0, 80))} accessibilityLabel={t('setup.job')} />
+            <ContactWarning text={job} />
           </Field>
           <Field label={t('setup.education')}>
             <Input value={education} onChangeText={(v) => setEducation(v.slice(0, 80))} accessibilityLabel={t('setup.education')} placeholder={t('setup.educationExample')} />
+            <ContactWarning text={education} />
           </Field>
           <Field label={t('setup.height')}>
             <Input value={height} onChangeText={(v) => setHeight(v.replace(/\D/g, '').slice(0, 3))} keyboardType="number-pad" accessibilityLabel={t('setup.height')} placeholder="170" style={styles.short} />
@@ -236,6 +244,7 @@ function Wizard({ profile }: { profile: Profile }) {
               <Field label={`${t('setup.mahr')} · ${t('setup.optional')}`}>
                 <Body muted style={styles.hint}>{t('setup.mahrHint')}</Body>
                 <TextArea value={mahr} onChangeText={setMahr} max={TEXT_MAX} label={t('setup.mahr')} />
+                <ContactWarning text={mahr} />
               </Field>
             </>
           ) : (
@@ -252,9 +261,11 @@ function Wizard({ profile }: { profile: Profile }) {
           <Field label={t('setup.about')}>
             <Body muted style={styles.hint}>{t('setup.aboutHint', { min: ABOUT_MIN })}</Body>
             <TextArea value={about} onChangeText={setAbout} max={TEXT_MAX} label={t('setup.about')} />
+            <ContactWarning text={about} />
           </Field>
           <Field label={`${t('profile.idealPartner', ctx)} · ${t('setup.optional')}`}>
             <TextArea value={ideal} onChangeText={setIdeal} max={TEXT_MAX} label={t('profile.idealPartner', ctx)} />
+            <ContactWarning text={ideal} />
           </Field>
         </>
       )}

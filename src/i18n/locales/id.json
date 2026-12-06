@@ -240,7 +240,13 @@
       "8k_12k": "8000 – 12 000",
       "over_12k": "> 12 000"
     },
-    "s6Title": "Fotomu"
+    "s6Title": "Fotomu",
+    "contactError": "Harap hapus nomor telepon, alamat email, dan tautan. Kontak dimulai di chat setelah saling tertarik.",
+    "contact": {
+      "phone": "Jangan tulis nomor telepon – kontak hanya bisa setelah saling tertarik.",
+      "email": "Jangan tulis alamat email – kontak hanya bisa setelah saling tertarik.",
+      "link": "Jangan tulis tautan atau nama pengguna (mis. @nama) – kontak hanya bisa setelah saling tertarik."
+    }
   },
   "photos": {
     "hint": "Hingga 6 foto. Foto pertama adalah foto utamamu. Orang lain melihat fotomu buram sampai kalian berdua saling tertarik.",

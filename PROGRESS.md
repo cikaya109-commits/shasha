@@ -179,3 +179,9 @@ Stand: 6. Dezember 2026 (Abend)
 - Profil eines Matches: ganzes Profil mit scharfen Fotos; «Nachricht schreiben» zeigt vorerst den Hinweis, dass der Chat in Etappe 4 kommt.
 - Keine neuen Serverfunktionen nötig: get_matches und photo-links (scharf nur bei Match) gab es schon und sind getestet.
 - Tests: 159 Jest-Tests (neu: «Neu»-Regel, Sortierung, nur eigene Matches auffindbar).
+
+### 3.6 Textfilter für Kontaktangaben
+- Server (Trigger, Migration 20261207100000_kontakt_filter.sql): Vorname, Ort, Beruf, Ausbildung, «Über mich», «Idealer Partner» und Mahr-Notiz dürfen keine Telefonnummern (ab 8 Ziffern, auch arabische Ziffern), E-Mail-Adressen (auch «(at)/(dot)»), Links, Domains oder Profilnamen (@name) enthalten → Fehler contact_not_allowed.
+- Erlaubt bleiben normale Zahlen, Jahre (2010-2015) und Daten (12.03.1990).
+- App: gleiche Regeln in src/lib/contact.ts, rote Warnung direkt unter dem Feld, «Weiter» gesperrt.
+- Tests: 3 neue DB-Tests (82 total), 25 neue Jest-Tests (184 total).

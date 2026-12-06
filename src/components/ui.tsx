@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Switch, Text, TextInput, View
 import { useTranslation } from 'react-i18next';
 
 import { isRTL, type Language } from '@/i18n/languages';
+import { contactKind } from '@/lib/contact';
 import { useTheme } from '@/theme/ThemeContext';
 import { brand, fonts } from '@/theme/tokens';
 
@@ -91,6 +92,14 @@ export function Body({ children, muted, style }: { children: ReactNode; muted?: 
   const { theme } = useTheme();
   const align = useAlign();
   return <Text style={[styles.body, { color: muted ? theme.app.textMuted : theme.app.text, textAlign: align }, style]}>{children}</Text>;
+}
+
+/** Warnt sofort, wenn ein Text eine Telefonnummer, E-Mail oder einen Link enthält. */
+export function ContactWarning({ text }: { text: string }) {
+  const { t } = useTranslation();
+  const kind = contactKind(text);
+  if (!kind) return null;
+  return <ErrorText>{t(`setup.contact.${kind}`)}</ErrorText>;
 }
 
 export function ErrorText({ children }: { children: ReactNode }) {

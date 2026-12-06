@@ -24,7 +24,7 @@ export default function Profile() {
     if (!profile) return;
     setUnblurred(value);
     setSavingUnblur(true);
-    const ok = await saveProfile(profile.id, profile.gender, { show_photos_unblurred: value });
+    const ok = (await saveProfile(profile.id, profile.gender, { show_photos_unblurred: value })) === 'ok';
     if (!ok) setUnblurred(!value);
     else await refreshProfile();
     setSavingUnblur(false);

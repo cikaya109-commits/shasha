@@ -240,7 +240,13 @@
       "8k_12k": "8000 – 12 000",
       "over_12k": "> 12 000"
     },
-    "s6Title": "Deine Fotos"
+    "s6Title": "Deine Fotos",
+    "contactError": "Bitte entferne Telefonnummern, E-Mail-Adressen und Links. Kontakt entsteht erst nach gegenseitigem Interesse im Chat.",
+    "contact": {
+      "phone": "Bitte keine Telefonnummer – Kontakt gibt es erst nach gegenseitigem Interesse.",
+      "email": "Bitte keine E-Mail-Adresse – Kontakt gibt es erst nach gegenseitigem Interesse.",
+      "link": "Bitte keine Links oder Profilnamen (z. B. @name) – Kontakt gibt es erst nach gegenseitigem Interesse."
+    }
   },
   "photos": {
     "hint": "Bis zu 6 Fotos. Das erste ist dein Hauptfoto. Andere sehen deine Fotos unscharf, bis ihr beide Interesse gezeigt habt.",

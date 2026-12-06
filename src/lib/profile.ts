@@ -110,11 +110,17 @@ export async function loadMyProfile(userId: string): Promise<Profile | null> {
   return { ...(data as Omit<Profile, 'photo_count'>), photo_count: count ?? 0 };
 }
 
-export async function saveProfile(userId: string, gender: Gender, patch: ProfilePatch): Promise<boolean> {
-  if (!supabase) return false;
-  if (Object.keys(patch).length === 0) return true;
+/** Ergebnis beim Speichern: 'contact' = Server hat Telefon/E-Mail/Link im Text abgelehnt. */
+export type SaveResult = 'ok' | 'contact' | 'error';
+
+const toSaveResult = (error: { message?: string } | null): SaveResult =>
+  !error ? 'ok' : (error.message ?? '').includes('contact_not_allowed') ? 'contact' : 'error';
+
+export async function saveProfile(userId: string, gender: Gender, patch: ProfilePatch): Promise<SaveResult> {
+  if (!supabase) return 'error';
+  if (Object.keys(patch).length === 0) return 'ok';
   const { error } = await supabase.from('profiles').update(cleanForGender(patch, gender)).eq('id', userId);
-  return !error;
+  return toSaveResult(error);
 }
 
 /** Mahr-Vorstellung: privat, nur Frauen, eigene Tabelle. */
@@ -124,9 +130,9 @@ export async function loadMahr(userId: string): Promise<string> {
   return (data?.mahr_note as string | null) ?? '';
 }
 
-export async function saveMahr(userId: string, note: string): Promise<boolean> {
-  if (!supabase) return false;
+export async function saveMahr(userId: string, note: string): Promise<SaveResult> {
+  if (!supabase) return 'error';
   const value = note.trim() === '' ? null : note.trim();
   const { error } = await supabase.from('private_details').update({ mahr_note: value }).eq('user_id', userId);
-  return !error;
+  return toSaveResult(error);
 }

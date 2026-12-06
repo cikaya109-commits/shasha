@@ -240,7 +240,13 @@
       "8k_12k": "8000 – 12 000",
       "over_12k": "> 12 000"
     },
-    "s6Title": "Your photos"
+    "s6Title": "Your photos",
+    "contactError": "Please remove phone numbers, email addresses and links. Contact happens in the chat after mutual interest.",
+    "contact": {
+      "phone": "Please no phone number – contact is only possible after mutual interest.",
+      "email": "Please no email address – contact is only possible after mutual interest.",
+      "link": "Please no links or usernames (e.g. @name) – contact is only possible after mutual interest."
+    }
   },
   "photos": {
     "hint": "Up to 6 photos. The first one is your main photo. Others see your photos blurred until you have both shown interest.",

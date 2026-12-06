@@ -240,7 +240,13 @@
       "8k_12k": "8000 – 12 000",
       "over_12k": "> 12 000"
     },
-    "s6Title": "Fotoğrafların"
+    "s6Title": "Fotoğrafların",
+    "contactError": "Lütfen telefon numaralarını, e-posta adreslerini ve bağlantıları kaldır. İletişim, karşılıklı ilgiden sonra sohbette başlar.",
+    "contact": {
+      "phone": "Lütfen telefon numarası yazma – iletişim ancak karşılıklı ilgiden sonra mümkün.",
+      "email": "Lütfen e-posta adresi yazma – iletişim ancak karşılıklı ilgiden sonra mümkün.",
+      "link": "Lütfen bağlantı veya kullanıcı adı (ör. @isim) yazma – iletişim ancak karşılıklı ilgiden sonra mümkün."
+    }
   },
   "photos": {
     "hint": "En fazla 6 fotoğraf. İlki ana fotoğrafındır. İkiniz de ilgi gösterene kadar diğerleri fotoğraflarını bulanık görür.",
