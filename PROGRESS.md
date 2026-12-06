@@ -28,7 +28,7 @@ Stand: 6. Dezember 2026 (Abend)
 - Neues Supabase-Projekt «shasha» in **Frankfurt (eu-central-1)** wie in der SPEC; das erste Projekt lag versehentlich in Irland und ist ersetzt
 - Verbindung zum neuen Projekt geprüft
 
-## 🚧 Etappe 2: Registrierung und Profil
+## ✅ Etappe 2: Registrierung und Profil
 
 ### ✅ 2.1 Datenbank-Grundlage
 - Tabellen `profiles`, `private_details` (Telefon, Mahr), `consents` (Zustimmungen mit Version), `app_config` (5 / 25 / 3)
@@ -81,14 +81,20 @@ Stand: 6. Dezember 2026 (Abend)
 - Übereinstimmung schon auf dem Server berechnet (`value_match`), genau nach SPEC-Formel, Dealbreaker in beide Richtungen, unter 5 gemeinsamen Fragen kein Prozentwert. Die App darf das nicht selbst aufrufen – Etappe 3 nutzt es für die Vorschläge
 - Tests: 39 Datenbank-Tests (u. a. Formel 82 %-Beispiel, Dealbreaker, Datenschutz), 132 App-Tests
 
-### 🔎 2.6 Sicherheits-Check (Bericht fertig, Behebung wartet auf OK)
+### ✅ 2.6 Sicherheits-Check
 - Bericht: `docs/sicherheits-check-etappe-2.md` – 13 Punkte (1× hoch, 6× mittel/später mittel, 6× tief)
 - Neue Testreihe `supabase/tests/090_sicherheit.sql`: prüft die ganze Datenbank (RLS überall, Besucher-Rechte, Schreibrechte, sichere Funktionen, private Ablagen, A sieht/ändert nichts von B)
 - Angriffe von aussen auf die laufende App: alle abgewehrt; nachgewiesen: App kann selbst lange gültige Foto-Links erzeugen (Punkt 3)
-- Tests: 48 Datenbank-Tests, 132 App-Tests
+- Behoben: alter Signatur-Schlüssel widerrufen und alte API-Schlüssel abgeschaltet (nur noch neue Schlüssel), SMS-Mindestabstand 60 s, Schutz vor Bild-Bomben, max. 30 Foto-Uploads pro Tag, keine technischen Fehlerdetails, Foto-Prüfung nicht mehr öffentlich aufrufbar
+- Tests: 49 Datenbank-Tests, 135 App-Tests
 
-### Offen in Etappe 2
-- [ ] Punkte aus dem Sicherheits-Check beheben (nach OK)
+### Eingeplant aus dem Sicherheits-Check
+- [ ] Etappe 3: Foto-Links nur über eine Serverfunktion mit fester kurzer Dauer (Punkt 3)
+- [ ] Etappe 3: einfacher Filter gegen Telefonnummern, E-Mails und Links in Freitexten (Punkt 7)
+- [ ] Etappe 7: Konto löschen inkl. Fotodateien, Suche nach verwaisten Dateien (Punkt 4)
+- [ ] Etappe 7: Zustimmung für Glaubensangaben widerrufen → Angaben löschen (Punkt 5)
+- [ ] Vor dem Start: Test-Telefonnummern entfernen, nur Demo-Konto für Apple behalten (Punkt 2)
+- [ ] Vor dem Start: SMS-Betrugsschutz bei Twilio (Länder-Beschränkung, Verify), evtl. Captcha (Punkt 6)
 
 ## ⏳ Offen – nächste Schritte
 - [ ] Apple Developer Program: Freigabe abwarten

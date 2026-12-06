@@ -186,7 +186,9 @@
       "max_6_photos": "Tu as déjà 6 photos.",
       "network": "Pas de connexion. Vérifie ton accès internet.",
       "unknown": "Une erreur est survenue. Réessaie.",
-      "saveFailed": "L’enregistrement a échoué. Réessaie."
+      "saveFailed": "L’enregistrement a échoué. Réessaie.",
+      "too_many_pixels": "La photo a trop de pixels. Choisis-en une plus petite.",
+      "rate_limited": "Tu as déjà téléchargé beaucoup de photos aujourd’hui. Réessaie demain."
     }
   },
   "values": {

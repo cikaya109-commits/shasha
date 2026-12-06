@@ -21,10 +21,12 @@ export type PhotoError =
   | 'unsupported_type'
   | 'unreadable'
   | 'max_6_photos'
+  | 'too_many_pixels'
+  | 'rate_limited'
   | 'network'
   | 'unknown';
 
-const KNOWN: PhotoError[] = ['too_small', 'too_large', 'unsupported_type', 'unreadable', 'max_6_photos'];
+const KNOWN: PhotoError[] = ['too_small', 'too_large', 'unsupported_type', 'unreadable', 'max_6_photos', 'too_many_pixels', 'rate_limited'];
 
 /** Fehlercode der Serverfunktion in einen unserer Texte übersetzen. */
 export function mapPhotoError(code: unknown): PhotoError {

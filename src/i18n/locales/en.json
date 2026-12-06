@@ -186,7 +186,9 @@
       "max_6_photos": "You already have 6 photos.",
       "network": "No connection. Please check your internet.",
       "unknown": "Something went wrong. Please try again.",
-      "saveFailed": "Saving did not work. Please try again."
+      "saveFailed": "Saving did not work. Please try again.",
+      "too_many_pixels": "The photo has too many pixels. Please choose a smaller one.",
+      "rate_limited": "You have uploaded many photos today. Please try again tomorrow."
     }
   },
   "values": {

@@ -186,7 +186,9 @@
       "max_6_photos": "Zaten 6 fotoğrafın var.",
       "network": "Bağlantı yok. Lütfen internetini kontrol et.",
       "unknown": "Bir şeyler ters gitti. Lütfen tekrar dene.",
-      "saveFailed": "Kaydetme başarısız oldu. Lütfen tekrar dene."
+      "saveFailed": "Kaydetme başarısız oldu. Lütfen tekrar dene.",
+      "too_many_pixels": "Fotoğrafta çok fazla piksel var. Lütfen daha küçük bir fotoğraf seç.",
+      "rate_limited": "Bugün çok sayıda fotoğraf yükledin. Lütfen yarın tekrar dene."
     }
   },
   "values": {

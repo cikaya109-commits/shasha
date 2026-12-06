@@ -133,3 +133,58 @@ export function blurredVersion(src: Bitmap): Bitmap {
   for (let i = 0; i < 3; i++) img = boxBlur(img, radius);
   return img;
 }
+
+// ---------------------------------------------------------------
+// Bild-Bombe verhindern: Grösse aus dem Dateikopf lesen, BEVOR das Bild entpackt wird
+// ---------------------------------------------------------------
+export const MAX_PIXELS = 40_000_000;
+export const MAX_UPLOADS_PER_DAY = 30;
+
+/** Breite und Höhe aus dem Kopf einer JPEG- oder PNG-Datei (null = unbekannt/kaputt). */
+export function imageDimensions(b: Uint8Array): { width: number; height: number } | null {
+  // PNG: Signatur, dann IHDR mit Breite/Höhe (je 4 Bytes)
+  if (b.length >= 24 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) {
+    const v = new DataView(b.buffer, b.byteOffset, b.byteLength);
+    return { width: v.getUint32(16), height: v.getUint32(20) };
+  }
+  // JPEG: Abschnitte durchgehen bis zum «Start of Frame»
+  if (b.length >= 4 && b[0] === 0xff && b[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < b.length) {
+      if (b[i] !== 0xff) return null;
+      const marker = b[i + 1];
+      if (marker === 0xff) {
+        i++;
+        continue;
+      }
+      const len = (b[i + 2] << 8) | b[i + 3];
+      const isSof = marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;
+      if (isSof) return { height: (b[i + 5] << 8) | b[i + 6], width: (b[i + 7] << 8) | b[i + 8] };
+      if (len < 2) return null;
+      i += 2 + len;
+    }
+  }
+  return null;
+}
+
+export type SizeCheck = { ok: true } | { ok: false; error: 'unreadable' | 'too_many_pixels' };
+
+export function checkDimensions(dim: { width: number; height: number } | null): SizeCheck {
+  if (!dim || dim.width <= 0 || dim.height <= 0) return { ok: false, error: 'unreadable' };
+  if (dim.width * dim.height > MAX_PIXELS) return { ok: false, error: 'too_many_pixels' };
+  return { ok: true };
+}
+
+/** Neue Supabase-Schlüssel: Umgebungsvariable mit JSON {"default": "..."}; sonst der alte Name. */
+export function pickKey(jsonKeys: string | undefined, legacy: string | undefined): string | undefined {
+  if (jsonKeys) {
+    try {
+      const parsed = JSON.parse(jsonKeys) as Record<string, string>;
+      const value = parsed.default ?? Object.values(parsed)[0];
+      if (value) return value;
+    } catch {
+      /* weiter mit dem alten Namen */
+    }
+  }
+  return legacy;
+}

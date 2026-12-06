@@ -7,7 +7,11 @@ import { Image } from 'https://deno.land/x/imagescript@1.3.0/mod.ts';
 
 import {
   blurredVersion,
+  checkDimensions,
   checkUpload,
+  imageDimensions,
+  MAX_UPLOADS_PER_DAY,
+  pickKey,
   compactPositions,
   FULL_MAX_SIDE,
   isTooSmall,
@@ -26,8 +30,9 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
 const url = Deno.env.get('SUPABASE_URL')!;
-const anonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
-const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+// Neue Schlüssel (sb_publishable_/sb_secret_); die alten JWT-Schlüssel nur noch als Rückfall
+const anonKey = pickKey(Deno.env.get('SUPABASE_PUBLISHABLE_KEYS'), Deno.env.get('SUPABASE_ANON_KEY'))!;
+const serviceKey = pickKey(Deno.env.get('SUPABASE_SECRET_KEYS'), Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'))!;
 const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
 
 async function currentUser(req: Request): Promise<string | null> {
@@ -48,13 +53,27 @@ async function upload(req: Request, uid: string): Promise<Response> {
   const { data: profile, error: profileError } = await admin.from('profiles').select('id').eq('id', uid).maybeSingle();
   if (profileError) {
     console.error('profile lookup', profileError);
-    return json({ error: 'db_failed', detail: profileError.message }, 500);
+    return json({ error: 'db_failed' }, 500);
   }
   if (!profile) return json({ error: 'not_registered' }, 403);
 
   const { data: existing } = await admin.from('photos').select('position').eq('user_id', uid);
   const position = nextPosition((existing ?? []).map((r) => r.position));
   if (position === null) return json({ error: 'max_6_photos' }, 409);
+
+  // Höchstens 30 Uploads pro Tag und Person (gelöschte zählen mit)
+  const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+  const { count: recent } = await admin
+    .from('photo_upload_log')
+    .select('user_id', { count: 'exact', head: true })
+    .eq('user_id', uid)
+    .gte('created_at', since);
+  if ((recent ?? 0) >= MAX_UPLOADS_PER_DAY) return json({ error: 'rate_limited' }, 429);
+
+  // Bildgrösse prüfen, bevor das Bild entpackt wird (Schutz vor «Bild-Bomben»)
+  const dims = checkDimensions(imageDimensions(bytes));
+  if (!dims.ok) return json({ error: dims.error }, 400);
+  await admin.from('photo_upload_log').insert({ user_id: uid });
 
   let img: Image;
   try {
@@ -95,7 +114,9 @@ async function upload(req: Request, uid: string): Promise<Response> {
   if (error) {
     await admin.storage.from('photos-full').remove([path]);
     await admin.storage.from('photos-blur').remove([path]);
-    return json({ error: error.message.includes('max_6_photos') ? 'max_6_photos' : 'db_failed' }, error.message.includes('max_6_photos') ? 409 : 500);
+    const max = error.message.includes('max_6_photos');
+    if (!max) console.error('photo insert', error);
+    return json({ error: max ? 'max_6_photos' : 'db_failed' }, max ? 409 : 500);
   }
   return json(row, 201);
 }

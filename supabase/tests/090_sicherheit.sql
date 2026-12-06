@@ -86,8 +86,8 @@ begin
   perform tests.expect_eq((select count(*) from storage.objects where name like b::text || '/%'), 0::bigint, 'Dateien von B');
   perform tests.expect_eq((select count(*) from public.value_answers where user_id = b), 0::bigint, 'Werte von B');
   -- Auch nicht über die Pflichtfeld-Prüfung oder die Foto-Prüfung
-  perform tests.expect_eq((select public.can_view_photo('photos-full', path_full) from public.photos where user_id = a limit 1), null::boolean, 'A hat kein Foto');
-  perform tests.expect_eq(public.can_view_photo('photos-full', (b::text || '/x.jpg')), false, 'Foto-Prüfung für B-Pfad');
+  perform tests.expect_eq((select private.can_view_photo('photos-full', path_full) from public.photos where user_id = a limit 1), null::boolean, 'A hat kein Foto');
+  perform tests.expect_eq(private.can_view_photo('photos-full', (b::text || '/x.jpg')), false, 'Foto-Prüfung für B-Pfad');
 end $$;
 
 -- TEST: Sicherheit: Nutzer A kann bei Nutzer B nichts ändern oder löschen
@@ -130,4 +130,20 @@ begin
   ] loop
     perform tests.expect_error(s, 'permission denied', s);
   end loop;
+end $$;
+
+-- TEST: Sicherheit: Upload-Zähler ist nur für den Server, die Foto-Prüfung nicht über die Schnittstelle aufrufbar
+do $$
+declare a uuid := tests.registered('41790000096', 'female');
+begin
+  perform tests.as_user(a);
+  perform tests.expect_error('select count(*) from public.photo_upload_log', 'permission denied', 'App liest Zähler nicht');
+  perform tests.expect_error(format('insert into public.photo_upload_log (user_id) values (%L)', a), 'permission denied', 'App schreibt Zähler nicht');
+  perform tests.as_admin();
+  perform tests.expect_eq((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.proname = 'can_view_photo'), 0::bigint, 'nicht mehr im öffentlichen Bereich');
+  execute 'set local role service_role';
+  insert into public.photo_upload_log (user_id) values (a);
+  perform tests.expect_eq((select count(*) from public.photo_upload_log where user_id = a), 1::bigint, 'Server zählt');
+  execute 'reset role';
 end $$;

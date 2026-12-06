@@ -186,7 +186,9 @@
       "max_6_photos": "Kamu sudah punya 6 foto.",
       "network": "Tidak ada koneksi. Periksa internetmu.",
       "unknown": "Terjadi kesalahan. Silakan coba lagi.",
-      "saveFailed": "Penyimpanan gagal. Silakan coba lagi."
+      "saveFailed": "Penyimpanan gagal. Silakan coba lagi.",
+      "too_many_pixels": "Foto memiliki terlalu banyak piksel. Pilih foto yang lebih kecil.",
+      "rate_limited": "Kamu sudah mengunggah banyak foto hari ini. Coba lagi besok."
     }
   },
   "values": {

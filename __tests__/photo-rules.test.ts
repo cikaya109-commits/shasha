@@ -128,3 +128,40 @@ describe('Fotos in der App', () => {
     expect(mapPhotoError('irgendwas')).toBe('unknown');
   });
 });
+
+import { checkDimensions, imageDimensions, MAX_PIXELS, pickKey } from '../supabase/functions/photos/logic';
+
+describe('Schutz vor Bild-Bomben', () => {
+  function png(w: number, h: number) {
+    const b = new Uint8Array(33);
+    b.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]);
+    const v = new DataView(b.buffer);
+    v.setUint32(16, w);
+    v.setUint32(20, h);
+    return b;
+  }
+  function jpeg(w: number, h: number) {
+    // SOI, APP0 (Länge 16), SOF0 mit Höhe/Breite
+    return Uint8Array.from([
+      0xff, 0xd8,
+      0xff, 0xe0, 0x00, 0x10, ...new Array(14).fill(0),
+      0xff, 0xc0, 0x00, 0x11, 0x08, (h >> 8) & 0xff, h & 0xff, (w >> 8) & 0xff, w & 0xff, 0x03, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    ]);
+  }
+  it('liest die Grösse aus PNG und JPEG, ohne das Bild zu entpacken', () => {
+    expect(imageDimensions(png(1200, 1600))).toEqual({ width: 1200, height: 1600 });
+    expect(imageDimensions(jpeg(4032, 3024))).toEqual({ width: 4032, height: 3024 });
+    expect(imageDimensions(Uint8Array.from([1, 2, 3]))).toBeNull();
+  });
+  it('lehnt riesige Pixelzahlen ab (über 40 Megapixel)', () => {
+    expect(checkDimensions(imageDimensions(png(30000, 30000)))).toEqual({ ok: false, error: 'too_many_pixels' });
+    expect(checkDimensions({ width: 8000, height: 5000 })).toEqual({ ok: true });
+    expect(checkDimensions({ width: 8000, height: 5001 }).ok).toBe(MAX_PIXELS >= 8000 * 5001);
+    expect(checkDimensions(null)).toEqual({ ok: false, error: 'unreadable' });
+  });
+  it('nimmt die neuen Schlüssel, sonst den alten Namen', () => {
+    expect(pickKey('{"default":"sb_neu"}', 'alt')).toBe('sb_neu');
+    expect(pickKey(undefined, 'alt')).toBe('alt');
+    expect(pickKey('kaputt', 'alt')).toBe('alt');
+  });
+});

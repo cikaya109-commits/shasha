@@ -1,7 +1,7 @@
 # Sicherheits-Check Etappe 2
 
 Datum: 6. Dezember 2026 · Geprüft mit dem Sicherheits-Prompt aus SPEC.md. Ich habe die App so angeschaut, als wollte ich sie angreifen.
-**Status:** Bericht. Noch nichts behoben: Das passiert erst nach deinem OK.
+**Status:** Freigegeben am 6.12.2026. Punkte 1, 6 und 8–11 sind behoben, die übrigen sind eingeplant (siehe unten).
 
 ## Was ich geprüft habe
 
@@ -66,3 +66,20 @@ Niemand kann über die App Folgendes ändern: Gold, Verifizierung, Ghost, Markt,
 
 - **Nachrichten** gibt es erst ab Etappe 4. Die allgemeinen Tests in `090_sicherheit.sql` fangen eine ungeschützte Nachrichten-Tabelle automatisch ab. Für Nachrichten kommen dann eigene «A liest nicht bei B»-Tests dazu.
 - Dieser Check ersetzt nicht die **externe Fachperson** vor dem Start (SPEC: ca. CHF 2'000–5'000).
+
+## Behebungen (nach OK vom 6.12.2026)
+
+| # | Was gemacht wurde | Nachweis |
+| --- | --- | --- |
+| 1 | Die Serverfunktion nutzt die neuen Schlüssel (`sb_secret_`/`sb_publishable_`). Die alten API-Schlüssel (anon/service_role) sind abgeschaltet. Der alte Signatur-Schlüssel (HS256) ist **widerrufen**. Aktiv ist nur noch der neue Schlüssel (ES256). | Hochladen, Löschen, Anmeldung und alle Angriffs-Tests danach erneut durchgespielt: alles wie erwartet |
+| 6 | Mindestabstand zwischen zwei SMS-Codes für dieselbe Nummer: 60 Sekunden (vorher 5) | Supabase-Einstellung |
+| 8 | Die Bildgrösse wird aus dem Dateikopf gelesen, bevor das Bild entpackt wird. Über 40 Megapixel wird abgelehnt. | Test mit einer «Bild-Bombe» (30'000 × 30'000): abgelehnt mit `too_many_pixels`; App-Tests |
+| 9 | Höchstens 30 Foto-Uploads pro Tag und Person (gelöschte zählen mit). Der Zähler ist nur für den Server lesbar. | Datenbank-Test |
+| 10 | Die Serverfunktion gibt nur noch Fehlercodes zurück, Details nur ins Server-Protokoll | Code |
+| 11 | Die Foto-Prüfung liegt jetzt im nicht öffentlichen Bereich `private` und ist nicht mehr über die Schnittstelle aufrufbar. Die Warnung des Supabase-Beraters ist weg. | Datenbank-Test, Supabase-Berater |
+
+**Eingeplant:**
+- Punkte 3 und 7: Etappe 3 (Foto-Links nur über den Server, einfacher Filter für Telefonnummern und Links)
+- Punkte 4 und 5: Etappe 7 (Konto löschen mit Dateien, Zustimmung widerrufen)
+- Punkt 2: Checkliste vor dem Start
+- Punkt 12: nächstes Expo-Update

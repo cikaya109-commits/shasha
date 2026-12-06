@@ -186,7 +186,9 @@
       "max_6_photos": "Du hast schon 6 Fotos.",
       "network": "Keine Verbindung. Bitte prüfe dein Internet.",
       "unknown": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
-      "saveFailed": "Speichern hat nicht geklappt. Bitte versuche es erneut."
+      "saveFailed": "Speichern hat nicht geklappt. Bitte versuche es erneut.",
+      "too_many_pixels": "Das Foto hat zu viele Bildpunkte. Bitte wähle ein kleineres.",
+      "rate_limited": "Du hast heute schon viele Fotos hochgeladen. Bitte versuche es morgen wieder."
     }
   },
   "values": {
