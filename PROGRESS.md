@@ -24,6 +24,10 @@ Stand: 6. Dezember 2026 (Abend)
 - Projekt bei Expo angelegt (Konto unickat-aesthetics, Projekt «shasha»)
 - Tests: jetzt 62, neu für er/sie und «Frauen sehen Männer, Männer sehen Frauen»
 
+### Supabase umgezogen
+- Neues Supabase-Projekt «shasha» in **Frankfurt (eu-central-1)** wie in der SPEC; das erste Projekt lag versehentlich in Irland und ist ersetzt
+- Verbindung zum neuen Projekt geprüft
+
 ## ⏳ Offen – nächste Schritte
 - [ ] Apple Developer Program: Freigabe abwarten
 - [x] App-Kennung festgelegt: `ch.unickat.shasha`
