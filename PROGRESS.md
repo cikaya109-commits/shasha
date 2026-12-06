@@ -28,6 +28,23 @@ Stand: 6. Dezember 2026 (Abend)
 - Neues Supabase-Projekt «shasha» in **Frankfurt (eu-central-1)** wie in der SPEC; das erste Projekt lag versehentlich in Irland und ist ersetzt
 - Verbindung zum neuen Projekt geprüft
 
+## 🚧 Etappe 2: Registrierung und Profil
+
+### ✅ 2.1 Datenbank-Grundlage
+- Tabellen `profiles`, `private_details` (Telefon, Mahr), `consents` (Zustimmungen mit Version), `app_config` (5 / 25 / 3)
+- Zugriffsregeln (RLS) auf jeder Tabelle; zusätzlich darf die App nur ausgewählte Felder ändern
+- Gesperrt für die App: Geschlecht, Geburtsdatum, Telefon, Gold, Verifizierung, Ghost, Markt
+- Registrierung nur über Serverfunktion: angemeldet, Telefon bestätigt, ab 18, alle 3 Zustimmungen, nur einmal
+- 19 Datenbank-Sicherheitstests (`npm run db:test`), alle bestanden
+- Gegenprobe von aussen mit dem öffentlichen Schlüssel: Profile und private Angaben gesperrt, Einstellungen lesbar
+
+### Offen in Etappe 2
+- [ ] 2.2 Anmeldung per Telefon (zuerst mit Test-Nummern ohne SMS-Kosten)
+- [ ] 2.3 Profil-Assistent
+- [ ] 2.4 Fotos mit Unschärfe auf dem Server
+- [ ] 2.5 Werte-Fragebogen (Entwurf der 10 Fragen zur Freigabe)
+- [ ] 2.6 Sicherheits-Check
+
 ## ⏳ Offen – nächste Schritte
 - [ ] Apple Developer Program: Freigabe abwarten
 - [x] App-Kennung festgelegt: `ch.unickat.shasha`
