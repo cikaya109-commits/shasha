@@ -26,7 +26,7 @@ Stand: 6. Dezember 2026 (Abend)
 
 ## ⏳ Offen – nächste Schritte
 - [ ] Apple Developer Program: Freigabe abwarten
-- [ ] App-Kennung festlegen (Vorschlag `ch.unickat.shasha`) – danach nicht mehr änderbar
+- [x] App-Kennung festgelegt: `ch.unickat.shasha`
 - [ ] App Store Connect API-Schlüssel erstellen und bei Expo hinterlegen
 - [ ] Erste iPhone-Test-App über TestFlight
 - [ ] Arabisch/Urdu: Tab-Leiste und Navigation ganz spiegeln (braucht einen Neustart der App beim Sprachwechsel)
