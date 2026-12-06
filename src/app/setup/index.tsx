@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { CountryPicker } from '@/components/CountryPicker';
+import { PhotoGrid } from '@/components/PhotoGrid';
 import { RegisterFrame } from '@/components/RegisterFrame';
 import { Body, Chips, ErrorText, Field, Input, PrimaryButton, SelectButton, Stepper, TextArea } from '@/components/ui';
 import { aboutMe } from '@/i18n/gender';
@@ -29,10 +30,10 @@ import {
   type ProfilePatch,
 } from '@/lib/profile';
 
-const STEPS = 5;
+const STEPS = 6;
 const CHILD_CHIPS = ['0', '1', '2', '3', '4', '5+'] as const;
 
-/** Profil-Assistent: 5 Schritte, jeder Schritt wird sofort gespeichert. */
+/** Profil-Assistent: 6 Schritte, jeder Schritt wird sofort gespeichert. */
 export default function ProfileSetup() {
   const { loading, profile } = useAuth();
   if (loading) return null;
@@ -71,6 +72,7 @@ function Wizard({ profile }: { profile: Profile }) {
   const [mahr, setMahr] = useState('');
   const [about, setAbout] = useState(profile.about ?? '');
   const [ideal, setIdeal] = useState(profile.ideal_partner ?? '');
+  const [photoCount, setPhotoCount] = useState(profile.photo_count);
 
   useEffect(() => {
     if (g === 'female') loadMahr(profile.id).then(setMahr);
@@ -85,6 +87,7 @@ function Wizard({ profile }: { profile: Profile }) {
     3: !!marital && children != null && !!timing && !!relocate,
     4: languages.length > 0,
     5: about.trim().length >= ABOUT_MIN,
+    6: photoCount > 0,
   };
 
   function patchFor(s: number): ProfilePatch {
@@ -97,8 +100,10 @@ function Wizard({ profile }: { profile: Profile }) {
         return { marital_status: marital, children, marriage_timing: timing, relocate };
       case 4:
         return g === 'female' ? { languages, cover } : { languages, income_range: income };
-      default:
+      case 5:
         return { about: about.trim(), ideal_partner: ideal.trim() === '' ? null : ideal.trim() };
+      default:
+        return {}; // Fotos werden schon beim Hochladen gespeichert
     }
   }
 
@@ -250,6 +255,8 @@ function Wizard({ profile }: { profile: Profile }) {
           </Field>
         </>
       )}
+
+      {step === 6 && <PhotoGrid onCountChange={setPhotoCount} />}
 
       <ErrorText>{error}</ErrorText>
       <View style={styles.footer}>

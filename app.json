@@ -37,7 +37,15 @@
           "backgroundColor": "#1B2A41"
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Shasha needs access to your photos so you can choose your profile pictures.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
     ],
     "scheme": "shasha",
     "experiments": {

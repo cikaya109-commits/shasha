@@ -60,8 +60,20 @@ Stand: 6. Dezember 2026 (Abend)
 - Profil-Tab zeigt «Über mich» und idealen Partner, mit «Profil bearbeiten»
 - Tests: 24 Datenbank-Tests, 106 App-Tests
 
+### ✅ 2.4 Fotos mit Unschärfe auf dem Server
+- Schritt 6 im Assistenten: bis 6 Fotos, erstes = Hauptfoto, ★ macht ein anderes zum Hauptfoto, ✕ löscht (mit Rückfrage)
+- Schalter «So sehen andere dich vor dem Match» zeigt die unscharfe Version
+- Serverfunktion `photos` (Supabase Edge Function): prüft Format/Grösse, entfernt versteckte Angaben (z. B. Aufnahmeort), verkleinert auf max. 1600 px und erzeugt selbst die unscharfe Version (auf 16 Bildpunkte Breite gemittelt und weichgezeichnet – Gesicht nicht mehr erkennbar)
+- Zwei private Ablagen (scharf/unscharf), die App bekommt nur 10 Minuten gültige Links; öffentliche Links gehen nicht
+- Hochladen/Löschen nur über die Serverfunktion; die App kann nicht selbst in die Ablagen schreiben
+- Wer welches Foto sehen darf, regelt eine einzige Funktion (`can_view_photo`). Heute: nur die Person selbst. Etappe 3: unscharf für Vorschläge, scharf nach Match
+- Profil ist erst mit mind. 1 Foto vollständig (App und Datenbank)
+- Server-Rolle hat nur die nötigen Rechte (Profile lesen, Fotos verwalten)
+- Getestet von aussen: Fremde bekommen keinen Link, können nicht herunterladen und nicht löschen
+- Tests: 32 Datenbank-Tests, 123 App-Tests
+- Serverfunktion hochladen: `npm run fn:deploy photos`
+
 ### Offen in Etappe 2
-- [ ] 2.4 Fotos mit Unschärfe auf dem Server
 - [ ] 2.5 Werte-Fragebogen (Entwurf der 10 Fragen zur Freigabe)
 - [ ] 2.6 Sicherheits-Check
 
@@ -78,6 +90,9 @@ Stand: 6. Dezember 2026 (Abend)
 - [ ] SMS-Anbieter (z. B. Twilio) einrichten – vor dem Start
 - [ ] AGB und Datenschutzerklärung schreiben und prüfen lassen
 - [ ] Entscheiden: Einkommensstufen (im Moment netto pro Monat in CHF/EUR: unter 3000 … über 12 000) – passt das für Türkei, Pakistan, Indonesien?
+- [ ] Bildprüfung (Nacktheit, kein Gesicht im Hauptfoto) – Etappe 5; bis dahin haben neue Fotos den Status «wartet»
+- [ ] Unschärfe ganz abschalten (Einstellung laut SPEC) – kommt mit Etappe 3 / Einstellungen
+- [ ] Text der iPhone-Berechtigung für Fotos in alle Sprachen übersetzen (im Moment Englisch)
 - [ ] Entscheiden: Soll Kopftuch/Niqab für Frauen Pflicht sein? (im Moment freiwillig)
 
 ## 📝 Notizen und Entscheidungen

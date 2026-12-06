@@ -7,6 +7,7 @@ const empty: Omit<Profile, 'id' | 'gender'> = {
   first_name: null, nationality: null, country: null, city: null, job: null, education: null,
   height_cm: null, weight_kg: null, marital_status: null, children: null, marriage_timing: null,
   relocate: null, languages: [], about: null, ideal_partner: null, cover: null, income_range: null,
+  photo_count: 0,
 };
 
 const full: Omit<Profile, 'id' | 'gender'> = {
@@ -15,17 +16,21 @@ const full: Omit<Profile, 'id' | 'gender'> = {
   education: 'Bachelor', height_cm: 165, marital_status: 'single', children: 0,
   marriage_timing: 'within_1_year', relocate: 'maybe', languages: ['de', 'ar'],
   about: 'Ich bin offen, herzlich und suche etwas Ernsthaftes.',
+  photo_count: 1,
 };
 
 describe('Pflichtfelder (gleich wie in der Datenbank)', () => {
   it('neues Profil: alle Pflichtfelder fehlen, in derselben Reihenfolge wie der Server', () => {
     expect(missingFields(empty)).toEqual([
       'first_name', 'nationality', 'country', 'city', 'job', 'education', 'height_cm',
-      'marital_status', 'children', 'marriage_timing', 'relocate', 'languages', 'about',
+      'marital_status', 'children', 'marriage_timing', 'relocate', 'languages', 'about', 'photos',
     ]);
   });
   it('vollständig ohne freiwillige Angaben (Gewicht, Bedeckung, Mahr, Einkommen, idealer Partner)', () => {
     expect(isComplete(full)).toBe(true);
+  });
+  it('ohne Foto ist das Profil nicht vollständig', () => {
+    expect(missingFields({ ...full, photo_count: 0 })).toEqual(['photos']);
   });
   it('0 Kinder zählt als ausgefüllt', () => {
     expect(missingFields({ ...full, children: 0 })).toEqual([]);

@@ -165,6 +165,28 @@
       "5k_8k": "5000 – 8000",
       "8k_12k": "8000 – 12 000",
       "over_12k": "> 12 000"
+    },
+    "s6Title": "Fotomu"
+  },
+  "photos": {
+    "hint": "Hingga 6 foto. Foto pertama adalah foto utamamu. Orang lain melihat fotomu buram sampai kalian berdua saling tertarik.",
+    "add": "Tambah foto",
+    "main": "Foto utama",
+    "makeMain": "Jadikan foto utama",
+    "delete": "Hapus foto",
+    "confirmDelete": "Hapus?",
+    "preview": "Begini orang lain melihatmu sebelum match",
+    "previewHint": "Diburamkan di server – bukan hanya di aplikasi.",
+    "errors": {
+      "permission": "Izinkan Shasha mengakses fotomu di pengaturan.",
+      "too_small": "Foto terlalu kecil. Pilih foto yang lebih besar.",
+      "too_large": "Foto terlalu besar (maks. 12 MB).",
+      "unsupported_type": "Format gambar ini tidak didukung. Pilih foto lain.",
+      "unreadable": "Foto tidak dapat dibaca. Pilih foto lain.",
+      "max_6_photos": "Kamu sudah punya 6 foto.",
+      "network": "Tidak ada koneksi. Periksa internetmu.",
+      "unknown": "Terjadi kesalahan. Silakan coba lagi.",
+      "saveFailed": "Penyimpanan gagal. Silakan coba lagi."
     }
   }
 }

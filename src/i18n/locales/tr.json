@@ -165,6 +165,28 @@
       "5k_8k": "5000 – 8000",
       "8k_12k": "8000 – 12 000",
       "over_12k": "> 12 000"
+    },
+    "s6Title": "Fotoğrafların"
+  },
+  "photos": {
+    "hint": "En fazla 6 fotoğraf. İlki ana fotoğrafındır. İkiniz de ilgi gösterene kadar diğerleri fotoğraflarını bulanık görür.",
+    "add": "Fotoğraf ekle",
+    "main": "Ana fotoğraf",
+    "makeMain": "Ana fotoğraf yap",
+    "delete": "Fotoğrafı sil",
+    "confirmDelete": "Silinsin mi?",
+    "preview": "Eşleşmeden önce diğerleri seni böyle görür",
+    "previewHint": "Sunucuda bulanıklaştırılır – sadece uygulamada değil.",
+    "errors": {
+      "permission": "Lütfen ayarlardan Shasha’nın fotoğraflarına erişmesine izin ver.",
+      "too_small": "Fotoğraf çok küçük. Lütfen daha büyük bir fotoğraf seç.",
+      "too_large": "Fotoğraf çok büyük (en fazla 12 MB).",
+      "unsupported_type": "Bu görüntü biçimi desteklenmiyor. Lütfen başka bir fotoğraf seç.",
+      "unreadable": "Fotoğraf okunamadı. Lütfen başka bir fotoğraf seç.",
+      "max_6_photos": "Zaten 6 fotoğrafın var.",
+      "network": "Bağlantı yok. Lütfen internetini kontrol et.",
+      "unknown": "Bir şeyler ters gitti. Lütfen tekrar dene.",
+      "saveFailed": "Kaydetme başarısız oldu. Lütfen tekrar dene."
     }
   }
 }

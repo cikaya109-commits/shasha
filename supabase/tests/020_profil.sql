@@ -5,7 +5,7 @@ begin
   perform tests.as_user(a);
   perform tests.expect_eq(
     (select to_jsonb(public.profile_missing_fields(p)) from public.profiles p where id = a),
-    '["first_name","nationality","country","city","job","education","height_cm","marital_status","children","marriage_timing","relocate","languages","about"]'::jsonb,
+    '["first_name","nationality","country","city","job","education","height_cm","marital_status","children","marriage_timing","relocate","languages","about","photos"]'::jsonb,
     'alle Pflichtfelder fehlen');
   perform tests.expect_eq((select to_jsonb(public.profile_is_complete(p)) from public.profiles p where id = a), 'false'::jsonb, 'nicht vollständig');
 end $$;
@@ -19,6 +19,10 @@ begin
     job = 'Pflegefachfrau', education = 'Bachelor', height_cm = 165, marital_status = 'single', children = 0,
     marriage_timing = 'within_1_year', relocate = 'maybe', languages = array['de', 'ar'],
     about = 'Ich bin offen, herzlich und suche etwas Ernsthaftes.' where id = a;
+  perform tests.expect_eq((select to_jsonb(public.profile_missing_fields(p)) from public.profiles p where id = a), '["photos"]'::jsonb, 'nur Foto fehlt');
+  perform tests.as_admin();
+  perform tests.add_photo(a);
+  perform tests.as_user(a);
   perform tests.expect_eq((select to_jsonb(public.profile_is_complete(p)) from public.profiles p where id = a), 'true'::jsonb, 'vollständig');
   -- Leerzeichen zählen nicht als Vorname, zu kurzer Text nicht als «Über mich»
   update public.profiles set first_name = '   ', about = 'kurz' where id = a;

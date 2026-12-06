@@ -165,6 +165,28 @@
       "5k_8k": "5000 – 8000",
       "8k_12k": "8000 – 12 000",
       "over_12k": "> 12 000"
+    },
+    "s6Title": "Deine Fotos"
+  },
+  "photos": {
+    "hint": "Bis zu 6 Fotos. Das erste ist dein Hauptfoto. Andere sehen deine Fotos unscharf, bis ihr beide Interesse gezeigt habt.",
+    "add": "Foto hinzufügen",
+    "main": "Hauptfoto",
+    "makeMain": "Als Hauptfoto",
+    "delete": "Foto löschen",
+    "confirmDelete": "Löschen?",
+    "preview": "So sehen andere dich vor dem Match",
+    "previewHint": "Unscharf, vom Server erzeugt – nicht nur in der App verschwommen.",
+    "errors": {
+      "permission": "Bitte erlaube Shasha in den Einstellungen den Zugriff auf deine Fotos.",
+      "too_small": "Das Foto ist zu klein. Bitte wähle ein grösseres.",
+      "too_large": "Das Foto ist zu gross (höchstens 12 MB).",
+      "unsupported_type": "Dieses Bildformat geht leider nicht. Bitte wähle ein anderes Foto.",
+      "unreadable": "Das Foto konnte nicht gelesen werden. Bitte wähle ein anderes.",
+      "max_6_photos": "Du hast schon 6 Fotos.",
+      "network": "Keine Verbindung. Bitte prüfe dein Internet.",
+      "unknown": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+      "saveFailed": "Speichern hat nicht geklappt. Bitte versuche es erneut."
     }
   }
 }

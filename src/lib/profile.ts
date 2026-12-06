@@ -33,10 +33,12 @@ export type Profile = {
   ideal_partner: string | null;
   cover: (typeof COVER)[number] | null;
   income_range: (typeof INCOME)[number] | null;
+  /** Anzahl Fotos, die nicht abgelehnt wurden (nur in der App berechnet) */
+  photo_count: number;
 };
 
 /** Felder, die der Profil-Assistent bearbeiten darf (entspricht den Datenbank-Rechten). */
-export type ProfilePatch = Partial<Omit<Profile, 'id' | 'gender'>>;
+export type ProfilePatch = Partial<Omit<Profile, 'id' | 'gender' | 'photo_count'>>;
 
 export const TEXT_MAX = 500;
 export const ABOUT_MIN = 20;
@@ -63,6 +65,7 @@ export function missingFields(p: Omit<Profile, 'id' | 'gender'>): string[] {
   if (!p.relocate) m.push('relocate');
   if (!p.languages || p.languages.length === 0) m.push('languages');
   if (!p.about || p.about.trim().length < ABOUT_MIN) m.push('about');
+  if (!p.photo_count || p.photo_count < 1) m.push('photos');
   return m;
 }
 
@@ -97,12 +100,17 @@ const COLUMNS =
 
 export async function loadMyProfile(userId: string): Promise<Profile | null> {
   if (!supabase) return null;
-  const { data } = await supabase.from('profiles').select(COLUMNS).eq('id', userId).maybeSingle();
-  return (data as Profile | null) ?? null;
+  const [{ data }, { count }] = await Promise.all([
+    supabase.from('profiles').select(COLUMNS).eq('id', userId).maybeSingle(),
+    supabase.from('photos').select('id', { count: 'exact', head: true }).eq('user_id', userId).neq('moderation_status', 'rejected'),
+  ]);
+  if (!data) return null;
+  return { ...(data as Omit<Profile, 'photo_count'>), photo_count: count ?? 0 };
 }
 
 export async function saveProfile(userId: string, gender: Gender, patch: ProfilePatch): Promise<boolean> {
   if (!supabase) return false;
+  if (Object.keys(patch).length === 0) return true;
   const { error } = await supabase.from('profiles').update(cleanForGender(patch, gender)).eq('id', userId);
   return !error;
 }

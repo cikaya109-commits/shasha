@@ -165,6 +165,28 @@
       "5k_8k": "5000 – 8000",
       "8k_12k": "8000 – 12 000",
       "over_12k": "> 12 000"
+    },
+    "s6Title": "Tes photos"
+  },
+  "photos": {
+    "hint": "Jusqu’à 6 photos. La première est ta photo principale. Les autres voient tes photos floues jusqu’à ce que vous ayez tous les deux montré de l’intérêt.",
+    "add": "Ajouter une photo",
+    "main": "Photo principale",
+    "makeMain": "Définir comme principale",
+    "delete": "Supprimer la photo",
+    "confirmDelete": "Supprimer ?",
+    "preview": "Ce que les autres voient avant un match",
+    "previewHint": "Floutée sur le serveur – pas seulement dans l’app.",
+    "errors": {
+      "permission": "Autorise Shasha à accéder à tes photos dans les réglages.",
+      "too_small": "La photo est trop petite. Choisis-en une plus grande.",
+      "too_large": "La photo est trop lourde (12 Mo max.).",
+      "unsupported_type": "Ce format d’image n’est pas pris en charge. Choisis une autre photo.",
+      "unreadable": "La photo n’a pas pu être lue. Choisis-en une autre.",
+      "max_6_photos": "Tu as déjà 6 photos.",
+      "network": "Pas de connexion. Vérifie ton accès internet.",
+      "unknown": "Une erreur est survenue. Réessaie.",
+      "saveFailed": "L’enregistrement a échoué. Réessaie."
     }
   }
 }

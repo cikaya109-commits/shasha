@@ -1,7 +1,7 @@
 -- Hilfsfunktionen für die Datenbank-Tests. Sie werden in jedem Test neu
 -- angelegt und mit der Transaktion wieder entfernt.
 create schema tests;
-grant usage on schema tests to anon, authenticated;
+grant usage on schema tests to anon, authenticated, service_role;
 
 -- Testperson anlegen (Telefon bestätigt, ausser p_confirmed = false)
 create function tests.new_user(p_phone text, p_confirmed boolean default true) returns uuid
@@ -68,4 +68,19 @@ begin
   end if;
 end $$;
 
-grant execute on all functions in schema tests to anon, authenticated;
+-- Foto anlegen wie die Serverfunktion (Eintrag + beide Dateien), gibt die Foto-ID zurück
+create function tests.add_photo(p_user uuid, p_status public.photo_status default 'pending') returns uuid
+language plpgsql as $$
+declare v_id uuid := gen_random_uuid();
+        v_pos smallint;
+begin
+  select coalesce(max(position) + 1, 0) into v_pos from public.photos where user_id = p_user;
+  insert into public.photos (id, user_id, path_full, path_blur, position, moderation_status)
+  values (v_id, p_user, p_user || '/' || v_id || '.jpg', p_user || '/' || v_id || '.jpg', v_pos, p_status);
+  insert into storage.objects (bucket_id, name) values
+    ('photos-full', p_user || '/' || v_id || '.jpg'),
+    ('photos-blur', p_user || '/' || v_id || '.jpg');
+  return v_id;
+end $$;
+
+grant execute on all functions in schema tests to anon, authenticated, service_role;
