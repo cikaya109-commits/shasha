@@ -2,7 +2,8 @@ import { findMatch, isFreshMatch, NEW_MATCH_MS, sortMatches, type Match } from '
 
 jest.mock('../src/lib/supabase', () => ({ supabase: null }));
 
-const m = (id: string, at: string, status: Match['status'] = 'active') => ({ match_id: id, matched_at: at, status }) as Match;
+const m = (id: string, at: string, status: Match['status'] = 'active', lastMsg: string | null = null) =>
+  ({ match_id: id, matched_at: at, status, last_message_at: lastMsg }) as Match;
 
 describe('Matches', () => {
   const now = Date.parse('2026-12-06T12:00:00Z');
@@ -22,6 +23,11 @@ describe('Matches', () => {
   test('neueste Matches oben', () => {
     const list = sortMatches([m('a', '2026-12-01T00:00:00Z'), m('b', '2026-12-05T00:00:00Z'), m('c', '2026-12-03T00:00:00Z')]);
     expect(list.map((x) => x.match_id)).toEqual(['b', 'c', 'a']);
+  });
+
+  test('eine neue Nachricht holt einen älteren Match nach oben', () => {
+    const list = sortMatches([m('neu', '2026-12-05T00:00:00Z'), m('alt', '2026-12-01T00:00:00Z', 'active', '2026-12-06T08:00:00Z')]);
+    expect(list.map((x) => x.match_id)).toEqual(['alt', 'neu']);
   });
 
   test('Match nur über die eigene Liste auffindbar', () => {

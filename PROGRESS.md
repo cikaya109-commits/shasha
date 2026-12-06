@@ -190,3 +190,16 @@ Stand: 6. Dezember 2026 (Abend)
 - 1 Testnummern: Ablaufdatum der festen SMS-Codes von 30.06.2027 auf 31.01.2027 vorgezogen. Neues Werkzeug `npm run testphones -- status | until JJJJ-MM-TT | off` (höchstens 90 Tage voraus; `off` entfernt alle Testnummern – vor dem Start ausführen, zusammen mit `npm run demo:remove`).
 - 2 Blockieren: Knopf «Name blockieren» im Profil eines Matches, mit Bestätigung. Beendet den Match; beide sehen sich nirgends mehr (Server-Regeln und Tests gab es schon). «Melden» folgt in Etappe 6.
 - Offen gelassen (auf Wunsch): 3 Textfilter austricksbar → Etappe 6; 4 Match beenden → Etappe 5; 5 Bremse für Foto-Links → später; 6 Passwort-Warnung → nicht relevant.
+
+## Etappe 4 – Chat und Anrufe (Zweig etappe-4/chat)
+
+Entscheidungen: Anrufe mit Stream (Daten in Europa); zuerst 4.1–4.4 (Expo Go), Push und Anrufe nach Apple-Freigabe; «Gelesen»-Anzeige ja, abschaltbar (wer sie ausschaltet, sieht sie auch bei anderen nicht).
+
+### 4.1 Nachrichten-Datenbank
+- Tabelle messages (Text und – vorbereitet – Sprachnachricht bis 60 s), Echtzeit eingeschaltet.
+- Lesen nur für die zwei Personen eines aktiven Matches; nicht bei wartend, beendet, blockiert oder gesperrtem Gegenüber.
+- Schreiben nur über send_message(): höchstens 500 Zeichen, nicht leer, höchstens 20 Nachrichten pro Minute.
+- Erste 3 eigenen Nachrichten pro Chat: Telefonnummern, E-Mails, Links → Nachricht ausgeblendet (Text wird gar nicht gespeichert), Hinweis für beide.
+- Lesestände in chat_reads, nur über Funktionen: mark_chat_read(), get_partner_read() (nur wenn beide «Gelesen» eingeschaltet haben). Neue Profil-Einstellung read_receipts.
+- get_matches() liefert jetzt auch letzte Nachricht und Zahl der ungelesenen; sortiert nach letzter Bewegung.
+- Tests: 8 neue DB-Tests (87 total), App 185.

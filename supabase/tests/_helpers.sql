@@ -117,6 +117,16 @@ begin
   return r;
 end $$;
 
+-- Match zwischen zwei Personen anlegen (ohne Likes), gibt die Match-ID zurück
+create function tests.make_match(p_a uuid, p_b uuid, p_status text default 'active') returns uuid
+language plpgsql as $$
+declare v_id uuid;
+begin
+  insert into public.matches (user_a, user_b, status) values (least(p_a, p_b), greatest(p_a, p_b), p_status)
+  returning id into v_id;
+  return v_id;
+end $$;
+
 grant execute on all functions in schema tests to anon, authenticated, service_role;
 
 -- Bestehende (echte) Profile während des Tests ausblenden, damit nur die
