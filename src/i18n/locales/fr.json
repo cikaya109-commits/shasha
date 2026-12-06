@@ -57,9 +57,6 @@
     "filterHint": "Les nouveaux filtres remplacent les suggestions du jour que tu n'as pas encore vues.",
     "error": "Cela n'a pas fonctionné. Réessaie, s'il te plaît.",
     "retry": "Réessayer",
-    "matchTitle": "Intérêt mutuel !",
-    "matchText": "{{name}} et toi avez tous les deux montré de l'intérêt. Les photos sont maintenant nettes.",
-    "matchOk": "Continuer",
     "facts": "L'essentiel",
     "livesIn": "Habite à",
     "nationality": "Nationalité",
@@ -91,7 +88,22 @@
   },
   "matches": {
     "empty_female": "Pas encore de match. Montre ton intérêt – si elle est aussi intéressée, elle apparaîtra ici.",
-    "empty_male": "Pas encore de match. Montre ton intérêt – s’il est aussi intéressé, il apparaîtra ici."
+    "empty_male": "Pas encore de match. Montre ton intérêt – s’il est aussi intéressé, il apparaîtra ici.",
+    "new": "Nouveau",
+    "waiting": "En attente d’une place libre",
+    "waitingLong": "Vous êtes intéressés l’un par l’autre. La conversation attend qu’une place se libère chez vous deux.",
+    "error": "Impossible de charger tes matchs.",
+    "open": "Ouvrir le profil de {{name}}",
+    "notFound": "Ce match n’existe plus.",
+    "chatSoon": "Le chat arrive à la prochaine étape. Vous pourrez alors vous écrire ici."
+  },
+  "match": {
+    "title": "Intérêt mutuel !",
+    "text": "{{name}} et toi avez tous les deux montré de l’intérêt.",
+    "values": "Valeurs en commun : {{percent}} %",
+    "photos": "Vos photos sont maintenant nettes l’un pour l’autre.",
+    "write": "Écrire un message",
+    "later": "Plus tard"
   },
   "profile": {
     "title": "Mon profil",

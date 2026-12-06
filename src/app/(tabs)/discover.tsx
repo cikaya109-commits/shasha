@@ -1,12 +1,13 @@
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Modal, Pressable, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
 import { FilterSheet } from '@/components/FilterSheet';
 import { ProfileCard } from '@/components/ProfileCard';
-import { LinkButton, PrimaryButton } from '@/components/ui';
+import { MatchCelebration, type CelebrationMatch } from '@/components/MatchCelebration';
+import { LinkButton } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import {
   cardGender,
@@ -42,7 +43,7 @@ export default function Discover() {
   const [actionError, setActionError] = useState(false);
   const [busy, setBusy] = useState<'interest' | 'skip' | null>(null);
   const [links, setLinks] = useState<Record<string, { photos: PhotoLink[]; at: number }>>({});
-  const [matchedName, setMatchedName] = useState<string | null>(null);
+  const [celebration, setCelebration] = useState<CelebrationMatch | null>(null);
   const [filters, setFilters] = useState<Filters>({});
   const [filterOpen, setFilterOpen] = useState(false);
   const [filterSaving, setFilterSaving] = useState(false);
@@ -102,7 +103,16 @@ export default function Discover() {
       else setActionError(true);
       return;
     }
-    if (res.matched) setMatchedName(current.first_name);
+    if (res.matched && res.matchId) {
+      const who = current;
+      setCelebration({ matchId: res.matchId, name: who.first_name, percent: who.percent, photo: null });
+      // Nach dem Match gibt der Server das Titelbild scharf heraus
+      loadPhotoLinks([who.id]).then((list) => {
+        const cover = list.filter((l) => l.owner === who.id).sort((a, b) => a.position - b.position)[0];
+        const uri = cover?.full ?? cover?.blur ?? null;
+        setCelebration((c) => (c && c.matchId === res.matchId ? { ...c, photo: uri } : c));
+      });
+    }
     afterRating(current.id, 'interest');
   };
 
@@ -203,16 +213,15 @@ export default function Discover() {
         onClose={() => setFilterOpen(false)}
       />
 
-      {/* Einfache Match-Meldung; die Animation laut SPEC folgt in Schritt 3.5 */}
-      <Modal visible={!!matchedName} transparent animationType="fade" onRequestClose={() => setMatchedName(null)}>
-        <View style={styles.overlay}>
-          <View style={[styles.matchBox, { backgroundColor: app.surface }]}>
-            <Text style={[styles.matchTitle, { color: app.accent }]}>{t('discover.matchTitle')}</Text>
-            <Text style={[styles.matchText, { color: app.text }]}>{t('discover.matchText', { name: matchedName ?? '' })}</Text>
-            <PrimaryButton label={t('discover.matchOk')} onPress={() => setMatchedName(null)} />
-          </View>
-        </View>
-      </Modal>
+      <MatchCelebration
+        match={celebration}
+        onLater={() => setCelebration(null)}
+        onWrite={() => {
+          const id = celebration?.matchId;
+          setCelebration(null);
+          if (id) router.push({ pathname: '/match/[id]', params: { id } });
+        }}
+      />
     </AppScreen>
   );
 }
@@ -226,8 +235,4 @@ const styles = StyleSheet.create({
   skip: { alignSelf: 'center', paddingVertical: 14, paddingHorizontal: 24 },
   skipText: { fontFamily: fonts.bodyMedium, fontSize: 15 },
   error: { fontFamily: fonts.body, fontSize: 14, color: '#B42318', textAlign: 'center' },
-  overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', alignItems: 'center', justifyContent: 'center', padding: 24 },
-  matchBox: { borderRadius: 20, padding: 24, gap: 16, width: '100%', maxWidth: 420 },
-  matchTitle: { fontFamily: fonts.heading, fontSize: 26, textAlign: 'center' },
-  matchText: { fontFamily: fonts.body, fontSize: 16, lineHeight: 23, textAlign: 'center' },
 });

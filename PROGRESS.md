@@ -121,7 +121,7 @@ Stand: 6. Dezember 2026 (Abend)
 - Eine Karte nach der anderen mit Zähler («2 von 5»), unscharfem Foto (antippen = nächstes Foto), Abzeichen «Testprofil» / «Neu»
 - Name, Alter, Werte-Übereinstimmung in % mit gemeinsamen Themen (ab 5 gemeinsamen Fragen), Eckdaten (Wohnort mit Flagge, Nationalität, Zivilstand, Kinder, Heiraten, Umzug, Grösse, Beruf, Ausbildung, Sprachen, Kopftuch/Niqab bzw. Einkommen), Über mich, ideale Partnerin / idealer Partner
 - Rotes, leise pochendes Herz an der unteren Fotokante (scrollt mit), unten dezent «✕ Überspringen»
-- Gegenseitiges Interesse → einfache Meldung (die Animation laut SPEC folgt in 3.5)
+- Gegenseitiges Interesse → Match-Animation (seit 3.5)
 - Filter: Alter von–bis, Wohnländer (mehrere, Standard alle), Zivilstand; Knopf zeigt «Filter aktiv»
 - Leer-Zustände: «Für heute bist du durch» bzw. «Gerade keine passenden Profile»
 - Foto-Links werden für die aktuelle und die nächste Karte geholt und nach 4 Minuten aufgefrischt
@@ -172,3 +172,10 @@ Stand: 6. Dezember 2026 (Abend)
 - Nach «Ich bin ein Mann» sind Handynummer, Code, Angaben, Profil-Assistent und Fragebogen ganz in Navy (gelbe Akzente), nach «Ich bin eine Frau» in Rosa – wie die frühere Willkommensseite.
 - Eigene Farbpalette `theme.register`; die Bausteine (Eingabefelder, Häkchen, Auswahl) passen sich automatisch an.
 - Fehler behoben: Im Web übernahm eine Seite den Hintergrund der vorherigen Seite (gleiche Verlaufs-ID).
+
+### 3.5 Match-Animation, Matches-Liste, Profil eines Matches
+- Match-Animation laut SPEC: Schirm schwebt ein, blaues Herz von links und rosa Herz von rechts treffen sich und pochen, danach ca. 3,5 s Konfetti mit Sternen. Ganz in Navy bzw. Rosa. Mit Titelbild (jetzt scharf), Werte-Match, «Nachricht schreiben» und «Später». Bei «Bewegung reduzieren» nur das ruhige Endbild.
+- Matches-Tab: Liste aller Matches, neueste oben, scharfes Titelbild, Ort, Werte-Match, rotes «Neu» (48 Stunden), «Wartet auf einen freien Platz» bei wartenden Matches.
+- Profil eines Matches: ganzes Profil mit scharfen Fotos; «Nachricht schreiben» zeigt vorerst den Hinweis, dass der Chat in Etappe 4 kommt.
+- Keine neuen Serverfunktionen nötig: get_matches und photo-links (scharf nur bei Match) gab es schon und sind getestet.
+- Tests: 159 Jest-Tests (neu: «Neu»-Regel, Sortierung, nur eigene Matches auffindbar).

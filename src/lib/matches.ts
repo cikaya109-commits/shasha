@@ -1,0 +1,37 @@
+/**
+ * Matches: gegenseitiges Interesse. Läuft nur über die Serverfunktion get_matches();
+ * scharfe Fotos liefert die Funktion photo-links nur bei einem bestehenden Match.
+ */
+import type { Card } from './discover';
+import { mapServerError, type ServerError } from './discover';
+import { supabase } from './supabase';
+
+export type Match = Omit<Card, 'rank' | 'my_action'> & {
+  match_id: string;
+  status: 'active' | 'waiting' | 'ended';
+  matched_at: string;
+};
+
+/** So lange gilt ein Match in der Liste als «Neu». */
+export const NEW_MATCH_MS = 48 * 60 * 60 * 1000;
+
+export function isFreshMatch(matchedAt: string, now: number = Date.now()): boolean {
+  const t = Date.parse(matchedAt);
+  return Number.isFinite(t) && now - t < NEW_MATCH_MS && now >= t;
+}
+
+/** Neueste zuerst (der Server sortiert schon so; hier zur Sicherheit). */
+export function sortMatches(list: Match[]): Match[] {
+  return [...list].sort((a, b) => Date.parse(b.matched_at) - Date.parse(a.matched_at));
+}
+
+export function findMatch(list: Match[], matchId: string): Match | null {
+  return list.find((m) => m.match_id === matchId) ?? null;
+}
+
+export async function loadMatches(): Promise<{ ok: true; matches: Match[] } | { ok: false; error: ServerError }> {
+  if (!supabase) return { ok: false, error: 'unknown' };
+  const { data, error } = await supabase.rpc('get_matches');
+  if (error) return { ok: false, error: mapServerError(error.message) };
+  return { ok: true, matches: sortMatches((data ?? []) as Match[]) };
+}

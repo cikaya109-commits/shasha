@@ -57,9 +57,6 @@
     "filterHint": "Filter baru menggantikan saran hari ini yang belum kamu lihat.",
     "error": "Tidak berhasil. Silakan coba lagi.",
     "retry": "Coba lagi",
-    "matchTitle": "Saling tertarik!",
-    "matchText": "Kamu dan {{name}} sama-sama menunjukkan ketertarikan. Foto sekarang jelas.",
-    "matchOk": "Lanjut",
     "facts": "Info utama",
     "livesIn": "Tinggal di",
     "nationality": "Kewarganegaraan",
@@ -91,7 +88,22 @@
   },
   "matches": {
     "empty_female": "Belum ada kecocokan. Tunjukkan minatmu – jika dia juga tertarik, dia akan muncul di sini.",
-    "empty_male": "Belum ada kecocokan. Tunjukkan minatmu – jika dia juga tertarik, dia akan muncul di sini."
+    "empty_male": "Belum ada kecocokan. Tunjukkan minatmu – jika dia juga tertarik, dia akan muncul di sini.",
+    "new": "Baru",
+    "waiting": "Menunggu tempat kosong",
+    "waitingLong": "Kalian saling tertarik. Percakapan menunggu sampai kalian berdua punya tempat kosong.",
+    "error": "Kecocokan tidak dapat dimuat.",
+    "open": "Buka profil {{name}}",
+    "notFound": "Kecocokan ini sudah tidak ada.",
+    "chatSoon": "Chat hadir di langkah berikutnya. Nanti kalian bisa saling menulis di sini."
+  },
+  "match": {
+    "title": "Saling tertarik!",
+    "text": "Kamu dan {{name}} sama-sama menunjukkan ketertarikan.",
+    "values": "Kecocokan nilai {{percent}}%",
+    "photos": "Foto kalian sekarang terlihat jelas satu sama lain.",
+    "write": "Tulis pesan",
+    "later": "Nanti"
   },
   "profile": {
     "title": "Profil saya",

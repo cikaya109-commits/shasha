@@ -57,9 +57,6 @@
     "filterHint": "New filters replace today's suggestions you haven't looked at yet.",
     "error": "That didn't work. Please try again.",
     "retry": "Try again",
-    "matchTitle": "Mutual interest!",
-    "matchText": "You and {{name}} both showed interest. The photos are now clear.",
-    "matchOk": "Continue",
     "facts": "Key facts",
     "livesIn": "Lives in",
     "nationality": "Nationality",
@@ -91,7 +88,22 @@
   },
   "matches": {
     "empty_female": "No matches yet. Show interest – if she is interested too, she will appear here.",
-    "empty_male": "No matches yet. Show interest – if he is interested too, he will appear here."
+    "empty_male": "No matches yet. Show interest – if he is interested too, he will appear here.",
+    "new": "New",
+    "waiting": "Waiting for a free slot",
+    "waitingLong": "You are interested in each other. The conversation waits until you both have a free slot.",
+    "error": "Your matches could not be loaded.",
+    "open": "Open {{name}}’s profile",
+    "notFound": "This match no longer exists.",
+    "chatSoon": "Chat is coming in the next step. Then you can write to each other here."
+  },
+  "match": {
+    "title": "Mutual interest!",
+    "text": "You and {{name}} both showed interest.",
+    "values": "Values match {{percent}}%",
+    "photos": "Your photos are now clearly visible to each other.",
+    "write": "Write a message",
+    "later": "Later"
   },
   "profile": {
     "title": "My profile",

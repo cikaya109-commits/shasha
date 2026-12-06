@@ -1,0 +1,109 @@
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import Svg, { Path } from 'react-native-svg';
+import { useTranslation } from 'react-i18next';
+
+import { PlaceholderCard } from '@/components/AppScreen';
+import { Background } from '@/components/Background';
+import { ProfileCard } from '@/components/ProfileCard';
+import { LinkButton, PrimaryButton } from '@/components/ui';
+import { isRTL, type Language } from '@/i18n/languages';
+import { useAuth } from '@/lib/auth';
+import { cardGender } from '@/lib/discover';
+import { findMatch, loadMatches, type Match } from '@/lib/matches';
+import { loadPhotoLinks } from '@/lib/photos';
+import { useTheme } from '@/theme/ThemeContext';
+import { fonts } from '@/theme/tokens';
+
+import type { PhotoLink } from '../../../supabase/functions/photo-links/logic';
+
+/** Ganzes Profil eines Matches mit scharfen Fotos. Der Chat folgt in Etappe 4. */
+export default function MatchProfile() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { t, i18n } = useTranslation();
+  const { theme, gender } = useTheme();
+  const app = theme.app;
+  const rtl = isRTL(i18n.language as Language);
+  const { loading, registered, complete } = useAuth();
+  const [match, setMatch] = useState<Match | null | undefined>(undefined);
+  const [error, setError] = useState(false);
+  const [photos, setPhotos] = useState<PhotoLink[] | null>(null);
+  const [chatInfo, setChatInfo] = useState(false);
+
+  const load = async () => {
+    setError(false);
+    const res = await loadMatches();
+    if (!res.ok) {
+      setError(true);
+      return;
+    }
+    const m = findMatch(res.matches, String(id ?? ''));
+    setMatch(m);
+    if (m) {
+      const links = await loadPhotoLinks([m.id]);
+      setPhotos(links.filter((l) => l.owner === m.id).sort((a, b) => a.position - b.position));
+    }
+  };
+
+  useEffect(() => {
+    if (registered && complete) load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, registered, complete]);
+
+  if (loading) return null;
+  if (!registered) return <Redirect href="/" />;
+  if (!complete) return <Redirect href="/setup" />;
+
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/matches'));
+
+  return (
+    <View style={[styles.root, { direction: rtl ? 'rtl' : 'ltr' }]}>
+      <StatusBar style="dark" />
+      <Background colors={app.background} diagonal />
+      <SafeAreaView edges={['top']} style={{ backgroundColor: app.surface }}>
+        <View style={[styles.header, { borderBottomColor: app.border }]}>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('register.back')} hitSlop={10} onPress={back} style={styles.back}>
+            <Svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke={app.text} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={rtl ? { transform: [{ scaleX: -1 }] } : undefined}>
+              <Path d="M19 12H5M12 19l-7-7 7-7" />
+            </Svg>
+          </Pressable>
+          <Text numberOfLines={1} style={[styles.headerTitle, { color: app.text }]}>{match ? match.first_name : t('tabs.matches')}</Text>
+          <View style={styles.back} />
+        </View>
+      </SafeAreaView>
+      <ScrollView contentContainerStyle={styles.content}>
+        {error ? (
+          <View style={{ gap: 12 }}>
+            <PlaceholderCard text={t('matches.error')} />
+            <LinkButton label={t('discover.retry')} onPress={load} />
+          </View>
+        ) : match === undefined ? (
+          <ActivityIndicator color={app.accent} style={{ marginTop: 40 }} />
+        ) : match === null ? (
+          <View style={{ gap: 12 }}>
+            <PlaceholderCard text={t('matches.notFound')} />
+            <LinkButton label={t('register.back')} onPress={back} />
+          </View>
+        ) : (
+          <>
+            {match.status === 'waiting' ? <PlaceholderCard text={t('matches.waitingLong')} /> : null}
+            <ProfileCard card={{ ...match, rank: 0, my_action: 'interest' }} gender={cardGender(gender)} photos={photos ?? []} photosLoading={photos === null} />
+            <PrimaryButton label={t('match.write')} onPress={() => setChatInfo(true)} />
+            {chatInfo ? <PlaceholderCard text={t('matches.chatSoon')} stage={4} /> : null}
+          </>
+        )}
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 8, paddingVertical: 8, borderBottomWidth: 1 },
+  back: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  headerTitle: { fontFamily: fonts.heading, fontSize: 22, lineHeight: 28, flex: 1, textAlign: 'center' },
+  content: { padding: 20, gap: 16, paddingBottom: 40 },
+});

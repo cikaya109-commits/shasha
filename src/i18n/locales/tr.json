@@ -57,9 +57,6 @@
     "filterHint": "Yeni filtreler, bugün henüz bakmadığın önerilerin yerine geçer.",
     "error": "Olmadı. Lütfen tekrar dene.",
     "retry": "Tekrar dene",
-    "matchTitle": "Karşılıklı ilgi!",
-    "matchText": "Sen ve {{name}} ikiniz de ilgi gösterdiniz. Fotoğraflar artık net.",
-    "matchOk": "Devam",
     "facts": "Temel bilgiler",
     "livesIn": "Yaşadığı yer",
     "nationality": "Uyruk",
@@ -91,7 +88,22 @@
   },
   "matches": {
     "empty_female": "Henüz eşleşme yok. İlgini göster – o da ilgi gösterirse burada görünecek.",
-    "empty_male": "Henüz eşleşme yok. İlgini göster – o da ilgi gösterirse burada görünecek."
+    "empty_male": "Henüz eşleşme yok. İlgini göster – o da ilgi gösterirse burada görünecek.",
+    "new": "Yeni",
+    "waiting": "Boş yer bekleniyor",
+    "waitingLong": "Karşılıklı ilginiz var. Sohbet, ikinizde de yer açılana kadar bekliyor.",
+    "error": "Eşleşmeler yüklenemedi.",
+    "open": "{{name}} profilini aç",
+    "notFound": "Bu eşleşme artık yok.",
+    "chatSoon": "Sohbet bir sonraki adımda geliyor. O zaman burada yazışabilirsiniz."
+  },
+  "match": {
+    "title": "Karşılıklı ilgi!",
+    "text": "Sen ve {{name}} ikiniz de ilgi gösterdiniz.",
+    "values": "Değer uyumu %{{percent}}",
+    "photos": "Fotoğraflarınız artık birbirinize net görünüyor.",
+    "write": "Mesaj yaz",
+    "later": "Sonra"
   },
   "profile": {
     "title": "Profilim",

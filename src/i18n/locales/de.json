@@ -57,9 +57,6 @@
     "filterHint": "Neue Filter ersetzen die heutigen Vorschläge, die du noch nicht angeschaut hast.",
     "error": "Das hat nicht geklappt. Bitte versuche es erneut.",
     "retry": "Erneut versuchen",
-    "matchTitle": "Gegenseitiges Interesse!",
-    "matchText": "Du und {{name}} habt beide Interesse gezeigt. Die Fotos sind jetzt scharf.",
-    "matchOk": "Weiter",
     "facts": "Eckdaten",
     "livesIn": "Wohnt in",
     "nationality": "Nationalität",
@@ -91,7 +88,22 @@
   },
   "matches": {
     "empty_female": "Noch keine Matches. Zeig Interesse – wenn sie es auch tut, erscheint sie hier.",
-    "empty_male": "Noch keine Matches. Zeig Interesse – wenn er es auch tut, erscheint er hier."
+    "empty_male": "Noch keine Matches. Zeig Interesse – wenn er es auch tut, erscheint er hier.",
+    "new": "Neu",
+    "waiting": "Wartet auf einen freien Platz",
+    "waitingLong": "Ihr habt gegenseitiges Interesse. Das Gespräch wartet, bis bei euch beiden ein Platz frei ist.",
+    "error": "Die Matches konnten nicht geladen werden.",
+    "open": "Profil von {{name}} öffnen",
+    "notFound": "Dieses Match gibt es nicht mehr.",
+    "chatSoon": "Der Chat kommt im nächsten Schritt. Dann könnt ihr euch hier schreiben."
+  },
+  "match": {
+    "title": "Gegenseitiges Interesse!",
+    "text": "Du und {{name}} habt beide Interesse gezeigt.",
+    "values": "Werte-Match {{percent}} %",
+    "photos": "Eure Fotos sind jetzt füreinander scharf sichtbar.",
+    "write": "Nachricht schreiben",
+    "later": "Später"
   },
   "profile": {
     "title": "Mein Profil",

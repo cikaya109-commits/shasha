@@ -20,19 +20,25 @@ type Props = {
   inkColor: string;
   /** Animation an/aus (z. B. für Tests oder «Bewegung reduzieren»). */
   animated?: boolean;
+  /** Match-Animation: Schirm schwebt von oben ein, Herzen kommen von weiter aussen. */
+  celebrate?: boolean;
 };
 
-export function Logo({ size = 64, tileColor, inkColor, animated = true }: Props) {
+export function Logo({ size = 64, tileColor, inkColor, animated = true, celebrate = false }: Props) {
   const glyph = Math.round(size * 0.69);
   const unit = glyph / 24; // 1 Einheit der Zeichnung in Punkten
 
   const approach = useRef(new Animated.Value(animated ? 0 : 1)).current;
   const pulse = useRef(new Animated.Value(1)).current;
+  const float = useRef(new Animated.Value(animated && celebrate ? 0 : 1)).current;
 
   useEffect(() => {
     if (!animated) return;
     const anim = Animated.sequence([
       Animated.delay(250),
+      ...(celebrate
+        ? [Animated.timing(float, { toValue: 1, duration: 900, easing: Easing.out(Easing.back(1.4)), useNativeDriver: true })]
+        : []),
       Animated.timing(approach, {
         toValue: 1,
         duration: 1100,
@@ -49,24 +55,28 @@ export function Logo({ size = 64, tileColor, inkColor, animated = true }: Props)
     ]);
     anim.start();
     return () => anim.stop();
-  }, [animated, approach, pulse]);
+  }, [animated, celebrate, approach, pulse, float]);
 
-  const distance = 7 * unit; // so weit stehen die Herzen am Anfang auseinander
+  const distance = (celebrate ? 16 : 7) * unit; // so weit stehen die Herzen am Anfang auseinander
   const blueX = approach.interpolate({ inputRange: [0, 1], outputRange: [-distance, 0] });
   const pinkX = approach.interpolate({ inputRange: [0, 1], outputRange: [distance, 0] });
+  const umbrellaY = float.interpolate({ inputRange: [0, 1], outputRange: [-glyph * 0.9, 0] });
+  const umbrellaOpacity = float.interpolate({ inputRange: [0, 0.4, 1], outputRange: [0, 1, 1] });
   const heartOpacity = approach.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] });
 
   return (
     <View
       accessibilityRole="image"
       accessibilityLabel="shayra."
-      style={[styles.tile, { width: size, height: size, borderRadius: size / 4, backgroundColor: tileColor }]}
+      style={[styles.tile, { width: size, height: size, borderRadius: size / 4, backgroundColor: tileColor }, celebrate && { overflow: 'visible' }]}
     >
       <View style={{ width: glyph, height: glyph }}>
-        <Svg width={glyph} height={glyph} viewBox="0 0 24 24" style={StyleSheet.absoluteFill}>
-          <Path d={UMBRELLA} fill={inkColor} />
-          <Path d="M12 2V3.5" stroke={inkColor} strokeWidth={1.5} strokeLinecap="round" />
-        </Svg>
+        <Animated.View style={[StyleSheet.absoluteFill, { opacity: umbrellaOpacity, transform: [{ translateY: umbrellaY }] }]}>
+          <Svg width={glyph} height={glyph} viewBox="0 0 24 24">
+            <Path d={UMBRELLA} fill={inkColor} />
+            <Path d="M12 2V3.5" stroke={inkColor} strokeWidth={1.5} strokeLinecap="round" />
+          </Svg>
+        </Animated.View>
         <Animated.View
           style={[StyleSheet.absoluteFill, { opacity: heartOpacity, transformOrigin: "50% 70%", transform: [{ translateX: blueX }, { scale: pulse }] }]}
         >
