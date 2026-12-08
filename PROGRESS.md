@@ -230,3 +230,16 @@ Entscheidungen: Anrufe mit Stream (Daten in Europa); zuerst 4.1–4.4 (Expo Go),
 - Einblendung oben «Neue Nachricht von …» mit Vorschau (Text gekürzt, «Sprachnachricht» oder «Ausgeblendete Nachricht» – der versteckte Inhalt wird nie gezeigt). Nicht für den gerade offenen Chat, verschwindet nach 6 s, Antippen öffnet den Chat, ✕ schliesst. Ohne Bewegung bei «Bewegung reduzieren».
 - Matches-Liste aktualisiert sich live, solange sie offen ist.
 - Tests: 2 neue DB-Tests (93 total), App 214. Live getestet (Omar schreibt → Amina sieht Zahl und Einblendung).
+
+### 4.7 Sicherheits-Check Etappe 4 (Befunde, wartet auf OK – noch nichts behoben)
+Geprüft live mit echten Anmeldungen (Bilal ohne Match, Adam mit anderem Match, Omar beteiligt) und Echtzeit-Mithören.
+Hält: fremde Chats lesen/schreiben/als gelesen markieren, «Gelesen» abfragen, fremde Sprachnachrichten laden/verlinken/auflisten, in fremde Ordner hochladen, fremde Audiodatei weiterverwenden, direkt in Tabellen schreiben/ändern/löschen, Lesestand fälschen, Dateien überschreiben, Textdateien hochladen, 501 Zeichen; Echtzeit liefert Fremden nichts. Sicherheitsberater: nur die 2 bekannten Hinweise.
+1. Unsichtbare Zeichen (z. B. 079​123​45​67 mit Null-Breite-Zeichen) umgehen den Kontakt-Filter – im Chat und in Profiltexten.
+2. Beteiligte können selbst Links zu Sprachnachrichten mit 1 Jahr Gültigkeit erzeugen; der Link funktioniert auch nach dem Blockieren weiter.
+3. Speicher: bis 30 Dateien à 1,5 MB pro 10 Min, nie gesendete Dateien bleiben für immer (1 Testdatei von heute liegt noch dort, lässt sich ohne Aufräum-Funktion nicht löschen).
+4. Dateiinhalt wird nicht geprüft (HTML als «Audio» angenommen).
+5. Filter-Lücken: ausgeschriebene Zahlen, O/l statt 0/1, «at … dot» ohne Klammern, Instagram/Snapchat/Telegram-Namen.
+6. Gesprochene Nummern in Sprachnachrichten nicht filterbar.
+7. Keine Tagesgrenze für Nachrichten (nur 20 pro Minute).
+8. Echtzeit für die Hinweise hört auf alle eigenen Chats; bei sehr vielen gleichzeitigen Nutzern später umstellen.
+Noch offen aus Etappe 3: CORS «*» und keine Bremse bei photo-links. Testnummern gelten bis 31.01.2027.
