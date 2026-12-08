@@ -5,9 +5,9 @@ import { useTranslation } from 'react-i18next';
 
 import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
 import { LinkButton } from '@/components/ui';
-import { aboutOther } from '@/i18n/gender';
+import { aboutMe, aboutOther } from '@/i18n/gender';
 import { isRTL, type Language } from '@/i18n/languages';
-import { isFreshMatch, loadMatches, type Match } from '@/lib/matches';
+import { activeCount, DEFAULT_FOCUS_MAX, isFreshMatch, loadFocusMax, loadMatches, silenceDaysLeft, type Match } from '@/lib/matches';
 import { useNotifications } from '@/lib/notifications';
 import { loadPhotoLinks } from '@/lib/photos';
 import { countryName, flagOf } from '@/lib/places';
@@ -23,6 +23,10 @@ export default function Matches() {
   const [list, setList] = useState<Match[] | null>(null);
   const [error, setError] = useState(false);
   const [covers, setCovers] = useState<Record<string, string | null>>({});
+  const [focusMax, setFocusMax] = useState(DEFAULT_FOCUS_MAX);
+  useEffect(() => {
+    loadFocusMax().then(setFocusMax);
+  }, []);
 
   const load = useCallback(async () => {
     setError(false);
@@ -46,7 +50,10 @@ export default function Matches() {
 
   const preview = (m: Match) => {
     if (!m.last_message_at) return t('matches.noMessage');
-    const text = m.last_message_hidden ? t('matches.hidden') : m.last_message_type === 'voice' ? t('matches.voice') : (m.last_message_body ?? '');
+    if (m.status === 'ended') return t('focus.ended');
+    const text = m.last_message_farewell
+      ? t('focus.farewellText', m.last_from_me ? aboutMe(gender) : aboutOther(gender))
+      : m.last_message_hidden ? t('matches.hidden') : m.last_message_type === 'voice' ? t('matches.voice') : (m.last_message_body ?? '');
     return m.last_from_me ? t('matches.you', { text }) : text;
   };
 
@@ -87,7 +94,12 @@ export default function Matches() {
         <PlaceholderCard text={t('matches.empty', aboutOther(gender))} />
       ) : (
         <View style={styles.list}>
+          <View accessible style={[styles.focus, { backgroundColor: app.surface, borderColor: app.border }]}>
+            <Text style={[styles.focusTitle, { color: app.accent, textAlign: align }]}>{t('focus.card', { active: activeCount(list), max: focusMax })}</Text>
+            <Text style={[styles.focusHint, { color: app.textMuted, textAlign: align }]}>{t('focus.cardHint', { max: focusMax })}</Text>
+          </View>
           {list.map((m) => {
+            const soon = silenceDaysLeft(m) !== null;
             const uri = covers[m.id];
             const place = [m.city, m.country ? `${flagOf(m.country)} ${countryName(m.country, i18n.language)}` : null].filter(Boolean).join(', ');
             return (
@@ -96,11 +108,11 @@ export default function Matches() {
                 accessibilityRole="button"
                 accessibilityLabel={`${t('matches.openChat', { name: m.first_name })}${m.unread_count ? ', ' + t('matches.unread', { count: m.unread_count }) : ''}`}
                 onPress={() =>
-                  m.status === 'active'
+                  m.status !== 'waiting'
                     ? router.push({ pathname: '/chat/[id]', params: { id: m.match_id } })
                     : router.push({ pathname: '/match/[id]', params: { id: m.match_id } })
                 }
-                style={({ pressed }) => [styles.row, { backgroundColor: app.surface, borderColor: app.border, opacity: pressed ? 0.8 : 1 }]}
+                style={({ pressed }) => [styles.row, { backgroundColor: app.surface, borderColor: app.border, opacity: pressed ? 0.8 : m.status === 'ended' ? 0.7 : 1 }]}
               >
                 <View style={[styles.photo, { backgroundColor: app.border }]}>
                   {uri ? <Image source={{ uri }} style={styles.img} resizeMode="cover" /> : null}
@@ -126,6 +138,7 @@ export default function Matches() {
                       {preview(m)}
                     </Text>
                   )}
+                  {soon ? <Text numberOfLines={1} style={[styles.place, { color: app.accent, textAlign: align }]}>{t('focus.endsSoon')}</Text> : null}
                   {place ? <Text numberOfLines={1} style={[styles.place, { color: app.textMuted, textAlign: align }]}>{place}</Text> : null}
                 </View>
                 <View style={styles.side}>
@@ -147,6 +160,9 @@ export default function Matches() {
 
 const styles = StyleSheet.create({
   list: { gap: 12 },
+  focus: { borderWidth: 1, borderRadius: 18, padding: 14, gap: 4 },
+  focusTitle: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
+  focusHint: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 1, borderRadius: 18, padding: 12 },
   photo: { width: 64, height: 64, borderRadius: 999, overflow: 'hidden' },
   img: { width: '100%', height: '100%' },

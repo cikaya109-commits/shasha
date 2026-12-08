@@ -624,5 +624,24 @@
         "unknown": "Etwas ist schiefgelaufen. Bitte versuche es nochmals."
       }
     }
+  },
+  "focus": {
+    "card": "Fokus-Regel · {{active}} von {{max}}",
+    "cardHint": "Höchstens {{max}} Gespräche gleichzeitig. So bleibt ihr bei den Menschen, die wirklich zählen.",
+    "ended": "Gespräch beendet",
+    "endsSoon": "Endet bald, wenn niemand schreibt",
+    "endsOn": "Ohne neue Nachricht endet dieses Gespräch am {{date}}.",
+    "endedByMe": "Du hast das Gespräch freundlich beendet. Der Verlauf bleibt bis {{date}} sichtbar.",
+    "endedSilence": "Das Gespräch wurde nach längerer Stille beendet. Der Verlauf bleibt bis {{date}} sichtbar.",
+    "endButton": "Gespräch freundlich beenden",
+    "confirmTitle": "Gespräch freundlich beenden?",
+    "confirmText": "{{name}} bekommt diese Nachricht:",
+    "confirmAfter": "Danach könnt ihr nicht mehr schreiben, und ein Platz wird frei.",
+    "confirm": "Beenden",
+    "error": "Das hat nicht geklappt. Bitte versuche es noch einmal.",
+    "farewellText_female": "Danke für das Gespräch. Ich wünsche dir von Herzen alles Gute bei deiner Suche.",
+    "farewellText_male": "Danke für das Gespräch. Ich wünsche dir von Herzen alles Gute bei deiner Suche.",
+    "endedByOther_female": "{{name}} hat das Gespräch freundlich beendet. Schreiben geht nicht mehr. Der Verlauf bleibt bis {{date}} sichtbar.",
+    "endedByOther_male": "{{name}} hat das Gespräch freundlich beendet. Schreiben geht nicht mehr. Der Verlauf bleibt bis {{date}} sichtbar."
   }
 }

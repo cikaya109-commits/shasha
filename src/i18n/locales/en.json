@@ -624,5 +624,24 @@
         "unknown": "Something went wrong. Please try again."
       }
     }
+  },
+  "focus": {
+    "card": "Focus rule · {{active}} of {{max}}",
+    "cardHint": "At most {{max}} conversations at a time. That way you stay with the people who really matter.",
+    "ended": "Conversation ended",
+    "endsSoon": "Ends soon if nobody writes",
+    "endsOn": "Without a new message, this conversation ends on {{date}}.",
+    "endedByMe": "You kindly ended the conversation. The history stays visible until {{date}}.",
+    "endedSilence": "The conversation ended after a long silence. The history stays visible until {{date}}.",
+    "endButton": "End conversation kindly",
+    "confirmTitle": "End the conversation kindly?",
+    "confirmText": "{{name}} will receive this message:",
+    "confirmAfter": "After that, neither of you can write, and a place becomes free.",
+    "confirm": "End",
+    "error": "That didn't work. Please try again.",
+    "farewellText_female": "Thank you for the conversation. I sincerely wish you all the best in your search.",
+    "farewellText_male": "Thank you for the conversation. I sincerely wish you all the best in your search.",
+    "endedByOther_female": "{{name}} has kindly ended the conversation. You can no longer write. The history stays visible until {{date}}.",
+    "endedByOther_male": "{{name}} has kindly ended the conversation. You can no longer write. The history stays visible until {{date}}."
   }
 }

@@ -624,5 +624,24 @@
         "unknown": "Bir şeyler ters gitti. Lütfen tekrar dene."
       }
     }
+  },
+  "focus": {
+    "card": "Odak kuralı · {{active}} / {{max}}",
+    "cardHint": "Aynı anda en fazla {{max}} sohbet. Böylece gerçekten önemli olan insanlarla kalırsınız.",
+    "ended": "Sohbet sona erdi",
+    "endsSoon": "Kimse yazmazsa yakında sona erer",
+    "endsOn": "Yeni mesaj olmazsa bu sohbet {{date}} tarihinde sona erer.",
+    "endedByMe": "Sohbeti nazikçe sonlandırdın. Geçmiş {{date}} tarihine kadar görünür kalır.",
+    "endedSilence": "Sohbet uzun bir sessizlikten sonra sona erdi. Geçmiş {{date}} tarihine kadar görünür kalır.",
+    "endButton": "Sohbeti nazikçe sonlandır",
+    "confirmTitle": "Sohbet nazikçe sonlandırılsın mı?",
+    "confirmText": "{{name}} şu mesajı alacak:",
+    "confirmAfter": "Bundan sonra yazamazsınız ve bir yer boşalır.",
+    "confirm": "Sonlandır",
+    "error": "Olmadı. Lütfen tekrar dene.",
+    "farewellText_female": "Sohbet için teşekkür ederim. Arayışında sana gönülden en iyisini diliyorum.",
+    "farewellText_male": "Sohbet için teşekkür ederim. Arayışında sana gönülden en iyisini diliyorum.",
+    "endedByOther_female": "{{name}} sohbeti nazikçe sonlandırdı. Artık yazamazsınız. Geçmiş {{date}} tarihine kadar görünür kalır.",
+    "endedByOther_male": "{{name}} sohbeti nazikçe sonlandırdı. Artık yazamazsınız. Geçmiş {{date}} tarihine kadar görünür kalır."
   }
 }

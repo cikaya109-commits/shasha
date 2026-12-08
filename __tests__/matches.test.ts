@@ -36,3 +36,29 @@ describe('Matches', () => {
     expect(findMatch(list, 'fremd')).toBeNull();
   });
 });
+
+describe('Fokus-Regel (5b.5)', () => {
+  const { activeCount, silenceDaysLeft, readableUntil, endedKind } = require('@/lib/matches');
+  const day = 24 * 60 * 60 * 1000;
+  const now = Date.parse('2026-12-20T12:00:00Z');
+  it('zählt nur aktive Gespräche', () => {
+    expect(activeCount([{ status: 'active' }, { status: 'waiting' }, { status: 'ended' }, { status: 'active' }])).toBe(2);
+  });
+  it('Hinweis erst ab der Warnzeit, mit Tagen bis zum Ende', () => {
+    const m = { status: 'active', ends_at: new Date(now + 3 * day).toISOString(), warn_at: new Date(now).toISOString() };
+    expect(silenceDaysLeft(m, now - 1000)).toBeNull();
+    expect(silenceDaysLeft(m, now)).toBe(3);
+    expect(silenceDaysLeft(m, now + 2.5 * day)).toBe(1);
+    expect(silenceDaysLeft(m, now + 4 * day)).toBe(1);
+    expect(silenceDaysLeft({ ...m, status: 'waiting' }, now)).toBeNull();
+    expect(silenceDaysLeft({ ...m, ends_at: null }, now)).toBeNull();
+  });
+  it('beendet: 7 Tage lesbar, richtiger Hinweis', () => {
+    expect(readableUntil({ ended_at: new Date(now).toISOString() })?.getTime()).toBe(now + 7 * day);
+    expect(readableUntil({ ended_at: null })).toBeNull();
+    expect(endedKind({ status: 'ended', end_reason: 'friendly', ended_by_me: true })).toBe('byMe');
+    expect(endedKind({ status: 'ended', end_reason: 'friendly', ended_by_me: false })).toBe('byOther');
+    expect(endedKind({ status: 'ended', end_reason: 'silence', ended_by_me: null })).toBe('silence');
+    expect(endedKind({ status: 'active', end_reason: null, ended_by_me: null })).toBeNull();
+  });
+});

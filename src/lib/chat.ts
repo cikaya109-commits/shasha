@@ -16,6 +16,8 @@ export type Message = {
   flag?: 'money' | 'insult' | null;
   audio_path: string | null;
   duration_s: number | null;
+  /** Abschiedsnachricht (Fokus-Regel): ohne Text, die App zeigt den Standardtext in der eigenen Sprache */
+  farewell?: boolean;
   created_at: string;
 };
 
@@ -23,7 +25,7 @@ export type ChatError = 'not_available' | 'empty_message' | 'message_too_long' |
 
 export const MESSAGE_MAX = 500;
 export const PAGE_SIZE = 40;
-const COLUMNS = 'id, match_id, sender_id, type, body, hidden_kind, flag, audio_path, duration_s, created_at';
+const COLUMNS = 'id, match_id, sender_id, type, body, hidden_kind, flag, audio_path, duration_s, farewell, created_at';
 
 export function mapChatError(message: string | undefined): ChatError {
   const m = message ?? '';

@@ -53,7 +53,7 @@ describe('Push: Text der Benachrichtigung', () => {
   });
   it('alle 7 Sprachen haben alle Texte', () => {
     for (const t of Object.values(TEXTS)) {
-      for (const v of Object.values(t)) expect(v.length).toBeGreaterThan(3);
+      for (const v of Object.values(t)) if (typeof v === 'string') expect(v.length).toBeGreaterThan(3);
       expect(t.matchWith).toContain('{name}');
     }
   });
@@ -89,5 +89,31 @@ describe('Push in der App', () => {
   it('Texte in allen 7 Sprachen', () => {
     const keys = Object.keys(de.push).sort();
     for (const l of [en, fr, tr, ar, ur, id]) expect(Object.keys(l.push).sort()).toEqual(keys);
+  });
+});
+
+describe('Push: Fokus-Regel (5b.5)', () => {
+  const job = (kind: string, name: string | null = null): PushJob =>
+    parseJob({ recipient: '11111111-1111-1111-1111-111111111111', match: '22222222-2222-2222-2222-222222222222', kind, name, text: 'geheim' }) as PushJob;
+  it('neue Arten werden angenommen, unbekannte nicht', () => {
+    for (const k of ['open', 'reminder', 'ended', 'silence']) expect(job(k)?.kind).toBe(k);
+    expect(job('boese')).toBeNull();
+  });
+  it('ohne Vorschau: kein Name, Titel shayra, Ziel ist der Chat', () => {
+    const n = buildNotification(job('ended'), 'de');
+    expect(n).toEqual({ title: 'shayra.', body: 'Ein Gespräch wurde freundlich beendet', url: '/chat/22222222-2222-2222-2222-222222222222' });
+  });
+  it('mit Vorschau: Name, aber nie ein Nachrichtentext', () => {
+    const n = buildNotification(job('reminder', 'Omar'), 'de');
+    expect(n.body).toBe('Dein Gespräch mit Omar endet bald, wenn niemand schreibt');
+    expect(n.body).not.toContain('geheim');
+  });
+  it('alle Sprachen haben alle Fokus-Texte mit {name}', () => {
+    for (const t of Object.values(TEXTS)) {
+      for (const [plain, withName] of Object.values(t.focus)) {
+        expect(plain.length).toBeGreaterThan(5);
+        expect(withName).toContain('{name}');
+      }
+    }
   });
 });

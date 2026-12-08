@@ -358,3 +358,14 @@ Geprüft: alle Tabellen haben RLS (die 3 Tabellen im Bereich «private» sind f�
 - Was sichtbar ist, entscheidet der Server (get_endorsements); die App zeigt nur an. Ausgeblendete oder markierte Empfehlungen zählen nicht.
 - Tests: App 342 (Prüfung der Server-Antwort). Im Browser geprüft: Bilal (Vorschlag, ohne Text), Omar (Match, mit Text), Arabisch rechts-nach-links.
 
+### 5b.5 Fokus-Regel
+- Höchstens 3 aktive Gespräche (app_config max_active_conversations). Ein neuer Match wartet, wenn einer von beiden voll ist. Wartend: niemand kann schreiben.
+- Wird ein Platz frei (freundlich beendet, Stille, Blockieren, Melden), rückt der älteste wartende Match nach – nur wenn bei beiden Platz ist. Beide bekommen «Gespräch ist jetzt offen».
+- Chat-Menü → «Gespräch freundlich beenden» mit Rückfrage. Die Abschiedsnachricht erscheint in der Sprache der lesenden Person (Standardtext aus SPEC).
+- Beendete Gespräche bleiben 7 Tage nur zum Lesen sichtbar (focus_ended_visible_days); Blockieren versteckt wie bisher sofort.
+- Stille: nach 11 Tagen Erinnerung an beide und Hinweis im Chat («endet am …»), nach 14 Tagen Ende (focus_quiet_days / focus_reminder_days). Ende nur, wenn die Erinnerung mindestens 3 Tage alt ist. Stündliche Prüfung (pg_cron «focus-tick», Minute 41).
+- Karte «Fokus-Regel · X von 3» oben in Matches.
+- Benachrichtigungen: open, reminder, ended, silence in 7 Sprachen (ohne Nachrichtentext).
+- Tests: Datenbank 141 (7 neu, u. a. «4. Gespräch bleibt wartend»), App 349. Live geprüft mit Amina/Karim/Hamza (Testdaten danach gelöscht), auch Arabisch.
+- Offen (klein): Ein wartendes Gespräch kann man nur über den Chat beenden; in der Liste öffnet es das Profil.
+

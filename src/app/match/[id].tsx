@@ -94,6 +94,7 @@ export default function MatchProfile() {
         ) : (
           <>
             {match.status === 'waiting' ? <PlaceholderCard text={t('matches.waitingLong')} /> : null}
+            {match.status === 'ended' ? <PlaceholderCard text={t('focus.ended')} /> : null}
             <ProfileCard card={{ ...match, rank: 0, my_action: 'interest' }} gender={cardGender(gender)} photos={photos ?? []} photosLoading={photos === null} endorsements={endorsements} />
             {match.status === 'active' ? (
               <PrimaryButton label={t('match.write')} onPress={() => router.push({ pathname: '/chat/[id]', params: { id: match.match_id } })} />

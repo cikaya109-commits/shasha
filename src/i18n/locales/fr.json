@@ -624,5 +624,24 @@
         "unknown": "Une erreur s’est produite. Réessaie."
       }
     }
+  },
+  "focus": {
+    "card": "Règle de focus · {{active}} sur {{max}}",
+    "cardHint": "Au maximum {{max}} conversations à la fois. Ainsi, tu restes avec les personnes qui comptent vraiment.",
+    "ended": "Conversation terminée",
+    "endsSoon": "Se termine bientôt si personne n'écrit",
+    "endsOn": "Sans nouveau message, cette conversation se termine le {{date}}.",
+    "endedByMe": "Tu as terminé la conversation avec bienveillance. L'historique reste visible jusqu'au {{date}}.",
+    "endedSilence": "La conversation s'est terminée après un long silence. L'historique reste visible jusqu'au {{date}}.",
+    "endButton": "Terminer la conversation avec bienveillance",
+    "confirmTitle": "Terminer la conversation avec bienveillance ?",
+    "confirmText": "{{name}} recevra ce message :",
+    "confirmAfter": "Ensuite, vous ne pourrez plus écrire, et une place se libère.",
+    "confirm": "Terminer",
+    "error": "Cela n'a pas fonctionné. Réessaie, s'il te plaît.",
+    "farewellText_female": "Merci pour la conversation. Je te souhaite sincèrement le meilleur dans ta recherche.",
+    "farewellText_male": "Merci pour la conversation. Je te souhaite sincèrement le meilleur dans ta recherche.",
+    "endedByOther_female": "{{name}} a terminé la conversation avec bienveillance. Vous ne pouvez plus écrire. L'historique reste visible jusqu'au {{date}}.",
+    "endedByOther_male": "{{name}} a terminé la conversation avec bienveillance. Vous ne pouvez plus écrire. L'historique reste visible jusqu'au {{date}}."
   }
 }

@@ -624,5 +624,24 @@
         "unknown": "Terjadi kesalahan. Coba lagi."
       }
     }
+  },
+  "focus": {
+    "card": "Aturan fokus · {{active}} dari {{max}}",
+    "cardHint": "Paling banyak {{max}} percakapan sekaligus. Dengan begitu kamu tetap bersama orang-orang yang benar-benar penting.",
+    "ended": "Percakapan berakhir",
+    "endsSoon": "Segera berakhir jika tidak ada yang menulis",
+    "endsOn": "Tanpa pesan baru, percakapan ini berakhir pada {{date}}.",
+    "endedByMe": "Kamu mengakhiri percakapan dengan baik. Riwayat tetap terlihat sampai {{date}}.",
+    "endedSilence": "Percakapan berakhir setelah lama tidak ada kabar. Riwayat tetap terlihat sampai {{date}}.",
+    "endButton": "Akhiri percakapan dengan baik",
+    "confirmTitle": "Akhiri percakapan dengan baik?",
+    "confirmText": "{{name}} akan menerima pesan ini:",
+    "confirmAfter": "Setelah itu kalian tidak bisa menulis lagi, dan satu tempat menjadi kosong.",
+    "confirm": "Akhiri",
+    "error": "Tidak berhasil. Silakan coba lagi.",
+    "farewellText_female": "Terima kasih atas percakapannya. Aku dengan tulus mendoakan yang terbaik dalam pencarianmu.",
+    "farewellText_male": "Terima kasih atas percakapannya. Aku dengan tulus mendoakan yang terbaik dalam pencarianmu.",
+    "endedByOther_female": "{{name}} mengakhiri percakapan dengan baik. Kalian tidak bisa menulis lagi. Riwayat tetap terlihat sampai {{date}}.",
+    "endedByOther_male": "{{name}} mengakhiri percakapan dengan baik. Kalian tidak bisa menulis lagi. Riwayat tetap terlihat sampai {{date}}."
   }
 }

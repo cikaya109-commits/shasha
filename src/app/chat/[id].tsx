@@ -51,7 +51,7 @@ import {
 } from '@/lib/chat';
 import { getActiveChat, setActiveChat } from '@/lib/inbox';
 import { flagNotice, markSafetyTipsSeen, safetyTipsSeen } from '@/lib/safety';
-import { findMatch, loadMatches, type Match } from '@/lib/matches';
+import { endConversation, endedKind, findMatch, loadMatches, readableUntil, silenceDaysLeft, type Match } from '@/lib/matches';
 import { loadPhotoLinks } from '@/lib/photos';
 import { formatDuration, sendVoice, toSeconds, VOICE_LINK_REFRESH_MS, VOICE_MAX_S, VOICE_RECORDING, voiceUrl } from '@/lib/voice';
 import { useTheme } from '@/theme/ThemeContext';
@@ -85,6 +85,9 @@ export default function Chat() {
   const [sendError, setSendError] = useState<ChatError | null>(null);
   const [menu, setMenu] = useState(false);
   const [blockOpen, setBlockOpen] = useState(false);
+  const [endOpen, setEndOpen] = useState(false);
+  const [ending, setEnding] = useState(false);
+  const [endError, setEndError] = useState(false);
   const focused = useRef(false);
   const [showTips, setShowTips] = useState(false);
   useEffect(() => {
@@ -131,7 +134,7 @@ export default function Chat() {
       const c = links.filter((l) => l.owner === m.id).sort((a, b) => a.position - b.position)[0];
       setCover(c?.full ?? c?.blur ?? null);
     });
-    if (m.status === 'active') {
+    if (m.status !== 'waiting') {
       markChatRead(matchId);
       getPartnerRead(matchId).then(setPartnerRead);
     }
@@ -147,8 +150,10 @@ export default function Chat() {
     return subscribeMessages(matchId, (msg) => {
       setMessages((old) => mergeMessages(old ?? [], [msg]));
       if (msg.sender_id !== me && focused.current) markChatRead(matchId);
+      // Das Gegenüber hat freundlich beendet → Zustand neu laden
+      if (msg.farewell && msg.sender_id !== me) load();
     });
-  }, [ready, match?.status, matchId, me]);
+  }, [ready, match?.status, matchId, me, load]);
 
   // Solange der Chat offen ist: gelesen markieren und «Gelesen» nachschauen
   useFocusEffect(
@@ -159,14 +164,15 @@ export default function Chat() {
         focused.current = false;
         if (getActiveChat() === matchId) setActiveChat(null);
       };
-      if (!ready || match?.status !== 'active') return leave;
+      if (!ready || !match || match.status === 'waiting') return leave;
       markChatRead(matchId);
+      if (match.status !== 'active') return leave;
       const timer = setInterval(() => getPartnerRead(matchId).then(setPartnerRead), READ_POLL_MS);
       return () => {
         leave();
         clearInterval(timer);
       };
-    }, [ready, match?.status, matchId]),
+    }, [ready, match, matchId]),
   );
 
   const loadOlder = async () => {
@@ -328,7 +334,9 @@ export default function Chat() {
     const mine = m.sender_id === me;
     const hidden = m.hidden_kind !== null;
     const notice = flagNotice(m, me);
-    const text = hidden ? (mine ? t('chat.hiddenMine') : t('chat.hiddenTheirs')) : m.type === 'voice' ? t('chat.voiceSoon') : (m.body ?? '');
+    const text = m.farewell
+      ? t('focus.farewellText', mine ? aboutMe(gender) : aboutOther(gender))
+      : hidden ? (mine ? t('chat.hiddenMine') : t('chat.hiddenTheirs')) : m.type === 'voice' ? t('chat.voiceSoon') : (m.body ?? '');
     return (
       <View style={[styles.msgWrap, { alignItems: mine ? 'flex-end' : 'flex-start' }]}>
         <View
@@ -380,6 +388,10 @@ export default function Chat() {
   };
 
   const canWrite = match?.status === 'active';
+  const daysLeft = match ? silenceDaysLeft(match) : null;
+  const ended = match ? endedKind(match) : null;
+  const until = match ? readableUntil(match) : null;
+  const dateText = (iso: string) => new Date(iso).toLocaleDateString(lang, { day: 'numeric', month: 'long' });
   const left = MESSAGE_MAX - draft.length;
 
   return (
@@ -457,6 +469,9 @@ export default function Chat() {
 
         {match && canWrite ? (
           <SafeAreaView edges={['bottom']} style={{ backgroundColor: app.surface }}>
+            {daysLeft !== null && match.ends_at ? (
+              <Text accessibilityRole="alert" style={[styles.rule, { color: app.accent }]}>{t('focus.endsOn', { date: dateText(match.ends_at) })}</Text>
+            ) : null}
             {messages && messages.filter((m) => m.sender_id === me).length < 3 ? (
               <Text style={[styles.rule, { color: app.textMuted }]}>{t('chat.rule')}</Text>
             ) : null}
@@ -533,6 +548,16 @@ export default function Chat() {
           <SafeAreaView edges={['bottom']} style={{ backgroundColor: app.surface, padding: 16 }}>
             <Text style={[styles.rule, { color: app.textMuted }]}>{t('matches.waitingLong')}</Text>
           </SafeAreaView>
+        ) : match && ended ? (
+          <SafeAreaView edges={['bottom']} style={{ backgroundColor: app.surface, padding: 16 }}>
+            <Text style={[styles.rule, { color: app.textMuted }]}>
+              {t(`focus.${ended === 'byMe' ? 'endedByMe' : ended === 'byOther' ? 'endedByOther' : 'endedSilence'}`, {
+                ...aboutOther(gender),
+                name: match.first_name,
+                date: until ? dateText(until.toISOString()) : '',
+              })}
+            </Text>
+          </SafeAreaView>
         ) : null}
       </KeyboardAvoidingView>
 
@@ -549,6 +574,22 @@ export default function Chat() {
             >
               <Text style={[styles.menuText, { color: app.text }]}>{t('chat.viewProfile')}</Text>
             </Pressable>
+            {match && match.status !== 'ended' ? (
+              <>
+                <View style={[styles.sep, { backgroundColor: app.border }]} />
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => {
+                    setMenu(false);
+                    setEndError(false);
+                    setEndOpen(true);
+                  }}
+                  style={styles.menuItem}
+                >
+                  <Text style={[styles.menuText, { color: app.text }]}>{t('focus.endButton')}</Text>
+                </Pressable>
+              </>
+            ) : null}
             <View style={[styles.sep, { backgroundColor: app.border }]} />
             <Pressable
               accessibilityRole="button"
@@ -577,6 +618,39 @@ export default function Chat() {
             </Pressable>
           </View>
         </Pressable>
+      </Modal>
+
+      <Modal visible={endOpen} transparent animationType="fade" onRequestClose={() => setEndOpen(false)}>
+        <View style={styles.menuOverlay}>
+          <View style={[styles.dialog, { backgroundColor: app.surface, direction: rtl ? 'rtl' : 'ltr' }]}>
+            <Text accessibilityRole="header" style={[styles.dialogTitle, { color: app.text, textAlign: rtl ? 'right' : 'left' }]}>{t('focus.confirmTitle')}</Text>
+            <Text style={[styles.dialogText, { color: app.text, textAlign: rtl ? 'right' : 'left' }]}>{t('focus.confirmText', { name: match?.first_name ?? '' })}</Text>
+            <View style={[styles.quote, { backgroundColor: app.background[0] }]}>
+              <Text style={[styles.dialogText, { color: app.text, fontStyle: 'italic', textAlign: rtl ? 'right' : 'left' }]}>«{t('focus.farewellText', aboutMe(gender))}»</Text>
+            </View>
+            <Text style={[styles.dialogText, { color: app.textMuted, textAlign: rtl ? 'right' : 'left' }]}>{t('focus.confirmAfter')}</Text>
+            {endError ? <Text accessibilityRole="alert" style={[styles.sendError, { color: app.error }]}>{t('focus.error')}</Text> : null}
+            <Pressable
+              accessibilityRole="button"
+              disabled={ending}
+              onPress={async () => {
+                setEnding(true);
+                setEndError(false);
+                const ok = await endConversation(matchId);
+                setEnding(false);
+                if (!ok) return setEndError(true);
+                setEndOpen(false);
+                load();
+              }}
+              style={({ pressed }) => [styles.dialogBtn, { backgroundColor: app.accent, opacity: pressed || ending ? 0.7 : 1 }]}
+            >
+              {ending ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.dialogBtnText}>{t('focus.confirm')}</Text>}
+            </Pressable>
+            <Pressable accessibilityRole="button" disabled={ending} onPress={() => setEndOpen(false)} style={styles.menuItem}>
+              <Text style={[styles.menuText, { color: app.textMuted }]}>{t('block.cancel')}</Text>
+            </Pressable>
+          </View>
+        </View>
       </Modal>
 
       {match ? (
@@ -657,5 +731,11 @@ const styles = StyleSheet.create({
   menu: { borderRadius: 18, overflow: 'hidden', marginBottom: 12 },
   menuItem: { paddingVertical: 16, paddingHorizontal: 20, alignItems: 'center' },
   menuText: { fontFamily: fonts.bodySemiBold, fontSize: 17 },
+  dialog: { borderRadius: 20, padding: 20, gap: 12, marginBottom: 12 },
+  dialogTitle: { fontFamily: fonts.heading, fontSize: 20, lineHeight: 26 },
+  dialogText: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22 },
+  quote: { borderRadius: 14, padding: 12 },
+  dialogBtn: { borderRadius: 999, paddingVertical: 14, alignItems: 'center', marginTop: 4 },
+  dialogBtnText: { fontFamily: fonts.bodySemiBold, fontSize: 16, color: '#FFFFFF' },
   sep: { height: 1 },
 });

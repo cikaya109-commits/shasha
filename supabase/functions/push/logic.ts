@@ -5,7 +5,10 @@
 export const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
 export const LANGUAGES = ['de', 'en', 'fr', 'tr', 'ar', 'ur', 'id'] as const;
 export type Lang = (typeof LANGUAGES)[number];
-export type Kind = 'message' | 'voice' | 'match';
+export const KINDS = ['message', 'voice', 'match', 'open', 'reminder', 'ended', 'silence'] as const;
+export type Kind = (typeof KINDS)[number];
+/** Hinweise der Fokus-Regel: kommen immer von shayra (Titel), nie mit Nachrichtentext */
+type FocusKind = 'open' | 'reminder' | 'ended' | 'silence';
 
 export type PushJob = { recipient: string; match: string; kind: Kind; name: string | null; text: string | null };
 
@@ -16,22 +19,33 @@ export function parseJob(body: unknown): PushJob | null {
   const b = (body ?? {}) as Record<string, unknown>;
   if (typeof b.recipient !== 'string' || !UUID.test(b.recipient)) return null;
   if (typeof b.match !== 'string' || !UUID.test(b.match)) return null;
-  if (b.kind !== 'message' && b.kind !== 'voice' && b.kind !== 'match') return null;
+  if (!(KINDS as readonly unknown[]).includes(b.kind)) return null;
   const str = (v: unknown, max: number) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null);
-  return { recipient: b.recipient, match: b.match, kind: b.kind, name: str(b.name, 40), text: str(b.text, 80) };
+  return { recipient: b.recipient, match: b.match, kind: b.kind as Kind, name: str(b.name, 40), text: str(b.text, 80) };
 }
 
-type Texts = { message: string; match: string; voice: string; hidden: string; matchWith: string };
+type Texts = {
+  message: string; match: string; voice: string; hidden: string; matchWith: string;
+  /** Fokus-Regel: [ohne Namen, mit {name}] */
+  focus: Record<FocusKind, [string, string]>;
+};
 
 /** Ohne Vorschau steht nie ein Name oder Text auf dem Sperrbildschirm. */
 export const TEXTS: Record<Lang, Texts> = {
-  de: { message: 'Neue Nachricht auf shayra', match: 'Neues gegenseitiges Interesse auf shayra', voice: 'Sprachnachricht', hidden: 'Neue Nachricht', matchWith: 'Gegenseitiges Interesse mit {name}' },
-  en: { message: 'New message on shayra', match: 'New mutual interest on shayra', voice: 'Voice message', hidden: 'New message', matchWith: 'Mutual interest with {name}' },
-  fr: { message: 'Nouveau message sur shayra', match: 'Nouvel intérêt réciproque sur shayra', voice: 'Message vocal', hidden: 'Nouveau message', matchWith: 'Intérêt réciproque avec {name}' },
-  tr: { message: "shayra'da yeni mesaj", match: "shayra'da yeni karşılıklı ilgi", voice: 'Sesli mesaj', hidden: 'Yeni mesaj', matchWith: '{name} ile karşılıklı ilgi' },
-  ar: { message: 'رسالة جديدة على shayra', match: 'اهتمام متبادل جديد على shayra', voice: 'رسالة صوتية', hidden: 'رسالة جديدة', matchWith: 'اهتمام متبادل مع {name}' },
-  ur: { message: 'shayra پر نیا پیغام', match: 'shayra پر نئی باہمی دلچسپی', voice: 'صوتی پیغام', hidden: 'نیا پیغام', matchWith: '{name} کے ساتھ باہمی دلچسپی' },
-  id: { message: 'Pesan baru di shayra', match: 'Ketertarikan timbal balik baru di shayra', voice: 'Pesan suara', hidden: 'Pesan baru', matchWith: 'Ketertarikan timbal balik dengan {name}' },
+  de: { message: 'Neue Nachricht auf shayra', match: 'Neues gegenseitiges Interesse auf shayra', voice: 'Sprachnachricht', hidden: 'Neue Nachricht', matchWith: 'Gegenseitiges Interesse mit {name}',
+    focus: { open: ["Ein wartendes Gespräch ist jetzt offen", "Dein Gespräch mit {name} ist jetzt offen"], reminder: ["Ein Gespräch endet bald, wenn niemand schreibt", "Dein Gespräch mit {name} endet bald, wenn niemand schreibt"], ended: ["Ein Gespräch wurde freundlich beendet", "{name} hat das Gespräch freundlich beendet"], silence: ["Ein Gespräch wurde nach längerer Stille beendet", "Dein Gespräch mit {name} wurde nach längerer Stille beendet"] } },
+  en: { message: 'New message on shayra', match: 'New mutual interest on shayra', voice: 'Voice message', hidden: 'New message', matchWith: 'Mutual interest with {name}',
+    focus: { open: ["A waiting conversation is now open", "Your conversation with {name} is now open"], reminder: ["A conversation will end soon if nobody writes", "Your conversation with {name} will end soon if nobody writes"], ended: ["A conversation was ended kindly", "{name} has kindly ended the conversation"], silence: ["A conversation ended after a long silence", "Your conversation with {name} ended after a long silence"] } },
+  fr: { message: 'Nouveau message sur shayra', match: 'Nouvel intérêt réciproque sur shayra', voice: 'Message vocal', hidden: 'Nouveau message', matchWith: 'Intérêt réciproque avec {name}',
+    focus: { open: ["Une conversation en attente est maintenant ouverte", "Ta conversation avec {name} est maintenant ouverte"], reminder: ["Une conversation se terminera bientôt si personne n'écrit", "Ta conversation avec {name} se terminera bientôt si personne n'écrit"], ended: ["Une conversation a été terminée avec bienveillance", "{name} a terminé la conversation avec bienveillance"], silence: ["Une conversation s'est terminée après un long silence", "Ta conversation avec {name} s'est terminée après un long silence"] } },
+  tr: { message: "shayra'da yeni mesaj", match: "shayra'da yeni karşılıklı ilgi", voice: 'Sesli mesaj', hidden: 'Yeni mesaj', matchWith: '{name} ile karşılıklı ilgi',
+    focus: { open: ["Bekleyen bir sohbet artık açık", "{name} ile sohbetin artık açık"], reminder: ["Kimse yazmazsa bir sohbet yakında sona erecek", "Kimse yazmazsa {name} ile sohbetin yakında sona erecek"], ended: ["Bir sohbet nazikçe sonlandırıldı", "{name} sohbeti nazikçe sonlandırdı"], silence: ["Bir sohbet uzun bir sessizlikten sonra sona erdi", "{name} ile sohbetin uzun bir sessizlikten sonra sona erdi"] } },
+  ar: { message: 'رسالة جديدة على shayra', match: 'اهتمام متبادل جديد على shayra', voice: 'رسالة صوتية', hidden: 'رسالة جديدة', matchWith: 'اهتمام متبادل مع {name}',
+    focus: { open: ["أصبحت محادثة منتظرة مفتوحة الآن", "أصبحت محادثتك مع {name} مفتوحة الآن"], reminder: ["ستنتهي محادثة قريبًا إن لم يكتب أحد", "ستنتهي محادثتك مع {name} قريبًا إن لم يكتب أحد"], ended: ["أُنهيت محادثة بلطف", "انتهت المحادثة مع {name} بلطف"], silence: ["انتهت محادثة بعد صمت طويل", "انتهت محادثتك مع {name} بعد صمت طويل"] } },
+  ur: { message: 'shayra پر نیا پیغام', match: 'shayra پر نئی باہمی دلچسپی', voice: 'صوتی پیغام', hidden: 'نیا پیغام', matchWith: '{name} کے ساتھ باہمی دلچسپی',
+    focus: { open: ["ایک منتظر گفتگو اب کھل گئی ہے", "{name} کے ساتھ آپ کی گفتگو اب کھل گئی ہے"], reminder: ["اگر کوئی نہ لکھے تو ایک گفتگو جلد ختم ہو جائے گی", "اگر کوئی نہ لکھے تو {name} کے ساتھ آپ کی گفتگو جلد ختم ہو جائے گی"], ended: ["ایک گفتگو خوش اسلوبی سے ختم کی گئی", "{name} نے گفتگو خوش اسلوبی سے ختم کر دی"], silence: ["ایک گفتگو طویل خاموشی کے بعد ختم ہو گئی", "{name} کے ساتھ آپ کی گفتگو طویل خاموشی کے بعد ختم ہو گئی"] } },
+  id: { message: 'Pesan baru di shayra', match: 'Ketertarikan timbal balik baru di shayra', voice: 'Pesan suara', hidden: 'Pesan baru', matchWith: 'Ketertarikan timbal balik dengan {name}',
+    focus: { open: ["Percakapan yang menunggu kini terbuka", "Percakapanmu dengan {name} kini terbuka"], reminder: ["Sebuah percakapan akan segera berakhir jika tidak ada yang menulis", "Percakapanmu dengan {name} akan segera berakhir jika tidak ada yang menulis"], ended: ["Sebuah percakapan diakhiri dengan baik", "{name} mengakhiri percakapan dengan baik"], silence: ["Sebuah percakapan berakhir setelah lama tidak ada kabar", "Percakapanmu dengan {name} berakhir setelah lama tidak ada kabar"] } },
 };
 
 export function langOf(v: unknown): Lang {
@@ -42,6 +56,10 @@ export function langOf(v: unknown): Lang {
 export function buildNotification(job: PushJob, lang: Lang): { title: string; body: string; url: string } {
   const t = TEXTS[lang];
   const url = job.kind === 'match' ? `/match/${job.match}` : `/chat/${job.match}`;
+  if (job.kind !== 'message' && job.kind !== 'voice' && job.kind !== 'match') {
+    const [plain, withName] = t.focus[job.kind];
+    return { title: 'shayra.', body: job.name ? withName.replace('{name}', job.name) : plain, url };
+  }
   if (!job.name) return { title: 'shayra.', body: job.kind === 'match' ? t.match : t.message, url };
   if (job.kind === 'match') return { title: 'shayra.', body: t.matchWith.replace('{name}', job.name), url };
   return { title: job.name, body: job.kind === 'voice' ? t.voice : job.text ?? t.hidden, url };
