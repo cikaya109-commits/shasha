@@ -49,6 +49,7 @@ export default function Profile() {
   );
   return (
     <AppScreen title={t('profile.title')}>
+      {profile?.review_paused_at ? <PlaceholderCard heading={t('review.title')} text={t('review.text')} /> : null}
       <PlaceholderCard heading={t('setup.about')} text={profile?.about || t('profile.empty')} />
       <PlaceholderCard heading={t('profile.idealPartner', aboutMe(gender))} text={profile?.ideal_partner || t('profile.empty')} />
       <Pressable

@@ -475,5 +475,9 @@
       "network": "Tidak ada koneksi. Coba lagi.",
       "unknown": "Itu tidak berhasil. Coba lagi."
     }
+  },
+  "review": {
+    "title": "Akunmu sedang ditinjau",
+    "text": "Kami menerima laporan tentang akunmu dan sedang meninjaunya. Sampai selesai, kamu tidak terlihat di Jelajahi dan tidak melihat saran baru. Obrolan yang ada tetap berjalan. Ada pertanyaan? Hubungi kami lewat dukungan."
   }
 }

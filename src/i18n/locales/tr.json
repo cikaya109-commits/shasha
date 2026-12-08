@@ -475,5 +475,9 @@
       "network": "Bağlantı yok. Lütfen tekrar dene.",
       "unknown": "Olmadı. Lütfen tekrar dene."
     }
+  },
+  "review": {
+    "title": "Hesabın inceleniyor",
+    "text": "Hesabınla ilgili bildirimler aldık ve şu anda inceliyoruz. O zamana kadar Keşfet'te görünmezsin ve yeni öneriler görmezsin. Mevcut sohbetlerin devam eder. Sorun mu var? Destek üzerinden bize yaz."
   }
 }

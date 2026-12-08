@@ -264,3 +264,11 @@ Entscheidungen offen: Anbieter Selfie-Prüfung (Vergleich Veriff/Sumsub/Persona 
 - report_user(): nur Profile, die man kennt (Vorschlag, Interesse oder Match), nicht sich selbst; jede Person nur einmal (doppelt zählt nicht, Antwort verrät nichts); höchstens 10 Meldungen in 24 Stunden; «auch blockieren» standardmässig an. Meldung geht auch, wenn man selbst schon blockiert wurde.
 - Melden-Bildschirm (/report/[id]) mit Bestätigung; erreichbar auf der Entdecken-Karte, im Match-Profil und im Chat-Menü. 7 Sprachen.
 - Tests: 4 neue DB-Tests (104 total), App 254. Live im Browser getestet (Testmeldung danach gelöscht).
+
+### 5.2 Automatische Pause nach Meldungen
+- profiles.review_paused_at (nur Server). Nach Meldungen von 3 verschiedenen Personen (app_config «report_pause_threshold») automatisch gesetzt. Es zählen nur nicht verworfene Meldungen von aktiven Konten; melden kann ohnehin nur, wer das Profil kennt.
+- Wirkung: in niemandes Vorschlägen, kein Interesse mehr möglich (in beide Richtungen), selbst keine Vorschläge. Bestehende Matches und Chats bleiben.
+- moderation_resume(id) (nur Moderation/Dienst): Pause aufheben, offene Meldungen gelten als geprüft. Admin-Seite folgt in Etappe 7.
+- App: Hinweis «Dein Konto wird geprüft» in Entdecken (ohne Filter-Knopf) und im Profil; eigenes Profil wird beim Öffnen von Entdecken neu geladen.
+- Tests: 4 neue DB-Tests (108 total), App 254. Live geprüft mit Demo-Konto Bilal (danach wieder freigegeben).
+- Hinweis: Text verweist auf den Support – Support-Adresse kommt in Etappe 7.

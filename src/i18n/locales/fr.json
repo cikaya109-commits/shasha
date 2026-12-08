@@ -475,5 +475,9 @@
       "network": "Pas de connexion. Réessaie.",
       "unknown": "Cela n’a pas fonctionné. Réessaie."
     }
+  },
+  "review": {
+    "title": "Ton compte est en cours de vérification",
+    "text": "Nous avons reçu des signalements concernant ton compte et le vérifions. En attendant, tu n’es pas visible dans Découvrir et ne vois pas de nouvelles suggestions. Tes discussions existantes restent. Des questions ? Contacte le support."
   }
 }

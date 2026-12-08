@@ -475,5 +475,9 @@
       "network": "No connection. Please try again.",
       "unknown": "That didn't work. Please try again."
     }
+  },
+  "review": {
+    "title": "Your account is being reviewed",
+    "text": "We received reports about your account and are reviewing it. Until then, you're not visible in Discover and won't see new suggestions. Your existing chats remain. Questions? Contact us via support."
   }
 }

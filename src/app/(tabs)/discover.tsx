@@ -35,7 +35,10 @@ export default function Discover() {
   const { t } = useTranslation();
   const { theme, gender } = useTheme();
   const app = theme.app;
-  const { profile } = useAuth();
+  const { profile, refreshProfile } = useAuth();
+  // Eigenes Profil beim Öffnen neu laden (z. B. Prüfungs-Pause); über ref, damit kein Endlos-Neuladen entsteht
+  const refreshRef = useRef(refreshProfile);
+  refreshRef.current = refreshProfile;
   const scrollRef = useRef<ScrollViewInstance>(null);
 
   const [cards, setCards] = useState<Card[] | null>(null);
@@ -62,6 +65,7 @@ export default function Discover() {
   useFocusEffect(
     useCallback(() => {
       load();
+      refreshRef.current();
     }, [load]),
   );
 
@@ -163,8 +167,10 @@ export default function Discover() {
   const total = cards?.length ?? 0;
 
   return (
-    <AppScreen title={t('tabs.discover')} action={filterButton} scrollRef={scrollRef}>
-      {cards === null ? (
+    <AppScreen title={t('tabs.discover')} action={profile?.review_paused_at ? undefined : filterButton} scrollRef={scrollRef}>
+      {profile?.review_paused_at ? (
+        <PlaceholderCard heading={t('review.title')} text={t('review.text')} />
+      ) : cards === null ? (
         <ActivityIndicator color={app.accent} style={{ marginTop: 40 }} />
       ) : loadError && total === 0 ? (
         <View style={styles.center}>

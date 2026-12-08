@@ -475,5 +475,9 @@
       "network": "Keine Verbindung. Bitte versuche es erneut.",
       "unknown": "Das hat nicht geklappt. Bitte versuche es erneut."
     }
+  },
+  "review": {
+    "title": "Dein Konto wird geprüft",
+    "text": "Wir haben Hinweise zu deinem Konto erhalten und prüfen es gerade. Bis dahin bist du in Entdecken nicht sichtbar und siehst keine neuen Vorschläge. Deine bestehenden Chats bleiben. Fragen? Schreib uns über den Support."
   }
 }
