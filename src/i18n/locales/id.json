@@ -582,6 +582,44 @@
         "network": "Tidak ada koneksi. Periksa internetmu.",
         "unknown": "Terjadi kesalahan. Coba lagi."
       }
+    },
+    "profileRow": "Tazkiyah – rekomendasi",
+    "profileHint": "Hingga {{max}} orang menjaminmu",
+    "app": {
+      "title": "Tazkiyah",
+      "intro": "Mintalah rekomendasi singkat dari maksimal tiga orang yang mengenalmu dengan baik – misalnya imam, guru, pemberi kerja atau teman keluarga.",
+      "rules": "Orang tua, saudara kandung dan pasangan tidak diperbolehkan. Tautan berlaku 14 hari. Orang lain melihat nama depan dengan inisial, hubungan dan tahun; teksnya hanya setelah saling tertarik.",
+      "slots": "{{used}} dari {{max}} tempat terisi",
+      "received": "Rekomendasimu",
+      "years": "Tahun: {{count}}",
+      "visible": "Tampilkan di profil",
+      "visibleHint": "Rekomendasi yang disembunyikan hanya terlihat olehmu. Teks tidak bisa diubah.",
+      "flagged": "Rekomendasi ini sedang diperiksa dan tidak terlihat oleh orang lain.",
+      "invited": "Diundang",
+      "waiting": "Menunggu – tautan berlaku sampai {{date}}",
+      "expired": "Tautan kedaluwarsa",
+      "remind": "Ingatkan",
+      "remindHint": "«Ingatkan» membuat tautan baru; tautan lama tidak berlaku lagi.",
+      "revoke": "Tarik kembali",
+      "revokeConfirm": "Yakin ingin menarik?",
+      "linkFor": "Tautan untuk {{name}}",
+      "shareAgain": "Bagikan tautan",
+      "newTitle": "Undang orang baru",
+      "nameLabel": "Nama orang tersebut",
+      "namePlaceholder": "mis. Imam Yusuf",
+      "nameHint": "Hanya untukmu, agar kamu tahu siapa yang kamu undang.",
+      "invite": "Undang dan bagikan tautan",
+      "full": "Semua {{max}} tempat terisi. Tarik undangan yang masih terbuka untuk mengundang orang lain.",
+      "shareText": "Assalamualaikum! Saya ada di shayra, aplikasi untuk pernikahan. Maukah kamu menulis rekomendasi singkat (tazkiyah) untuk saya? Hanya 2 menit: {{link}} (Tautan berlaku 14 hari.)",
+      "errors": {
+        "too_many_invites": "Semua tempat terisi.",
+        "rate_limited": "Hari ini sudah banyak tautan dibuat. Coba lagi besok.",
+        "text_not_allowed": "Masukkan nama saja, tanpa nomor atau tautan.",
+        "invalid_name": "Masukkan nama (maksimal 40 karakter).",
+        "not_available": "Undangan ini sudah tidak ada.",
+        "network": "Tidak ada koneksi. Periksa internetmu.",
+        "unknown": "Terjadi kesalahan. Coba lagi."
+      }
     }
   }
 }

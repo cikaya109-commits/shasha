@@ -582,6 +582,44 @@
         "network": "Pas de connexion. Vérifie ton internet.",
         "unknown": "Une erreur s’est produite. Réessaie."
       }
+    },
+    "profileRow": "Tazkiya – recommandations",
+    "profileHint": "Jusqu’à {{max}} personnes se portent garantes pour toi",
+    "app": {
+      "title": "Tazkiya",
+      "intro": "Demande à trois personnes au plus qui te connaissent bien une courte recommandation – par exemple ton imam, une enseignante, ton employeur ou une amie de la famille.",
+      "rules": "Les parents, frères et sœurs et conjoints ne sont pas autorisés. Le lien est valable 14 jours. Les autres voient le prénom avec l’initiale, la relation et les années ; le texte seulement après un intérêt mutuel.",
+      "slots": "{{used}} places sur {{max}} utilisées",
+      "received": "Tes recommandations",
+      "years": "Années : {{count}}",
+      "visible": "Afficher sur le profil",
+      "visibleHint": "Personne d’autre que toi ne voit les recommandations masquées. Le texte ne peut pas être modifié.",
+      "flagged": "Cette recommandation est en cours de vérification et n’est pas visible pour les autres.",
+      "invited": "Invité·e·s",
+      "waiting": "En attente – lien valable jusqu’au {{date}}",
+      "expired": "Lien expiré",
+      "remind": "Relancer",
+      "remindHint": "« Relancer » crée un nouveau lien ; l’ancien ne fonctionne plus.",
+      "revoke": "Retirer",
+      "revokeConfirm": "Vraiment retirer ?",
+      "linkFor": "Lien pour {{name}}",
+      "shareAgain": "Partager le lien",
+      "newTitle": "Inviter une nouvelle personne",
+      "nameLabel": "Nom de la personne",
+      "namePlaceholder": "p. ex. Imam Yusuf",
+      "nameHint": "Seulement pour toi, pour savoir qui tu as invité.",
+      "invite": "Inviter et partager le lien",
+      "full": "Les {{max}} places sont utilisées. Retire une invitation ouverte pour inviter quelqu’un d’autre.",
+      "shareText": "Salam ! Je suis sur shayra, une application pour le mariage. Pourrais-tu m’écrire une courte recommandation (tazkiya) ? Cela prend 2 minutes : {{link}} (Le lien est valable 14 jours.)",
+      "errors": {
+        "too_many_invites": "Toutes les places sont utilisées.",
+        "rate_limited": "Beaucoup de liens ont été créés aujourd’hui. Réessaie demain.",
+        "text_not_allowed": "Saisis seulement un nom, sans numéros ni liens.",
+        "invalid_name": "Saisis un nom (40 caractères au plus).",
+        "not_available": "Cette invitation n’existe plus.",
+        "network": "Pas de connexion. Vérifie ton internet.",
+        "unknown": "Une erreur s’est produite. Réessaie."
+      }
     }
   }
 }

@@ -101,6 +101,14 @@ export default function Profile() {
           />
         </>
       ) : null}
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => router.push('/endorsements')}
+        style={({ pressed }) => [styles.row, { borderColor: theme.app.border, backgroundColor: theme.app.surface, opacity: pressed ? 0.7 : 1 }]}
+      >
+        <Text style={[styles.rowTitle, { color: theme.app.accent }]}>{t('tazkiya.profileRow')}</Text>
+        <Text style={[styles.rowHint, { color: theme.app.textMuted }]}>{t('tazkiya.profileHint', { max: 3 })}</Text>
+      </Pressable>
       <PlaceholderCard
         heading={t('values.card.title')}
         text={answered === null ? '…' : t('values.card.answered', { count: answered, total: QUESTIONS.length })}
@@ -129,4 +137,7 @@ export default function Profile() {
 const styles = StyleSheet.create({
   link: { height: 48, borderRadius: 999, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
   linkText: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
+  row: { borderRadius: 18, borderWidth: 1, padding: 16, gap: 4 },
+  rowTitle: { fontFamily: fonts.bodySemiBold, fontSize: 16 },
+  rowHint: { fontFamily: fonts.body, fontSize: 14 },
 });

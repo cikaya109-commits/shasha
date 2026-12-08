@@ -2,7 +2,7 @@
  * Tazkiya (Empfehlungen): Webseite für Bürgende und (Etappe 5b.3) die Einladungen in der App.
  * Die Webseite spricht nur mit der Serverfunktion «tazkiya»; sie braucht keine Anmeldung.
  */
-import { supabaseAnonKey, supabaseUrl } from './supabase';
+import { supabase, supabaseAnonKey, supabaseUrl } from './supabase';
 
 export const RELATIONS = ['imam_teacher', 'employer', 'family_friend', 'study', 'neighborhood'] as const;
 export type Relation = (typeof RELATIONS)[number];
@@ -86,3 +86,102 @@ export const sendEndorserCode = (d: EndorsementDraft, lang: string) =>
 
 export const confirmEndorsement = (d: EndorsementDraft, verification: string, code: string) =>
   call<{ ok: true }>({ action: 'confirm', verification, code, ...d });
+
+// ---------------------------------------------------------------
+// App: eigene Einladungen und Empfehlungen (Etappe 5b.3)
+// ---------------------------------------------------------------
+/** Adresse der Webseite für Bürgende (später eigene Domain über EXPO_PUBLIC_WEB_URL) */
+export const WEB_URL = (process.env.EXPO_PUBLIC_WEB_URL || 'https://shasha.expo.app').replace(/\/$/, '');
+export const DEFAULT_MAX_SLOTS = 3;
+export const INVITE_NAME_MAX = 40;
+
+/** Persönlicher Link; der Teil nach # geht nie an einen Server */
+export const inviteLink = (token: string) => `${WEB_URL}/tazkiya#${token}`;
+
+export type Invite = { id: string; name: string; status: 'sent' | 'used' | 'revoked'; expires_at: string; sent_at: string };
+export type MyEndorsement = {
+  id: string;
+  endorser_name: string;
+  relation: Relation;
+  years_known: number;
+  text: string;
+  is_visible: boolean;
+  flagged: boolean;
+  created_at: string;
+};
+
+export type InviteView = 'waiting' | 'expired';
+
+/** Was die App zu einer Einladung zeigt (eingelöste und zurückgezogene erscheinen nicht) */
+export function inviteView(i: Invite, now = Date.now()): InviteView | null {
+  if (i.status !== 'sent') return null;
+  return new Date(i.expires_at).getTime() > now ? 'waiting' : 'expired';
+}
+
+/** Belegte Plätze: offene, nicht abgelaufene Einladungen + erhaltene Empfehlungen (wie der Server) */
+export function slotsUsed(invites: Invite[], endorsements: MyEndorsement[], now = Date.now()): number {
+  return invites.filter((i) => inviteView(i, now) === 'waiting').length + endorsements.length;
+}
+
+export type InviteError = 'too_many_invites' | 'rate_limited' | 'text_not_allowed' | 'invalid_name' | 'not_available' | 'network' | 'unknown';
+
+export function mapInviteError(message: string | undefined): InviteError {
+  const m = message ?? '';
+  for (const code of ['too_many_invites', 'rate_limited', 'text_not_allowed', 'invalid_name', 'not_available'] as const) {
+    if (m.includes(code)) return code;
+  }
+  if (/network|fetch/i.test(m)) return 'network';
+  return 'unknown';
+}
+
+export async function loadTazkiya(userId: string): Promise<{ invites: Invite[]; endorsements: MyEndorsement[]; max: number } | null> {
+  if (!supabase) return null;
+  const [inv, end, cfg] = await Promise.all([
+    supabase.from('endorsement_invites').select('id, name, status, expires_at, sent_at').eq('user_id', userId).in('status', ['sent']).order('created_at'),
+    supabase
+      .from('endorsements')
+      .select('id, endorser_name, relation, years_known, text, is_visible, flagged, created_at')
+      .eq('user_id', userId)
+      .order('created_at'),
+    supabase.from('app_config').select('value').eq('key', 'tazkiya_max_invites').maybeSingle(),
+  ]);
+  if (inv.error || end.error) return null;
+  const max = Number(cfg.data?.value);
+  return {
+    invites: (inv.data ?? []) as Invite[],
+    endorsements: (end.data ?? []) as MyEndorsement[],
+    max: Number.isInteger(max) && max > 0 ? max : DEFAULT_MAX_SLOTS,
+  };
+}
+
+type InviteResult = { ok: true; link: string } | { ok: false; error: InviteError };
+
+async function linkFrom(rpc: Promise<{ data: unknown; error: { message?: string } | null }>): Promise<InviteResult> {
+  const { data, error } = await rpc;
+  if (error) return { ok: false, error: mapInviteError(error.message) };
+  const token = (Array.isArray(data) ? data[0] : data)?.token as string | undefined;
+  return token ? { ok: true, link: inviteLink(token) } : { ok: false, error: 'unknown' };
+}
+
+export function createInvite(name: string): Promise<InviteResult> {
+  if (!supabase) return Promise.resolve({ ok: false, error: 'unknown' });
+  return linkFrom(supabase.rpc('create_endorsement_invite', { p_name: name.trim() }) as never);
+}
+
+/** Erinnern: neuer Link (der alte gilt nicht mehr), wieder 14 Tage */
+export function renewInvite(id: string): Promise<InviteResult> {
+  if (!supabase) return Promise.resolve({ ok: false, error: 'unknown' });
+  return linkFrom(supabase.rpc('renew_endorsement_invite', { p_id: id }) as never);
+}
+
+export async function revokeInvite(id: string): Promise<boolean> {
+  if (!supabase) return false;
+  const { error } = await supabase.rpc('revoke_endorsement_invite', { p_id: id });
+  return !error;
+}
+
+export async function setEndorsementVisible(id: string, visible: boolean): Promise<boolean> {
+  if (!supabase) return false;
+  const { error } = await supabase.rpc('set_endorsement_visible', { p_id: id, p_visible: visible });
+  return !error;
+}

@@ -582,6 +582,44 @@
         "network": "No connection. Please check your internet.",
         "unknown": "Something went wrong. Please try again."
       }
+    },
+    "profileRow": "Tazkiya – recommendations",
+    "profileHint": "Up to {{max}} people vouch for you",
+    "app": {
+      "title": "Tazkiya",
+      "intro": "Ask up to three people who know you well for a short recommendation – for example your imam, a teacher, your employer or a family friend.",
+      "rules": "Parents, siblings and spouses are not allowed. The link is valid for 14 days. Others see first name with initial, relationship and years; the text only after mutual interest.",
+      "slots": "{{used}} of {{max}} places used",
+      "received": "Your recommendations",
+      "years": "Years: {{count}}",
+      "visible": "Show on profile",
+      "visibleHint": "Nobody but you sees hidden recommendations. The text cannot be changed.",
+      "flagged": "This recommendation is being reviewed and is not visible to others.",
+      "invited": "Invited",
+      "waiting": "Waiting – link valid until {{date}}",
+      "expired": "Link expired",
+      "remind": "Remind",
+      "remindHint": "“Remind” creates a new link; the old one then stops working.",
+      "revoke": "Withdraw",
+      "revokeConfirm": "Really withdraw?",
+      "linkFor": "Link for {{name}}",
+      "shareAgain": "Share link",
+      "newTitle": "Invite someone new",
+      "nameLabel": "Name of the person",
+      "namePlaceholder": "e.g. Imam Yusuf",
+      "nameHint": "Only for you, so you know whom you invited.",
+      "invite": "Invite and share link",
+      "full": "All {{max}} places are used. Withdraw an open invitation to invite someone else.",
+      "shareText": "Salam! I am on shayra, an app for marriage. Would you write me a short recommendation (tazkiya)? It takes 2 minutes: {{link}} (The link is valid for 14 days.)",
+      "errors": {
+        "too_many_invites": "All places are used.",
+        "rate_limited": "Many links were created today. Please try again tomorrow.",
+        "text_not_allowed": "Please enter only a name, without numbers or links.",
+        "invalid_name": "Please enter a name (at most 40 characters).",
+        "not_available": "This invitation no longer exists.",
+        "network": "No connection. Please check your internet.",
+        "unknown": "Something went wrong. Please try again."
+      }
     }
   }
 }

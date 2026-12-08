@@ -582,6 +582,44 @@
         "network": "Bağlantı yok. Lütfen internetini kontrol et.",
         "unknown": "Bir şeyler ters gitti. Lütfen tekrar dene."
       }
+    },
+    "profileRow": "Tezkiye – tavsiyeler",
+    "profileHint": "En fazla {{max}} kişi sana kefil olur",
+    "app": {
+      "title": "Tezkiye",
+      "intro": "Seni iyi tanıyan en fazla üç kişiden kısa bir tavsiye iste – örneğin imamın, bir öğretmen, işverenin veya bir aile dostu.",
+      "rules": "Anne-baba, kardeşler ve eşler kabul edilmez. Bağlantı 14 gün geçerlidir. Diğerleri adı ve soyadının baş harfini, ilişkiyi ve yılları görür; metni ise yalnızca karşılıklı ilgiden sonra.",
+      "slots": "{{max}} yerden {{used}} tanesi dolu",
+      "received": "Tavsiyelerin",
+      "years": "Yıl: {{count}}",
+      "visible": "Profilde göster",
+      "visibleHint": "Gizlenen tavsiyeleri senden başka kimse görmez. Metin değiştirilemez.",
+      "flagged": "Bu tavsiye şu anda inceleniyor ve diğerleri tarafından görülemez.",
+      "invited": "Davet edilenler",
+      "waiting": "Bekliyor – bağlantı {{date}} tarihine kadar geçerli",
+      "expired": "Bağlantının süresi doldu",
+      "remind": "Hatırlat",
+      "remindHint": "«Hatırlat» yeni bir bağlantı oluşturur; eski bağlantı artık çalışmaz.",
+      "revoke": "Geri çek",
+      "revokeConfirm": "Gerçekten geri çekilsin mi?",
+      "linkFor": "{{name}} için bağlantı",
+      "shareAgain": "Bağlantıyı paylaş",
+      "newTitle": "Yeni birini davet et",
+      "nameLabel": "Kişinin adı",
+      "namePlaceholder": "örn. İmam Yusuf",
+      "nameHint": "Sadece senin için, kimi davet ettiğini bilmen için.",
+      "invite": "Davet et ve bağlantıyı paylaş",
+      "full": "{{max}} yerin hepsi dolu. Başka birini davet etmek için açık bir daveti geri çek.",
+      "shareText": "Selam! Evlilik için bir uygulama olan shayra'dayım. Bana kısa bir tavsiye (tezkiye) yazar mısın? 2 dakika sürer: {{link}} (Bağlantı 14 gün geçerlidir.)",
+      "errors": {
+        "too_many_invites": "Tüm yerler dolu.",
+        "rate_limited": "Bugün çok fazla bağlantı oluşturuldu. Lütfen yarın tekrar dene.",
+        "text_not_allowed": "Lütfen sadece bir isim yaz, numara veya bağlantı olmadan.",
+        "invalid_name": "Lütfen bir isim yaz (en fazla 40 karakter).",
+        "not_available": "Bu davet artık yok.",
+        "network": "Bağlantı yok. Lütfen internetini kontrol et.",
+        "unknown": "Bir şeyler ters gitti. Lütfen tekrar dene."
+      }
     }
   }
 }

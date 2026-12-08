@@ -345,3 +345,10 @@ Geprüft: alle Tabellen haben RLS (die 3 Tabellen im Bereich «private» sind f�
 - Echte SMS über Vonage am 08.12.2026 mit der Nummer der Gründerin erfolgreich getestet (Empfehlung «Cigdem K.» bei Amina; vor dem Start mit den Testdaten löschen).
 - Offen: eigene Domain (z. B. shayra.ch) später; Vonage-Guthaben vor dem Start aufladen.
 
+### 5b.3 Tazkiya-Bildschirm in der App
+- Profil → «Tazkiya – Empfehlungen» → Bildschirm /endorsements.
+- Plätze «x von 3 belegt» (Zahl aus app_config), erhaltene Empfehlungen mit Schalter «Im Profil zeigen» (Text nie änderbar; markierte zeigen «wird geprüft»).
+- Einladen: Name (nur für sich) → Link wird erstellt und über das Teilen-Menü des Handys verschickt (WhatsApp, SMS …); der Link steht zusätzlich zum Kopieren da. Offene Einladungen mit «Wartet – gültig bis …» bzw. «abgelaufen», «Erinnern» (neuer Link) und «Zurückziehen» (mit Rückfrage).
+- Link-Adresse über EXPO_PUBLIC_WEB_URL änderbar (Standard https://shasha.expo.app).
+- Tests: App 339. Im Browser als Amina geprüft: einladen, Link, zurückziehen, ausblenden.
+

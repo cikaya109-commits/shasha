@@ -98,3 +98,37 @@ describe('Tazkiya: Fehler aus der Datenbank', () => {
     expect(t.dbError(undefined)).toBeNull();
   });
 });
+
+import * as app from '../src/lib/tazkiya';
+
+describe('Tazkiya in der App', () => {
+  const now = Date.parse('2026-12-09T12:00:00Z');
+  const inv = (status: 'sent' | 'used' | 'revoked', expires: string) =>
+    ({ id: status + expires, name: 'X', status, expires_at: expires, sent_at: expires }) as app.Invite;
+  const end = { id: 'e', endorser_name: 'Yusuf A.', relation: 'study', years_known: 3, text: 't', is_visible: false, flagged: false, created_at: '' } as app.MyEndorsement;
+
+  it('Status einer Einladung', () => {
+    expect(app.inviteView(inv('sent', '2026-12-20T00:00:00Z'), now)).toBe('waiting');
+    expect(app.inviteView(inv('sent', '2026-12-01T00:00:00Z'), now)).toBe('expired');
+    expect(app.inviteView(inv('used', '2026-12-20T00:00:00Z'), now)).toBeNull();
+    expect(app.inviteView(inv('revoked', '2026-12-20T00:00:00Z'), now)).toBeNull();
+  });
+
+  it('Plätze: offene Einladungen + Empfehlungen (auch ausgeblendete), abgelaufene zählen nicht', () => {
+    expect(app.slotsUsed([inv('sent', '2026-12-20T00:00:00Z'), inv('sent', '2026-12-01T00:00:00Z')], [end], now)).toBe(2);
+  });
+
+  it('Link mit Teil nach #, Fehler werden erkannt', () => {
+    expect(app.inviteLink('abc')).toMatch(/\/tazkiya#abc$/);
+    expect(app.mapInviteError('too_many_invites')).toBe('too_many_invites');
+    expect(app.mapInviteError('TypeError: Failed to fetch')).toBe('network');
+    expect(app.mapInviteError('irgendwas')).toBe('unknown');
+  });
+
+  it('Link aus der Adresse: nur gültige Form', () => {
+    const tok = 'b'.repeat(43);
+    expect(app.tokenFrom(`#${tok}`, null)).toBe(tok);
+    expect(app.tokenFrom('', tok)).toBe(tok);
+    expect(app.tokenFrom('#<script>', null)).toBeNull();
+  });
+});

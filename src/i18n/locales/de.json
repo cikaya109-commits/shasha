@@ -582,6 +582,44 @@
         "network": "Keine Verbindung. Bitte prüfe dein Internet.",
         "unknown": "Etwas ist schiefgelaufen. Bitte versuche es nochmals."
       }
+    },
+    "profileRow": "Tazkiya – Empfehlungen",
+    "profileHint": "Bis zu {{max}} Personen bürgen für dich",
+    "app": {
+      "title": "Tazkiya",
+      "intro": "Bitte bis zu drei Menschen, die dich gut kennen, um eine kurze Empfehlung – zum Beispiel deinen Imam, eine Lehrerin, deinen Arbeitgeber oder eine Freundin der Familie.",
+      "rules": "Nicht erlaubt sind Eltern, Geschwister und Ehepartner. Der Link gilt 14 Tage. Andere sehen Vorname mit Initiale, Beziehung und Jahre; den Text erst nach gegenseitigem Interesse.",
+      "slots": "{{used}} von {{max}} Plätzen belegt",
+      "received": "Deine Empfehlungen",
+      "years": "Jahre: {{count}}",
+      "visible": "Im Profil zeigen",
+      "visibleHint": "Ausgeblendete Empfehlungen sieht niemand ausser dir. Ändern kann man den Text nicht.",
+      "flagged": "Diese Empfehlung wird gerade geprüft und ist für andere nicht sichtbar.",
+      "invited": "Eingeladen",
+      "waiting": "Wartet – Link gültig bis {{date}}",
+      "expired": "Link abgelaufen",
+      "remind": "Erinnern",
+      "remindHint": "«Erinnern» erstellt einen neuen Link; der alte gilt dann nicht mehr.",
+      "revoke": "Zurückziehen",
+      "revokeConfirm": "Wirklich zurückziehen?",
+      "linkFor": "Link für {{name}}",
+      "shareAgain": "Link teilen",
+      "newTitle": "Neue Person einladen",
+      "nameLabel": "Name der Person",
+      "namePlaceholder": "z. B. Imam Yusuf",
+      "nameHint": "Nur für dich, damit du weisst, wen du eingeladen hast.",
+      "invite": "Einladen und Link teilen",
+      "full": "Alle {{max}} Plätze sind belegt. Ziehe eine offene Einladung zurück, um jemand anderen einzuladen.",
+      "shareText": "Salam! Ich bin auf shayra, einer App für die Ehe. Würdest du mir eine kurze Empfehlung (Tazkiya) schreiben? Das dauert 2 Minuten: {{link}} (Der Link gilt 14 Tage.)",
+      "errors": {
+        "too_many_invites": "Alle Plätze sind belegt.",
+        "rate_limited": "Heute wurden schon viele Links erstellt. Bitte versuche es morgen wieder.",
+        "text_not_allowed": "Bitte gib nur einen Namen ein, ohne Nummern oder Links.",
+        "invalid_name": "Bitte gib einen Namen ein (höchstens 40 Zeichen).",
+        "not_available": "Diese Einladung gibt es nicht mehr.",
+        "network": "Keine Verbindung. Bitte prüfe dein Internet.",
+        "unknown": "Etwas ist schiefgelaufen. Bitte versuche es nochmals."
+      }
     }
   }
 }
