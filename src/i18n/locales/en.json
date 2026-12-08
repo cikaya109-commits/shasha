@@ -155,6 +155,20 @@
       "upload": "The voice message could not be sent. Please try again.",
       "discard": "Delete recording",
       "send": "Send voice message"
+    },
+    "safety": {
+      "title": "Getting to know each other safely",
+      "tip1": "Meet in a public place the first time.",
+      "tip2_female": "Tell your family or your wali who you are meeting.",
+      "tip2_male": "Tell your family who you are meeting.",
+      "tip3": "Never send money, gift cards or bank details – no matter what story you're told.",
+      "tip4": "If something feels wrong: report and block.",
+      "ok": "Got it"
+    },
+    "flag": {
+      "money": "Careful: this is about money. Never send money, gift cards or bank details to people you don't know in person.",
+      "insult": "This message seems insulting. You don't have to put up with that.",
+      "report": "Report {{name}}"
     }
   },
   "profile": {
@@ -300,7 +314,8 @@
       "phone": "Please no phone number – contact is only possible after mutual interest.",
       "email": "Please no email address – contact is only possible after mutual interest.",
       "link": "Please no links or usernames (e.g. @name) – contact is only possible after mutual interest."
-    }
+    },
+    "textError": "Please keep the text friendly and without money requests or bank details."
   },
   "photos": {
     "hint": "Up to 6 photos. The first one is your main photo. Others see your photos blurred until you have both shown interest.",

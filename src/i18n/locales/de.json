@@ -155,6 +155,20 @@
       "upload": "Die Sprachnachricht konnte nicht übertragen werden. Bitte versuche es erneut.",
       "discard": "Aufnahme löschen",
       "send": "Sprachnachricht senden"
+    },
+    "safety": {
+      "title": "Sicher kennenlernen",
+      "tip1": "Triff dich beim ersten Mal an einem öffentlichen Ort.",
+      "tip2_female": "Sag deiner Familie oder deinem Wali, wen du triffst.",
+      "tip2_male": "Sag deiner Familie, wen du triffst.",
+      "tip3": "Schicke nie Geld, Gutscheine oder Bankdaten – egal, welche Geschichte erzählt wird.",
+      "tip4": "Wenn sich etwas falsch anfühlt: melden und blockieren.",
+      "ok": "Verstanden"
+    },
+    "flag": {
+      "money": "Vorsicht: Hier geht es um Geld. Schicke nie Geld, Gutscheine oder Bankdaten an Personen, die du nicht persönlich kennst.",
+      "insult": "Diese Nachricht wirkt beleidigend. Du musst dir das nicht gefallen lassen.",
+      "report": "{{name}} melden"
     }
   },
   "profile": {
@@ -300,7 +314,8 @@
       "phone": "Bitte keine Telefonnummer – Kontakt gibt es erst nach gegenseitigem Interesse.",
       "email": "Bitte keine E-Mail-Adresse – Kontakt gibt es erst nach gegenseitigem Interesse.",
       "link": "Bitte keine Links oder Profilnamen (z. B. @name) – Kontakt gibt es erst nach gegenseitigem Interesse."
-    }
+    },
+    "textError": "Bitte formuliere den Text freundlich und ohne Geldforderungen oder Bankangaben."
   },
   "photos": {
     "hint": "Bis zu 6 Fotos. Das erste ist dein Hauptfoto. Andere sehen deine Fotos unscharf, bis ihr beide Interesse gezeigt habt.",

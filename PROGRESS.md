@@ -272,3 +272,12 @@ Entscheidungen offen: Anbieter Selfie-Prüfung (Vergleich Veriff/Sumsub/Persona 
 - App: Hinweis «Dein Konto wird geprüft» in Entdecken (ohne Filter-Knopf) und im Profil; eigenes Profil wird beim Öffnen von Entdecken neu geladen.
 - Tests: 4 neue DB-Tests (108 total), App 254. Live geprüft mit Demo-Konto Bilal (danach wieder freigegeben).
 - Hinweis: Text verweist auf den Support – Support-Adresse kommt in Etappe 7.
+
+### 5.3 Textfilter: Geld und Beleidigungen, Sicherheits-Tipps
+- Wortliste private.moderation_terms (Geldforderungen, Beleidigungen in 7 Sprachen, auch Urdu lateinisch), ergänzbar ohne App-Update; die App kann sie nicht lesen. Dazu IBAN-Erkennung.
+- Manche Begriffe nur im Chat verdächtig (z. B. Bitcoin, PayPal, Überweisung) – im Profil erlaubt.
+- Chat: Nachricht bleibt sichtbar, wird aber markiert (messages.flag 'money'/'insult') für die Moderation (Etappe 7). Beim Gegenüber erscheint ein Hinweis unter der Nachricht mit «… melden».
+- Profiltexte: Beleidigungen und Geldforderungen werden abgelehnt (Hinweis im Assistenten). Mahr-Notiz: nur Beleidigungen (Beträge sind dort normal).
+- Sicherheits-Tipps im Chat (öffentlicher Ort, Familie/Wali informieren, nie Geld schicken, melden und blockieren), einmal bis «Verstanden». Wali-Satz nur für Frauen.
+- Tests: 5 neue DB-Tests (113 total), App 259. Live geprüft (Testnachricht danach gelöscht).
+- Grenzen: Abwandlungen wie «A*schloch» oder Zahlen statt Buchstaben werden nicht erkannt; Liste bewusst kurz und eindeutig, damit normale Texte nicht blockiert werden.

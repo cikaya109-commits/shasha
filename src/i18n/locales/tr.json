@@ -155,6 +155,20 @@
       "upload": "Sesli mesaj gönderilemedi. Lütfen tekrar dene.",
       "discard": "Kaydı sil",
       "send": "Sesli mesajı gönder"
+    },
+    "safety": {
+      "title": "Güvenle tanışmak",
+      "tip1": "İlk buluşmada halka açık bir yer seç.",
+      "tip2_female": "Kiminle buluştuğunu ailene veya veline söyle.",
+      "tip2_male": "Kiminle buluştuğunu ailene söyle.",
+      "tip3": "Hangi hikâye anlatılırsa anlatılsın asla para, hediye kartı veya banka bilgisi gönderme.",
+      "tip4": "Bir şeyler yanlış geliyorsa: bildir ve engelle.",
+      "ok": "Anladım"
+    },
+    "flag": {
+      "money": "Dikkat: Konu para. Şahsen tanımadığın kişilere asla para, hediye kartı veya banka bilgisi gönderme.",
+      "insult": "Bu mesaj hakaret içeriyor gibi görünüyor. Buna katlanmak zorunda değilsin.",
+      "report": "{{name}} kişisini bildir"
     }
   },
   "profile": {
@@ -300,7 +314,8 @@
       "phone": "Lütfen telefon numarası yazma – iletişim ancak karşılıklı ilgiden sonra mümkün.",
       "email": "Lütfen e-posta adresi yazma – iletişim ancak karşılıklı ilgiden sonra mümkün.",
       "link": "Lütfen bağlantı veya kullanıcı adı (ör. @isim) yazma – iletişim ancak karşılıklı ilgiden sonra mümkün."
-    }
+    },
+    "textError": "Lütfen metni nazik tut; para talebi veya banka bilgisi olmasın."
   },
   "photos": {
     "hint": "En fazla 6 fotoğraf. İlki ana fotoğrafındır. İkiniz de ilgi gösterene kadar diğerleri fotoğraflarını bulanık görür.",

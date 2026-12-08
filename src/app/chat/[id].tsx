@@ -29,9 +29,10 @@ import { useTranslation } from 'react-i18next';
 import { PlaceholderCard } from '@/components/AppScreen';
 import { Background } from '@/components/Background';
 import { BlockDialog } from '@/components/BlockDialog';
+import { ShieldIcon } from '@/components/icons';
 import { LinkButton } from '@/components/ui';
 import { VoiceBubble } from '@/components/VoiceBubble';
-import { aboutOther } from '@/i18n/gender';
+import { aboutMe, aboutOther } from '@/i18n/gender';
 import { isRTL, type Language } from '@/i18n/languages';
 import { useAuth } from '@/lib/auth';
 import {
@@ -49,6 +50,7 @@ import {
   type Message,
 } from '@/lib/chat';
 import { getActiveChat, setActiveChat } from '@/lib/inbox';
+import { flagNotice, markSafetyTipsSeen, safetyTipsSeen } from '@/lib/safety';
 import { findMatch, loadMatches, type Match } from '@/lib/matches';
 import { loadPhotoLinks } from '@/lib/photos';
 import { formatDuration, sendVoice, toSeconds, VOICE_LINK_REFRESH_MS, VOICE_MAX_S, VOICE_RECORDING, voiceUrl } from '@/lib/voice';
@@ -84,6 +86,14 @@ export default function Chat() {
   const [menu, setMenu] = useState(false);
   const [blockOpen, setBlockOpen] = useState(false);
   const focused = useRef(false);
+  const [showTips, setShowTips] = useState(false);
+  useEffect(() => {
+    safetyTipsSeen().then((seen) => setShowTips(!seen));
+  }, []);
+  const closeTips = () => {
+    setShowTips(false);
+    markSafetyTipsSeen();
+  };
 
   // Sprachnachrichten: ein gemeinsamer Abspieler für den ganzen Chat
   const player = useAudioPlayer(null);
@@ -317,6 +327,7 @@ export default function Chat() {
     const m = item.msg;
     const mine = m.sender_id === me;
     const hidden = m.hidden_kind !== null;
+    const notice = flagNotice(m, me);
     const text = hidden ? (mine ? t('chat.hiddenMine') : t('chat.hiddenTheirs')) : m.type === 'voice' ? t('chat.voiceSoon') : (m.body ?? '');
     return (
       <View style={[styles.msgWrap, { alignItems: mine ? 'flex-end' : 'flex-start' }]}>
@@ -348,6 +359,22 @@ export default function Chat() {
           <Text style={[styles.time, { color: hidden ? app.textMuted : mine ? 'rgba(255,255,255,0.75)' : app.textMuted }]}>{time(m.created_at)}</Text>
         </View>
         {m.id === readId ? <Text style={[styles.read, { color: app.textMuted }]}>{t('chat.read')}</Text> : null}
+        {notice ? (
+          <View style={[styles.flagBox, { borderColor: notice === 'money' ? '#B54708' : app.border, backgroundColor: notice === 'money' ? '#FFFAEB' : app.surface }]}>
+            <Text accessibilityRole="alert" style={[styles.flagText, { color: notice === 'money' ? '#93370D' : app.text, textAlign: rtl ? 'right' : 'left' }]}>
+              {t(`chat.flag.${notice}`)}
+            </Text>
+            <Pressable
+              accessibilityRole="button"
+              hitSlop={8}
+              onPress={() => match && router.push({ pathname: '/report/[id]', params: { id: match.id, name: match.first_name, from: 'chat' } })}
+            >
+              <Text style={[styles.flagLink, { color: notice === 'money' ? '#93370D' : app.accent, textAlign: rtl ? 'right' : 'left' }]}>
+                {t('chat.flag.report', { name: match?.first_name ?? '' })}
+              </Text>
+            </Pressable>
+          </View>
+        ) : null}
       </View>
     );
   };
@@ -403,6 +430,22 @@ export default function Chat() {
             onEndReached={loadOlder}
             onEndReachedThreshold={0.3}
             keyboardShouldPersistTaps="handled"
+            ListHeaderComponent={
+              showTips && canWrite ? (
+                <View style={[styles.tips, { backgroundColor: app.surface, borderColor: app.border }]}>
+                  <View style={[styles.tipsHead, { flexDirection: rtl ? 'row-reverse' : 'row' }]}>
+                    <ShieldIcon color={app.accent} size={20} />
+                    <Text accessibilityRole="header" style={[styles.tipsTitle, { color: app.text, textAlign: rtl ? 'right' : 'left' }]}>{t('chat.safety.title')}</Text>
+                  </View>
+                  {(['tip1', 'tip2', 'tip3', 'tip4'] as const).map((k) => (
+                    <Text key={k} style={[styles.tipText, { color: app.text, textAlign: rtl ? 'right' : 'left' }]}>{`•  ${t(`chat.safety.${k}`, aboutMe(gender))}`}</Text>
+                  ))}
+                  <Pressable accessibilityRole="button" onPress={closeTips} hitSlop={8} style={{ alignSelf: rtl ? 'flex-start' : 'flex-end' }}>
+                    <Text style={[styles.tipsOk, { color: app.accent }]}>{t('chat.safety.ok')}</Text>
+                  </Pressable>
+                </View>
+              ) : undefined
+            }
             ListFooterComponent={loadingOlder ? <ActivityIndicator color={app.accent} style={{ marginVertical: 12 }} /> : undefined}
             ListEmptyComponent={
               <View style={[styles.empty, { transform: [{ scaleY: -1 }] }]}>
@@ -586,6 +629,14 @@ const styles = StyleSheet.create({
   empty: { flex: 1, justifyContent: 'center', padding: 6 },
   day: { alignSelf: 'center', fontFamily: fonts.bodySemiBold, fontSize: 12, marginVertical: 10 },
   msgWrap: { width: '100%' },
+  flagBox: { maxWidth: '82%', borderWidth: 1, borderRadius: 12, padding: 10, marginTop: 4, gap: 4 },
+  flagText: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
+  flagLink: { fontFamily: fonts.bodySemiBold, fontSize: 13, lineHeight: 18, textDecorationLine: 'underline' },
+  tips: { borderWidth: 1, borderRadius: 16, padding: 14, gap: 6, marginTop: 10 },
+  tipsHead: { alignItems: 'center', gap: 8 },
+  tipsTitle: { fontFamily: fonts.bodySemiBold, fontSize: 15, lineHeight: 20, flex: 1 },
+  tipText: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20 },
+  tipsOk: { fontFamily: fonts.bodySemiBold, fontSize: 14, paddingVertical: 4 },
   bubble: { maxWidth: '82%', borderRadius: 18, paddingHorizontal: 14, paddingTop: 9, paddingBottom: 6, gap: 2 },
   msgText: { fontFamily: fonts.body, fontSize: 16, lineHeight: 22 },
   time: { fontFamily: fonts.body, fontSize: 11, alignSelf: 'flex-end' },

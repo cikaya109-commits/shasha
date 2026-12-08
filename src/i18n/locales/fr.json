@@ -155,6 +155,20 @@
       "upload": "Le message vocal n’a pas pu être envoyé. Merci de réessayer.",
       "discard": "Supprimer l’enregistrement",
       "send": "Envoyer le message vocal"
+    },
+    "safety": {
+      "title": "Faire connaissance en sécurité",
+      "tip1": "Pour la première rencontre, choisis un lieu public.",
+      "tip2_female": "Dis à ta famille ou à ton wali qui tu rencontres.",
+      "tip2_male": "Dis à ta famille qui tu rencontres.",
+      "tip3": "N’envoie jamais d’argent, de cartes cadeaux ou de coordonnées bancaires, quelle que soit l’histoire racontée.",
+      "tip4": "Si quelque chose te semble anormal : signale et bloque.",
+      "ok": "Compris"
+    },
+    "flag": {
+      "money": "Attention : il est question d’argent. N’envoie jamais d’argent, de cartes cadeaux ou de coordonnées bancaires à des personnes que tu ne connais pas en vrai.",
+      "insult": "Ce message semble insultant. Tu n’as pas à l’accepter.",
+      "report": "Signaler {{name}}"
     }
   },
   "profile": {
@@ -300,7 +314,8 @@
       "phone": "Pas de numéro de téléphone – le contact n’est possible qu’après un intérêt mutuel.",
       "email": "Pas d’adresse e-mail – le contact n’est possible qu’après un intérêt mutuel.",
       "link": "Pas de liens ni de pseudos (ex. @nom) – le contact n’est possible qu’après un intérêt mutuel."
-    }
+    },
+    "textError": "Merci de rester courtois·e, sans demande d’argent ni coordonnées bancaires."
   },
   "photos": {
     "hint": "Jusqu’à 6 photos. La première est ta photo principale. Les autres voient tes photos floues jusqu’à ce que vous ayez tous les deux montré de l’intérêt.",

@@ -155,6 +155,20 @@
       "upload": "Pesan suara gagal dikirim. Silakan coba lagi.",
       "discard": "Hapus rekaman",
       "send": "Kirim pesan suara"
+    },
+    "safety": {
+      "title": "Berkenalan dengan aman",
+      "tip1": "Untuk pertemuan pertama, pilih tempat umum.",
+      "tip2_female": "Beri tahu keluargamu atau walimu siapa yang kamu temui.",
+      "tip2_male": "Beri tahu keluargamu siapa yang kamu temui.",
+      "tip3": "Jangan pernah mengirim uang, kartu hadiah, atau data bank – apa pun ceritanya.",
+      "tip4": "Jika ada yang terasa salah: laporkan dan blokir.",
+      "ok": "Mengerti"
+    },
+    "flag": {
+      "money": "Hati-hati: ini soal uang. Jangan pernah mengirim uang, kartu hadiah, atau data bank kepada orang yang tidak kamu kenal secara langsung.",
+      "insult": "Pesan ini tampak menghina. Kamu tidak perlu menerimanya.",
+      "report": "Laporkan {{name}}"
     }
   },
   "profile": {
@@ -300,7 +314,8 @@
       "phone": "Jangan tulis nomor telepon – kontak hanya bisa setelah saling tertarik.",
       "email": "Jangan tulis alamat email – kontak hanya bisa setelah saling tertarik.",
       "link": "Jangan tulis tautan atau nama pengguna (mis. @nama) – kontak hanya bisa setelah saling tertarik."
-    }
+    },
+    "textError": "Tolong tulis dengan sopan, tanpa meminta uang atau data bank."
   },
   "photos": {
     "hint": "Hingga 6 foto. Foto pertama adalah foto utamamu. Orang lain melihat fotomu buram sampai kalian berdua saling tertarik.",

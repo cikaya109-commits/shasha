@@ -113,11 +113,19 @@ export async function loadMyProfile(userId: string): Promise<Profile | null> {
   return { ...(data as Omit<Profile, 'photo_count'>), photo_count: count ?? 0 };
 }
 
-/** Ergebnis beim Speichern: 'contact' = Server hat Telefon/E-Mail/Link im Text abgelehnt. */
-export type SaveResult = 'ok' | 'contact' | 'error';
+/**
+ * Ergebnis beim Speichern: 'contact' = Telefon/E-Mail/Link abgelehnt,
+ * 'text' = Beleidigung oder Geldforderung abgelehnt (Server).
+ */
+export type SaveResult = 'ok' | 'contact' | 'text' | 'error';
 
-const toSaveResult = (error: { message?: string } | null): SaveResult =>
-  !error ? 'ok' : (error.message ?? '').includes('contact_not_allowed') ? 'contact' : 'error';
+export function toSaveResult(error: { message?: string } | null): SaveResult {
+  if (!error) return 'ok';
+  const m = error.message ?? '';
+  if (m.includes('contact_not_allowed')) return 'contact';
+  if (m.includes('text_not_allowed')) return 'text';
+  return 'error';
+}
 
 export async function saveProfile(userId: string, gender: Gender, patch: ProfilePatch): Promise<SaveResult> {
   if (!supabase) return 'error';

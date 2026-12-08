@@ -12,6 +12,8 @@ export type Message = {
   type: 'text' | 'voice';
   body: string | null;
   hidden_kind: 'phone' | 'email' | 'link' | null;
+  /** Vom Server markiert: Geldforderung oder Beleidigung (Nachricht bleibt sichtbar) */
+  flag?: 'money' | 'insult' | null;
   audio_path: string | null;
   duration_s: number | null;
   created_at: string;
@@ -21,7 +23,7 @@ export type ChatError = 'not_available' | 'empty_message' | 'message_too_long' |
 
 export const MESSAGE_MAX = 500;
 export const PAGE_SIZE = 40;
-const COLUMNS = 'id, match_id, sender_id, type, body, hidden_kind, audio_path, duration_s, created_at';
+const COLUMNS = 'id, match_id, sender_id, type, body, hidden_kind, flag, audio_path, duration_s, created_at';
 
 export function mapChatError(message: string | undefined): ChatError {
   const m = message ?? '';

@@ -119,7 +119,7 @@ function Wizard({ profile }: { profile: Profile }) {
     if (res === 'ok' && step === 4 && g === 'female') res = await saveMahr(profile.id, mahr);
     if (res !== 'ok') {
       setBusy(false);
-      setError(res === 'contact' ? t('setup.contactError') : t('setup.saveError'));
+      setError(res === 'contact' ? t('setup.contactError') : res === 'text' ? t('setup.textError') : t('setup.saveError'));
       return;
     }
     if (step < STEPS) {
