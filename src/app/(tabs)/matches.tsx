@@ -1,5 +1,5 @@
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -8,6 +8,7 @@ import { LinkButton } from '@/components/ui';
 import { aboutOther } from '@/i18n/gender';
 import { isRTL, type Language } from '@/i18n/languages';
 import { isFreshMatch, loadMatches, type Match } from '@/lib/matches';
+import { useNotifications } from '@/lib/notifications';
 import { loadPhotoLinks } from '@/lib/photos';
 import { countryName, flagOf } from '@/lib/places';
 import { useTheme } from '@/theme/ThemeContext';
@@ -57,11 +58,21 @@ export default function Matches() {
       : d.toLocaleDateString(i18n.language, { day: 'numeric', month: 'short' });
   };
 
+  // Neu laden beim Öffnen und wenn eine neue Nachricht/ein neuer Match ankommt (solange sichtbar)
+  const { version } = useNotifications();
+  const visible = useRef(false);
   useFocusEffect(
     useCallback(() => {
+      visible.current = true;
       load();
+      return () => {
+        visible.current = false;
+      };
     }, [load]),
   );
+  useEffect(() => {
+    if (visible.current && version > 0) load();
+  }, [version, load]);
 
   return (
     <AppScreen title={t('tabs.matches')}>

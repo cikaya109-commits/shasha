@@ -435,5 +435,11 @@
       }
     },
     "questionOf": "Frage {{current}} von {{total}}"
+  },
+  "notify": {
+    "newFrom": "Neue Nachricht von {{name}}",
+    "openHint": "Öffnet den Chat",
+    "close": "Hinweis schliessen",
+    "badge": "{{count}} neu"
   }
 }

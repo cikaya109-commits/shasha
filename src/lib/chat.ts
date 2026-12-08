@@ -2,6 +2,7 @@
  * Chat: Nachrichten lesen (direkt, nur eigene Matches dank RLS), senden (nur über send_message),
  * Echtzeit für neue Nachrichten, Lesestand.
  */
+import { notifyInboxChange } from './inbox';
 import { supabase } from './supabase';
 
 export type Message = {
@@ -78,6 +79,7 @@ export async function sendMessage(matchId: string, body: string): Promise<{ ok: 
 export async function markChatRead(matchId: string): Promise<void> {
   if (!supabase) return;
   await supabase.rpc('mark_chat_read', { p_match: matchId });
+  notifyInboxChange();
 }
 
 export async function getPartnerRead(matchId: string): Promise<string | null> {

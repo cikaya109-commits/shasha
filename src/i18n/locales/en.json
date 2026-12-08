@@ -435,5 +435,11 @@
       }
     },
     "questionOf": "Question {{current}} of {{total}}"
+  },
+  "notify": {
+    "newFrom": "New message from {{name}}",
+    "openHint": "Opens the chat",
+    "close": "Close notice",
+    "badge": "{{count}} new"
   }
 }

@@ -435,5 +435,11 @@
       }
     },
     "questionOf": "Question {{current}} sur {{total}}"
+  },
+  "notify": {
+    "newFrom": "Nouveau message de {{name}}",
+    "openHint": "Ouvre la discussion",
+    "close": "Fermer l’avis",
+    "badge": "{{count}} nouveau(x)"
   }
 }

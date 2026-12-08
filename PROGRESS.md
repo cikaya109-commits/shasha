@@ -222,3 +222,11 @@ Entscheidungen: Anrufe mit Stream (Daten in Europa); zuerst 4.1–4.4 (Expo Go),
 - Mikrofon-Erlaubnis-Text in app.json (wirkt erst in der eigenen Test-App; Expo Go fragt mit eigenem Text).
 - Für den Sicherheits-Check 4.7 vormerken: gesprochene Telefonnummern lassen sich nicht filtern; nicht gesendete Aufnahmen bleiben in der Ablage (Aufräumen); Dateiinhalt wird nicht geprüft.
 - Tests: 4 neue DB-Tests (91 total), App 200. Live mit simuliertem Mikrofon getestet (Amina → Omar).
+
+### 4.4 Hinweise in der App
+- get_inbox_count(): Zahl für den Tab «Matches» = ungelesene Nachrichten + neue Matches, deren Chat noch nie geöffnet wurde. Blockierte, beendete und gesperrte zählen nicht.
+- Echtzeit auch für Matches (neuer Match → Zahl stimmt sofort). Leseregeln gelten auch in Echtzeit.
+- Rote Zahl am Tab «Matches» (ab 100: «99+»). Aktualisiert bei neuer Nachricht, neuem Match, Chat gelesen und beim Zurückkehren in die App.
+- Einblendung oben «Neue Nachricht von …» mit Vorschau (Text gekürzt, «Sprachnachricht» oder «Ausgeblendete Nachricht» – der versteckte Inhalt wird nie gezeigt). Nicht für den gerade offenen Chat, verschwindet nach 6 s, Antippen öffnet den Chat, ✕ schliesst. Ohne Bewegung bei «Bewegung reduzieren».
+- Matches-Liste aktualisiert sich live, solange sie offen ist.
+- Tests: 2 neue DB-Tests (93 total), App 214. Live getestet (Omar schreibt → Amina sieht Zahl und Einblendung).

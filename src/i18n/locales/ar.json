@@ -435,5 +435,11 @@
       }
     },
     "questionOf": "السؤال {{current}} من {{total}}"
+  },
+  "notify": {
+    "newFrom": "رسالة جديدة من {{name}}",
+    "openHint": "يفتح المحادثة",
+    "close": "إغلاق التنبيه",
+    "badge": "{{count}} جديدة"
   }
 }

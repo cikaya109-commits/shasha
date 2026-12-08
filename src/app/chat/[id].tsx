@@ -48,6 +48,7 @@ import {
   type ChatError,
   type Message,
 } from '@/lib/chat';
+import { getActiveChat, setActiveChat } from '@/lib/inbox';
 import { findMatch, loadMatches, type Match } from '@/lib/matches';
 import { loadPhotoLinks } from '@/lib/photos';
 import { formatDuration, sendVoice, toSeconds, VOICE_LINK_REFRESH_MS, VOICE_MAX_S, VOICE_RECORDING, voiceUrl } from '@/lib/voice';
@@ -143,11 +144,16 @@ export default function Chat() {
   useFocusEffect(
     useCallback(() => {
       focused.current = true;
-      if (!ready || match?.status !== 'active') return () => (focused.current = false);
+      setActiveChat(matchId);
+      const leave = () => {
+        focused.current = false;
+        if (getActiveChat() === matchId) setActiveChat(null);
+      };
+      if (!ready || match?.status !== 'active') return leave;
       markChatRead(matchId);
       const timer = setInterval(() => getPartnerRead(matchId).then(setPartnerRead), READ_POLL_MS);
       return () => {
-        focused.current = false;
+        leave();
         clearInterval(timer);
       };
     }, [ready, match?.status, matchId]),

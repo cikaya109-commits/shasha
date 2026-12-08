@@ -435,5 +435,11 @@
       }
     },
     "questionOf": "Pertanyaan {{current}} dari {{total}}"
+  },
+  "notify": {
+    "newFrom": "Pesan baru dari {{name}}",
+    "openHint": "Membuka obrolan",
+    "close": "Tutup pemberitahuan",
+    "badge": "{{count}} baru"
   }
 }

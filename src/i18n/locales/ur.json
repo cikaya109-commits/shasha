@@ -435,5 +435,11 @@
       }
     },
     "questionOf": "سوال {{current}} از {{total}}"
+  },
+  "notify": {
+    "newFrom": "{{name}} کا نیا پیغام",
+    "openHint": "چیٹ کھولتا ہے",
+    "close": "اطلاع بند کریں",
+    "badge": "{{count}} نئے"
   }
 }
