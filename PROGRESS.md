@@ -189,7 +189,7 @@ Stand: 6. Dezember 2026 (Abend)
 ### Sicherheits-Check Etappe 3 – behoben (Punkte 1 und 2)
 - 1 Testnummern: Ablaufdatum der festen SMS-Codes von 30.06.2027 auf 31.01.2027 vorgezogen. Neues Werkzeug `npm run testphones -- status | until JJJJ-MM-TT | off` (höchstens 90 Tage voraus; `off` entfernt alle Testnummern – vor dem Start ausführen, zusammen mit `npm run demo:remove`).
 - 2 Blockieren: Knopf «Name blockieren» im Profil eines Matches, mit Bestätigung. Beendet den Match; beide sehen sich nirgends mehr (Server-Regeln und Tests gab es schon). «Melden» folgt in Etappe 6.
-- Offen gelassen (auf Wunsch): 3 Textfilter austricksbar → Etappe 6; 4 Match beenden → Etappe 5; 5 Bremse für Foto-Links → später; 6 Passwort-Warnung → nicht relevant.
+- Offen gelassen (auf Wunsch): 3 Textfilter austricksbar → Etappe 6; 4 Match beenden → Etappe 5; 5 Bremse für Foto-Links → behoben am 08.12.2026 (siehe Etappe 5, «Foto-Links-Schutz»); 6 Passwort-Warnung → nicht relevant.
 
 ## Etappe 4 – Chat und Anrufe (Zweig etappe-4/chat)
 
@@ -242,7 +242,7 @@ Hält: fremde Chats lesen/schreiben/als gelesen markieren, «Gelesen» abfragen,
 6. Gesprochene Nummern in Sprachnachrichten nicht filterbar.
 7. Keine Tagesgrenze für Nachrichten (nur 20 pro Minute).
 8. Echtzeit für die Hinweise hört auf alle eigenen Chats; bei sehr vielen gleichzeitigen Nutzern später umstellen.
-Noch offen aus Etappe 3: CORS «*» und keine Bremse bei photo-links. Testnummern gelten bis 31.01.2027.
+~~Noch offen aus Etappe 3: CORS «*» und keine Bremse bei photo-links.~~ Behoben am 08.12.2026 (siehe Etappe 5, «Foto-Links-Schutz»). Testnummern gelten bis 31.01.2027.
 
 **Behoben (OK für 1, 2, 3, 4, 5, 7):** Migration 20261208120000_sicherheit_chat.sql, Serverfunktion «voice»
 - 1: Unsichtbare Zeichen und besondere Leerzeichen werden vor der Prüfung entfernt und auch nicht gespeichert (Chat, Profil, Mahr). Emojis (ZWJ) und Urdu (ZWNJ) bleiben ganz. Nachrichten nur aus unsichtbaren Zeichen gelten als leer.
@@ -299,3 +299,9 @@ Entscheidungen (8.12.2026): Bildprüfung mit Sightengine (Konto bereit). Selfie-
 - Tests: 5 neue DB-Tests, 118 total (030 angepasst: Server darf jetzt das Prüfergebnis setzen, Pfade weiterhin nicht), App 285. Live geprüft mit Sightengine-Beispielbildern: Landschaft als Zusatzfoto ok, als erstes Foto abgelehnt; Gesicht ok; Landschaft/abgelehntes Foto nicht als Hauptfoto; abgelehntes Foto nicht gespeichert; Match sieht das neue Foto.
 - Nicht live getestet: Bikini/Nacktheit (keine geeigneten freien Testbilder) – durch Regeltests abgedeckt; beim Handy-Test mit einem harmlosen Bikini-Bild aus dem Netz prüfen.
 - Hinweise: Amina (Testkonto) hat jetzt ein Sightengine-Beispielfoto statt der Zeichnung (Zeichnung wurde korrekt abgelehnt). Demo-Profile haben gezeichnete Fotos und bleiben von Hand freigegeben; ein neues Demo-Seed über die Funktion würde ihre Hauptfotos ablehnen. Datenschutzerklärung (Etappe 7): Fotos gehen zur Prüfung an Sightengine (Frankreich).
+
+### Foto-Links-Schutz (offene Punkte aus Etappe 3, behoben 08.12.2026)
+- Herkunft (CORS): Die Serverfunktionen photo-links, photos und voice antworten Webseiten nicht mehr mit «*». Nur erlaubte Adressen (im Moment die lokale Vorschau localhost:4173 und :8081; später die eigene Web-Adresse über das Secret ALLOWED_ORIGINS) bekommen eine Antwort; fremde Webseiten erhalten 403. Die Handy-App schickt keine Herkunft und ist nicht betroffen.
+- Bremse für photo-links: höchstens 60 Anfragen pro Minute und 2000 pro Tag und Person, sonst 429. Zähler in private.rate_limits über rate_limit_hit (nur der Server darf ihn aufrufen); alte Zähler werden nach 2 Tagen weggeräumt.
+- Migration 20261210130000_foto_links_schutz.sql. Tests: 2 neue DB-Tests (126 total; 120_push zählt jetzt nur eigene Testeinträge), App 312.
+- Live geprüft: fremde Herkunft → 403, ohne Herkunft normal, localhost erlaubt; mit Demo-Konto Omar nach 60 Anfragen in einer Minute → 429 (Testzähler danach gelöscht).

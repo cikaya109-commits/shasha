@@ -63,11 +63,11 @@ begin
   execute 'reset role';
   perform tests.expect_eq(tests.last_push_body() ->> 'name', 'Test', 'Name des Absenders');
   perform tests.expect_eq(char_length(tests.last_push_body() ->> 'text'), 80, 'Text gekürzt auf 80');
-  delete from private.push_outbox;
+  delete from private.push_outbox where recipient_id = w;
   perform tests.as_user(m);
   perform public.send_message(mid, 'Ruf mich an: 079 123 45 67');
   execute 'reset role';
-  perform tests.expect_eq((select count(*) from private.push_outbox), 1::bigint, 'ausgeblendete Nachricht meldet sich');
+  perform tests.expect_eq((select count(*) from private.push_outbox where recipient_id = w), 1::bigint, 'ausgeblendete Nachricht meldet sich');
   perform tests.expect_eq(tests.last_push_body() ->> 'text', null, 'aber ohne Text');
 end $$;
 
@@ -86,7 +86,7 @@ begin
   perform public.send_message(mid, 'Hallo');
   perform public.send_message(mid2, 'Hallo');               -- w2 hat kein Gerät
   execute 'reset role';
-  perform tests.expect_eq((select count(*) from private.push_outbox), 0::bigint, 'ausgeschaltet / kein Gerät');
+  perform tests.expect_eq((select count(*) from private.push_outbox where recipient_id in (w, w2)), 0::bigint, 'ausgeschaltet / kein Gerät');
   update public.profiles set push_enabled = true where id = w;
   insert into public.blocks (blocker_id, blocked_id) values (w, m);
   perform tests.expect_eq(private.queue_push(w, mid, 'message', m, 'x'), false, 'blockiert');
@@ -110,8 +110,8 @@ begin
   execute 'reset role';   -- Anmeldung als m bleibt (wie in express_interest), Match direkt anlegen
   insert into public.matches (user_a, user_b) values (least(w, m), greatest(w, m));
   execute 'reset role';
-  perform tests.expect_eq((select recipient_id from private.push_outbox where kind = 'match'), w, 'nur die andere Person');
-  perform tests.expect_eq((select count(*) from private.push_outbox), 1::bigint, 'genau eine');
+  perform tests.expect_eq((select recipient_id from private.push_outbox where kind = 'match' and recipient_id in (w, m)), w, 'nur die andere Person');
+  perform tests.expect_eq((select count(*) from private.push_outbox where recipient_id in (w, m)), 1::bigint, 'genau eine');
 end $$;
 
 -- TEST: Push: App darf nur eigene Schalter ändern
