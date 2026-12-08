@@ -342,5 +342,6 @@ Geprüft: alle Tabellen haben RLS (die 3 Tabellen im Bereich «private» sind f�
 - Testnummern ohne SMS (Code 123456): 41790000101–103 (app_config tazkiya_test_phones) – vor dem Start leeren.
 - Secret ALLOWED_ORIGINS = https://shasha.expo.app (+ localhost für die Vorschau).
 - Tests: 1 neuer DB-Test (134 total), App 334. Im Browser geprüft (Deutsch, Arabisch, Türkisch): ganzer Ablauf mit Testnummer, falscher Code, Link danach «schon erledigt», ungültiger Link. Testempfehlung «Yusuf A.» liegt bei Amina (Testkonto).
-- Offen: echte SMS mit der Nummer der Gründerin testen; eigene Domain (z. B. shayra.ch) später.
+- Echte SMS über Vonage am 08.12.2026 mit der Nummer der Gründerin erfolgreich getestet (Empfehlung «Cigdem K.» bei Amina; vor dem Start mit den Testdaten löschen).
+- Offen: eigene Domain (z. B. shayra.ch) später; Vonage-Guthaben vor dem Start aufladen.
 
