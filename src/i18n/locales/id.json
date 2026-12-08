@@ -646,5 +646,52 @@
     "farewellText_male": "Terima kasih atas percakapannya. Aku dengan tulus mendoakan yang terbaik dalam pencarianmu.",
     "endedByOther_female": "{{name}} mengakhiri percakapan dengan baik. Kalian tidak bisa menulis lagi. Riwayat tetap terlihat sampai {{date}}.",
     "endedByOther_male": "{{name}} mengakhiri percakapan dengan baik. Kalian tidak bisa menulis lagi. Riwayat tetap terlihat sampai {{date}}."
+  },
+  "gold": {
+    "title": "shayra Gold",
+    "badge": "Kamu punya Gold",
+    "intro": "Dengan Gold kamu melihat lebih banyak orang yang cocok dan punya lebih banyak pilihan. Nilai-nilaimu dan aturan tetap sama untuk semua.",
+    "active": "Gold aktif dan diperpanjang pada {{date}}.",
+    "activeTrial": "Uji coba gratismu berlaku sampai {{date}}.",
+    "activeCancelled": "Gold sudah dibatalkan dan berakhir pada {{date}}.",
+    "activeGrace": "Pembayaran gagal. Silakan periksa metode pembayaranmu di store. Gold tetap aktif sampai {{date}}.",
+    "manage": "Kelola langganan",
+    "free": "Gratis",
+    "gold": "Gold",
+    "yes": "Ya",
+    "no": "Tidak",
+    "rows": {
+      "daily": "Saran per hari",
+      "chat": "Chat setelah cocok",
+      "likes": "Lihat siapa yang tertarik",
+      "filters": "Filter lanjutan",
+      "ghost": "Mode hantu (jelajah tanpa terlihat)"
+    },
+    "ghostFree": "Di negaramu, mode hantu gratis untuk perempuan.",
+    "webOnly": "Gold hanya bisa diambil di aplikasi di ponselmu.",
+    "notReady": "Gold segera hadir.",
+    "durations": {
+      "MONTHLY": "1 bulan",
+      "THREE_MONTH": "3 bulan",
+      "ANNUAL": "12 bulan"
+    },
+    "perMonth": "{{price}} per bulan",
+    "trial": "Coba gratis {{days}} hari",
+    "save": "−{{percent}}%",
+    "startTrial": "Coba gratis {{days}} hari",
+    "buy": "Ambil Gold",
+    "trialThen": "Setelah itu {{price}} per bulan. Kamu bisa membatalkan kapan saja sebelumnya.",
+    "notice": {
+      "thanks": "Terima kasih! Gold sekarang aktif.",
+      "waiting": "Terima kasih! Pembelianmu masih diperiksa. Gold akan muncul dalam beberapa menit.",
+      "pending": "Pembelianmu masih menunggu konfirmasi.",
+      "error": "Itu tidak berhasil. Silakan coba lagi.",
+      "restored": "Langganan Gold-mu kembali.",
+      "restoreNone": "Kami tidak menemukan langganan aktif."
+    },
+    "restore": "Pulihkan pembelian",
+    "autoRenew": "Langganan diperpanjang otomatis kecuali kamu membatalkannya paling lambat 24 jam sebelum berakhir. Pembayaran dan pembatalan melalui app store-mu.",
+    "profileRow": "shayra Gold",
+    "profileHint": "Lebih banyak saran, lihat siapa yang tertarik, filter lanjutan."
   }
 }

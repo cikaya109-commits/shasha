@@ -646,5 +646,52 @@
     "farewellText_male": "Thank you for the conversation. I sincerely wish you all the best in your search.",
     "endedByOther_female": "{{name}} has kindly ended the conversation. You can no longer write. The history stays visible until {{date}}.",
     "endedByOther_male": "{{name}} has kindly ended the conversation. You can no longer write. The history stays visible until {{date}}."
+  },
+  "gold": {
+    "title": "shayra Gold",
+    "badge": "You have Gold",
+    "intro": "With Gold you see more suitable people and get more options. Your values and the rules stay the same for everyone.",
+    "active": "Gold is active and renews on {{date}}.",
+    "activeTrial": "Your free trial runs until {{date}}.",
+    "activeCancelled": "Gold is cancelled and ends on {{date}}.",
+    "activeGrace": "The payment didn't go through. Please check your payment method in the store. Gold stays active until {{date}}.",
+    "manage": "Manage subscription",
+    "free": "Free",
+    "gold": "Gold",
+    "yes": "Yes",
+    "no": "No",
+    "rows": {
+      "daily": "Suggestions per day",
+      "chat": "Chat after a match",
+      "likes": "See who showed interest",
+      "filters": "Advanced filters",
+      "ghost": "Ghost mode (browse invisibly)"
+    },
+    "ghostFree": "In your country, ghost mode is free for women.",
+    "webOnly": "You can only get Gold in the app on your phone.",
+    "notReady": "Gold is coming soon.",
+    "durations": {
+      "MONTHLY": "1 month",
+      "THREE_MONTH": "3 months",
+      "ANNUAL": "12 months"
+    },
+    "perMonth": "{{price}} per month",
+    "trial": "Try {{days}} days free",
+    "save": "−{{percent}}%",
+    "startTrial": "Try {{days}} days free",
+    "buy": "Get Gold",
+    "trialThen": "Then {{price}} per month. You can cancel any time before.",
+    "notice": {
+      "thanks": "Thank you! Gold is now active.",
+      "waiting": "Thank you! Your purchase is still being checked. Gold will appear in a few minutes.",
+      "pending": "Your purchase is still waiting for confirmation.",
+      "error": "That didn't work. Please try again.",
+      "restored": "Your Gold subscription is back.",
+      "restoreNone": "We found no active subscription."
+    },
+    "restore": "Restore purchases",
+    "autoRenew": "The subscription renews automatically unless you cancel it at least 24 hours before it ends. Payment and cancellation go through your app store.",
+    "profileRow": "shayra Gold",
+    "profileHint": "More suggestions, see who's interested, advanced filters."
   }
 }

@@ -646,5 +646,52 @@
     "farewellText_male": "Merci pour la conversation. Je te souhaite sincèrement le meilleur dans ta recherche.",
     "endedByOther_female": "{{name}} a terminé la conversation avec bienveillance. Vous ne pouvez plus écrire. L'historique reste visible jusqu'au {{date}}.",
     "endedByOther_male": "{{name}} a terminé la conversation avec bienveillance. Vous ne pouvez plus écrire. L'historique reste visible jusqu'au {{date}}."
+  },
+  "gold": {
+    "title": "shayra Gold",
+    "badge": "Tu as Gold",
+    "intro": "Avec Gold, tu vois plus de personnes qui te correspondent et tu as plus d'options. Tes valeurs et les règles restent les mêmes pour tous.",
+    "active": "Gold est actif et se renouvelle le {{date}}.",
+    "activeTrial": "Ton essai gratuit dure jusqu'au {{date}}.",
+    "activeCancelled": "Gold est résilié et se termine le {{date}}.",
+    "activeGrace": "Le paiement n'a pas abouti. Vérifie ton moyen de paiement dans le store. Gold reste actif jusqu'au {{date}}.",
+    "manage": "Gérer l'abonnement",
+    "free": "Gratuit",
+    "gold": "Gold",
+    "yes": "Oui",
+    "no": "Non",
+    "rows": {
+      "daily": "Suggestions par jour",
+      "chat": "Discuter après un match",
+      "likes": "Voir qui a montré de l'intérêt",
+      "filters": "Filtres avancés",
+      "ghost": "Mode fantôme (naviguer invisible)"
+    },
+    "ghostFree": "Dans ton pays, le mode fantôme est gratuit pour les femmes.",
+    "webOnly": "Tu peux prendre Gold uniquement dans l'app sur ton téléphone.",
+    "notReady": "Gold arrive bientôt.",
+    "durations": {
+      "MONTHLY": "1 mois",
+      "THREE_MONTH": "3 mois",
+      "ANNUAL": "12 mois"
+    },
+    "perMonth": "{{price}} par mois",
+    "trial": "{{days}} jours d'essai gratuit",
+    "save": "−{{percent}} %",
+    "startTrial": "Essayer {{days}} jours gratuitement",
+    "buy": "Prendre Gold",
+    "trialThen": "Ensuite {{price}} par mois. Tu peux résilier à tout moment avant.",
+    "notice": {
+      "thanks": "Merci ! Gold est maintenant actif.",
+      "waiting": "Merci ! Ton achat est encore en cours de vérification. Gold apparaîtra dans quelques minutes.",
+      "pending": "Ton achat attend encore une confirmation.",
+      "error": "Ça n'a pas marché. Réessaie, s'il te plaît.",
+      "restored": "Ton abonnement Gold est de retour.",
+      "restoreNone": "Nous n'avons trouvé aucun abonnement actif."
+    },
+    "restore": "Restaurer les achats",
+    "autoRenew": "L'abonnement se renouvelle automatiquement si tu ne le résilies pas au moins 24 heures avant la fin. Le paiement et la résiliation passent par ton app store.",
+    "profileRow": "shayra Gold",
+    "profileHint": "Plus de suggestions, voir qui est intéressé, filtres avancés."
   }
 }

@@ -404,3 +404,13 @@ Entscheidungen (8.12.2026):
 - Berechtigung in RevenueCat heisst «gold». App-Konto-ID in RevenueCat = Supabase-Benutzer-ID.
 - Tests: App 362 (11 neu: Betroffene, Passwort, Testphase, Kündigung, Kulanzzeit, Erstattung).
 - Offen: RevenueCat-Konto anlegen und die zwei Secrets eintragen (Gründerin).
+
+### 6.3 Gold-Bildschirm
+- Neue Seite «shayra Gold» (Profil → «shayra Gold»): Vergleich Gratis/Gold, 3 Laufzeiten (1 / 3 / 12 Monate) mit Preisen aus dem eigenen App Store, Ersparnis in %, 7 Tage gratis beim Monatsabo (kommt aus dem Store-Produkt).
+- Kauf über RevenueCat (react-native-purchases). Danach fragt die App den Server, bis Gold da ist (Funktion «revenuecat» mit `{action:'sync'}` und Anmelde-Token, max. 20× pro Stunde). Gold gibt nur der Server.
+- «Käufe wiederherstellen», «Abo verwalten», Hinweis zur automatischen Verlängerung, Links zu Nutzungsbedingungen und Datenschutz (Apple-Pflicht).
+- Im Browser: Hinweis «nur in der App». Ohne Store-Schlüssel: «Gold ist bald verfügbar».
+- Beim Abmelden wird auch der Store-Benutzer abgemeldet.
+- Texte in 7 Sprachen; Tests: __tests__/gold.test.ts (Reihenfolge, Ersparnis, Testphase, Vergleich, Texte vollständig). Jest 371/371.
+- Funktion «revenuecat» Version 3: Fremde ohne Anmeldung → 403 (live geprüft).
+- Offen bei dir: RevenueCat-Projekt einrichten (Entitlement «gold», Schlüssel), später App-Store-Produkte und die öffentlichen SDK-Schlüssel in .env.

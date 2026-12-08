@@ -45,14 +45,33 @@ async function refresh(userId: string): Promise<'gold' | 'none' | 'unknown_user'
   return data ? 'gold' : 'none';
 }
 
+// App nach Kauf/«Wiederherstellen»: angemeldete Person lässt ihren eigenen Stand nachschauen
+async function sync(authHeader: string | null): Promise<Response> {
+  const jwt = authHeader?.replace(/^Bearer\s+/i, '') ?? '';
+  const { data } = jwt ? await admin.auth.getUser(jwt) : { data: { user: null } };
+  const user = data.user;
+  if (!user) return json({ error: 'forbidden' }, 403);
+  if (!rcKey) return json({ error: 'not_configured' }, 503);
+  const { data: allowed } = await admin.rpc('rate_limit_hit', { p_user: user.id, p_action: 'gold_sync', p_limit: 20, p_window_seconds: 3600 });
+  if (allowed !== true) return json({ error: 'rate_limited' }, 429);
+  const r = await refresh(user.id);
+  if (r === 'error') return json({ error: 'retry' }, 502);
+  return json({ ok: true, gold: r === 'gold' });
+}
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
-  if (!sameSecret(req.headers.get('Authorization'), hookSecret)) return json({ error: 'forbidden' }, 403);
+  const auth = req.headers.get('Authorization');
+  const body = await req.json().catch(() => null);
+  const isHook = sameSecret(auth, hookSecret);
+  const isSync = !isHook && (body as { action?: unknown } | null)?.action === 'sync';
+  if (!isHook && !isSync) return json({ error: 'forbidden' }, 403);
+  if (isSync) return sync(auth);
   if (!rcKey) {
     console.error('REVENUECAT_SECRET_KEY fehlt');
     return json({ error: 'not_configured' }, 503);
   }
-  const ids = userIdsOf(await req.json().catch(() => null));
+  const ids = userIdsOf(body);
   if (ids.length === 0) return json({ ok: true, users: 0 }); // z. B. Testmeldung aus dem Dashboard
   const results: string[] = [];
   for (const id of ids) results.push(await refresh(id));

@@ -12,7 +12,7 @@ import { openPushSettings, pushSupported, registerPush } from '@/lib/push';
 import { saveProfile } from '@/lib/profile';
 import { loadMyAnswers, QUESTIONS } from '@/lib/values';
 import { useTheme } from '@/theme/ThemeContext';
-import { fonts } from '@/theme/tokens';
+import { brand, fonts } from '@/theme/tokens';
 
 export default function Profile() {
   const { t, i18n } = useTranslation();
@@ -101,6 +101,14 @@ export default function Profile() {
           />
         </>
       ) : null}
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => router.push('/gold')}
+        style={({ pressed }) => [styles.row, { borderColor: brand.gold, backgroundColor: theme.app.surface, opacity: pressed ? 0.7 : 1 }]}
+      >
+        <Text style={[styles.rowTitle, { color: brand.gold }]}>{t('gold.profileRow')}</Text>
+        <Text style={[styles.rowHint, { color: theme.app.textMuted }]}>{t('gold.profileHint')}</Text>
+      </Pressable>
       <Pressable
         accessibilityRole="button"
         onPress={() => router.push('/endorsements')}

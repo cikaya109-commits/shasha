@@ -646,5 +646,52 @@
     "farewellText_male": "Sohbet için teşekkür ederim. Arayışında sana gönülden en iyisini diliyorum.",
     "endedByOther_female": "{{name}} sohbeti nazikçe sonlandırdı. Artık yazamazsınız. Geçmiş {{date}} tarihine kadar görünür kalır.",
     "endedByOther_male": "{{name}} sohbeti nazikçe sonlandırdı. Artık yazamazsınız. Geçmiş {{date}} tarihine kadar görünür kalır."
+  },
+  "gold": {
+    "title": "shayra Gold",
+    "badge": "Gold üyesisin",
+    "intro": "Gold ile sana daha uygun kişileri görür ve daha fazla seçeneğe sahip olursun. Değerlerin ve kurallar herkes için aynı kalır.",
+    "active": "Gold aktif ve {{date}} tarihinde yenilenir.",
+    "activeTrial": "Ücretsiz deneme süren {{date}} tarihine kadar sürer.",
+    "activeCancelled": "Gold iptal edildi ve {{date}} tarihinde sona erer.",
+    "activeGrace": "Ödeme gerçekleşmedi. Lütfen mağazadaki ödeme yöntemini kontrol et. Gold {{date}} tarihine kadar aktif kalır.",
+    "manage": "Aboneliği yönet",
+    "free": "Ücretsiz",
+    "gold": "Gold",
+    "yes": "Evet",
+    "no": "Hayır",
+    "rows": {
+      "daily": "Günlük öneri",
+      "chat": "Eşleşmeden sonra sohbet",
+      "likes": "Kimin ilgi gösterdiğini gör",
+      "filters": "Gelişmiş filtreler",
+      "ghost": "Hayalet modu (görünmeden gez)"
+    },
+    "ghostFree": "Ülkende hayalet modu kadınlar için ücretsiz.",
+    "webOnly": "Gold'u yalnızca telefondaki uygulamadan alabilirsin.",
+    "notReady": "Gold yakında geliyor.",
+    "durations": {
+      "MONTHLY": "1 ay",
+      "THREE_MONTH": "3 ay",
+      "ANNUAL": "12 ay"
+    },
+    "perMonth": "Aylık {{price}}",
+    "trial": "{{days}} gün ücretsiz dene",
+    "save": "−%{{percent}}",
+    "startTrial": "{{days}} gün ücretsiz dene",
+    "buy": "Gold al",
+    "trialThen": "Sonrasında aylık {{price}}. Öncesinde istediğin zaman iptal edebilirsin.",
+    "notice": {
+      "thanks": "Teşekkürler! Gold artık aktif.",
+      "waiting": "Teşekkürler! Satın alman hâlâ kontrol ediliyor. Gold birkaç dakika içinde görünecek.",
+      "pending": "Satın alman hâlâ onay bekliyor.",
+      "error": "Olmadı. Lütfen tekrar dene.",
+      "restored": "Gold aboneliğin geri geldi.",
+      "restoreNone": "Aktif bir abonelik bulamadık."
+    },
+    "restore": "Satın alımları geri yükle",
+    "autoRenew": "Abonelik, bitişinden en az 24 saat önce iptal etmezsen otomatik olarak yenilenir. Ödeme ve iptal uygulama mağazan üzerinden yapılır.",
+    "profileRow": "shayra Gold",
+    "profileHint": "Daha fazla öneri, kimin ilgilendiğini gör, gelişmiş filtreler."
   }
 }
