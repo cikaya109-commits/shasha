@@ -3,13 +3,10 @@
 // Datenbank (photo_access). Die App kann keine Links mehr selbst erzeugen.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-import { AccessRow, combine, LINK_SECONDS, parseOwners, pickKey } from './logic.ts';
+import { AccessRow, combine, LINK_RATE_LIMITS, LINK_SECONDS, parseOwners, pickKey, allowedOrigins, checkOrigin, corsHeaders } from './logic.ts';
 
-const cors = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
+const origins = allowedOrigins(Deno.env.get('ALLOWED_ORIGINS'));
+let cors: Record<string, string> = corsHeaders(null, origins, 'POST, OPTIONS');
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
@@ -40,11 +37,25 @@ async function sign(bucket: string, paths: string[]): Promise<Map<string, string
 }
 
 Deno.serve(async (req) => {
+  const origin = req.headers.get('Origin');
+  // Fremde Webseiten sofort abweisen (vor jeder Arbeit); danach sind nur App oder erlaubte Seiten übrig
+  if (checkOrigin(origin, origins) === 'forbidden') return new Response(JSON.stringify({ error: 'forbidden_origin' }), { status: 403, headers: { 'Content-Type': 'application/json', Vary: 'Origin' } });
+  cors = corsHeaders(origin, origins, 'POST, OPTIONS');
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
 
   const uid = await currentUser(req);
   if (!uid) return json({ error: 'not_authenticated' }, 401);
+
+  // Höchstens 60 Anfragen pro Minute und 2000 pro Tag und Person (die App braucht weit weniger)
+  for (const [limit, seconds] of LINK_RATE_LIMITS) {
+    const { data: allowed, error } = await admin.rpc('rate_limit_hit', { p_user: uid, p_action: 'photo_links', p_limit: limit, p_window_seconds: seconds });
+    if (error) {
+      console.error('rate_limit_hit', error.message);
+      return json({ error: 'db_failed' }, 500);
+    }
+    if (allowed !== true) return json({ error: 'rate_limited' }, 429);
+  }
 
   let body: unknown;
   try {

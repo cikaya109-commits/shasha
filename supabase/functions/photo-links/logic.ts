@@ -6,6 +6,12 @@ export const LINK_SECONDS = 300;
 /** Höchstens so viele Profile pro Anfrage (25 Tagesvorschläge + Reserve). */
 export const MAX_OWNERS = 30;
 
+/** Grenzen pro Person: [Anzahl, Zeitfenster in Sekunden] – 60 pro Minute, 2000 pro Tag. */
+export const LINK_RATE_LIMITS: [number, number][] = [
+  [60, 60],
+  [2000, 86400],
+];
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Anfrage prüfen: { owners: [uuid, …] } → bereinigte Liste oder Fehler. */
@@ -51,4 +57,30 @@ export function combine(rows: AccessRow[], fullLinks: Map<string, string>, blurL
     full: r.full_path ? fullLinks.get(r.full_path) ?? null : null,
     blur: r.blur_path ? blurLinks.get(r.blur_path) ?? null : null,
   }));
+}
+
+// ---------------------------------------------------------------
+// Herkunft (CORS): Die Handy-App schickt keine «Origin». Browser schon – dann nur erlaubte Seiten
+// (Vorschau auf dem eigenen Rechner, später die eigene Webseite). Fremde Webseiten werden abgewiesen.
+// ---------------------------------------------------------------
+export const DEFAULT_ALLOWED_ORIGINS = ['http://localhost:4173', 'http://localhost:8081'];
+
+export function allowedOrigins(env: string | undefined): string[] {
+  const list = (env ?? '').split(',').map((o) => o.trim()).filter((o) => /^https?:\/\/[^/\s]+$/.test(o));
+  return list.length ? list : DEFAULT_ALLOWED_ORIGINS;
+}
+
+/** null = keine Origin (Handy-App) oder erlaubt; 'forbidden' = fremde Webseite. */
+export function checkOrigin(origin: string | null, allowed: string[]): 'ok' | 'forbidden' {
+  if (!origin) return 'ok';
+  return allowed.includes(origin) ? 'ok' : 'forbidden';
+}
+
+export function corsHeaders(origin: string | null, allowed: string[], methods: string): Record<string, string> {
+  const base: Record<string, string> = {
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+    'Access-Control-Allow-Methods': methods,
+    Vary: 'Origin',
+  };
+  return origin && allowed.includes(origin) ? { ...base, 'Access-Control-Allow-Origin': origin } : base;
 }

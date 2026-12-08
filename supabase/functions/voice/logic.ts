@@ -76,3 +76,29 @@ export function pickKey(keysJson: string | undefined, legacy: string | undefined
   }
   return legacy;
 }
+
+// ---------------------------------------------------------------
+// Herkunft (CORS): Die Handy-App schickt keine «Origin». Browser schon – dann nur erlaubte Seiten
+// (Vorschau auf dem eigenen Rechner, später die eigene Webseite). Fremde Webseiten werden abgewiesen.
+// ---------------------------------------------------------------
+export const DEFAULT_ALLOWED_ORIGINS = ['http://localhost:4173', 'http://localhost:8081'];
+
+export function allowedOrigins(env: string | undefined): string[] {
+  const list = (env ?? '').split(',').map((o) => o.trim()).filter((o) => /^https?:\/\/[^/\s]+$/.test(o));
+  return list.length ? list : DEFAULT_ALLOWED_ORIGINS;
+}
+
+/** null = keine Origin (Handy-App) oder erlaubt; 'forbidden' = fremde Webseite. */
+export function checkOrigin(origin: string | null, allowed: string[]): 'ok' | 'forbidden' {
+  if (!origin) return 'ok';
+  return allowed.includes(origin) ? 'ok' : 'forbidden';
+}
+
+export function corsHeaders(origin: string | null, allowed: string[], methods: string): Record<string, string> {
+  const base: Record<string, string> = {
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+    'Access-Control-Allow-Methods': methods,
+    Vary: 'Origin',
+  };
+  return origin && allowed.includes(origin) ? { ...base, 'Access-Control-Allow-Origin': origin } : base;
+}

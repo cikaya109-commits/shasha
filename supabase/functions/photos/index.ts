@@ -18,6 +18,9 @@ import {
   MAX_UPLOAD_BYTES,
   nextPosition,
   fitWithin,
+  allowedOrigins,
+  checkOrigin,
+  corsHeaders,
 } from './logic.ts';
 import {
   decidePhoto,
@@ -29,11 +32,8 @@ import {
   type Cover,
 } from './moderation.ts';
 
-const cors = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, DELETE, OPTIONS',
-};
+const origins = allowedOrigins(Deno.env.get('ALLOWED_ORIGINS'));
+let cors: Record<string, string> = corsHeaders(null, origins, 'POST, DELETE, OPTIONS');
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
@@ -252,6 +252,10 @@ async function remove(req: Request, uid: string): Promise<Response> {
 }
 
 Deno.serve(async (req) => {
+  const origin = req.headers.get('Origin');
+  // Fremde Webseiten sofort abweisen (vor jeder Arbeit); danach sind nur App oder erlaubte Seiten übrig
+  if (checkOrigin(origin, origins) === 'forbidden') return new Response(JSON.stringify({ error: 'forbidden_origin' }), { status: 403, headers: { 'Content-Type': 'application/json', Vary: 'Origin' } });
+  cors = corsHeaders(origin, origins, 'POST, DELETE, OPTIONS');
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   // Nachprüfen aller ungeprüften Fotos: nur mit dem Dienstschlüssel (Moderation/Zeitplan)
   if (req.method === 'POST' && new URL(req.url).searchParams.get('action') === 'recheck') {

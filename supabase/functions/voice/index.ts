@@ -17,13 +17,13 @@ import {
   sniffAudio,
   statusFor,
   VOICE_LINK_SECONDS,
+  allowedOrigins,
+  checkOrigin,
+  corsHeaders,
 } from './logic.ts';
 
-const cors = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
+const origins = allowedOrigins(Deno.env.get('ALLOWED_ORIGINS'));
+let cors: Record<string, string> = corsHeaders(null, origins, 'POST, OPTIONS');
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
@@ -116,6 +116,10 @@ async function links(req: Request, uid: string): Promise<Response> {
 }
 
 Deno.serve(async (req) => {
+  const origin = req.headers.get('Origin');
+  // Fremde Webseiten sofort abweisen (vor jeder Arbeit); danach sind nur App oder erlaubte Seiten übrig
+  if (checkOrigin(origin, origins) === 'forbidden') return new Response(JSON.stringify({ error: 'forbidden_origin' }), { status: 403, headers: { 'Content-Type': 'application/json', Vary: 'Origin' } });
+  cors = corsHeaders(origin, origins, 'POST, OPTIONS');
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
   const uid = await currentUser(req);
