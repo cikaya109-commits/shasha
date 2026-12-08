@@ -190,3 +190,68 @@ Stand: 6. Dezember 2026 (Abend)
 - 1 Testnummern: Ablaufdatum der festen SMS-Codes von 30.06.2027 auf 31.01.2027 vorgezogen. Neues Werkzeug `npm run testphones -- status | until JJJJ-MM-TT | off` (höchstens 90 Tage voraus; `off` entfernt alle Testnummern – vor dem Start ausführen, zusammen mit `npm run demo:remove`).
 - 2 Blockieren: Knopf «Name blockieren» im Profil eines Matches, mit Bestätigung. Beendet den Match; beide sehen sich nirgends mehr (Server-Regeln und Tests gab es schon). «Melden» folgt in Etappe 6.
 - Offen gelassen (auf Wunsch): 3 Textfilter austricksbar → Etappe 6; 4 Match beenden → Etappe 5; 5 Bremse für Foto-Links → später; 6 Passwort-Warnung → nicht relevant.
+
+## Etappe 4 – Chat und Anrufe (Zweig etappe-4/chat)
+
+Entscheidungen: Anrufe mit Stream (Daten in Europa); zuerst 4.1–4.4 (Expo Go), Push und Anrufe nach Apple-Freigabe; «Gelesen»-Anzeige ja, abschaltbar (wer sie ausschaltet, sieht sie auch bei anderen nicht).
+
+### 4.1 Nachrichten-Datenbank
+- Tabelle messages (Text und – vorbereitet – Sprachnachricht bis 60 s), Echtzeit eingeschaltet.
+- Lesen nur für die zwei Personen eines aktiven Matches; nicht bei wartend, beendet, blockiert oder gesperrtem Gegenüber.
+- Schreiben nur über send_message(): höchstens 500 Zeichen, nicht leer, höchstens 20 Nachrichten pro Minute.
+- Erste 3 eigenen Nachrichten pro Chat: Telefonnummern, E-Mails, Links → Nachricht ausgeblendet (Text wird gar nicht gespeichert), Hinweis für beide.
+- Lesestände in chat_reads, nur über Funktionen: mark_chat_read(), get_partner_read() (nur wenn beide «Gelesen» eingeschaltet haben). Neue Profil-Einstellung read_receipts.
+- get_matches() liefert jetzt auch letzte Nachricht und Zahl der ungelesenen; sortiert nach letzter Bewegung.
+- Tests: 8 neue DB-Tests (87 total), App 185.
+
+### 4.2 Chat-Bildschirm
+- Neuer Bildschirm /chat/[id]: Nachrichten in Echtzeit, Tages-Trennlinien, Uhrzeit, ältere Nachrichten beim Hochscrollen, Zeichen-Zähler ab 450 Zeichen.
+- Ausgeblendete Nachrichten: gestrichelter Hinweis für beide (Text wurde nie gespeichert). Hinweis zur 3-Nachrichten-Regel über dem Eingabefeld, solange man selbst weniger als 3 Nachrichten geschrieben hat.
+- «Gelesen» unter der letzten eigenen gelesenen Nachricht (alle 10 s nachgeschaut), Schalter «Gelesen anzeigen» im Profil.
+- Kopfzeile mit Foto und Name (öffnet das Profil), Menü ⋯: Profil ansehen, Blockieren (gemeinsamer BlockDialog).
+- Matches-Liste: letzte Nachricht («Du: …», «Ausgeblendete Nachricht»), Uhrzeit, rote Zahl ungelesener Nachrichten; Tipp öffnet den Chat. «Nachricht schreiben» (Animation und Profil) öffnet den Chat.
+- Live mit zwei Konten getestet (Amina ↔ Omar): Echtzeit, Ausblenden, Gelesen.
+- Tests: App 194.
+
+### 4.3 Sprachnachrichten
+- Private Ablage «voice» (1,5 MB, nur Audio-Formate). Pfad <match>/<absender>/<zufalls-id>.<endung>.
+- Hochladen nur in den eigenen Ordner eines aktiven Matches, höchstens 30 Dateien in 10 Minuten; kein Ändern oder Löschen.
+- Abspielen nur für die zwei Personen des Matches und nur für wirklich gesendete Dateien; Links 5 Minuten gültig. Nach Blockieren nicht mehr abspielbar.
+- send_voice_message(): prüft Pfad, Datei, Besitz, Dauer 1–60 s, jede Datei nur einmal, gleiche Spam-Bremse wie Text.
+- App (expo-audio): Mikrofon gedrückt halten (Zeitanzeige, automatisch Schluss nach 60 s), danach anhören, löschen oder senden. Ein gemeinsamer Abspieler mit Fortschritt. Mono 64 kbit/s (60 s ≈ 0,5 MB).
+- Mikrofon-Erlaubnis-Text in app.json (wirkt erst in der eigenen Test-App; Expo Go fragt mit eigenem Text).
+- Für den Sicherheits-Check 4.7 vormerken: gesprochene Telefonnummern lassen sich nicht filtern; nicht gesendete Aufnahmen bleiben in der Ablage (Aufräumen); Dateiinhalt wird nicht geprüft.
+- Tests: 4 neue DB-Tests (91 total), App 200. Live mit simuliertem Mikrofon getestet (Amina → Omar).
+
+### 4.4 Hinweise in der App
+- get_inbox_count(): Zahl für den Tab «Matches» = ungelesene Nachrichten + neue Matches, deren Chat noch nie geöffnet wurde. Blockierte, beendete und gesperrte zählen nicht.
+- Echtzeit auch für Matches (neuer Match → Zahl stimmt sofort). Leseregeln gelten auch in Echtzeit.
+- Rote Zahl am Tab «Matches» (ab 100: «99+»). Aktualisiert bei neuer Nachricht, neuem Match, Chat gelesen und beim Zurückkehren in die App.
+- Einblendung oben «Neue Nachricht von …» mit Vorschau (Text gekürzt, «Sprachnachricht» oder «Ausgeblendete Nachricht» – der versteckte Inhalt wird nie gezeigt). Nicht für den gerade offenen Chat, verschwindet nach 6 s, Antippen öffnet den Chat, ✕ schliesst. Ohne Bewegung bei «Bewegung reduzieren».
+- Matches-Liste aktualisiert sich live, solange sie offen ist.
+- Tests: 2 neue DB-Tests (93 total), App 214. Live getestet (Omar schreibt → Amina sieht Zahl und Einblendung).
+
+### 4.7 Sicherheits-Check Etappe 4 (Befunde)
+Geprüft live mit echten Anmeldungen (Bilal ohne Match, Adam mit anderem Match, Omar beteiligt) und Echtzeit-Mithören.
+Hält: fremde Chats lesen/schreiben/als gelesen markieren, «Gelesen» abfragen, fremde Sprachnachrichten laden/verlinken/auflisten, in fremde Ordner hochladen, fremde Audiodatei weiterverwenden, direkt in Tabellen schreiben/ändern/löschen, Lesestand fälschen, Dateien überschreiben, Textdateien hochladen, 501 Zeichen; Echtzeit liefert Fremden nichts. Sicherheitsberater: nur die 2 bekannten Hinweise.
+1. Unsichtbare Zeichen (z. B. 079​123​45​67 mit Null-Breite-Zeichen) umgehen den Kontakt-Filter – im Chat und in Profiltexten.
+2. Beteiligte können selbst Links zu Sprachnachrichten mit 1 Jahr Gültigkeit erzeugen; der Link funktioniert auch nach dem Blockieren weiter.
+3. Speicher: bis 30 Dateien à 1,5 MB pro 10 Min, nie gesendete Dateien bleiben für immer (1 Testdatei von heute liegt noch dort, lässt sich ohne Aufräum-Funktion nicht löschen).
+4. Dateiinhalt wird nicht geprüft (HTML als «Audio» angenommen).
+5. Filter-Lücken: ausgeschriebene Zahlen, O/l statt 0/1, «at … dot» ohne Klammern, Instagram/Snapchat/Telegram-Namen.
+6. Gesprochene Nummern in Sprachnachrichten nicht filterbar.
+7. Keine Tagesgrenze für Nachrichten (nur 20 pro Minute).
+8. Echtzeit für die Hinweise hört auf alle eigenen Chats; bei sehr vielen gleichzeitigen Nutzern später umstellen.
+Noch offen aus Etappe 3: CORS «*» und keine Bremse bei photo-links. Testnummern gelten bis 31.01.2027.
+
+**Behoben (OK für 1, 2, 3, 4, 5, 7):** Migration 20261208120000_sicherheit_chat.sql, Serverfunktion «voice»
+- 1: Unsichtbare Zeichen und besondere Leerzeichen werden vor der Prüfung entfernt und auch nicht gespeichert (Chat, Profil, Mahr). Emojis (ZWJ) und Urdu (ZWNJ) bleiben ganz. Nachrichten nur aus unsichtbaren Zeichen gelten als leer.
+- 2: Die App kann keine Links mehr selbst erzeugen und nicht mehr direkt hochladen. Links nur über «voice», 5 Minuten gültig, nur im aktiven, nicht blockierten Match.
+- 3: Sprachnachrichten: höchstens 10 in 10 Minuten und 100 pro Tag. Datei wird nur abgelegt, wenn gesendet werden darf; scheitert das Speichern, wird sie sofort gelöscht. Liegengebliebene Dateien (älter als 1 h) räumt die Funktion bei jedem Senden weg.
+- 4: Die Funktion prüft den Dateianfang (M4A, WebM, Ogg, AAC). HTML, JPEG, PDF usw. werden abgelehnt.
+- 5: Filter erkennt jetzt auch «at … dot/punkt», Mail-Anbieter (gmail, bluewin …), Ziffern als Wörter (de, en, fr, tr, id), O/l statt 0/1, Instagram/Snapchat/Telegram/WhatsApp-Namen. App-Prüfung (src/lib/contact.ts) gleich.
+- 7: Tagesgrenze 500 Nachrichten in 24 Stunden (Text und Sprache), Meldung in 7 Sprachen.
+- Tests: DB 100, App 248. Live geprüft: alle Angriffe abgewiesen, echte Sprachnachricht senden und abspielen im Browser ok.
+- Bekannt: Dateien über 1,5 MB werden abgewiesen, die Verbindung bricht dabei aber ohne saubere Meldung ab (App schickt nie so grosse Dateien).
+- Sicherheitsberater: Hinweise «Funktion für angemeldete Personen aufrufbar» gelten bewusst für die App-Funktionen (jede prüft selbst). Die neuen Dienst-Funktionen (voice_*) sind für die App gesperrt.
+

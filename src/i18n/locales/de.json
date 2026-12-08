@@ -93,9 +93,13 @@
     "waiting": "Wartet auf einen freien Platz",
     "waitingLong": "Ihr habt gegenseitiges Interesse. Das Gespräch wartet, bis bei euch beiden ein Platz frei ist.",
     "error": "Die Matches konnten nicht geladen werden.",
-    "open": "Profil von {{name}} öffnen",
     "notFound": "Dieses Match gibt es nicht mehr.",
-    "chatSoon": "Der Chat kommt im nächsten Schritt. Dann könnt ihr euch hier schreiben."
+    "openChat": "Chat mit {{name}} öffnen",
+    "unread": "{{count}} ungelesen",
+    "noMessage": "Neuer Match – schreib die erste Nachricht.",
+    "hidden": "Ausgeblendete Nachricht",
+    "voice": "Sprachnachricht",
+    "you": "Du: {{text}}"
   },
   "match": {
     "title": "Gegenseitiges Interesse!",
@@ -113,6 +117,46 @@
     "cancel": "Abbrechen",
     "error": "Blockieren hat nicht geklappt. Bitte versuche es erneut."
   },
+  "chat": {
+    "placeholder": "Nachricht schreiben …",
+    "send": "Senden",
+    "menu": "Mehr",
+    "viewProfile": "Profil ansehen",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "read": "Gelesen",
+    "emptyTitle": "Sag Salam!",
+    "empty_female": "Ein kurzer Gruss und eine Frage zu ihrem Profil sind ein guter Anfang.",
+    "empty_male": "Ein kurzer Gruss und eine Frage zu seinem Profil sind ein guter Anfang.",
+    "rule": "In den ersten 3 Nachrichten werden Telefonnummern, E-Mail-Adressen und Links ausgeblendet.",
+    "hiddenMine": "Ausgeblendet: In den ersten 3 Nachrichten sind keine Telefonnummern, E-Mail-Adressen oder Links erlaubt.",
+    "hiddenTheirs": "Diese Nachricht wurde ausgeblendet, weil sie Kontaktangaben enthielt.",
+    "voiceSoon": "Sprachnachricht",
+    "left": "Noch {{count}} Zeichen",
+    "loadError": "Der Chat konnte nicht geladen werden.",
+    "errors": {
+      "not_available": "Dieser Chat ist nicht mehr verfügbar.",
+      "empty_message": "Die Nachricht ist leer.",
+      "message_too_long": "Höchstens 500 Zeichen pro Nachricht.",
+      "too_many_messages": "Du schreibst gerade sehr schnell. Warte kurz und versuche es dann erneut.",
+      "network": "Keine Verbindung. Bitte versuche es erneut.",
+      "unknown": "Senden hat nicht geklappt. Bitte versuche es erneut.",
+      "daily_limit": "Für heute hast du sehr viele Nachrichten geschickt. Morgen geht es weiter."
+    },
+    "play": "Abspielen",
+    "pause": "Pause",
+    "voiceLength": "Sprachnachricht, {{time}}",
+    "voice": {
+      "hold": "Sprachnachricht aufnehmen",
+      "holdHint": "Gedrückt halten zum Aufnehmen, loslassen zum Beenden. Höchstens 60 Sekunden.",
+      "release": "Loslassen zum Beenden",
+      "tooShort": "Halte das Mikrofon gedrückt, während du sprichst.",
+      "micDenied": "Ohne Zugriff aufs Mikrofon geht keine Sprachnachricht. Du kannst ihn in den Einstellungen des Handys erlauben.",
+      "upload": "Die Sprachnachricht konnte nicht übertragen werden. Bitte versuche es erneut.",
+      "discard": "Aufnahme löschen",
+      "send": "Sprachnachricht senden"
+    }
+  },
   "profile": {
     "title": "Mein Profil",
     "idealPartner_female": "Mein idealer Partner",
@@ -121,7 +165,9 @@
     "edit": "Profil bearbeiten",
     "empty": "Noch leer.",
     "unblurTitle": "Fotos nicht unscharf zeigen",
-    "unblurHint": "Dann sehen Personen, denen du vorgeschlagen wirst, deine Fotos sofort scharf. Normal: unscharf bis zum gegenseitigen Interesse."
+    "unblurHint": "Dann sehen Personen, denen du vorgeschlagen wirst, deine Fotos sofort scharf. Normal: unscharf bis zum gegenseitigen Interesse.",
+    "readTitle": "«Gelesen» anzeigen",
+    "readHint": "Andere sehen, wann du ihre Nachrichten gelesen hast, und du siehst es bei ihnen. Schaltest du es aus, siehst du es auch bei anderen nicht."
   },
   "meta": {
     "locale": "de-CH"
@@ -390,5 +436,11 @@
       }
     },
     "questionOf": "Frage {{current}} von {{total}}"
+  },
+  "notify": {
+    "newFrom": "Neue Nachricht von {{name}}",
+    "openHint": "Öffnet den Chat",
+    "close": "Hinweis schliessen",
+    "badge": "{{count}} neu"
   }
 }

@@ -10,6 +10,14 @@ export type Match = Omit<Card, 'rank' | 'my_action'> & {
   match_id: string;
   status: 'active' | 'waiting' | 'ended';
   matched_at: string;
+  /** Letzte Nachricht (null, solange noch niemand geschrieben hat) */
+  last_message_at: string | null;
+  last_message_type: 'text' | 'voice' | null;
+  /** null bei Sprachnachricht oder ausgeblendeter Nachricht */
+  last_message_body: string | null;
+  last_message_hidden: boolean | null;
+  last_from_me: boolean | null;
+  unread_count: number;
 };
 
 /** So lange gilt ein Match in der Liste als «Neu». */
@@ -20,9 +28,12 @@ export function isFreshMatch(matchedAt: string, now: number = Date.now()): boole
   return Number.isFinite(t) && now - t < NEW_MATCH_MS && now >= t;
 }
 
-/** Neueste zuerst (der Server sortiert schon so; hier zur Sicherheit). */
+/** Zeitpunkt der letzten Bewegung: letzte Nachricht, sonst der Match selbst. */
+export const lastActivity = (m: Pick<Match, 'matched_at' | 'last_message_at'>) => Date.parse(m.last_message_at ?? m.matched_at);
+
+/** Neueste Bewegung zuerst (der Server sortiert schon so; hier zur Sicherheit). */
 export function sortMatches(list: Match[]): Match[] {
-  return [...list].sort((a, b) => Date.parse(b.matched_at) - Date.parse(a.matched_at));
+  return [...list].sort((a, b) => lastActivity(b) - lastActivity(a));
 }
 
 export function findMatch(list: Match[], matchId: string): Match | null {

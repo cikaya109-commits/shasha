@@ -93,9 +93,13 @@
     "waiting": "En attente d’une place libre",
     "waitingLong": "Vous êtes intéressés l’un par l’autre. La conversation attend qu’une place se libère chez vous deux.",
     "error": "Impossible de charger tes matchs.",
-    "open": "Ouvrir le profil de {{name}}",
     "notFound": "Ce match n’existe plus.",
-    "chatSoon": "Le chat arrive à la prochaine étape. Vous pourrez alors vous écrire ici."
+    "openChat": "Ouvrir le chat avec {{name}}",
+    "unread": "{{count}} non lus",
+    "noMessage": "Nouveau match – écris le premier message.",
+    "hidden": "Message masqué",
+    "voice": "Message vocal",
+    "you": "Toi : {{text}}"
   },
   "match": {
     "title": "Intérêt mutuel !",
@@ -113,6 +117,46 @@
     "cancel": "Annuler",
     "error": "Le blocage n’a pas fonctionné. Merci de réessayer."
   },
+  "chat": {
+    "placeholder": "Écrire un message …",
+    "send": "Envoyer",
+    "menu": "Plus",
+    "viewProfile": "Voir le profil",
+    "today": "Aujourd’hui",
+    "yesterday": "Hier",
+    "read": "Lu",
+    "emptyTitle": "Dis salam !",
+    "empty_female": "Une courte salutation et une question sur son profil sont un bon début.",
+    "empty_male": "Une courte salutation et une question sur son profil sont un bon début.",
+    "rule": "Dans les 3 premiers messages, les numéros de téléphone, adresses e-mail et liens sont masqués.",
+    "hiddenMine": "Masqué : pas de numéro de téléphone, d’adresse e-mail ni de lien dans les 3 premiers messages.",
+    "hiddenTheirs": "Ce message a été masqué, car il contenait des coordonnées.",
+    "voiceSoon": "Message vocal",
+    "left": "Encore {{count}} caractères",
+    "loadError": "Impossible de charger le chat.",
+    "errors": {
+      "not_available": "Ce chat n’est plus disponible.",
+      "empty_message": "Le message est vide.",
+      "message_too_long": "500 caractères maximum par message.",
+      "too_many_messages": "Tu écris très vite. Attends un instant et réessaie.",
+      "network": "Pas de connexion. Merci de réessayer.",
+      "unknown": "L’envoi n’a pas fonctionné. Merci de réessayer.",
+      "daily_limit": "Tu as envoyé beaucoup de messages aujourd’hui. Tu pourras continuer demain."
+    },
+    "play": "Lire",
+    "pause": "Pause",
+    "voiceLength": "Message vocal, {{time}}",
+    "voice": {
+      "hold": "Enregistrer un message vocal",
+      "holdHint": "Maintiens pour enregistrer, relâche pour arrêter. 60 secondes maximum.",
+      "release": "Relâche pour arrêter",
+      "tooShort": "Garde le micro appuyé pendant que tu parles.",
+      "micDenied": "Les messages vocaux ont besoin du micro. Tu peux l’autoriser dans les réglages du téléphone.",
+      "upload": "Le message vocal n’a pas pu être envoyé. Merci de réessayer.",
+      "discard": "Supprimer l’enregistrement",
+      "send": "Envoyer le message vocal"
+    }
+  },
   "profile": {
     "title": "Mon profil",
     "idealPartner_female": "Mon partenaire idéal",
@@ -121,7 +165,9 @@
     "edit": "Modifier le profil",
     "empty": "Encore vide.",
     "unblurTitle": "Ne pas flouter mes photos",
-    "unblurHint": "Les personnes à qui ton profil est proposé verront tes photos nettes tout de suite. Par défaut : floues jusqu'à l'intérêt mutuel."
+    "unblurHint": "Les personnes à qui ton profil est proposé verront tes photos nettes tout de suite. Par défaut : floues jusqu'à l'intérêt mutuel.",
+    "readTitle": "Afficher « Lu »",
+    "readHint": "Les autres voient quand tu as lu leurs messages, et tu le vois chez eux. Si tu le désactives, tu ne le vois plus chez les autres non plus."
   },
   "meta": {
     "locale": "fr"
@@ -390,5 +436,11 @@
       }
     },
     "questionOf": "Question {{current}} sur {{total}}"
+  },
+  "notify": {
+    "newFrom": "Nouveau message de {{name}}",
+    "openHint": "Ouvre la discussion",
+    "close": "Fermer l’avis",
+    "badge": "{{count}} nouveau(x)"
   }
 }

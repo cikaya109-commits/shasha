@@ -12,6 +12,7 @@ import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AuthProvider } from '@/lib/auth';
+import { NotificationsProvider } from '@/lib/notifications';
 import { ThemeProvider } from '@/theme/ThemeContext';
 
 SplashScreen.preventAutoHideAsync();
@@ -34,7 +35,9 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <ThemeProvider>
         <AuthProvider>
-          <Stack screenOptions={{ headerShown: false }} />
+          <NotificationsProvider>
+            <Stack screenOptions={{ headerShown: false }} />
+          </NotificationsProvider>
         </AuthProvider>
       </ThemeProvider>
     </SafeAreaProvider>

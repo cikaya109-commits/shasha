@@ -45,6 +45,13 @@
           "cameraPermission": false,
           "microphonePermission": false
         }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "shayra uses the microphone only while you record a voice message in a chat.",
+          "recordAudioAndroid": true
+        }
       ]
     ],
     "scheme": "shayra",

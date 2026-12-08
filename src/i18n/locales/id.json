@@ -93,9 +93,13 @@
     "waiting": "Menunggu tempat kosong",
     "waitingLong": "Kalian saling tertarik. Percakapan menunggu sampai kalian berdua punya tempat kosong.",
     "error": "Kecocokan tidak dapat dimuat.",
-    "open": "Buka profil {{name}}",
     "notFound": "Kecocokan ini sudah tidak ada.",
-    "chatSoon": "Chat hadir di langkah berikutnya. Nanti kalian bisa saling menulis di sini."
+    "openChat": "Buka chat dengan {{name}}",
+    "unread": "{{count}} belum dibaca",
+    "noMessage": "Kecocokan baru – tulis pesan pertama.",
+    "hidden": "Pesan disembunyikan",
+    "voice": "Pesan suara",
+    "you": "Kamu: {{text}}"
   },
   "match": {
     "title": "Saling tertarik!",
@@ -113,6 +117,46 @@
     "cancel": "Batal",
     "error": "Pemblokiran gagal. Silakan coba lagi."
   },
+  "chat": {
+    "placeholder": "Tulis pesan …",
+    "send": "Kirim",
+    "menu": "Lainnya",
+    "viewProfile": "Lihat profil",
+    "today": "Hari ini",
+    "yesterday": "Kemarin",
+    "read": "Dibaca",
+    "emptyTitle": "Ucapkan salam!",
+    "empty_female": "Salam singkat dan pertanyaan tentang profilnya adalah awal yang baik.",
+    "empty_male": "Salam singkat dan pertanyaan tentang profilnya adalah awal yang baik.",
+    "rule": "Di 3 pesan pertama, nomor telepon, alamat email, dan tautan disembunyikan.",
+    "hiddenMine": "Disembunyikan: nomor telepon, alamat email, atau tautan tidak boleh di 3 pesan pertama.",
+    "hiddenTheirs": "Pesan ini disembunyikan karena berisi data kontak.",
+    "voiceSoon": "Pesan suara",
+    "left": "Sisa {{count}} karakter",
+    "loadError": "Chat tidak dapat dimuat.",
+    "errors": {
+      "not_available": "Chat ini sudah tidak tersedia.",
+      "empty_message": "Pesan kosong.",
+      "message_too_long": "Maksimal 500 karakter per pesan.",
+      "too_many_messages": "Kamu menulis sangat cepat. Tunggu sebentar lalu coba lagi.",
+      "network": "Tidak ada koneksi. Silakan coba lagi.",
+      "unknown": "Gagal mengirim. Silakan coba lagi.",
+      "daily_limit": "Kamu sudah mengirim sangat banyak pesan hari ini. Lanjutkan besok."
+    },
+    "play": "Putar",
+    "pause": "Jeda",
+    "voiceLength": "Pesan suara, {{time}}",
+    "voice": {
+      "hold": "Rekam pesan suara",
+      "holdHint": "Tahan untuk merekam, lepaskan untuk berhenti. Maksimal 60 detik.",
+      "release": "Lepaskan untuk berhenti",
+      "tooShort": "Tahan mikrofon selama kamu berbicara.",
+      "micDenied": "Pesan suara memerlukan akses mikrofon. Kamu bisa mengizinkannya di pengaturan ponsel.",
+      "upload": "Pesan suara gagal dikirim. Silakan coba lagi.",
+      "discard": "Hapus rekaman",
+      "send": "Kirim pesan suara"
+    }
+  },
   "profile": {
     "title": "Profil saya",
     "idealPartner_female": "Pasangan ideal saya",
@@ -121,7 +165,9 @@
     "edit": "Ubah profil",
     "empty": "Masih kosong.",
     "unblurTitle": "Jangan buramkan fotoku",
-    "unblurHint": "Orang yang menerima profilmu sebagai saran akan langsung melihat fotomu dengan jelas. Bawaan: buram sampai ada ketertarikan timbal balik."
+    "unblurHint": "Orang yang menerima profilmu sebagai saran akan langsung melihat fotomu dengan jelas. Bawaan: buram sampai ada ketertarikan timbal balik.",
+    "readTitle": "Tampilkan «Dibaca»",
+    "readHint": "Orang lain melihat kapan kamu membaca pesan mereka, dan kamu melihatnya pada mereka. Jika dimatikan, kamu juga tidak melihatnya pada orang lain."
   },
   "meta": {
     "locale": "id"
@@ -390,5 +436,11 @@
       }
     },
     "questionOf": "Pertanyaan {{current}} dari {{total}}"
+  },
+  "notify": {
+    "newFrom": "Pesan baru dari {{name}}",
+    "openHint": "Membuka obrolan",
+    "close": "Tutup pemberitahuan",
+    "badge": "{{count}} baru"
   }
 }

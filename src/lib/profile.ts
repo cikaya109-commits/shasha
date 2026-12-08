@@ -35,6 +35,7 @@ export type Profile = {
   income_range: (typeof INCOME)[number] | null;
   /** Fotos für Vorschläge scharf zeigen (Unschärfe abgeschaltet) */
   show_photos_unblurred: boolean;
+  read_receipts: boolean;
   /** Anzahl Fotos, die nicht abgelehnt wurden (nur in der App berechnet) */
   photo_count: number;
 };
@@ -98,7 +99,7 @@ export function cleanForGender(patch: ProfilePatch, gender: Gender): ProfilePatc
 }
 
 const COLUMNS =
-  'id, gender, first_name, nationality, country, city, job, education, height_cm, weight_kg, marital_status, children, marriage_timing, relocate, languages, about, ideal_partner, cover, income_range, show_photos_unblurred';
+  'id, gender, first_name, nationality, country, city, job, education, height_cm, weight_kg, marital_status, children, marriage_timing, relocate, languages, about, ideal_partner, cover, income_range, show_photos_unblurred, read_receipts';
 
 export async function loadMyProfile(userId: string): Promise<Profile | null> {
   if (!supabase) return null;

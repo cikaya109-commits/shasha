@@ -93,9 +93,13 @@
     "waiting": "Boş yer bekleniyor",
     "waitingLong": "Karşılıklı ilginiz var. Sohbet, ikinizde de yer açılana kadar bekliyor.",
     "error": "Eşleşmeler yüklenemedi.",
-    "open": "{{name}} profilini aç",
     "notFound": "Bu eşleşme artık yok.",
-    "chatSoon": "Sohbet bir sonraki adımda geliyor. O zaman burada yazışabilirsiniz."
+    "openChat": "{{name}} ile sohbeti aç",
+    "unread": "{{count}} okunmamış",
+    "noMessage": "Yeni eşleşme – ilk mesajı yaz.",
+    "hidden": "Gizlenen mesaj",
+    "voice": "Sesli mesaj",
+    "you": "Sen: {{text}}"
   },
   "match": {
     "title": "Karşılıklı ilgi!",
@@ -113,6 +117,46 @@
     "cancel": "Vazgeç",
     "error": "Engelleme olmadı. Lütfen tekrar dene."
   },
+  "chat": {
+    "placeholder": "Mesaj yaz …",
+    "send": "Gönder",
+    "menu": "Daha fazla",
+    "viewProfile": "Profili gör",
+    "today": "Bugün",
+    "yesterday": "Dün",
+    "read": "Okundu",
+    "emptyTitle": "Selam ver!",
+    "empty_female": "Kısa bir selam ve profiliyle ilgili bir soru iyi bir başlangıçtır.",
+    "empty_male": "Kısa bir selam ve profiliyle ilgili bir soru iyi bir başlangıçtır.",
+    "rule": "İlk 3 mesajda telefon numaraları, e-posta adresleri ve bağlantılar gizlenir.",
+    "hiddenMine": "Gizlendi: İlk 3 mesajda telefon numarası, e-posta adresi veya bağlantı yazılamaz.",
+    "hiddenTheirs": "Bu mesaj iletişim bilgisi içerdiği için gizlendi.",
+    "voiceSoon": "Sesli mesaj",
+    "left": "{{count}} karakter kaldı",
+    "loadError": "Sohbet yüklenemedi.",
+    "errors": {
+      "not_available": "Bu sohbet artık mevcut değil.",
+      "empty_message": "Mesaj boş.",
+      "message_too_long": "Mesaj başına en fazla 500 karakter.",
+      "too_many_messages": "Çok hızlı yazıyorsun. Biraz bekle ve tekrar dene.",
+      "network": "Bağlantı yok. Lütfen tekrar dene.",
+      "unknown": "Gönderilemedi. Lütfen tekrar dene.",
+      "daily_limit": "Bugün çok fazla mesaj gönderdin. Yarın devam edebilirsin."
+    },
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "voiceLength": "Sesli mesaj, {{time}}",
+    "voice": {
+      "hold": "Sesli mesaj kaydet",
+      "holdHint": "Kaydetmek için basılı tut, bitirmek için bırak. En fazla 60 saniye.",
+      "release": "Bitirmek için bırak",
+      "tooShort": "Konuşurken mikrofonu basılı tut.",
+      "micDenied": "Sesli mesaj için mikrofon izni gerekir. Telefon ayarlarından izin verebilirsin.",
+      "upload": "Sesli mesaj gönderilemedi. Lütfen tekrar dene.",
+      "discard": "Kaydı sil",
+      "send": "Sesli mesajı gönder"
+    }
+  },
   "profile": {
     "title": "Profilim",
     "idealPartner_female": "Hayalimdeki eş",
@@ -121,7 +165,9 @@
     "edit": "Profili düzenle",
     "empty": "Henüz boş.",
     "unblurTitle": "Fotoğraflarımı bulanık gösterme",
-    "unblurHint": "Önerildiğin kişiler fotoğraflarını hemen net görür. Varsayılan: karşılıklı ilgiye kadar bulanık."
+    "unblurHint": "Önerildiğin kişiler fotoğraflarını hemen net görür. Varsayılan: karşılıklı ilgiye kadar bulanık.",
+    "readTitle": "«Okundu» göster",
+    "readHint": "Diğerleri mesajlarını ne zaman okuduğunu görür, sen de onlarınkini görürsün. Kapatırsan başkalarınınkini de göremezsin."
   },
   "meta": {
     "locale": "tr"
@@ -390,5 +436,11 @@
       }
     },
     "questionOf": "Soru {{current}} / {{total}}"
+  },
+  "notify": {
+    "newFrom": "{{name}} adlı kişiden yeni mesaj",
+    "openHint": "Sohbeti açar",
+    "close": "Bildirimi kapat",
+    "badge": "{{count}} yeni"
   }
 }

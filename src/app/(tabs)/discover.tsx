@@ -219,7 +219,7 @@ export default function Discover() {
         onWrite={() => {
           const id = celebration?.matchId;
           setCelebration(null);
-          if (id) router.push({ pathname: '/match/[id]', params: { id } });
+          if (id) router.push({ pathname: '/chat/[id]', params: { id } });
         }}
       />
     </AppScreen>

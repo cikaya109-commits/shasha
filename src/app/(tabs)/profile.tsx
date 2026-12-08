@@ -7,6 +7,7 @@ import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
 import { SwitchRow } from '@/components/ui';
 import { aboutMe } from '@/i18n/gender';
 import { useAuth } from '@/lib/auth';
+import { setReadReceipts } from '@/lib/chat';
 import { saveProfile } from '@/lib/profile';
 import { loadMyAnswers, QUESTIONS } from '@/lib/values';
 import { useTheme } from '@/theme/ThemeContext';
@@ -29,6 +30,18 @@ export default function Profile() {
     else await refreshProfile();
     setSavingUnblur(false);
   };
+  const [readReceipts, setReadReceiptsState] = useState<boolean | null>(null);
+  const [savingRead, setSavingRead] = useState(false);
+  const showRead = readReceipts ?? profile?.read_receipts ?? true;
+  const toggleRead = async (value: boolean) => {
+    if (!profile) return;
+    setReadReceiptsState(value);
+    setSavingRead(true);
+    const ok = await setReadReceipts(profile.id, value);
+    if (!ok) setReadReceiptsState(!value);
+    else await refreshProfile();
+    setSavingRead(false);
+  };
   useFocusEffect(
     useCallback(() => {
       loadMyAnswers().then((list) => setAnswered(list.length));
@@ -46,6 +59,7 @@ export default function Profile() {
         <Text style={[styles.linkText, { color: theme.app.accent }]}>{t('profile.edit')}</Text>
       </Pressable>
       <SwitchRow title={t('profile.unblurTitle')} hint={t('profile.unblurHint')} value={showUnblurred} onChange={toggleUnblur} disabled={savingUnblur} />
+      <SwitchRow title={t('profile.readTitle')} hint={t('profile.readHint')} value={showRead} onChange={toggleRead} disabled={savingRead} />
       <PlaceholderCard
         heading={t('values.card.title')}
         text={answered === null ? '…' : t('values.card.answered', { count: answered, total: QUESTIONS.length })}
