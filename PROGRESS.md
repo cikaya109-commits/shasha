@@ -325,3 +325,22 @@ Geprüft: alle Tabellen haben RLS (die 3 Tabellen im Bereich «private» sind f�
 - 6: Herkunfts-Kopfzeilen werden pro Anfrage gesetzt. localhost bleibt erlaubt, solange keine eigene Web-Adresse existiert – vor dem Start ALLOWED_ORIGINS setzen.
 - Tests: 3 neue DB-Tests (129 total), App 312. Live geprüft: fremde Herkunft 403, localhost erlaubt, Foto-Links mit Demo-Konto ok, Nachprüfung mit falschem Passwort abgewiesen, mit Passwort aus der Datenbank ok, Zeitplan aktiv.
 - Vor dem Start: [ ] ALLOWED_ORIGINS setzen, [ ] Sightengine-Paket, [ ] Expo erweiterte Push-Sicherheit (Punkt 4/5)
+
+## Etappe 5b: Tazkiya und Fokus-Regel (Zweig etappe-5b/tazkiya)
+
+### 5b.1 Tazkiya in der Datenbank
+- Tabellen endorsement_invites (Link nur als Fingerabdruck gespeichert) und endorsements, RLS: nur die eigene Person liest, andere nur über get_endorsements() (Vorname mit Initiale, Beziehung, Jahre; Text nur bei Match bzw. für sich selbst).
+- Regeln: höchstens 3 Plätze (offene Einladungen + Empfehlungen, Zahl in app_config), Link 14 Tage, «Erinnern» = neuer Link, keine Familie (ausdrückliche Bestätigung), nicht die eigene Nummer, eine Nummer bürgt für höchstens 5 Personen, Text 20–400 Zeichen ohne Kontaktdaten/Beleidigungen, Empfehlung ausblendbar aber nie änderbar. Gesperrter Bürge → seine Empfehlungen markiert und unsichtbar.
+- Telefonnummern nie gespeichert, nur HMAC-Fingerabdruck mit Schlüssel im Vault.
+- Abweichung von der SPEC: statt «token» wird nur der Fingerabdruck des Links gespeichert (sicherer); darum erzeugt «Erinnern» einen neuen Link.
+- Tests: 4 neue DB-Tests (133 total).
+
+### 5b.2 Webseite für Bürgende
+- Seite /tazkiya im selben Expo-Code, online über EAS Hosting: https://shasha.expo.app/tazkiya#LINK (der Teil nach # geht nie an einen Server und wird nach dem Öffnen aus der Adresszeile entfernt; Seite nicht für Suchmaschinen).
+- Ablauf: Einleitung + «nicht Familie» → Name, Beziehung, Jahre, Text → Handynummer → SMS-Code → gespeichert. 7 Sprachen, Arabisch/Urdu rechts nach links.
+- Serverfunktion «tazkiya»: prüft zuerst alle Regeln ohne zu speichern (keine SMS für ungültige Angaben), Bremse 5 SMS/Stunde und 10/Tag pro einladender Person, Code über Vonage Verify v2 (Betrugsschutz von Vonage), Code nur für diesen Link und diese Nummer, 10 Minuten, 5 Versuche.
+- Testnummern ohne SMS (Code 123456): 41790000101–103 (app_config tazkiya_test_phones) – vor dem Start leeren.
+- Secret ALLOWED_ORIGINS = https://shasha.expo.app (+ localhost für die Vorschau).
+- Tests: 1 neuer DB-Test (134 total), App 334. Im Browser geprüft (Deutsch, Arabisch, Türkisch): ganzer Ablauf mit Testnummer, falscher Code, Link danach «schon erledigt», ungültiger Link. Testempfehlung «Yusuf A.» liegt bei Amina (Testkonto).
+- Offen: echte SMS mit der Nummer der Gründerin testen; eigene Domain (z. B. shayra.ch) später.
+
