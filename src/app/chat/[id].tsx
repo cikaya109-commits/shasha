@@ -29,6 +29,7 @@ import { useTranslation } from 'react-i18next';
 import { PlaceholderCard } from '@/components/AppScreen';
 import { Background } from '@/components/Background';
 import { BlockDialog } from '@/components/BlockDialog';
+import { EndConversationDialog } from '@/components/EndConversationDialog';
 import { ShieldIcon } from '@/components/icons';
 import { LinkButton } from '@/components/ui';
 import { VoiceBubble } from '@/components/VoiceBubble';
@@ -51,7 +52,7 @@ import {
 } from '@/lib/chat';
 import { getActiveChat, setActiveChat } from '@/lib/inbox';
 import { flagNotice, markSafetyTipsSeen, safetyTipsSeen } from '@/lib/safety';
-import { endConversation, endedKind, findMatch, loadMatches, readableUntil, silenceDaysLeft, type Match } from '@/lib/matches';
+import { endedKind, findMatch, loadMatches, readableUntil, silenceDaysLeft, type Match } from '@/lib/matches';
 import { loadPhotoLinks } from '@/lib/photos';
 import { formatDuration, sendVoice, toSeconds, VOICE_LINK_REFRESH_MS, VOICE_MAX_S, VOICE_RECORDING, voiceUrl } from '@/lib/voice';
 import { useTheme } from '@/theme/ThemeContext';
@@ -86,8 +87,6 @@ export default function Chat() {
   const [menu, setMenu] = useState(false);
   const [blockOpen, setBlockOpen] = useState(false);
   const [endOpen, setEndOpen] = useState(false);
-  const [ending, setEnding] = useState(false);
-  const [endError, setEndError] = useState(false);
   const focused = useRef(false);
   const [showTips, setShowTips] = useState(false);
   useEffect(() => {
@@ -581,7 +580,6 @@ export default function Chat() {
                   accessibilityRole="button"
                   onPress={() => {
                     setMenu(false);
-                    setEndError(false);
                     setEndOpen(true);
                   }}
                   style={styles.menuItem}
@@ -620,38 +618,18 @@ export default function Chat() {
         </Pressable>
       </Modal>
 
-      <Modal visible={endOpen} transparent animationType="fade" onRequestClose={() => setEndOpen(false)}>
-        <View style={styles.menuOverlay}>
-          <View style={[styles.dialog, { backgroundColor: app.surface, direction: rtl ? 'rtl' : 'ltr' }]}>
-            <Text accessibilityRole="header" style={[styles.dialogTitle, { color: app.text, textAlign: rtl ? 'right' : 'left' }]}>{t('focus.confirmTitle')}</Text>
-            <Text style={[styles.dialogText, { color: app.text, textAlign: rtl ? 'right' : 'left' }]}>{t('focus.confirmText', { name: match?.first_name ?? '' })}</Text>
-            <View style={[styles.quote, { backgroundColor: app.background[0] }]}>
-              <Text style={[styles.dialogText, { color: app.text, fontStyle: 'italic', textAlign: rtl ? 'right' : 'left' }]}>«{t('focus.farewellText', aboutMe(gender))}»</Text>
-            </View>
-            <Text style={[styles.dialogText, { color: app.textMuted, textAlign: rtl ? 'right' : 'left' }]}>{t('focus.confirmAfter')}</Text>
-            {endError ? <Text accessibilityRole="alert" style={[styles.sendError, { color: app.error }]}>{t('focus.error')}</Text> : null}
-            <Pressable
-              accessibilityRole="button"
-              disabled={ending}
-              onPress={async () => {
-                setEnding(true);
-                setEndError(false);
-                const ok = await endConversation(matchId);
-                setEnding(false);
-                if (!ok) return setEndError(true);
-                setEndOpen(false);
-                load();
-              }}
-              style={({ pressed }) => [styles.dialogBtn, { backgroundColor: app.accent, opacity: pressed || ending ? 0.7 : 1 }]}
-            >
-              {ending ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.dialogBtnText}>{t('focus.confirm')}</Text>}
-            </Pressable>
-            <Pressable accessibilityRole="button" disabled={ending} onPress={() => setEndOpen(false)} style={styles.menuItem}>
-              <Text style={[styles.menuText, { color: app.textMuted }]}>{t('block.cancel')}</Text>
-            </Pressable>
-          </View>
-        </View>
-      </Modal>
+      {match ? (
+        <EndConversationDialog
+          visible={endOpen}
+          matchId={matchId}
+          name={match.first_name}
+          onClose={() => setEndOpen(false)}
+          onEnded={() => {
+            setEndOpen(false);
+            load();
+          }}
+        />
+      ) : null}
 
       {match ? (
         <BlockDialog
@@ -731,11 +709,5 @@ const styles = StyleSheet.create({
   menu: { borderRadius: 18, overflow: 'hidden', marginBottom: 12 },
   menuItem: { paddingVertical: 16, paddingHorizontal: 20, alignItems: 'center' },
   menuText: { fontFamily: fonts.bodySemiBold, fontSize: 17 },
-  dialog: { borderRadius: 20, padding: 20, gap: 12, marginBottom: 12 },
-  dialogTitle: { fontFamily: fonts.heading, fontSize: 20, lineHeight: 26 },
-  dialogText: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22 },
-  quote: { borderRadius: 14, padding: 12 },
-  dialogBtn: { borderRadius: 999, paddingVertical: 14, alignItems: 'center', marginTop: 4 },
-  dialogBtnText: { fontFamily: fonts.bodySemiBold, fontSize: 16, color: '#FFFFFF' },
   sep: { height: 1 },
 });

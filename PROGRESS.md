@@ -157,6 +157,8 @@ Stand: 6. Dezember 2026 (Abend)
 - [ ] Statuszeile «Supabase: …» wieder entfernen, sobald die Registrierung steht
 - [ ] SMS-Anbieter Vonage einrichten (Konto, Geld aufladen, Supabase Auth umstellen) – vor dem Start
 - [ ] AGB und Datenschutzerklärung schreiben und prüfen lassen
+- [ ] Datenschutzerklärung: Bürgende (Name, Text, Telefon-Fingerabdruck), Vonage, Kontaktadresse und Löschweg für Bürgende (5b.6)
+- [ ] Bürgen-Seite: Schutz gegen Einbetten prüfen, sobald die eigene Domain steht (5b.6)
 - [ ] Entscheiden: Einkommensstufen (im Moment netto pro Monat in CHF/EUR: unter 3000 … über 12 000) – passt das für Türkei, Pakistan, Indonesien?
 - [ ] Bildprüfung (Nacktheit, kein Gesicht im Hauptfoto) – Etappe 5; bis dahin haben neue Fotos den Status «wartet»
 - [x] Unschärfe ganz abschalten (Einstellung laut SPEC) – Schalter im Profil-Tab (3.2)
@@ -367,5 +369,15 @@ Geprüft: alle Tabellen haben RLS (die 3 Tabellen im Bereich «private» sind f�
 - Karte «Fokus-Regel · X von 3» oben in Matches.
 - Benachrichtigungen: open, reminder, ended, silence in 7 Sprachen (ohne Nachrichtentext).
 - Tests: Datenbank 141 (7 neu, u. a. «4. Gespräch bleibt wartend»), App 349. Live geprüft mit Amina/Karim/Hamza (Testdaten danach gelöscht), auch Arabisch.
-- Offen (klein): Ein wartendes Gespräch kann man nur über den Chat beenden; in der Liste öffnet es das Profil.
+- Ein wartendes Gespräch lässt sich auch im Profil (aus der Liste) freundlich beenden (5b.6).
+
+### 5b.6 Sicherheits-Check Etappe 5b
+Funde (Problem / Risiko / Vorschlag) und was behoben ist:
+1. **Hoch – behoben:** Tazkiya-Testnummern (Code 123456) waren für alle lesbar → man hätte sich ohne SMS selbst empfehlen können. Jetzt: Liste unsichtbar (wie tester_phones), Testnummern gelten nur für Einladungen von Testkonten (profiles.is_tester), und der Server speichert eine Bestätigung ohne SMS nur dann.
+2. **Mittel – behoben:** SMS an Bürgende in jedes Land (Gefahr «SMS-Pumping», wir zahlen). Jetzt nur Vorwahlen aus der Länderliste der App (app_config tazkiya_sms_prefixes) und Notbremse höchstens 200 SMS pro Tag insgesamt (tazkiya_sms_daily_cap). Neue Hinweise auf der Webseite in 7 Sprachen.
+3. **Mittel – teilweise:** Bürgende (ohne Konto) konnten ihre Daten nicht löschen lassen. Jetzt Hinweis auf der Webseite mit Link zur Datenschutzerklärung. Vor dem Start: Kontaktadresse und Löschweg für Bürgende sowie Vonage in die Datenschutzerklärung.
+4. **Niedrig – offen:** Schutz der Bürgen-Seite gegen Einbetten in fremde Seiten (Kopfzeilen) konnte ich von hier nicht prüfen → beim Start mit eigener Domain prüfen.
+5. **Niedrig – später:** Nachrücken prüft bei jedem Ende alle wartenden Matches; bei sehr vielen Nutzern nur die zwei Betroffenen prüfen.
+- Hinweis: «USA/Kanada» (+1) umfasst auch Karibik-Inseln mit derselben Vorwahl; die Tagesgrenze begrenzt den Schaden.
+- Tests: Datenbank 142, App 351. Live geprüft: russische Nummer abgelehnt, Testnummer bei Amina (Testkonto) ok, Testempfehlung danach gelöscht; wartendes Gespräch im Profil beendet (Testdaten gelöscht).
 

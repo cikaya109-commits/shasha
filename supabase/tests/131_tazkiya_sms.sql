@@ -5,6 +5,7 @@ declare w  uuid := tests.complete_user('41791001401', 'female');
         t  text; t2 text; v uuid; v2 uuid; r record; i integer;
         txt text := 'Ich kenne sie aus der Nachbarschaft, sie ist hilfsbereit und ehrlich.';
 begin
+  update public.profiles set is_tester = true where id = w;   -- Testnummern nur bei Testkonten
   perform tests.as_user(w);
   select token into t from public.create_endorsement_invite('Nachbarin');
   perform tests.as_user(o);
@@ -39,7 +40,8 @@ begin
   v2 := public.tazkiya_save_verification(t, '41790000101', null);
   perform public.tazkiya_finish_verification(v2);
   perform tests.expect_error(format('select * from public.tazkiya_use_verification(%L, %L, %L)', v2, t, '41790000101'), 'verification_invalid', 'nur einmal verwendbar');
-  perform tests.expect_error(format('select public.tazkiya_save_verification(%L, %L, null)', 'falsch', '41790000101'), 'invalid_invite', 'falscher Link');
+  perform tests.expect_error(format('select public.tazkiya_save_verification(%L, %L, %L)', 'falsch', '41790000101', 'req-x'), 'invalid_invite', 'falscher Link');
+  perform tests.expect_error(format('select public.tazkiya_save_verification(%L, %L, null)', 'falsch', '41790000101'), 'verification_invalid', 'falscher Link ohne SMS');
 
   -- Die App kommt an nichts davon heran
   perform tests.as_user(w);

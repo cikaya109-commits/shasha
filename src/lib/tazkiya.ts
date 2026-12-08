@@ -19,13 +19,13 @@ export type EndorserError =
   | 'invalid_invite' | 'invite_expired' | 'family_not_allowed' | 'invalid_phone' | 'own_phone' | 'invalid_relation'
   | 'invalid_years' | 'invalid_name' | 'invalid_text' | 'contact_not_allowed' | 'text_not_allowed' | 'already_endorsed'
   | 'phone_limit' | 'verification_invalid' | 'code_expired' | 'too_many_attempts' | 'wrong_code' | 'code_pending'
-  | 'rate_limited' | 'sms_failed' | 'network' | 'unknown';
+  | 'rate_limited' | 'sms_failed' | 'country_not_supported' | 'sms_paused' | 'network' | 'unknown';
 
 const KNOWN: readonly string[] = [
   'invalid_invite', 'invite_expired', 'family_not_allowed', 'invalid_phone', 'own_phone', 'invalid_relation',
   'invalid_years', 'invalid_name', 'invalid_text', 'contact_not_allowed', 'text_not_allowed', 'already_endorsed',
   'phone_limit', 'verification_invalid', 'code_expired', 'too_many_attempts', 'wrong_code', 'code_pending',
-  'rate_limited', 'sms_failed',
+  'rate_limited', 'sms_failed', 'country_not_supported', 'sms_paused',
 ];
 
 export function mapEndorserError(code: unknown): EndorserError {

@@ -583,8 +583,11 @@
         "rate_limited": "Kısa sürede çok fazla kod. Lütfen daha sonra tekrar dene.",
         "sms_failed": "SMS gönderilemedi. Lütfen daha sonra tekrar dene.",
         "network": "Bağlantı yok. Lütfen internetini kontrol et.",
-        "unknown": "Bir şeyler ters gitti. Lütfen tekrar dene."
-      }
+        "unknown": "Bir şeyler ters gitti. Lütfen tekrar dene.",
+        "country_not_supported": "Maalesef bu ülke koduna SMS gönderemiyoruz.",
+        "sms_paused": "Şu anda kod gönderemiyoruz. Lütfen daha sonra tekrar dene."
+      },
+      "deleteHint": "Tavsiyeni istediğin zaman sildirebilirsin. Nasıl yapılacağı gizlilik politikasında yazıyor."
     },
     "profileRow": "Tezkiye – tavsiyeler",
     "profileHint": "En fazla {{max}} kişi sana kefil olur",

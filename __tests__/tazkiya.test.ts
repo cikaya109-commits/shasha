@@ -147,3 +147,12 @@ describe('Empfehlungen anderer (5b.4)', () => {
     expect(cleanEndorsements({})).toEqual([]);
   });
 });
+
+describe('Sicherheit 5b: neue Fehler der Bürgen-Seite', () => {
+  const { mapEndorserError, isDetailsError } = require('@/lib/tazkiya');
+  it('Land nicht erlaubt und SMS-Pause werden erkannt (Nummer, nicht Angaben)', () => {
+    expect(mapEndorserError('country_not_supported')).toBe('country_not_supported');
+    expect(mapEndorserError('sms_paused')).toBe('sms_paused');
+    expect(isDetailsError('country_not_supported')).toBe(false);
+  });
+});

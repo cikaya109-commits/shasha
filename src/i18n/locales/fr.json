@@ -583,8 +583,11 @@
         "rate_limited": "Trop de codes en peu de temps. Réessaie plus tard.",
         "sms_failed": "Le SMS n’a pas pu être envoyé. Réessaie plus tard.",
         "network": "Pas de connexion. Vérifie ton internet.",
-        "unknown": "Une erreur s’est produite. Réessaie."
-      }
+        "unknown": "Une erreur s’est produite. Réessaie.",
+        "country_not_supported": "Nous ne pouvons malheureusement pas envoyer de SMS vers cet indicatif.",
+        "sms_paused": "Nous ne pouvons pas envoyer de codes pour le moment. Réessaie plus tard."
+      },
+      "deleteHint": "Tu peux faire supprimer ta recommandation à tout moment. La politique de confidentialité explique comment."
     },
     "profileRow": "Tazkiya – recommandations",
     "profileHint": "Jusqu’à {{max}} personnes se portent garantes pour toi",

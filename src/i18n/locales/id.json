@@ -583,8 +583,11 @@
         "rate_limited": "Terlalu banyak kode dalam waktu singkat. Coba lagi nanti.",
         "sms_failed": "SMS tidak dapat dikirim. Coba lagi nanti.",
         "network": "Tidak ada koneksi. Periksa internetmu.",
-        "unknown": "Terjadi kesalahan. Coba lagi."
-      }
+        "unknown": "Terjadi kesalahan. Coba lagi.",
+        "country_not_supported": "Maaf, kami tidak bisa mengirim SMS ke kode negara ini.",
+        "sms_paused": "Saat ini kami tidak bisa mengirim kode. Silakan coba lagi nanti."
+      },
+      "deleteHint": "Kamu bisa meminta rekomendasimu dihapus kapan saja. Caranya ada di kebijakan privasi."
     },
     "profileRow": "Tazkiyah – rekomendasi",
     "profileHint": "Hingga {{max}} orang menjaminmu",

@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 
 import { PlaceholderCard } from '@/components/AppScreen';
 import { Background } from '@/components/Background';
+import { EndConversationDialog } from '@/components/EndConversationDialog';
 import { ProfileCard } from '@/components/ProfileCard';
 import { useEndorsements } from '@/lib/tazkiya';
 import { BlockDialog } from '@/components/BlockDialog';
@@ -35,6 +36,7 @@ export default function MatchProfile() {
   const [photos, setPhotos] = useState<PhotoLink[] | null>(null);
   const endorsements = useEndorsements(match?.id);
   const [confirmBlock, setConfirmBlock] = useState(false);
+  const [endOpen, setEndOpen] = useState(false);
 
   const back = () => (router.canGoBack() ? router.back() : router.replace('/matches'));
 
@@ -99,6 +101,17 @@ export default function MatchProfile() {
             {match.status === 'active' ? (
               <PrimaryButton label={t('match.write')} onPress={() => router.push({ pathname: '/chat/[id]', params: { id: match.match_id } })} />
             ) : null}
+            {match.status === 'waiting' ? <LinkButton label={t('focus.endButton')} onPress={() => setEndOpen(true)} /> : null}
+            <EndConversationDialog
+              visible={endOpen}
+              matchId={match.match_id}
+              name={match.first_name}
+              onClose={() => setEndOpen(false)}
+              onEnded={() => {
+                setEndOpen(false);
+                back();
+              }}
+            />
             <Pressable
               accessibilityRole="button"
               onPress={() => setConfirmBlock(true)}

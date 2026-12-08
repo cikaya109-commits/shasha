@@ -13,6 +13,8 @@ begin
   a3 := tests.make_match(w, m3);
   w4 := tests.make_match(w, m4);
   w5 := tests.make_match(w, m5);
+  -- im Test entstehen alle im selben Moment: w4 ausdrücklich älter machen
+  update public.matches set created_at = now() - interval '1 minute' where id = w4;
   perform tests.expect_eq((select status from public.matches where id = a3), 'active', '3. Gespräch aktiv');
   perform tests.expect_eq((select status from public.matches where id = w4), 'waiting', '4. Gespräch wartet');
   perform tests.expect_eq((select status from public.matches where id = w5), 'waiting', '5. Gespräch wartet');

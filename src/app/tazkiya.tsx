@@ -2,7 +2,7 @@
  * Webseite für Bürgende (Tazkiya). Aufruf über den persönlichen Link …/tazkiya#TOKEN.
  * Ohne Anmeldung: Angaben → Telefon → SMS-Code → gespeichert.
  */
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import Head from 'expo-router/head';
 import { useEffect, useState } from 'react';
 import { FlatList, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -187,6 +187,7 @@ export default function TazkiyaPage() {
         <Body>{t('tazkiya.web.intro1', { name })}</Body>
         <Body>{t('tazkiya.web.intro2', { name })}</Body>
         <Body muted>{t('tazkiya.web.privacy')}</Body>
+        <Body muted>{t('tazkiya.web.deleteHint')}</Body>
         <Checkbox checked={notFamily} onToggle={() => setNotFamily((v) => !v)}>
           <Body>{t('tazkiya.web.notFamily', { name })}</Body>
         </Checkbox>
@@ -323,6 +324,8 @@ export default function TazkiyaPage() {
       {head}
       <Body>{t('tazkiya.web.done', { name })}</Body>
       <Body muted>{t('tazkiya.web.doneHint')}</Body>
+      <Body muted>{t('tazkiya.web.deleteHint')}</Body>
+      <LinkButton label={t('legal.privacyTitle')} onPress={() => router.push('/legal/privacy')} />
     </RegisterFrame>
   );
 }

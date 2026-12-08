@@ -58,7 +58,13 @@ async function send(job: Extract<Job, { action: 'send' }>): Promise<Response> {
   const bad = fromDb('dry run', dry.error);
   if (bad) return bad;
 
-  // 2. Bremse pro einladender Person (nur wer einen gültigen Link hat, kommt bis hier)
+  // 2. Land erlaubt? Tagesgrenze erreicht? Testnummer (nur bei Testkonten)?
+  const check = await admin.rpc('tazkiya_sms_check', { p_token: job.token, p_phone: job.phone });
+  const badCheck = fromDb('sms check', check.error);
+  if (badCheck) return badCheck;
+  const isTest = check.data === 'test';
+
+  // 3. Bremse pro einladender Person (nur wer einen gültigen Link hat, kommt bis hier)
   const { data: inv } = await admin.rpc('endorsement_invite_info', { p_token: job.token });
   const owner = (inv ?? [])[0]?.owner_id as string | undefined;
   if (!owner) return fail('invalid_invite', 422);
@@ -68,10 +74,9 @@ async function send(job: Extract<Job, { action: 'send' }>): Promise<Response> {
     if (allowed !== true) return fail('rate_limited', 429);
   }
 
-  // 3. Testnummer: keine SMS. Sonst Code über Vonage
-  const { data: isTest } = await admin.rpc('tazkiya_is_test_phone', { p_phone: job.phone });
+  // 4. Testnummer: keine SMS. Sonst Code über Vonage
   let requestId: string | null = null;
-  if (isTest !== true) {
+  if (!isTest) {
     if (!vonageKey || !vonageSecret) {
       console.error('vonage not configured');
       return fail('sms_failed', 503);

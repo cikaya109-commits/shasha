@@ -583,8 +583,11 @@
         "rate_limited": "Too many codes in a short time. Please try again later.",
         "sms_failed": "The SMS could not be sent. Please try again later.",
         "network": "No connection. Please check your internet.",
-        "unknown": "Something went wrong. Please try again."
-      }
+        "unknown": "Something went wrong. Please try again.",
+        "country_not_supported": "Unfortunately we can't send text messages to this country code.",
+        "sms_paused": "We can't send codes right now. Please try again later."
+      },
+      "deleteHint": "You can have your recommendation deleted at any time. The privacy policy explains how."
     },
     "profileRow": "Tazkiya – recommendations",
     "profileHint": "Up to {{max}} people vouch for you",

@@ -583,8 +583,11 @@
         "rate_limited": "Zu viele Codes in kurzer Zeit. Bitte versuche es später nochmals.",
         "sms_failed": "Die SMS konnte nicht verschickt werden. Bitte versuche es später nochmals.",
         "network": "Keine Verbindung. Bitte prüfe dein Internet.",
-        "unknown": "Etwas ist schiefgelaufen. Bitte versuche es nochmals."
-      }
+        "unknown": "Etwas ist schiefgelaufen. Bitte versuche es nochmals.",
+        "country_not_supported": "Für diese Ländervorwahl können wir leider keine SMS schicken.",
+        "sms_paused": "Gerade können wir keine Codes verschicken. Bitte versuche es später noch einmal."
+      },
+      "deleteHint": "Du kannst deine Empfehlung später jederzeit löschen lassen. Wie das geht, steht in der Datenschutzerklärung."
     },
     "profileRow": "Tazkiya – Empfehlungen",
     "profileHint": "Bis zu {{max}} Personen bürgen für dich",
