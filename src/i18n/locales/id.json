@@ -442,5 +442,38 @@
     "openHint": "Membuka obrolan",
     "close": "Tutup pemberitahuan",
     "badge": "{{count}} baru"
+  },
+  "report": {
+    "link": "Laporkan {{name}}",
+    "title": "Laporkan {{name}}",
+    "intro": "Apa yang terjadi? {{name}} tidak akan tahu siapa yang melapor.",
+    "reasonTitle": "Alasan",
+    "reasons": {
+      "fake": "Profil palsu atau foto orang lain",
+      "photos": "Foto tidak pantas",
+      "harassment": "Pelecehan atau hinaan",
+      "money": "Meminta uang atau hadiah",
+      "contact": "Memaksa kontak di luar aplikasi",
+      "underage": "Tampak di bawah umur",
+      "other": "Hal lain"
+    },
+    "noteTitle": "Apa yang perlu kami ketahui? (opsional)",
+    "notePlaceholder": "Jelaskan singkat apa yang terjadi.",
+    "block": "Blokir juga {{name}}",
+    "blockHint": "Kalian tidak akan saling melihat lagi, obrolan berakhir.",
+    "urgentHint": "Jika seseorang dalam bahaya, segera hubungi polisi.",
+    "send": "Kirim laporan",
+    "anonymous": "Laporanmu rahasia. {{name}} tidak akan diberi tahu.",
+    "doneTitle": "Terima kasih atas laporanmu",
+    "doneText": "Kami akan memeriksanya secepatnya, biasanya dalam 24 jam. Kamu membantu menjaga shayra. tetap aman.",
+    "doneBlocked": "{{name}} telah diblokir. Kalian tidak akan saling melihat lagi.",
+    "finish": "Selesai",
+    "errors": {
+      "not_available": "Profil ini tidak dapat dilaporkan saat ini.",
+      "note_too_long": "Teks terlalu panjang (maks. 500 karakter).",
+      "too_many_reports": "Kamu sudah mengirim banyak laporan hari ini. Coba lagi besok.",
+      "network": "Tidak ada koneksi. Coba lagi.",
+      "unknown": "Itu tidak berhasil. Coba lagi."
+    }
   }
 }

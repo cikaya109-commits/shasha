@@ -104,6 +104,14 @@ export default function MatchProfile() {
             >
               <Text style={styles.blockText}>{t('block.button', { name: match.first_name })}</Text>
             </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push({ pathname: '/report/[id]', params: { id: match.id, name: match.first_name, from: 'match' } })}
+              hitSlop={8}
+              style={({ pressed }) => [styles.reportBtn, { opacity: pressed ? 0.6 : 1 }]}
+            >
+              <Text style={[styles.reportText, { color: app.textMuted }]}>{t('report.link', { name: match.first_name })}</Text>
+            </Pressable>
           </>
         )}
       </ScrollView>
@@ -132,4 +140,6 @@ const styles = StyleSheet.create({
   content: { padding: 20, gap: 16, paddingBottom: 40 },
   blockBtn: { alignSelf: 'center', paddingVertical: 12, paddingHorizontal: 16, marginTop: 8 },
   blockText: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: '#B42318' },
+  reportBtn: { alignSelf: 'center', paddingVertical: 8, paddingHorizontal: 16 },
+  reportText: { fontFamily: fonts.bodyMedium, fontSize: 14, textDecorationLine: 'underline' },
 });

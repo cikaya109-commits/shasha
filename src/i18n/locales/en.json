@@ -442,5 +442,38 @@
     "openHint": "Opens the chat",
     "close": "Close notice",
     "badge": "{{count}} new"
+  },
+  "report": {
+    "link": "Report {{name}}",
+    "title": "Report {{name}}",
+    "intro": "What happened? {{name}} won't find out who reported.",
+    "reasonTitle": "Reason",
+    "reasons": {
+      "fake": "Fake profile or someone else's photos",
+      "photos": "Inappropriate photos",
+      "harassment": "Harassment or insults",
+      "money": "Asks for money or gifts",
+      "contact": "Pushes for contact outside the app",
+      "underage": "Seems underage",
+      "other": "Something else"
+    },
+    "noteTitle": "What should we know? (optional)",
+    "notePlaceholder": "Briefly describe what happened.",
+    "block": "Also block {{name}}",
+    "blockHint": "You won't see each other anymore, and any chat ends.",
+    "urgentHint": "If someone is in danger, please contact the police right away.",
+    "send": "Send report",
+    "anonymous": "Your report is confidential. {{name}} will not be notified.",
+    "doneTitle": "Thank you for your report",
+    "doneText": "We'll review it as soon as possible, usually within 24 hours. You're helping keep shayra. safe.",
+    "doneBlocked": "{{name}} is blocked. You won't see each other anymore.",
+    "finish": "Done",
+    "errors": {
+      "not_available": "This profile can't be reported right now.",
+      "note_too_long": "The text is too long (max. 500 characters).",
+      "too_many_reports": "You've already sent many reports today. Please try again tomorrow.",
+      "network": "No connection. Please try again.",
+      "unknown": "That didn't work. Please try again."
+    }
   }
 }

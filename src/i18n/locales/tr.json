@@ -442,5 +442,38 @@
     "openHint": "Sohbeti açar",
     "close": "Bildirimi kapat",
     "badge": "{{count}} yeni"
+  },
+  "report": {
+    "link": "{{name}} kişisini bildir",
+    "title": "{{name}} kişisini bildir",
+    "intro": "Ne oldu? {{name}} kimin bildirdiğini öğrenmeyecek.",
+    "reasonTitle": "Neden",
+    "reasons": {
+      "fake": "Sahte profil veya başkasının fotoğrafları",
+      "photos": "Uygunsuz fotoğraflar",
+      "harassment": "Taciz veya hakaret",
+      "money": "Para veya hediye istiyor",
+      "contact": "Uygulama dışında iletişim için ısrar ediyor",
+      "underage": "Reşit değil gibi görünüyor",
+      "other": "Başka bir şey"
+    },
+    "noteTitle": "Bilmemiz gereken ne var? (isteğe bağlı)",
+    "notePlaceholder": "Ne olduğunu kısaca anlat.",
+    "block": "{{name}} kişisini de engelle",
+    "blockHint": "Artık birbirinizi görmezsiniz, sohbet sona erer.",
+    "urgentHint": "Biri tehlikedeyse lütfen hemen polise başvur.",
+    "send": "Bildirimi gönder",
+    "anonymous": "Bildirimin gizlidir. {{name}} bilgilendirilmez.",
+    "doneTitle": "Bildirimin için teşekkürler",
+    "doneText": "En kısa sürede, genellikle 24 saat içinde inceliyoruz. shayra.'yı güvenli tutmaya yardım ediyorsun.",
+    "doneBlocked": "{{name}} engellendi. Artık birbirinizi görmezsiniz.",
+    "finish": "Tamam",
+    "errors": {
+      "not_available": "Bu profil şu anda bildirilemiyor.",
+      "note_too_long": "Metin çok uzun (en fazla 500 karakter).",
+      "too_many_reports": "Bugün zaten çok sayıda bildirim gönderdin. Lütfen yarın tekrar dene.",
+      "network": "Bağlantı yok. Lütfen tekrar dene.",
+      "unknown": "Olmadı. Lütfen tekrar dene."
+    }
   }
 }

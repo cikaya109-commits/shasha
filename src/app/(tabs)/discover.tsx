@@ -200,6 +200,14 @@ export default function Discover() {
           >
             <Text style={[styles.skipText, { color: app.textMuted }]}>✕  {t('discover.skip')}</Text>
           </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push({ pathname: '/report/[id]', params: { id: current.id, name: current.first_name, from: 'discover' } })}
+            hitSlop={8}
+            style={({ pressed }) => [styles.report, { opacity: pressed ? 0.5 : 1 }]}
+          >
+            <Text style={[styles.reportText, { color: app.textMuted }]}>{t('report.link', { name: current.first_name })}</Text>
+          </Pressable>
         </View>
       )}
 
@@ -227,6 +235,8 @@ export default function Discover() {
 }
 
 const styles = StyleSheet.create({
+  report: { alignSelf: 'center', paddingVertical: 8, paddingHorizontal: 16 },
+  reportText: { fontFamily: fonts.bodyMedium, fontSize: 13, textDecorationLine: 'underline' },
   stack: { gap: 12 },
   center: { gap: 12 },
   counter: { fontFamily: fonts.bodySemiBold, fontSize: 14, textAlign: 'center' },

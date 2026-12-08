@@ -442,5 +442,38 @@
     "openHint": "Ouvre la discussion",
     "close": "Fermer l’avis",
     "badge": "{{count}} nouveau(x)"
+  },
+  "report": {
+    "link": "Signaler {{name}}",
+    "title": "Signaler {{name}}",
+    "intro": "Que s’est-il passé ? {{name}} ne saura pas qui a fait le signalement.",
+    "reasonTitle": "Motif",
+    "reasons": {
+      "fake": "Faux profil ou photos d’une autre personne",
+      "photos": "Photos inappropriées",
+      "harassment": "Harcèlement ou insultes",
+      "money": "Demande de l’argent ou des cadeaux",
+      "contact": "Insiste pour un contact hors de l’app",
+      "underage": "Semble mineur·e",
+      "other": "Autre chose"
+    },
+    "noteTitle": "Que devons-nous savoir ? (facultatif)",
+    "notePlaceholder": "Décris brièvement ce qui s’est passé.",
+    "block": "Bloquer aussi {{name}}",
+    "blockHint": "Vous ne vous verrez plus et la discussion prend fin.",
+    "urgentHint": "Si quelqu’un est en danger, contacte immédiatement la police.",
+    "send": "Envoyer le signalement",
+    "anonymous": "Ton signalement est confidentiel. {{name}} ne sera pas informé·e.",
+    "doneTitle": "Merci pour ton signalement",
+    "doneText": "Nous l’examinons dès que possible, en général dans les 24 heures. Tu aides à garder shayra. sûr.",
+    "doneBlocked": "{{name}} est bloqué·e. Vous ne vous verrez plus.",
+    "finish": "Terminé",
+    "errors": {
+      "not_available": "Ce profil ne peut pas être signalé pour le moment.",
+      "note_too_long": "Le texte est trop long (500 caractères max.).",
+      "too_many_reports": "Tu as déjà envoyé beaucoup de signalements aujourd’hui. Réessaie demain.",
+      "network": "Pas de connexion. Réessaie.",
+      "unknown": "Cela n’a pas fonctionné. Réessaie."
+    }
   }
 }

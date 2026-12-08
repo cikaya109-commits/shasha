@@ -255,3 +255,12 @@ Noch offen aus Etappe 3: CORS «*» und keine Bremse bei photo-links. Testnummer
 - Bekannt: Dateien über 1,5 MB werden abgewiesen, die Verbindung bricht dabei aber ohne saubere Meldung ab (App schickt nie so grosse Dateien).
 - Sicherheitsberater: Hinweise «Funktion für angemeldete Personen aufrufbar» gelten bewusst für die App-Funktionen (jede prüft selbst). Die neuen Dienst-Funktionen (voice_*) sind für die App gesperrt.
 
+
+## Etappe 5: Sicherheit und Verifizierung
+Entscheidungen offen: Anbieter Selfie-Prüfung (Vergleich Veriff/Sumsub/Persona vor 5.5), Bildprüfung (Vorschlag Sightengine), Selfie freiwillig mit Abzeichen (Vorschlag).
+
+### 5.1 Melden
+- Tabelle reports (nur Moderation; App kann weder lesen noch direkt schreiben). Gründe: falsches Profil, unangemessene Fotos, Belästigung, Geld, Kontakt ausserhalb, minderjährig, anderes. Text freiwillig, höchstens 500 Zeichen, unsichtbare Zeichen entfernt.
+- report_user(): nur Profile, die man kennt (Vorschlag, Interesse oder Match), nicht sich selbst; jede Person nur einmal (doppelt zählt nicht, Antwort verrät nichts); höchstens 10 Meldungen in 24 Stunden; «auch blockieren» standardmässig an. Meldung geht auch, wenn man selbst schon blockiert wurde.
+- Melden-Bildschirm (/report/[id]) mit Bestätigung; erreichbar auf der Entdecken-Karte, im Match-Profil und im Chat-Menü. 7 Sprachen.
+- Tests: 4 neue DB-Tests (104 total), App 254. Live im Browser getestet (Testmeldung danach gelöscht).

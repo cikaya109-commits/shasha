@@ -511,6 +511,17 @@ export default function Chat() {
               accessibilityRole="button"
               onPress={() => {
                 setMenu(false);
+                if (match) router.push({ pathname: '/report/[id]', params: { id: match.id, name: match.first_name, from: 'chat' } });
+              }}
+              style={styles.menuItem}
+            >
+              <Text style={[styles.menuText, { color: app.text }]}>{t('report.link', { name: match?.first_name ?? '' })}</Text>
+            </Pressable>
+            <View style={[styles.sep, { backgroundColor: app.border }]} />
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => {
+                setMenu(false);
                 setBlockOpen(true);
               }}
               style={styles.menuItem}

@@ -442,5 +442,38 @@
     "openHint": "Öffnet den Chat",
     "close": "Hinweis schliessen",
     "badge": "{{count}} neu"
+  },
+  "report": {
+    "link": "{{name}} melden",
+    "title": "{{name}} melden",
+    "intro": "Was ist passiert? {{name}} erfährt nicht, wer gemeldet hat.",
+    "reasonTitle": "Grund",
+    "reasons": {
+      "fake": "Falsches Profil oder fremde Fotos",
+      "photos": "Unangemessene Fotos",
+      "harassment": "Belästigung oder Beleidigung",
+      "money": "Bittet um Geld oder Geschenke",
+      "contact": "Drängt auf Kontakt ausserhalb der App",
+      "underage": "Wirkt minderjährig",
+      "other": "Etwas anderes"
+    },
+    "noteTitle": "Was sollten wir wissen? (freiwillig)",
+    "notePlaceholder": "Beschreibe kurz, was passiert ist.",
+    "block": "{{name}} auch blockieren",
+    "blockHint": "Ihr seht euch nicht mehr, ein Chat wird beendet.",
+    "urgentHint": "Wenn jemand in Gefahr ist, wende dich bitte sofort an die Polizei.",
+    "send": "Meldung senden",
+    "anonymous": "Deine Meldung ist vertraulich. {{name}} wird nicht benachrichtigt.",
+    "doneTitle": "Danke für deine Meldung",
+    "doneText": "Wir prüfen sie so schnell wie möglich, in der Regel innerhalb von 24 Stunden. Du hilfst damit, shayra. sicher zu halten.",
+    "doneBlocked": "{{name}} ist blockiert. Ihr seht euch nicht mehr.",
+    "finish": "Fertig",
+    "errors": {
+      "not_available": "Dieses Profil kann gerade nicht gemeldet werden.",
+      "note_too_long": "Der Text ist zu lang (höchstens 500 Zeichen).",
+      "too_many_reports": "Du hast heute schon viele Meldungen gesendet. Bitte versuche es morgen wieder.",
+      "network": "Keine Verbindung. Bitte versuche es erneut.",
+      "unknown": "Das hat nicht geklappt. Bitte versuche es erneut."
+    }
   }
 }
