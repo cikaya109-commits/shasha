@@ -36,6 +36,8 @@ export type Profile = {
   /** Fotos für Vorschläge scharf zeigen (Unschärfe abgeschaltet) */
   show_photos_unblurred: boolean;
   read_receipts: boolean;
+  push_enabled: boolean;
+  push_preview: boolean;
   /** Gesetzt, wenn das Konto nach Meldungen pausiert ist, bis die Moderation prüft (nur Server) */
   review_paused_at: string | null;
   /** Anzahl Fotos, die nicht abgelehnt wurden (nur in der App berechnet) */
@@ -101,7 +103,7 @@ export function cleanForGender(patch: ProfilePatch, gender: Gender): ProfilePatc
 }
 
 const COLUMNS =
-  'id, gender, first_name, nationality, country, city, job, education, height_cm, weight_kg, marital_status, children, marriage_timing, relocate, languages, about, ideal_partner, cover, income_range, show_photos_unblurred, read_receipts, review_paused_at';
+  'id, gender, first_name, nationality, country, city, job, education, height_cm, weight_kg, marital_status, children, marriage_timing, relocate, languages, about, ideal_partner, cover, income_range, show_photos_unblurred, read_receipts, push_enabled, push_preview, review_paused_at';
 
 export async function loadMyProfile(userId: string): Promise<Profile | null> {
   if (!supabase) return null;

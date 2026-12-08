@@ -6,6 +6,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import type { Gender } from '@/theme/tokens';
 
 import { isComplete, loadMyProfile, type Profile } from './profile';
+import { unregisterPush } from './push';
 import { supabase } from './supabase';
 
 type AuthState = {
@@ -88,6 +89,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return loadProfile(current);
       },
       signOut: async () => {
+        await unregisterPush();
         await supabase?.auth.signOut();
         setProfile(null);
       },

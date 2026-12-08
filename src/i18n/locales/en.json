@@ -502,5 +502,16 @@
   "review": {
     "title": "Your account is being reviewed",
     "text": "We received reports about your account and are reviewing it. Until then, you're not visible in Discover and won't see new suggestions. Your existing chats remain. Questions? Contact us via support."
+  },
+  "push": {
+    "title": "Notifications",
+    "hint": "For new matches and messages when the app is closed.",
+    "deniedHint": "Notifications are not allowed on this phone. Please turn them on for shayra in your phone settings.",
+    "previewTitle": "Show preview",
+    "previewHint": "The name and the start of the message appear in the notification – also on the lock screen. When off, it only says “New message on shayra”.",
+    "promptTitle": "Don't miss anything?",
+    "promptText": "shayra can let you know when someone returns your interest or writes to you. Without message text – nobody can read along on your lock screen.",
+    "enable": "Turn on notifications",
+    "later": "Later"
   }
 }

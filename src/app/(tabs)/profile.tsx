@@ -8,13 +8,14 @@ import { SwitchRow } from '@/components/ui';
 import { aboutMe } from '@/i18n/gender';
 import { useAuth } from '@/lib/auth';
 import { setReadReceipts } from '@/lib/chat';
+import { openPushSettings, pushSupported, registerPush } from '@/lib/push';
 import { saveProfile } from '@/lib/profile';
 import { loadMyAnswers, QUESTIONS } from '@/lib/values';
 import { useTheme } from '@/theme/ThemeContext';
 import { fonts } from '@/theme/tokens';
 
 export default function Profile() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme, gender } = useTheme();
   const { signOut, profile, refreshProfile } = useAuth();
   const [answered, setAnswered] = useState<number | null>(null);
@@ -42,6 +43,27 @@ export default function Profile() {
     else await refreshProfile();
     setSavingRead(false);
   };
+  // Benachrichtigungen: Schalter im Profil (gilt für alle Geräte). Einschalten fragt bei Bedarf das Handy.
+  const [push, setPush] = useState<{ enabled?: boolean; preview?: boolean }>({});
+  const [savingPush, setSavingPush] = useState(false);
+  const [pushDenied, setPushDenied] = useState(false);
+  const pushOn = push.enabled ?? profile?.push_enabled ?? true;
+  const previewOn = push.preview ?? profile?.push_preview ?? false;
+  const savePush = async (patch: { push_enabled?: boolean; push_preview?: boolean }) => {
+    if (!profile) return;
+    setSavingPush(true);
+    setPush((p) => ({ enabled: patch.push_enabled ?? p.enabled, preview: patch.push_preview ?? p.preview }));
+    const ok = (await saveProfile(profile.id, profile.gender, patch)) === 'ok';
+    if (!ok) setPush({});
+    else await refreshProfile();
+    if (ok && patch.push_enabled) {
+      const res = await registerPush(i18n.language, true);
+      setPushDenied(res === 'denied');
+      if (res === 'denied') openPushSettings();
+    }
+    if (patch.push_enabled === false) setPushDenied(false);
+    setSavingPush(false);
+  };
   useFocusEffect(
     useCallback(() => {
       loadMyAnswers().then((list) => setAnswered(list.length));
@@ -61,6 +83,24 @@ export default function Profile() {
       </Pressable>
       <SwitchRow title={t('profile.unblurTitle')} hint={t('profile.unblurHint')} value={showUnblurred} onChange={toggleUnblur} disabled={savingUnblur} />
       <SwitchRow title={t('profile.readTitle')} hint={t('profile.readHint')} value={showRead} onChange={toggleRead} disabled={savingRead} />
+      {pushSupported ? (
+        <>
+          <SwitchRow
+            title={t('push.title')}
+            hint={pushDenied ? t('push.deniedHint') : t('push.hint')}
+            value={pushOn}
+            onChange={(v) => savePush({ push_enabled: v })}
+            disabled={savingPush}
+          />
+          <SwitchRow
+            title={t('push.previewTitle')}
+            hint={t('push.previewHint')}
+            value={pushOn && previewOn}
+            onChange={(v) => savePush({ push_preview: v })}
+            disabled={savingPush || !pushOn}
+          />
+        </>
+      ) : null}
       <PlaceholderCard
         heading={t('values.card.title')}
         text={answered === null ? '…' : t('values.card.answered', { count: answered, total: QUESTIONS.length })}

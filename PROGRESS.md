@@ -256,6 +256,13 @@ Noch offen aus Etappe 3: CORS «*» und keine Bremse bei photo-links. Testnummer
 - Sicherheitsberater: Hinweise «Funktion für angemeldete Personen aufrufbar» gelten bewusst für die App-Funktionen (jede prüft selbst). Die neuen Dienst-Funktionen (voice_*) sind für die App gesperrt.
 
 
+### 4.5 Push-Nachrichten (vorbereitet für die erste TestFlight-App)
+- Geräte-Adressen in push_tokens (nur Server liest; App meldet über register_push_token an, beim Abmelden ab; Gerät gehört immer der zuletzt angemeldeten Person; höchstens 5 Geräte pro Person; Gerätesprache wird mitgespeichert).
+- Neue Nachricht/Sprachnachricht/Match → Trigger → private.push_outbox → pg_net → Serverfunktion «push» → Expo. Passwort für den Aufruf liegt im Vault (nie im Code). Nur bei offenem Chat (nicht blockiert/beendet/gesperrt), Schalter an, Gerät vorhanden; höchstens 1 pro Chat und Minute. Match: nur die andere Person (wer gerade Interesse gezeigt hat, sieht es in der App).
+- Standard ohne Name und Text («Neue Nachricht auf shayra»). Schalter im Profil: «Benachrichtigungen» und «Vorschau anzeigen» (Name + Anfang, höchstens 80 Zeichen; ausgeblendete Nachrichten nie mit Text). 7 Sprachen.
+- App fragt nicht sofort: nach fertigem Profil einmal eigener Hinweis «Nichts verpassen?», erst danach fragt das Handy. Abgelehnt → Hinweis und Sprung in die Handy-Einstellungen. Tipp auf Benachrichtigung öffnet Chat bzw. Match (nur diese Ziele erlaubt). Offene App: keine System-Benachrichtigung, dafür die Einblendung aus 4.4.
+- Tests: 6 neue DB-Tests (124 total), App 299. Live: Kette Datenbank → Funktion → Expo geprüft (Test-Adresse wurde als ungültig gemeldet und automatisch gelöscht); Funktion ohne Passwort → 403. Echte Zustellung: mit der TestFlight-App testen.
+
 ## Etappe 5: Sicherheit und Verifizierung
 Entscheidungen (8.12.2026): Bildprüfung mit Sightengine (Konto bereit). Selfie-Prüfung mit Veriff (Selfie mit Profilfoto vergleichen, ohne Ausweis), freiwillig mit Abzeichen. Vor 5.5 klärt der Gründer mit Veriff: Preis, Speicherung in der EU, Auftragsverarbeitungsvertrag, Vorfall Dez. 2025.
 

@@ -502,5 +502,16 @@
   "review": {
     "title": "Dein Konto wird geprüft",
     "text": "Wir haben Hinweise zu deinem Konto erhalten und prüfen es gerade. Bis dahin bist du in Entdecken nicht sichtbar und siehst keine neuen Vorschläge. Deine bestehenden Chats bleiben. Fragen? Schreib uns über den Support."
+  },
+  "push": {
+    "title": "Benachrichtigungen",
+    "hint": "Bei neuen Matches und Nachrichten, wenn die App geschlossen ist.",
+    "deniedHint": "Benachrichtigungen sind auf diesem Handy nicht erlaubt. Bitte in den Handy-Einstellungen bei shayra einschalten.",
+    "previewTitle": "Vorschau anzeigen",
+    "previewHint": "Name und Anfang der Nachricht erscheinen in der Benachrichtigung – auch auf dem Sperrbildschirm. Ausgeschaltet steht dort nur «Neue Nachricht auf shayra».",
+    "promptTitle": "Nichts verpassen?",
+    "promptText": "shayra kann dir Bescheid geben, wenn jemand Interesse zurückgibt oder dir schreibt. Ohne Nachrichtentext – niemand liest auf deinem Sperrbildschirm mit.",
+    "enable": "Benachrichtigungen einschalten",
+    "later": "Später"
   }
 }

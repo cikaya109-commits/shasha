@@ -502,5 +502,16 @@
   "review": {
     "title": "Akunmu sedang ditinjau",
     "text": "Kami menerima laporan tentang akunmu dan sedang meninjaunya. Sampai selesai, kamu tidak terlihat di Jelajahi dan tidak melihat saran baru. Obrolan yang ada tetap berjalan. Ada pertanyaan? Hubungi kami lewat dukungan."
+  },
+  "push": {
+    "title": "Notifikasi",
+    "hint": "Untuk kecocokan dan pesan baru saat aplikasi ditutup.",
+    "deniedHint": "Notifikasi tidak diizinkan di ponsel ini. Aktifkan untuk shayra di pengaturan ponsel.",
+    "previewTitle": "Tampilkan pratinjau",
+    "previewHint": "Nama dan awal pesan muncul di notifikasi – juga di layar kunci. Jika dimatikan, hanya tertulis «Pesan baru di shayra».",
+    "promptTitle": "Jangan lewatkan apa pun",
+    "promptText": "shayra bisa memberi tahu saat seseorang membalas ketertarikanmu atau mengirim pesan. Tanpa isi pesan – tidak ada yang bisa membaca di layar kuncimu.",
+    "enable": "Aktifkan notifikasi",
+    "later": "Nanti"
   }
 }

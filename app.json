@@ -56,7 +56,13 @@
           "recordAudioAndroid": true
         }
       ],
-      "expo-asset"
+      "expo-asset",
+      [
+        "expo-notifications",
+        {
+          "color": "#1B2A41"
+        }
+      ]
     ],
     "scheme": "shayra",
     "experiments": {

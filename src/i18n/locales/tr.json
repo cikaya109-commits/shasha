@@ -502,5 +502,16 @@
   "review": {
     "title": "Hesabın inceleniyor",
     "text": "Hesabınla ilgili bildirimler aldık ve şu anda inceliyoruz. O zamana kadar Keşfet'te görünmezsin ve yeni öneriler görmezsin. Mevcut sohbetlerin devam eder. Sorun mu var? Destek üzerinden bize yaz."
+  },
+  "push": {
+    "title": "Bildirimler",
+    "hint": "Uygulama kapalıyken yeni eşleşmeler ve mesajlar için.",
+    "deniedHint": "Bu telefonda bildirimlere izin verilmiyor. Lütfen telefon ayarlarından shayra için aç.",
+    "previewTitle": "Önizleme göster",
+    "previewHint": "Ad ve mesajın başı bildirimde görünür – kilit ekranında da. Kapalıyken yalnızca «shayra'da yeni mesaj» yazar.",
+    "promptTitle": "Hiçbir şeyi kaçırma",
+    "promptText": "Biri ilgine karşılık verdiğinde ya da sana yazdığında shayra sana haber verebilir. Mesaj metni olmadan – kilit ekranında kimse okuyamaz.",
+    "enable": "Bildirimleri aç",
+    "later": "Sonra"
   }
 }

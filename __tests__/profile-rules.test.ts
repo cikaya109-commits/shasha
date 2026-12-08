@@ -9,6 +9,8 @@ const empty: Omit<Profile, 'id' | 'gender'> = {
   relocate: null, languages: [], about: null, ideal_partner: null, cover: null, income_range: null,
   show_photos_unblurred: false,
   read_receipts: true,
+  push_enabled: true,
+  push_preview: false,
   review_paused_at: null,
   photo_count: 0,
 };

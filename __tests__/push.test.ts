@@ -1,0 +1,93 @@
+import { pushLanguage, safePushUrl, shouldOfferPush } from '../src/lib/push';
+import { buildNotification, deadTokens, langOf, parseJob, TEXTS, type PushJob } from '../supabase/functions/push/logic';
+import de from '../src/i18n/locales/de.json';
+import en from '../src/i18n/locales/en.json';
+import fr from '../src/i18n/locales/fr.json';
+import tr from '../src/i18n/locales/tr.json';
+import ar from '../src/i18n/locales/ar.json';
+import ur from '../src/i18n/locales/ur.json';
+import id from '../src/i18n/locales/id.json';
+
+jest.mock('expo-notifications', () => ({ setNotificationHandler: jest.fn() }));
+jest.mock('expo-device', () => ({ isDevice: true }));
+jest.mock('expo-constants', () => ({}));
+jest.mock('@react-native-async-storage/async-storage', () => ({ getItem: jest.fn(), setItem: jest.fn(), removeItem: jest.fn() }));
+jest.mock('../src/lib/supabase', () => ({ supabase: null }));
+
+const M = '2357aa93-2442-4eb4-9834-51853450882a';
+const R = 'ba3b21f6-14d2-43b9-9248-1027e82d3be7';
+const job = (o: Partial<PushJob> = {}): PushJob => ({ recipient: R, match: M, kind: 'message', name: null, text: null, ...o });
+
+describe('Push: Auftrag vom Server prüfen', () => {
+  it('gültiger Auftrag', () => {
+    expect(parseJob({ recipient: R, match: M, kind: 'voice', name: ' Omar ', text: null })).toEqual(job({ kind: 'voice', name: 'Omar' }));
+  });
+  it('Unerwartetes wird nicht verschickt', () => {
+    expect(parseJob(null)).toBeNull();
+    expect(parseJob({ recipient: 'x', match: M, kind: 'message' })).toBeNull();
+    expect(parseJob({ recipient: R, match: M, kind: 'spam' })).toBeNull();
+  });
+  it('Name und Text werden gekürzt, leere als null', () => {
+    const j = parseJob({ recipient: R, match: M, kind: 'message', name: 'a'.repeat(60), text: '   ' })!;
+    expect(j.name).toHaveLength(40);
+    expect(j.text).toBeNull();
+  });
+});
+
+describe('Push: Text der Benachrichtigung', () => {
+  it('Standard ohne Vorschau: kein Name, kein Text', () => {
+    expect(buildNotification(job({ kind: 'message' }), 'de')).toEqual({ title: 'shayra.', body: 'Neue Nachricht auf shayra', url: `/chat/${M}` });
+    expect(buildNotification(job({ kind: 'voice' }), 'de').body).toBe('Neue Nachricht auf shayra');
+    expect(buildNotification(job({ kind: 'match' }), 'de')).toEqual({ title: 'shayra.', body: 'Neues gegenseitiges Interesse auf shayra', url: `/match/${M}` });
+  });
+  it('mit Vorschau: Name und Text', () => {
+    expect(buildNotification(job({ name: 'Omar', text: 'Salam!' }), 'de')).toMatchObject({ title: 'Omar', body: 'Salam!' });
+    expect(buildNotification(job({ name: 'Omar', kind: 'voice' }), 'de').body).toBe('Sprachnachricht');
+    expect(buildNotification(job({ name: 'Omar', text: null }), 'de').body).toBe('Neue Nachricht');
+    expect(buildNotification(job({ name: 'Amina', kind: 'match' }), 'tr').body).toBe('Amina ile karşılıklı ilgi');
+  });
+  it('Sprache des Geräts, unbekannt → Englisch', () => {
+    expect(buildNotification(job(), langOf('ar')).body).toBe('رسالة جديدة على shayra');
+    expect(langOf('xx')).toBe('en');
+    expect(langOf(undefined)).toBe('en');
+  });
+  it('alle 7 Sprachen haben alle Texte', () => {
+    for (const t of Object.values(TEXTS)) {
+      for (const v of Object.values(t)) expect(v.length).toBeGreaterThan(3);
+      expect(t.matchWith).toContain('{name}');
+    }
+  });
+  it('abgemeldete Geräte erkennen', () => {
+    expect(deadTokens(['a', 'b', 'c'], [{ status: 'ok' }, { status: 'error', details: { error: 'DeviceNotRegistered' } }, { status: 'error', details: { error: 'MessageRateExceeded' } }])).toEqual(['b']);
+    expect(deadTokens(['a'], undefined)).toEqual([]);
+  });
+});
+
+describe('Push in der App', () => {
+  it('nur Chat- und Match-Ziele öffnen', () => {
+    expect(safePushUrl(`/chat/${M}`)).toBe(`/chat/${M}`);
+    expect(safePushUrl(`/match/${M}`)).toBe(`/match/${M}`);
+    expect(safePushUrl('https://boese.example')).toBeNull();
+    expect(safePushUrl(`/chat/${M}/../../profile`)).toBeNull();
+    expect(safePushUrl(42)).toBeNull();
+  });
+  it('Gerätesprache', () => {
+    expect(pushLanguage('ur')).toBe('ur');
+    expect(pushLanguage('de-CH')).toBe('de');
+    expect(pushLanguage('es')).toBe('en');
+    expect(pushLanguage(undefined)).toBe('en');
+  });
+  it('eigener Hinweis nur einmal, nur wenn das Handy noch nicht gefragt hat', () => {
+    const base = { supported: true, complete: true, permission: 'undetermined', asked: false };
+    expect(shouldOfferPush(base)).toBe(true);
+    expect(shouldOfferPush({ ...base, asked: true })).toBe(false);
+    expect(shouldOfferPush({ ...base, permission: 'denied' })).toBe(false);
+    expect(shouldOfferPush({ ...base, permission: 'granted' })).toBe(false);
+    expect(shouldOfferPush({ ...base, supported: false })).toBe(false);
+    expect(shouldOfferPush({ ...base, complete: false })).toBe(false);
+  });
+  it('Texte in allen 7 Sprachen', () => {
+    const keys = Object.keys(de.push).sort();
+    for (const l of [en, fr, tr, ar, ur, id]) expect(Object.keys(l.push).sort()).toEqual(keys);
+  });
+});

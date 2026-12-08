@@ -127,6 +127,11 @@ begin
   return v_id;
 end $$;
 
+-- Letzter Versand-Auftrag an die Serverfunktion «push» (Inhalt als JSON)
+create function tests.last_push_body() returns jsonb language sql as $$
+  select convert_from(body, 'utf8')::jsonb from net.http_request_queue order by id desc limit 1;
+$$;
+
 grant execute on all functions in schema tests to anon, authenticated, service_role;
 
 -- Bestehende (echte) Profile während des Tests ausblenden, damit nur die
