@@ -1,11 +1,13 @@
 import * as links from '../supabase/functions/photo-links/logic';
 import * as photos from '../supabase/functions/photos/logic';
 import * as voice from '../supabase/functions/voice/logic';
+import * as tazkiya from '../supabase/functions/tazkiya/logic';
 
 describe.each([
   ['photo-links', links],
   ['photos', photos],
   ['voice', voice],
+  ['tazkiya', tazkiya],
 ])('Herkunft (CORS) in «%s»', (_name, m) => {
   const allowed = m.allowedOrigins(undefined);
   it('Handy-App (ohne Origin) ist erlaubt', () => {
