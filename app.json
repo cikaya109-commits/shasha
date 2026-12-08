@@ -9,7 +9,10 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "ch.unickat.shayra"
+      "bundleIdentifier": "ch.unickat.shayra",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -52,7 +55,8 @@
           "microphonePermission": "shayra uses the microphone only while you record a voice message in a chat.",
           "recordAudioAndroid": true
         }
-      ]
+      ],
+      "expo-asset"
     ],
     "scheme": "shayra",
     "experiments": {
