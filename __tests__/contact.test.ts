@@ -1,4 +1,4 @@
-import { contactKind } from '../src/lib/contact';
+import { cleanText, contactKind, stripInvisible } from '../src/lib/contact';
 
 // Dieselben Fälle wie supabase/tests/070_kontakt_filter.sql (plus weitere)
 describe('Kontaktangaben in Profiltexten', () => {
@@ -38,5 +38,52 @@ describe('Kontaktangaben in Profiltexten', () => {
   test('leer oder null ist erlaubt', () => {
     expect(contactKind(null)).toBeNull();
     expect(contactKind(undefined)).toBeNull();
+  });
+});
+
+describe('Erweiterung 4.7 (gleich wie supabase/tests/090_sicherheit_chat.sql)', () => {
+  test.each([
+    ['079​123​45​67', 'phone'],
+    ['079 123 45 67', 'phone'],
+    ['0⁠7⁠9⁠ 123 45 67', 'phone'],
+    ['amina‍@gmail.com', 'email'],
+    ['www‌.example.com', 'link'],
+    ['amina at gmail dot com', 'email'],
+    ['amina punkt meier at bluewin punkt ch', 'email'],
+    ['schreib mir auf gmail: amina.meier', 'email'],
+    ['insta: amina', 'link'],
+    ['snap amina92', 'link'],
+    ['amina_92 auf Instagram', 'link'],
+    ['telegram @ amina92', 'link'],
+    ['null sieben neun eins zwei drei vier fünf sechs sieben', 'phone'],
+    ['zero seven nine one two three four five', 'phone'],
+    ['sıfır yedi dokuz bir iki üç dört beş', 'phone'],
+    ['O79 l23 45 67', 'phone'],
+  ])('erkennt %s', (text, kind) => {
+    expect(contactKind(text)).toBe(kind);
+  });
+
+  test.each([
+    'Ich arbeite von 2010-2015 in Zürich und bin 1990 geboren, 2015 in Bern',
+    'Mein Outlook aufs Leben ist positiv',
+    'Ich nutze kein Instagram und kein Snapchat',
+    'Instagram ist mir nicht wichtig',
+    'Ich habe ein Kind und zwei Geschwister, drei Neffen',
+    'Signal: ich antworte meistens abends',
+    'Wir treffen uns am 12.03.2025 um 14 Uhr',
+    'Ich war 2 Jahre in Tunis',
+    'Bir iki gün sonra görüşürüz',
+    'Ich lebe mit 2 Katzen, 1 Hund und oft 3 Gästen',
+    'Ich bin oil-frei und liebe Olivenöl 100%',
+    'میں‌آپ سے ملنا چاہتا ہوں',
+    '👨‍👩‍👧 Familie ist mir wichtig ❤️',
+  ])('lässt zu: %s', (text) => {
+    expect(contactKind(text)).toBeNull();
+  });
+
+  test('cleanText entfernt Tricks, lässt Emojis und Urdu ganz', () => {
+    expect(cleanText('Salam​ ‮amina')).toBe('Salam amina');
+    expect(cleanText('👨‍👩‍👧')).toBe('👨‍👩‍👧');
+    expect(stripInvisible('‌️ ').trim()).toBe('');
   });
 });

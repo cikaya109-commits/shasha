@@ -258,7 +258,7 @@ export default function Chat() {
     if (activeVoice === 'preview') player.pause();
     setSending(true);
     setSendError(null);
-    const res = await sendVoice(matchId, me, preview.uri, preview.seconds);
+    const res = await sendVoice(matchId, preview.uri, preview.seconds);
     setSending(false);
     if (!res.ok) {
       if (res.error === 'upload') setVoiceHint('upload');

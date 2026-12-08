@@ -140,7 +140,8 @@
       "message_too_long": "At most 500 characters per message.",
       "too_many_messages": "You are writing very fast. Wait a moment and try again.",
       "network": "No connection. Please try again.",
-      "unknown": "Sending did not work. Please try again."
+      "unknown": "Sending did not work. Please try again.",
+      "daily_limit": "You have sent a lot of messages today. You can continue tomorrow."
     },
     "play": "Play",
     "pause": "Pause",

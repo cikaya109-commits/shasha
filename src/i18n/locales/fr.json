@@ -140,7 +140,8 @@
       "message_too_long": "500 caractères maximum par message.",
       "too_many_messages": "Tu écris très vite. Attends un instant et réessaie.",
       "network": "Pas de connexion. Merci de réessayer.",
-      "unknown": "L’envoi n’a pas fonctionné. Merci de réessayer."
+      "unknown": "L’envoi n’a pas fonctionné. Merci de réessayer.",
+      "daily_limit": "Tu as envoyé beaucoup de messages aujourd’hui. Tu pourras continuer demain."
     },
     "play": "Lire",
     "pause": "Pause",

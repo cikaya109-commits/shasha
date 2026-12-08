@@ -140,7 +140,8 @@
       "message_too_long": "Höchstens 500 Zeichen pro Nachricht.",
       "too_many_messages": "Du schreibst gerade sehr schnell. Warte kurz und versuche es dann erneut.",
       "network": "Keine Verbindung. Bitte versuche es erneut.",
-      "unknown": "Senden hat nicht geklappt. Bitte versuche es erneut."
+      "unknown": "Senden hat nicht geklappt. Bitte versuche es erneut.",
+      "daily_limit": "Für heute hast du sehr viele Nachrichten geschickt. Morgen geht es weiter."
     },
     "play": "Abspielen",
     "pause": "Pause",

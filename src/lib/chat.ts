@@ -17,7 +17,7 @@ export type Message = {
   created_at: string;
 };
 
-export type ChatError = 'not_available' | 'empty_message' | 'message_too_long' | 'too_many_messages' | 'network' | 'unknown';
+export type ChatError = 'not_available' | 'empty_message' | 'message_too_long' | 'too_many_messages' | 'daily_limit' | 'network' | 'unknown';
 
 export const MESSAGE_MAX = 500;
 export const PAGE_SIZE = 40;
@@ -25,7 +25,7 @@ const COLUMNS = 'id, match_id, sender_id, type, body, hidden_kind, audio_path, d
 
 export function mapChatError(message: string | undefined): ChatError {
   const m = message ?? '';
-  for (const code of ['not_available', 'empty_message', 'message_too_long', 'too_many_messages'] as const) {
+  for (const code of ['not_available', 'empty_message', 'message_too_long', 'too_many_messages', 'daily_limit'] as const) {
     if (m.includes(code)) return code;
   }
   if (/network|fetch/i.test(m)) return 'network';

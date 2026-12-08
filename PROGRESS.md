@@ -231,7 +231,7 @@ Entscheidungen: Anrufe mit Stream (Daten in Europa); zuerst 4.1–4.4 (Expo Go),
 - Matches-Liste aktualisiert sich live, solange sie offen ist.
 - Tests: 2 neue DB-Tests (93 total), App 214. Live getestet (Omar schreibt → Amina sieht Zahl und Einblendung).
 
-### 4.7 Sicherheits-Check Etappe 4 (Befunde, wartet auf OK – noch nichts behoben)
+### 4.7 Sicherheits-Check Etappe 4 (Befunde)
 Geprüft live mit echten Anmeldungen (Bilal ohne Match, Adam mit anderem Match, Omar beteiligt) und Echtzeit-Mithören.
 Hält: fremde Chats lesen/schreiben/als gelesen markieren, «Gelesen» abfragen, fremde Sprachnachrichten laden/verlinken/auflisten, in fremde Ordner hochladen, fremde Audiodatei weiterverwenden, direkt in Tabellen schreiben/ändern/löschen, Lesestand fälschen, Dateien überschreiben, Textdateien hochladen, 501 Zeichen; Echtzeit liefert Fremden nichts. Sicherheitsberater: nur die 2 bekannten Hinweise.
 1. Unsichtbare Zeichen (z. B. 079​123​45​67 mit Null-Breite-Zeichen) umgehen den Kontakt-Filter – im Chat und in Profiltexten.
@@ -243,3 +243,15 @@ Hält: fremde Chats lesen/schreiben/als gelesen markieren, «Gelesen» abfragen,
 7. Keine Tagesgrenze für Nachrichten (nur 20 pro Minute).
 8. Echtzeit für die Hinweise hört auf alle eigenen Chats; bei sehr vielen gleichzeitigen Nutzern später umstellen.
 Noch offen aus Etappe 3: CORS «*» und keine Bremse bei photo-links. Testnummern gelten bis 31.01.2027.
+
+**Behoben (OK für 1, 2, 3, 4, 5, 7):** Migration 20261208120000_sicherheit_chat.sql, Serverfunktion «voice»
+- 1: Unsichtbare Zeichen und besondere Leerzeichen werden vor der Prüfung entfernt und auch nicht gespeichert (Chat, Profil, Mahr). Emojis (ZWJ) und Urdu (ZWNJ) bleiben ganz. Nachrichten nur aus unsichtbaren Zeichen gelten als leer.
+- 2: Die App kann keine Links mehr selbst erzeugen und nicht mehr direkt hochladen. Links nur über «voice», 5 Minuten gültig, nur im aktiven, nicht blockierten Match.
+- 3: Sprachnachrichten: höchstens 10 in 10 Minuten und 100 pro Tag. Datei wird nur abgelegt, wenn gesendet werden darf; scheitert das Speichern, wird sie sofort gelöscht. Liegengebliebene Dateien (älter als 1 h) räumt die Funktion bei jedem Senden weg.
+- 4: Die Funktion prüft den Dateianfang (M4A, WebM, Ogg, AAC). HTML, JPEG, PDF usw. werden abgelehnt.
+- 5: Filter erkennt jetzt auch «at … dot/punkt», Mail-Anbieter (gmail, bluewin …), Ziffern als Wörter (de, en, fr, tr, id), O/l statt 0/1, Instagram/Snapchat/Telegram/WhatsApp-Namen. App-Prüfung (src/lib/contact.ts) gleich.
+- 7: Tagesgrenze 500 Nachrichten in 24 Stunden (Text und Sprache), Meldung in 7 Sprachen.
+- Tests: DB 100, App 248. Live geprüft: alle Angriffe abgewiesen, echte Sprachnachricht senden und abspielen im Browser ok.
+- Bekannt: Dateien über 1,5 MB werden abgewiesen, die Verbindung bricht dabei aber ohne saubere Meldung ab (App schickt nie so grosse Dateien).
+- Sicherheitsberater: Hinweise «Funktion für angemeldete Personen aufrufbar» gelten bewusst für die App-Funktionen (jede prüft selbst). Die neuen Dienst-Funktionen (voice_*) sind für die App gesperrt.
+

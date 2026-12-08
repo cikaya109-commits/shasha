@@ -43,7 +43,7 @@ describe('Chat-Regeln in der App', () => {
   });
 });
 
-import { formatDuration, randomId, toSeconds, voiceFormat, voicePath } from '../src/lib/voice';
+import { formatDuration, toSeconds, voiceFormat } from '../src/lib/voice';
 
 describe('Sprachnachrichten in der App', () => {
   test('Dauer: zu kurz → null, sonst 1–60 Sekunden', () => {
@@ -59,14 +59,69 @@ describe('Sprachnachrichten in der App', () => {
     expect(formatDuration(60)).toBe('1:00');
   });
 
-  test('Pfad passt zur Server-Regel <match>/<ich>/<uuid>.<endung>', () => {
-    const p = voicePath('11111111-1111-4111-8111-111111111111', '22222222-2222-4222-8222-222222222222', 'm4a');
-    expect(p).toMatch(/^[0-9a-f-]{36}\/[0-9a-f-]{36}\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.m4a$/);
-    expect(randomId()).not.toBe(randomId());
-  });
-
   test('Format: Web nimmt WebM auf, Handy M4A', () => {
     expect(voiceFormat('web')).toEqual({ ext: 'webm', mime: 'audio/webm' });
     expect(voiceFormat('ios')).toEqual({ ext: 'm4a', mime: 'audio/mp4' });
+  });
+});
+
+import {
+  MAX_LINK_PATHS,
+  mapDbError,
+  parseLinkPaths,
+  parseSendParams,
+  sniffAudio,
+  statusFor,
+} from '../supabase/functions/voice/logic';
+
+describe('Serverfunktion «voice»', () => {
+  const head = (bytes: number[]) => {
+    const b = new Uint8Array(64);
+    b.set(bytes);
+    return b;
+  };
+  const ascii = (s: string) => [...s].map((c) => c.charCodeAt(0));
+
+  test('erkennt echte Audiodateien am Dateianfang', () => {
+    expect(sniffAudio(head([0, 0, 0, 0x20, ...ascii('ftypM4A ')]))).toEqual({ ext: 'm4a', mime: 'audio/mp4' });
+    expect(sniffAudio(head([0, 0, 0, 0x18, ...ascii('ftypmp42')]))?.ext).toBe('m4a');
+    expect(sniffAudio(head([0x1a, 0x45, 0xdf, 0xa3]))?.ext).toBe('webm');
+    expect(sniffAudio(head(ascii('OggS')))?.ext).toBe('ogg');
+    expect(sniffAudio(head([0xff, 0xf1, 0x50, 0x80]))?.ext).toBe('aac');
+  });
+
+  test('lehnt alles andere ab', () => {
+    expect(sniffAudio(head(ascii('<html>kein Audio</html>')))).toBeNull();
+    expect(sniffAudio(head([0xff, 0xd8, 0xff, 0xe0]))).toBeNull(); // JPEG
+    expect(sniffAudio(head(ascii('%PDF-1.7')))).toBeNull();
+    expect(sniffAudio(head([0, 0, 0, 0x20, ...ascii('ftypheic')]))).toBeNull(); // Bild im MP4-Gewand
+    expect(sniffAudio(new Uint8Array(5))).toBeNull();
+  });
+
+  test('Match und Dauer aus der Adresse', () => {
+    const u = (q: string) => new URL(`https://x.test/voice?${q}`);
+    const id = '11111111-1111-4111-8111-111111111111';
+    expect(parseSendParams(u(`match=${id}&duration=12`))).toEqual({ ok: true, match: id, duration: 12 });
+    expect(parseSendParams(u(`match=${id}&duration=0`))).toEqual({ ok: false, error: 'invalid_duration' });
+    expect(parseSendParams(u(`match=${id}&duration=61`))).toEqual({ ok: false, error: 'invalid_duration' });
+    expect(parseSendParams(u(`match=${id}&duration=5.5`))).toEqual({ ok: false, error: 'invalid_duration' });
+    expect(parseSendParams(u(`match=abc&duration=5`))).toEqual({ ok: false, error: 'invalid_request' });
+  });
+
+  test('Liste für Links: nur gültige Pfade, höchstens 50', () => {
+    const p = '11111111-1111-4111-8111-111111111111/22222222-2222-4222-8222-222222222222/33333333-3333-4333-8333-333333333333.m4a';
+    expect(parseLinkPaths({ paths: [p, p] })).toEqual({ ok: true, paths: [p] });
+    expect(parseLinkPaths({ paths: ['../../photos-full/x.jpg'] }).ok).toBe(false);
+    expect(parseLinkPaths({ paths: [] }).ok).toBe(false);
+    expect(parseLinkPaths({ paths: Array(MAX_LINK_PATHS + 1).fill(p) }).ok).toBe(false);
+    expect(parseLinkPaths(null).ok).toBe(false);
+  });
+
+  test('Fehler-Codes', () => {
+    expect(mapDbError('ERROR: daily_limit')).toBe('daily_limit');
+    expect(mapDbError('irgendwas')).toBe('db_failed');
+    expect(statusFor('not_available')).toBe(403);
+    expect(statusFor('daily_limit')).toBe(429);
+    expect(statusFor('invalid_audio')).toBe(400);
   });
 });

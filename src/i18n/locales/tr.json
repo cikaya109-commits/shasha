@@ -140,7 +140,8 @@
       "message_too_long": "Mesaj başına en fazla 500 karakter.",
       "too_many_messages": "Çok hızlı yazıyorsun. Biraz bekle ve tekrar dene.",
       "network": "Bağlantı yok. Lütfen tekrar dene.",
-      "unknown": "Gönderilemedi. Lütfen tekrar dene."
+      "unknown": "Gönderilemedi. Lütfen tekrar dene.",
+      "daily_limit": "Bugün çok fazla mesaj gönderdin. Yarın devam edebilirsin."
     },
     "play": "Oynat",
     "pause": "Duraklat",

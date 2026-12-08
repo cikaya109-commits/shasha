@@ -140,7 +140,8 @@
       "message_too_long": "Maksimal 500 karakter per pesan.",
       "too_many_messages": "Kamu menulis sangat cepat. Tunggu sebentar lalu coba lagi.",
       "network": "Tidak ada koneksi. Silakan coba lagi.",
-      "unknown": "Gagal mengirim. Silakan coba lagi."
+      "unknown": "Gagal mengirim. Silakan coba lagi.",
+      "daily_limit": "Kamu sudah mengirim sangat banyak pesan hari ini. Lanjutkan besok."
     },
     "play": "Putar",
     "pause": "Jeda",
