@@ -396,3 +396,11 @@ Entscheidungen (8.12.2026):
 - Ghost nur über set_ghost(): erlaubt mit Gold oder als Frau im Markt CH/GCC. Fällt Gold weg und ist Ghost nicht mehr erlaubt, schaltet der Server Ghost aus.
 - get_plan(): eigener Stand für die App (Gold bis, Ghost erlaubt/gratis, Markt).
 - Tests: Datenbank 145 (3 neu).
+
+### 6.2 Serverfunktion «revenuecat» (Abo-Meldungen)
+- Adresse für RevenueCat: https://ftqwvcghdjifdwbmqxvb.supabase.co/functions/v1/revenuecat
+- Schutz: Passwort im Authorization-Header (Supabase-Secret REVENUECAT_WEBHOOK_AUTH, mind. 24 Zeichen). Ohne/falsch → 403 (live geprüft).
+- Die Meldung sagt nur, wer betroffen ist; den echten Stand holt die Funktion bei RevenueCat (Secret REVENUECAT_SECRET_KEY, «V1»-Schlüssel) und speichert ihn über apply_subscription / clear_subscription. Gefälschte Meldungen können kein Gold geben.
+- Berechtigung in RevenueCat heisst «gold». App-Konto-ID in RevenueCat = Supabase-Benutzer-ID.
+- Tests: App 362 (11 neu: Betroffene, Passwort, Testphase, Kündigung, Kulanzzeit, Erstattung).
+- Offen: RevenueCat-Konto anlegen und die zwei Secrets eintragen (Gründerin).
