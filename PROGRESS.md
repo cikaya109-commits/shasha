@@ -281,3 +281,14 @@ Entscheidungen (8.12.2026): Bildprüfung mit Sightengine (Konto bereit). Selfie-
 - Sicherheits-Tipps im Chat (öffentlicher Ort, Familie/Wali informieren, nie Geld schicken, melden und blockieren), einmal bis «Verstanden». Wali-Satz nur für Frauen.
 - Tests: 5 neue DB-Tests (113 total), App 259. Live geprüft (Testnachricht danach gelöscht).
 - Grenzen: Abwandlungen wie «A*schloch» oder Zahlen statt Buchstaben werden nicht erkannt; Liste bewusst kurz und eindeutig, damit normale Texte nicht blockiert werden.
+
+### 5.4 Bildprüfung (Sightengine)
+- Serverfunktion «photos» schickt jedes neue Foto (bereits neu kodiert, ohne versteckte Angaben) an Sightengine: Modelle nudity-2.1 und face-analysis = 2 Operationen pro Foto. Gratis-Kontingent: 2000 Operationen/Monat (max. 500/Tag), also ca. 1000 Fotos.
+- Regeln (supabase/functions/photos/moderation.ts): nackt/sexuell → abgelehnt; Unterwäsche, Bikini, sehr freizügig → abgelehnt (abgelehnte Fotos werden gar nicht gespeichert). Hauptfoto ohne echtes, erkennbares Gesicht → abgelehnt (Zeichnungen, Puppen, Masken zählen nicht). Mit Niqab (eigene Angabe) genügt ein stark verdecktes Gesicht, nicht aber ein ganz verdecktes. Grenzfälle (Badekleid, freier Oberkörper, unsichere Werte) → «In Prüfung» für die Moderation (Etappe 7).
+- Sightengine nicht erreichbar → Foto «In Prüfung» (unchecked), wird beim nächsten eigenen Upload oder über die Nachprüfung (nur mit Dienstschlüssel, höchstens 5 Versuche) nochmals geprüft. Zeitplan für die Nachprüfung: Etappe 7.
+- Sichtbarkeit: Andere sehen nur noch geprüfte Fotos. In Vorschlägen erscheint nur, wessen Hauptfoto geprüft ist. Als Hauptfoto geht nur ein Foto mit Gesicht, das nicht abgelehnt ist; wird das Hauptfoto gelöscht, rückt das erste Foto mit Gesicht nach vorne.
+- App: Fotos zeigen «In Prüfung» oder «Abgelehnt», dazu ein Hinweis zum Hauptfoto; neue Fehlermeldungen in 7 Sprachen.
+- Schlüssel SIGHTENGINE_API_USER / SIGHTENGINE_API_SECRET nur in den Supabase-Secrets.
+- Tests: 5 neue DB-Tests (030 angepasst: Server darf jetzt das Prüfergebnis setzen, Pfade weiterhin nicht), App 285. Live geprüft mit Sightengine-Beispielbildern: Landschaft als Zusatzfoto ok, als erstes Foto abgelehnt; Gesicht ok; Landschaft/abgelehntes Foto nicht als Hauptfoto; abgelehntes Foto nicht gespeichert; Match sieht das neue Foto.
+- Nicht live getestet: Bikini/Nacktheit (keine geeigneten freien Testbilder) – durch Regeltests abgedeckt; beim Handy-Test mit einem harmlosen Bikini-Bild aus dem Netz prüfen.
+- Hinweise: Amina (Testkonto) hat jetzt ein Sightengine-Beispielfoto statt der Zeichnung (Zeichnung wurde korrekt abgelehnt). Demo-Profile haben gezeichnete Fotos und bleiben von Hand freigegeben; ein neues Demo-Seed über die Funktion würde ihre Hauptfotos ablehnen. Datenschutzerklärung (Etappe 7): Fotos gehen zur Prüfung an Sightengine (Frankreich).

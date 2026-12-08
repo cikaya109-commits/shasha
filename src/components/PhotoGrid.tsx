@@ -114,7 +114,7 @@ export function PhotoGrid({ onCountChange }: { onCountChange?: (count: number) =
                 </View>
               ) : null}
               {photo.status !== 'approved' ? (
-                <View style={[styles.statusBadge, { backgroundColor: photo.status === 'rejected' ? brand.red : 'rgba(27,42,65,0.75)' }]}>
+                <View style={[styles.statusBadge, i === 0 && styles.statusBelowMain, { backgroundColor: photo.status === 'rejected' ? brand.red : 'rgba(27,42,65,0.75)' }]}>
                   <Text style={styles.mainText}>{t(photo.status === 'rejected' ? 'photos.rejected' : 'photos.pending')}</Text>
                 </View>
               ) : null}
@@ -167,7 +167,8 @@ const styles = StyleSheet.create({
   plus: { fontSize: 32, lineHeight: 36, fontFamily: fonts.body },
   img: { width: '100%', height: '100%' },
   mainBadge: { position: 'absolute', top: 6, left: 6, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3 },
-  statusBadge: { position: 'absolute', top: 6, right: 6, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3 },
+  statusBadge: { position: 'absolute', top: 6, left: 6, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3 },
+  statusBelowMain: { top: 32 },
   mainText: { color: '#FFFFFF', fontFamily: fonts.bodySemiBold, fontSize: 11 },
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.35)', alignItems: 'center', justifyContent: 'center' },
   actions: { position: 'absolute', bottom: 6, left: 6, right: 6, flexDirection: 'row', justifyContent: 'space-between' },
