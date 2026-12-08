@@ -141,6 +141,19 @@
       "too_many_messages": "Çok hızlı yazıyorsun. Biraz bekle ve tekrar dene.",
       "network": "Bağlantı yok. Lütfen tekrar dene.",
       "unknown": "Gönderilemedi. Lütfen tekrar dene."
+    },
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "voiceLength": "Sesli mesaj, {{time}}",
+    "voice": {
+      "hold": "Sesli mesaj kaydet",
+      "holdHint": "Kaydetmek için basılı tut, bitirmek için bırak. En fazla 60 saniye.",
+      "release": "Bitirmek için bırak",
+      "tooShort": "Konuşurken mikrofonu basılı tut.",
+      "micDenied": "Sesli mesaj için mikrofon izni gerekir. Telefon ayarlarından izin verebilirsin.",
+      "upload": "Sesli mesaj gönderilemedi. Lütfen tekrar dene.",
+      "discard": "Kaydı sil",
+      "send": "Sesli mesajı gönder"
     }
   },
   "profile": {

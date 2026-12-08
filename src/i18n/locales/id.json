@@ -141,6 +141,19 @@
       "too_many_messages": "Kamu menulis sangat cepat. Tunggu sebentar lalu coba lagi.",
       "network": "Tidak ada koneksi. Silakan coba lagi.",
       "unknown": "Gagal mengirim. Silakan coba lagi."
+    },
+    "play": "Putar",
+    "pause": "Jeda",
+    "voiceLength": "Pesan suara, {{time}}",
+    "voice": {
+      "hold": "Rekam pesan suara",
+      "holdHint": "Tahan untuk merekam, lepaskan untuk berhenti. Maksimal 60 detik.",
+      "release": "Lepaskan untuk berhenti",
+      "tooShort": "Tahan mikrofon selama kamu berbicara.",
+      "micDenied": "Pesan suara memerlukan akses mikrofon. Kamu bisa mengizinkannya di pengaturan ponsel.",
+      "upload": "Pesan suara gagal dikirim. Silakan coba lagi.",
+      "discard": "Hapus rekaman",
+      "send": "Kirim pesan suara"
     }
   },
   "profile": {

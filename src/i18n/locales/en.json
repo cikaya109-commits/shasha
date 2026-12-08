@@ -141,6 +141,19 @@
       "too_many_messages": "You are writing very fast. Wait a moment and try again.",
       "network": "No connection. Please try again.",
       "unknown": "Sending did not work. Please try again."
+    },
+    "play": "Play",
+    "pause": "Pause",
+    "voiceLength": "Voice message, {{time}}",
+    "voice": {
+      "hold": "Record a voice message",
+      "holdHint": "Hold to record, release to stop. At most 60 seconds.",
+      "release": "Release to stop",
+      "tooShort": "Keep holding the microphone while you speak.",
+      "micDenied": "Voice messages need access to the microphone. You can allow it in your phone settings.",
+      "upload": "The voice message could not be sent. Please try again.",
+      "discard": "Delete recording",
+      "send": "Send voice message"
     }
   },
   "profile": {

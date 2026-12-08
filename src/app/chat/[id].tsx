@@ -15,13 +15,22 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Svg, { Circle, Path } from 'react-native-svg';
+import {
+  requestRecordingPermissionsAsync,
+  setAudioModeAsync,
+  useAudioPlayer,
+  useAudioPlayerStatus,
+  useAudioRecorder,
+  useAudioRecorderState,
+} from 'expo-audio';
+import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 
 import { PlaceholderCard } from '@/components/AppScreen';
 import { Background } from '@/components/Background';
 import { BlockDialog } from '@/components/BlockDialog';
 import { LinkButton } from '@/components/ui';
+import { VoiceBubble } from '@/components/VoiceBubble';
 import { aboutOther } from '@/i18n/gender';
 import { isRTL, type Language } from '@/i18n/languages';
 import { useAuth } from '@/lib/auth';
@@ -41,8 +50,9 @@ import {
 } from '@/lib/chat';
 import { findMatch, loadMatches, type Match } from '@/lib/matches';
 import { loadPhotoLinks } from '@/lib/photos';
+import { formatDuration, sendVoice, toSeconds, VOICE_LINK_REFRESH_MS, VOICE_MAX_S, VOICE_RECORDING, voiceUrl } from '@/lib/voice';
 import { useTheme } from '@/theme/ThemeContext';
-import { fonts } from '@/theme/tokens';
+import { brand, fonts } from '@/theme/tokens';
 
 /** «Gelesen» wird alle 10 Sekunden nachgeschaut, solange der Chat offen ist. */
 const READ_POLL_MS = 10_000;
@@ -73,6 +83,19 @@ export default function Chat() {
   const [menu, setMenu] = useState(false);
   const [blockOpen, setBlockOpen] = useState(false);
   const focused = useRef(false);
+
+  // Sprachnachrichten: ein gemeinsamer Abspieler für den ganzen Chat
+  const player = useAudioPlayer(null);
+  const playerStatus = useAudioPlayerStatus(player);
+  const [activeVoice, setActiveVoice] = useState<string | null>(null);
+  const [loadingVoice, setLoadingVoice] = useState<string | null>(null);
+  const urls = useRef(new Map<string, { url: string; at: number }>());
+  const recorder = useAudioRecorder(VOICE_RECORDING);
+  const recState = useAudioRecorderState(recorder, 200);
+  const recording = useRef(false);
+  const [isRecording, setIsRecording] = useState(false);
+  const [preview, setPreview] = useState<{ uri: string; seconds: number } | null>(null);
+  const [voiceHint, setVoiceHint] = useState<'tooShort' | 'micDenied' | 'upload' | null>(null);
 
   const ready = registered && complete && !!me;
 
@@ -156,6 +179,100 @@ export default function Chat() {
     setMessages((old) => mergeMessages(old ?? [], [res.message]));
   };
 
+  // Abspielen: Link holen (kurz gültig), dann im gemeinsamen Abspieler starten
+  const toggleVoice = async (key: string, getUri: () => Promise<string | null>) => {
+    if (activeVoice === key) {
+      if (playerStatus.playing) player.pause();
+      else {
+        if (playerStatus.didJustFinish || (playerStatus.duration > 0 && playerStatus.currentTime >= playerStatus.duration - 0.05)) await player.seekTo(0);
+        player.play();
+      }
+      return;
+    }
+    setLoadingVoice(key);
+    const uri = await getUri();
+    setLoadingVoice(null);
+    if (!uri) {
+      setVoiceHint('upload');
+      return;
+    }
+    await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
+    player.replace({ uri });
+    player.play();
+    setActiveVoice(key);
+  };
+
+  const messageUri = (path: string) => async () => {
+    const hit = urls.current.get(path);
+    if (hit && Date.now() - hit.at < VOICE_LINK_REFRESH_MS) return hit.url;
+    const url = await voiceUrl(path);
+    if (url) urls.current.set(path, { url, at: Date.now() });
+    return url;
+  };
+
+  const startRecording = async () => {
+    if (recording.current || sending) return;
+    setVoiceHint(null);
+    const perm = await requestRecordingPermissionsAsync();
+    if (!perm.granted) {
+      setVoiceHint('micDenied');
+      return;
+    }
+    if (playerStatus.playing) player.pause();
+    await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
+    await recorder.prepareToRecordAsync();
+    recorder.record({ forDuration: VOICE_MAX_S });
+    recording.current = true;
+    setIsRecording(true);
+  };
+
+  const stopRecording = async () => {
+    if (!recording.current) return;
+    recording.current = false;
+    const ms = recorder.getStatus().durationMillis;
+    await recorder.stop();
+    setIsRecording(false);
+    await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
+    const seconds = toSeconds(ms);
+    if (!seconds || !recorder.uri) {
+      setVoiceHint('tooShort');
+      return;
+    }
+    setPreview({ uri: recorder.uri, seconds });
+  };
+
+  // Nach 60 Sekunden automatisch beenden
+  useEffect(() => {
+    if (isRecording && recState.durationMillis >= VOICE_MAX_S * 1000) stopRecording();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isRecording, recState.durationMillis]);
+
+  const sendPreview = async () => {
+    if (!preview || sending) return;
+    if (activeVoice === 'preview') player.pause();
+    setSending(true);
+    setSendError(null);
+    const res = await sendVoice(matchId, me, preview.uri, preview.seconds);
+    setSending(false);
+    if (!res.ok) {
+      if (res.error === 'upload') setVoiceHint('upload');
+      else setSendError(res.error);
+      return;
+    }
+    setPreview(null);
+    setActiveVoice(null);
+    setMessages((old) => mergeMessages(old ?? [], [res.message]));
+  };
+
+  const discardPreview = () => {
+    if (activeVoice === 'preview') player.pause();
+    setActiveVoice(null);
+    setPreview(null);
+  };
+
+  const progressOf = (key: string) =>
+    activeVoice === key && playerStatus.duration > 0 ? playerStatus.currentTime / playerStatus.duration : 0;
+
   const readId = useMemo(() => (messages ? lastReadOwnId(messages, me, partnerRead) : null), [messages, me, partnerRead]);
 
   // Zeilen für die umgedrehte Liste: neueste zuerst, Tages-Trennlinien
@@ -204,12 +321,24 @@ export default function Chat() {
             hidden && { backgroundColor: 'transparent', borderColor: app.border, borderWidth: 1, borderStyle: 'dashed' },
           ]}
         >
+          {m.type === 'voice' && m.audio_path && !hidden ? (
+            <VoiceBubble
+              seconds={m.duration_s ?? 0}
+              playing={activeVoice === m.id && playerStatus.playing}
+              loading={loadingVoice === m.id}
+              progress={progressOf(m.id)}
+              color={mine ? '#FFFFFF' : app.accent}
+              trackColor={mine ? 'rgba(255,255,255,0.3)' : app.border}
+              onToggle={() => toggleVoice(m.id, messageUri(m.audio_path!))}
+            />
+          ) : (
           <Text
             selectable={!hidden}
             style={[styles.msgText, { color: hidden ? app.textMuted : mine ? '#FFFFFF' : app.text, fontStyle: hidden ? 'italic' : 'normal', textAlign: rtl ? 'right' : 'left' }]}
           >
             {text}
           </Text>
+          )}
           <Text style={[styles.time, { color: hidden ? app.textMuted : mine ? 'rgba(255,255,255,0.75)' : app.textMuted }]}>{time(m.created_at)}</Text>
         </View>
         {m.id === readId ? <Text style={[styles.read, { color: app.textMuted }]}>{t('chat.read')}</Text> : null}
@@ -283,37 +412,72 @@ export default function Chat() {
               <Text style={[styles.rule, { color: app.textMuted }]}>{t('chat.rule')}</Text>
             ) : null}
             {sendError ? <Text accessibilityRole="alert" style={[styles.sendError, { color: app.error }]}>{t(`chat.errors.${sendError}`)}</Text> : null}
-            <View style={[styles.inputBar, { borderTopColor: app.border }]}>
-              <TextInput
-                value={draft}
-                onChangeText={(v) => {
-                  setDraft(v.slice(0, MESSAGE_MAX));
-                  if (sendError) setSendError(null);
-                }}
-                placeholder={t('chat.placeholder')}
-                placeholderTextColor={app.placeholder}
-                accessibilityLabel={t('chat.placeholder')}
-                multiline
-                maxLength={MESSAGE_MAX}
-                style={[styles.input, { color: app.text, borderColor: app.border, backgroundColor: app.surface, textAlign: rtl ? 'right' : 'left' }]}
-              />
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t('chat.send')}
-                accessibilityState={{ disabled: !draft.trim() || sending, busy: sending }}
-                disabled={!draft.trim() || sending}
-                onPress={send}
-                style={({ pressed }) => [styles.sendBtn, { backgroundColor: app.accent, opacity: !draft.trim() || sending ? 0.4 : pressed ? 0.8 : 1 }]}
-              >
-                {sending ? (
-                  <ActivityIndicator color="#FFFFFF" />
-                ) : (
-                  <Svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" style={rtl ? { transform: [{ scaleX: -1 }] } : undefined}>
-                    <Path d="M5 12h14M13 6l6 6-6 6" />
+            {voiceHint ? <Text accessibilityRole="alert" style={[styles.sendError, { color: app.error }]}>{t(`chat.voice.${voiceHint}`)}</Text> : null}
+            {preview ? (
+              <View style={[styles.inputBar, styles.previewBar]}>
+                <Pressable accessibilityRole="button" onPress={discardPreview} disabled={sending} hitSlop={8} style={styles.iconBtn} accessibilityLabel={t('chat.voice.discard')}>
+                  <Svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke={app.textMuted} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+                    <Path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
                   </Svg>
+                </Pressable>
+                <View style={[styles.previewBox, { borderColor: app.border }]}>
+                  <VoiceBubble
+                    seconds={preview.seconds}
+                    playing={activeVoice === 'preview' && playerStatus.playing}
+                    progress={progressOf('preview')}
+                    color={app.accent}
+                    trackColor={app.border}
+                    onToggle={() => toggleVoice('preview', async () => preview.uri)}
+                  />
+                </View>
+                <SendButton label={t('chat.voice.send')} disabled={sending} busy={sending} color={app.accent} rtl={rtl} onPress={sendPreview} />
+              </View>
+            ) : (
+              <View style={[styles.inputBar, { borderTopColor: app.border }]}>
+                {isRecording ? (
+                  <View style={[styles.recBox, { borderColor: brand.red }]} accessibilityLiveRegion="polite">
+                    <View style={styles.recDot} />
+                    <Text style={[styles.recText, { color: app.text }]}>
+                      {formatDuration(recState.durationMillis / 1000)} / {formatDuration(VOICE_MAX_S)}
+                    </Text>
+                    <Text style={[styles.recHint, { color: app.textMuted }]}>{t('chat.voice.release')}</Text>
+                  </View>
+                ) : (
+                  <TextInput
+                    value={draft}
+                    onChangeText={(v) => {
+                      setDraft(v.slice(0, MESSAGE_MAX));
+                      if (sendError) setSendError(null);
+                      if (voiceHint) setVoiceHint(null);
+                    }}
+                    placeholder={t('chat.placeholder')}
+                    placeholderTextColor={app.placeholder}
+                    accessibilityLabel={t('chat.placeholder')}
+                    multiline
+                    maxLength={MESSAGE_MAX}
+                    style={[styles.input, { color: app.text, borderColor: app.border, backgroundColor: app.surface, textAlign: rtl ? 'right' : 'left' }]}
+                  />
                 )}
-              </Pressable>
-            </View>
+                {draft.trim() ? (
+                  <SendButton label={t('chat.send')} disabled={sending} busy={sending} color={app.accent} rtl={rtl} onPress={send} />
+                ) : (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={t('chat.voice.hold')}
+                    accessibilityHint={t('chat.voice.holdHint')}
+                    onPressIn={startRecording}
+                    onPressOut={stopRecording}
+                    delayLongPress={60_000}
+                    style={({ pressed }) => [styles.sendBtn, { backgroundColor: isRecording ? brand.red : app.accent, transform: [{ scale: isRecording || pressed ? 1.15 : 1 }] }]}
+                  >
+                    <Svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                      <Rect x="9" y="3" width="6" height="12" rx="3" />
+                      <Path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+                    </Svg>
+                  </Pressable>
+                )}
+              </View>
+            )}
             {left <= 50 ? <Text style={[styles.counter, { color: app.textMuted }]}>{t('chat.left', { count: left })}</Text> : null}
           </SafeAreaView>
         ) : match && match.status === 'waiting' ? (
@@ -371,6 +535,27 @@ export default function Chat() {
   );
 }
 
+function SendButton({ label, disabled, busy, color, rtl, onPress }: { label: string; disabled: boolean; busy: boolean; color: string; rtl: boolean; onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled, busy }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [styles.sendBtn, { backgroundColor: color, opacity: disabled && !busy ? 0.4 : pressed ? 0.8 : 1 }]}
+    >
+      {busy ? (
+        <ActivityIndicator color="#FFFFFF" />
+      ) : (
+        <Svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" style={rtl ? { transform: [{ scaleX: -1 }] } : undefined}>
+          <Path d="M5 12h14M13 6l6 6-6 6" />
+        </Svg>
+      )}
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
   root: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 6, paddingVertical: 6, borderBottomWidth: 1, gap: 4 },
@@ -393,6 +578,12 @@ const styles = StyleSheet.create({
   inputBar: { flexDirection: 'row', alignItems: 'flex-end', gap: 8, padding: 10, borderTopWidth: 0 },
   input: { flex: 1, minHeight: 44, maxHeight: 140, borderWidth: 1, borderRadius: 22, paddingHorizontal: 16, paddingTop: 11, paddingBottom: 11, fontFamily: fonts.body, fontSize: 16 },
   sendBtn: { width: 44, height: 44, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
+  previewBar: { alignItems: 'center' },
+  previewBox: { flex: 1, borderWidth: 1, borderRadius: 22, paddingHorizontal: 12, paddingVertical: 6 },
+  recBox: { flex: 1, minHeight: 44, borderWidth: 1.5, borderRadius: 22, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  recDot: { width: 10, height: 10, borderRadius: 999, backgroundColor: brand.red },
+  recText: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
+  recHint: { fontFamily: fonts.body, fontSize: 12, flex: 1, textAlign: 'right' },
   counter: { fontFamily: fonts.body, fontSize: 12, textAlign: 'right', paddingHorizontal: 20, paddingBottom: 6 },
   menuOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)', justifyContent: 'flex-end', padding: 12 },
   menu: { borderRadius: 18, overflow: 'hidden', marginBottom: 12 },

@@ -141,6 +141,19 @@
       "too_many_messages": "Du schreibst gerade sehr schnell. Warte kurz und versuche es dann erneut.",
       "network": "Keine Verbindung. Bitte versuche es erneut.",
       "unknown": "Senden hat nicht geklappt. Bitte versuche es erneut."
+    },
+    "play": "Abspielen",
+    "pause": "Pause",
+    "voiceLength": "Sprachnachricht, {{time}}",
+    "voice": {
+      "hold": "Sprachnachricht aufnehmen",
+      "holdHint": "Gedrückt halten zum Aufnehmen, loslassen zum Beenden. Höchstens 60 Sekunden.",
+      "release": "Loslassen zum Beenden",
+      "tooShort": "Halte das Mikrofon gedrückt, während du sprichst.",
+      "micDenied": "Ohne Zugriff aufs Mikrofon geht keine Sprachnachricht. Du kannst ihn in den Einstellungen des Handys erlauben.",
+      "upload": "Die Sprachnachricht konnte nicht übertragen werden. Bitte versuche es erneut.",
+      "discard": "Aufnahme löschen",
+      "send": "Sprachnachricht senden"
     }
   },
   "profile": {

@@ -141,6 +141,19 @@
       "too_many_messages": "Tu écris très vite. Attends un instant et réessaie.",
       "network": "Pas de connexion. Merci de réessayer.",
       "unknown": "L’envoi n’a pas fonctionné. Merci de réessayer."
+    },
+    "play": "Lire",
+    "pause": "Pause",
+    "voiceLength": "Message vocal, {{time}}",
+    "voice": {
+      "hold": "Enregistrer un message vocal",
+      "holdHint": "Maintiens pour enregistrer, relâche pour arrêter. 60 secondes maximum.",
+      "release": "Relâche pour arrêter",
+      "tooShort": "Garde le micro appuyé pendant que tu parles.",
+      "micDenied": "Les messages vocaux ont besoin du micro. Tu peux l’autoriser dans les réglages du téléphone.",
+      "upload": "Le message vocal n’a pas pu être envoyé. Merci de réessayer.",
+      "discard": "Supprimer l’enregistrement",
+      "send": "Envoyer le message vocal"
     }
   },
   "profile": {

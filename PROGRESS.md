@@ -212,3 +212,13 @@ Entscheidungen: Anrufe mit Stream (Daten in Europa); zuerst 4.1–4.4 (Expo Go),
 - Matches-Liste: letzte Nachricht («Du: …», «Ausgeblendete Nachricht»), Uhrzeit, rote Zahl ungelesener Nachrichten; Tipp öffnet den Chat. «Nachricht schreiben» (Animation und Profil) öffnet den Chat.
 - Live mit zwei Konten getestet (Amina ↔ Omar): Echtzeit, Ausblenden, Gelesen.
 - Tests: App 194.
+
+### 4.3 Sprachnachrichten
+- Private Ablage «voice» (1,5 MB, nur Audio-Formate). Pfad <match>/<absender>/<zufalls-id>.<endung>.
+- Hochladen nur in den eigenen Ordner eines aktiven Matches, höchstens 30 Dateien in 10 Minuten; kein Ändern oder Löschen.
+- Abspielen nur für die zwei Personen des Matches und nur für wirklich gesendete Dateien; Links 5 Minuten gültig. Nach Blockieren nicht mehr abspielbar.
+- send_voice_message(): prüft Pfad, Datei, Besitz, Dauer 1–60 s, jede Datei nur einmal, gleiche Spam-Bremse wie Text.
+- App (expo-audio): Mikrofon gedrückt halten (Zeitanzeige, automatisch Schluss nach 60 s), danach anhören, löschen oder senden. Ein gemeinsamer Abspieler mit Fortschritt. Mono 64 kbit/s (60 s ≈ 0,5 MB).
+- Mikrofon-Erlaubnis-Text in app.json (wirkt erst in der eigenen Test-App; Expo Go fragt mit eigenem Text).
+- Für den Sicherheits-Check 4.7 vormerken: gesprochene Telefonnummern lassen sich nicht filtern; nicht gesendete Aufnahmen bleiben in der Ablage (Aufräumen); Dateiinhalt wird nicht geprüft.
+- Tests: 4 neue DB-Tests (91 total), App 200. Live mit simuliertem Mikrofon getestet (Amina → Omar).
