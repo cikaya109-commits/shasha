@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { PlaceholderCard } from '@/components/AppScreen';
 import { Background } from '@/components/Background';
 import { ProfileCard } from '@/components/ProfileCard';
+import { useEndorsements } from '@/lib/tazkiya';
 import { BlockDialog } from '@/components/BlockDialog';
 import { LinkButton, PrimaryButton } from '@/components/ui';
 import { isRTL, type Language } from '@/i18n/languages';
@@ -32,6 +33,7 @@ export default function MatchProfile() {
   const [match, setMatch] = useState<Match | null | undefined>(undefined);
   const [error, setError] = useState(false);
   const [photos, setPhotos] = useState<PhotoLink[] | null>(null);
+  const endorsements = useEndorsements(match?.id);
   const [confirmBlock, setConfirmBlock] = useState(false);
 
   const back = () => (router.canGoBack() ? router.back() : router.replace('/matches'));
@@ -92,7 +94,7 @@ export default function MatchProfile() {
         ) : (
           <>
             {match.status === 'waiting' ? <PlaceholderCard text={t('matches.waitingLong')} /> : null}
-            <ProfileCard card={{ ...match, rank: 0, my_action: 'interest' }} gender={cardGender(gender)} photos={photos ?? []} photosLoading={photos === null} />
+            <ProfileCard card={{ ...match, rank: 0, my_action: 'interest' }} gender={cardGender(gender)} photos={photos ?? []} photosLoading={photos === null} endorsements={endorsements} />
             {match.status === 'active' ? (
               <PrimaryButton label={t('match.write')} onPress={() => router.push({ pathname: '/chat/[id]', params: { id: match.match_id } })} />
             ) : null}

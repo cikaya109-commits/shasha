@@ -132,3 +132,18 @@ describe('Tazkiya in der App', () => {
     expect(app.tokenFrom('#<script>', null)).toBeNull();
   });
 });
+
+describe('Empfehlungen anderer (5b.4)', () => {
+  const { cleanEndorsements } = require('@/lib/tazkiya');
+  const ok = { id: 'a', endorser_name: 'Yusuf A.', relation: 'imam_teacher', years_known: 4, text: null, created_at: 'x' };
+  it('behält gültige Zeilen, mit und ohne Text', () => {
+    expect(cleanEndorsements([ok, { ...ok, id: 'b', text: 'Ein guter Mensch, sehr zuverlässig.' }])).toHaveLength(2);
+  });
+  it('verwirft kaputte Zeilen', () => {
+    expect(cleanEndorsements([{ ...ok, relation: 'boss' }, { ...ok, years_known: '4' }, { ...ok, text: 5 }, null])).toEqual([]);
+  });
+  it('kein Array → leere Liste', () => {
+    expect(cleanEndorsements(null)).toEqual([]);
+    expect(cleanEndorsements({})).toEqual([]);
+  });
+});

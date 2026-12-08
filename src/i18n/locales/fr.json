@@ -84,7 +84,10 @@
       "education": "Éducation des enfants",
       "mixed_company": "Réunions mixtes",
       "conflict": "Gestion des conflits"
-    }
+    },
+    "endorsedBy": "Recommandé·e par {{count}}",
+    "endorsements": "Recommandations (Tazkiya)",
+    "endorsementTextLater": "Tu verras le texte des recommandations après un match."
   },
   "matches": {
     "empty_female": "Pas encore de match. Montre ton intérêt – si elle est aussi intéressée, elle apparaîtra ici.",

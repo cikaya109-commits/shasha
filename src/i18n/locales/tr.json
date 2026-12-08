@@ -84,7 +84,10 @@
       "education": "Çocukların eğitimi",
       "mixed_company": "Karma ortamlar",
       "conflict": "Tartışmaları çözme"
-    }
+    },
+    "endorsedBy": "Tavsiye edenler: {{count}}",
+    "endorsements": "Tavsiyeler (Tezkiye)",
+    "endorsementTextLater": "Tavsiyelerin metnini eşleşmeden sonra görürsün."
   },
   "matches": {
     "empty_female": "Henüz eşleşme yok. İlgini göster – o da ilgi gösterirse burada görünecek.",

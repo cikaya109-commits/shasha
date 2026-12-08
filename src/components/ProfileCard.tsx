@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { isRTL, type Language } from '@/i18n/languages';
 import type { Card } from '@/lib/discover';
 import { countryName, flagOf, LANGUAGE_OPTIONS } from '@/lib/places';
+import type { ShownEndorsement } from '@/lib/tazkiya';
 import { useTheme } from '@/theme/ThemeContext';
 import { brand, fonts, type Gender } from '@/theme/tokens';
 
@@ -20,10 +21,12 @@ type Props = {
   /** Ohne onInterest kein Herz (z. B. Profil eines Matches) */
   onInterest?: () => void;
   busy?: boolean;
+  /** Tazkiya-Empfehlungen (null = noch nicht geladen) */
+  endorsements?: ShownEndorsement[] | null;
 };
 
 /** Profil als Karte: Foto(s), Herz an der Fotokante, Werte-Match, Eckdaten, Texte. */
-export function ProfileCard({ card, gender, photos, photosLoading, onInterest, busy }: Props) {
+export function ProfileCard({ card, gender, photos, photosLoading, onInterest, busy, endorsements }: Props) {
   const { t: tt, i18n } = useTranslation();
   const t = tt as unknown as (key: string, opts?: object) => string;
   const { theme } = useTheme();
@@ -68,6 +71,7 @@ export function ProfileCard({ card, gender, photos, photosLoading, onInterest, b
           <View style={styles.badges}>
             {card.is_demo ? <Badge label={t('discover.demo')} /> : null}
             {card.is_new ? <Badge label={t('discover.new')} /> : null}
+            {endorsements?.length ? <Badge label={t('discover.endorsedBy', { count: endorsements.length })} /> : null}
           </View>
           {photos.length > 1 ? (
             <View style={styles.dots}>
@@ -117,6 +121,24 @@ export function ProfileCard({ card, gender, photos, photosLoading, onInterest, b
           <>
             <Text style={[styles.heading, { color: app.accent, textAlign: align }]}>{t('discover.idealPartner', ctx)}</Text>
             <Text style={[styles.text, { color: app.text, textAlign: align }]}>{card.ideal_partner}</Text>
+          </>
+        ) : null}
+
+        {endorsements?.length ? (
+          <>
+            <Text style={[styles.heading, { color: app.accent, textAlign: align }]}>{t('discover.endorsements')}</Text>
+            {endorsements.map((e) => (
+              <View key={e.id} style={[styles.endorsement, { backgroundColor: app.background[0] }]}>
+                <Text style={[styles.endorser, { color: app.text, textAlign: align }]}>{e.endorser_name}</Text>
+                <Text style={[styles.endorserMeta, { color: app.textMuted, textAlign: align }]}>
+                  {t(`tazkiya.relations.${e.relation}`)} · {t('tazkiya.app.years', { count: e.years_known })}
+                </Text>
+                {e.text ? <Text style={[styles.text, { color: app.text, textAlign: align }]}>«{e.text}»</Text> : null}
+              </View>
+            ))}
+            {endorsements.some((e) => e.text === null) ? (
+              <Text style={[styles.hint, { color: app.textMuted, textAlign: align }]}>{t('discover.endorsementTextLater')}</Text>
+            ) : null}
           </>
         ) : null}
       </View>
@@ -197,4 +219,7 @@ const styles = StyleSheet.create({
   factLabel: { fontFamily: fonts.body, fontSize: 14, flexShrink: 0 },
   factValue: { fontFamily: fonts.bodySemiBold, fontSize: 14, flexShrink: 1, textAlign: 'right' },
   text: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22 },
+  endorsement: { borderRadius: 14, padding: 12, gap: 4 },
+  endorser: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
+  endorserMeta: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
 });

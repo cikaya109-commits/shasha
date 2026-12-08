@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
 import { FilterSheet } from '@/components/FilterSheet';
 import { ProfileCard } from '@/components/ProfileCard';
+import { useEndorsements } from '@/lib/tazkiya';
 import { MatchCelebration, type CelebrationMatch } from '@/components/MatchCelebration';
 import { LinkButton } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
@@ -76,6 +77,7 @@ export default function Discover() {
   const idx = cards ? currentIndex(cards) : -1;
   const current = cards && idx >= 0 ? cards[idx] : null;
   const next = cards && idx >= 0 ? cards.slice(idx + 1).find((c) => c.my_action === null) : undefined;
+  const endorsements = useEndorsements(current?.id);
 
   // Foto-Links für die aktuelle und die nächste Karte holen (bzw. auffrischen)
   useEffect(() => {
@@ -196,6 +198,7 @@ export default function Discover() {
             photosLoading={!links[current.id]}
             onInterest={onInterest}
             busy={busy === 'interest'}
+            endorsements={endorsements}
           />
           {actionError ? <Text style={[styles.error]}>{t('discover.error')}</Text> : null}
           <Pressable

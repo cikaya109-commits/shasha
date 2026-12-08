@@ -2,6 +2,8 @@
  * Tazkiya (Empfehlungen): Webseite für Bürgende und (Etappe 5b.3) die Einladungen in der App.
  * Die Webseite spricht nur mit der Serverfunktion «tazkiya»; sie braucht keine Anmeldung.
  */
+import { useEffect, useState } from 'react';
+
 import { supabase, supabaseAnonKey, supabaseUrl } from './supabase';
 
 export const RELATIONS = ['imam_teacher', 'employer', 'family_friend', 'study', 'neighborhood'] as const;
@@ -184,4 +186,57 @@ export async function setEndorsementVisible(id: string, visible: boolean): Promi
   if (!supabase) return false;
   const { error } = await supabase.rpc('set_endorsement_visible', { p_id: id, p_visible: visible });
   return !error;
+}
+
+// ---------------------------------------------------------------
+// Etappe 5b.4: Empfehlungen anderer Personen (Entdecken, Match-Profil)
+// ---------------------------------------------------------------
+/** Was die App über eine fremde Empfehlung erfährt. Der Text kommt nur bei einem Match (sonst null). */
+export type ShownEndorsement = {
+  id: string;
+  endorser_name: string;
+  relation: Relation;
+  years_known: number;
+  text: string | null;
+  created_at: string;
+};
+
+/** Nur gültige Zeilen behalten (Schutz vor unerwarteten Daten) */
+export function cleanEndorsements(rows: unknown): ShownEndorsement[] {
+  if (!Array.isArray(rows)) return [];
+  return rows.filter(
+    (r): r is ShownEndorsement =>
+      !!r && typeof r.id === 'string' && typeof r.endorser_name === 'string' &&
+      (RELATIONS as readonly string[]).includes(r.relation) && Number.isInteger(r.years_known) &&
+      (r.text === null || typeof r.text === 'string'),
+  );
+}
+
+const CACHE_MS = 5 * 60 * 1000;
+const cache = new Map<string, { at: number; list: ShownEndorsement[] }>();
+
+/** Empfehlungen einer Person laden. Der Server entscheidet, was sichtbar ist (Vorschlag heute / Match). */
+export async function loadEndorsements(userId: string): Promise<ShownEndorsement[] | null> {
+  const hit = cache.get(userId);
+  if (hit && Date.now() - hit.at < CACHE_MS) return hit.list;
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('get_endorsements', { p_user: userId });
+  if (error) return null;
+  const list = cleanEndorsements(data);
+  cache.set(userId, { at: Date.now(), list });
+  return list;
+}
+
+/** Empfehlungen für eine Karte (null = lädt noch oder Fehler → nichts zeigen) */
+export function useEndorsements(userId: string | undefined): ShownEndorsement[] | null {
+  const [state, setState] = useState<{ id?: string; list: ShownEndorsement[] | null }>({ list: null });
+  useEffect(() => {
+    if (!userId) return;
+    let alive = true;
+    loadEndorsements(userId).then((list) => alive && setState({ id: userId, list }));
+    return () => {
+      alive = false;
+    };
+  }, [userId]);
+  return state.id === userId ? state.list : null;
 }

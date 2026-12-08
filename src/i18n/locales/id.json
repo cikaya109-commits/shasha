@@ -84,7 +84,10 @@
       "education": "Pendidikan anak",
       "mixed_company": "Pergaulan campur",
       "conflict": "Menyelesaikan konflik"
-    }
+    },
+    "endorsedBy": "Direkomendasikan oleh {{count}}",
+    "endorsements": "Rekomendasi (Tazkiyah)",
+    "endorsementTextLater": "Teks rekomendasi akan terlihat setelah cocok."
   },
   "matches": {
     "empty_female": "Belum ada kecocokan. Tunjukkan minatmu – jika dia juga tertarik, dia akan muncul di sini.",

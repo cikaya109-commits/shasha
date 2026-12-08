@@ -84,7 +84,10 @@
       "education": "Children's education",
       "mixed_company": "Mixed gatherings",
       "conflict": "Handling conflict"
-    }
+    },
+    "endorsedBy": "Recommended by {{count}}",
+    "endorsements": "Recommendations (Tazkiya)",
+    "endorsementTextLater": "You will see the text of the recommendations after a match."
   },
   "matches": {
     "empty_female": "No matches yet. Show interest – if she is interested too, she will appear here.",

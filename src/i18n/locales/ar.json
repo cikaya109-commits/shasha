@@ -84,7 +84,10 @@
       "education": "تعليم الأطفال",
       "mixed_company": "المجالس المختلطة",
       "conflict": "حل الخلافات"
-    }
+    },
+    "endorsedBy": "التزكيات: {{count}}",
+    "endorsements": "التزكيات",
+    "endorsementTextLater": "سترى نص التزكيات بعد التوافق."
   },
   "matches": {
     "empty_female": "لا توجد توافقات بعد. أظهِر اهتمامك – وإذا أبدت اهتمامها أيضًا فستظهر هنا.",

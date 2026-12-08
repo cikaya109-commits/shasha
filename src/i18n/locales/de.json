@@ -84,7 +84,10 @@
       "education": "Bildung der Kinder",
       "mixed_company": "Gemischte Gesellschaft",
       "conflict": "Umgang mit Streit"
-    }
+    },
+    "endorsedBy": "Empfohlen von {{count}}",
+    "endorsements": "Empfehlungen (Tazkiya)",
+    "endorsementTextLater": "Den Text der Empfehlungen siehst du nach einem Match."
   },
   "matches": {
     "empty_female": "Noch keine Matches. Zeig Interesse – wenn sie es auch tut, erscheint sie hier.",

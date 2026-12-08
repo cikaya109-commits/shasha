@@ -352,3 +352,9 @@ Geprüft: alle Tabellen haben RLS (die 3 Tabellen im Bereich «private» sind f�
 - Link-Adresse über EXPO_PUBLIC_WEB_URL änderbar (Standard https://shasha.expo.app).
 - Tests: App 339. Im Browser als Amina geprüft: einladen, Link, zurückziehen, ausblenden.
 
+### 5b.4 Abzeichen und Empfehlungen im Profil
+- Entdecken-Karte und Match-Profil: Abzeichen «Empfohlen von X» auf dem Foto, unten Abschnitt «Empfehlungen (Tazkiya)».
+- Tagesvorschlag: Name mit Initial, Beziehung, Jahre – ohne Text, dazu Hinweis «Text nach einem Match». Match: zusätzlich der Text.
+- Was sichtbar ist, entscheidet der Server (get_endorsements); die App zeigt nur an. Ausgeblendete oder markierte Empfehlungen zählen nicht.
+- Tests: App 342 (Prüfung der Server-Antwort). Im Browser geprüft: Bilal (Vorschlag, ohne Text), Omar (Match, mit Text), Arabisch rechts-nach-links.
+
