@@ -381,3 +381,18 @@ Funde (Problem / Risiko / Vorschlag) und was behoben ist:
 - Hinweis: «USA/Kanada» (+1) umfasst auch Karibik-Inseln mit derselben Vorwahl; die Tagesgrenze begrenzt den Schaden.
 - Tests: Datenbank 142, App 351. Live geprüft: russische Nummer abgelehnt, Testnummer bei Amina (Testkonto) ok, Testempfehlung danach gelöscht; wartendes Gespräch im Profil beendet (Testdaten gelöscht).
 
+
+## Etappe 6: Gold und Ghost
+
+Entscheidungen (8.12.2026):
+- **Markt** aus der Vorwahl der per SMS bestätigten Handynummer (+41 → CH, +971/+966/+974/+965/+973/+968 → GCC, +44 → UK, EU-Vorwahlen → EU, +1 → NA, +90 → TR, Südostasien → SEA, sonst OTHER). Abweichung von SPEC («App-Store-Region»), weil die Handyangabe fälschbar wäre. Preise legt weiterhin der App Store je Land fest.
+- **Gold-Vorteile jetzt:** «Wer hat Interesse gezeigt» und «Erweiterte Filter». «Profil hervorheben» später. «Gelesen» bleibt für alle gratis (Entscheid Etappe 4).
+- **Testphase:** 7 Tage gratis beim 1-Monats-Abo (in App Store Connect einstellen).
+
+### 6.1 Datenbank
+- profiles.market wird beim Anlegen aus der Handynummer gesetzt (für alle bestehenden nachgetragen); die App kann Markt, Gold und Ghost nicht ändern.
+- Tabelle subscriptions (Produkt, Store, Status trial/active/grace/cancelled/expired, Ablauf, verlängert sich?) – nur selbst lesbar, geschrieben nur vom Server (apply_subscription / clear_subscription, nur Server-Rolle).
+- Gold gilt bei Testphase, bezahlt, Kulanzzeit und gekündigt-bis-Ablauf. Stündliche Prüfung «gold-expire» (Minute 29) beendet abgelaufene Abos.
+- Ghost nur über set_ghost(): erlaubt mit Gold oder als Frau im Markt CH/GCC. Fällt Gold weg und ist Ghost nicht mehr erlaubt, schaltet der Server Ghost aus.
+- get_plan(): eigener Stand für die App (Gold bis, Ghost erlaubt/gratis, Markt).
+- Tests: Datenbank 145 (3 neu).
