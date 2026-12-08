@@ -155,7 +155,7 @@ Stand: 6. Dezember 2026 (Abend)
 - [ ] Schrift für Arabisch und Urdu wählen (Afacad Flux/Instrument Sans haben keine arabischen Buchstaben; im Moment springt die Handy-Schrift ein)
 - [ ] Code-Prüfung (Lint) einrichten – das Werkzeug liess sich in der Cloud-Umgebung nicht nachladen
 - [ ] Statuszeile «Supabase: …» wieder entfernen, sobald die Registrierung steht
-- [ ] SMS-Anbieter (z. B. Twilio) einrichten – vor dem Start
+- [ ] SMS-Anbieter Vonage einrichten (Konto, Geld aufladen, Supabase Auth umstellen) – vor dem Start
 - [ ] AGB und Datenschutzerklärung schreiben und prüfen lassen
 - [ ] Entscheiden: Einkommensstufen (im Moment netto pro Monat in CHF/EUR: unter 3000 … über 12 000) – passt das für Türkei, Pakistan, Indonesien?
 - [ ] Bildprüfung (Nacktheit, kein Gesicht im Hauptfoto) – Etappe 5; bis dahin haben neue Fotos den Status «wartet»
@@ -164,6 +164,7 @@ Stand: 6. Dezember 2026 (Abend)
 - [ ] Entscheiden: Soll Kopftuch/Niqab für Frauen Pflicht sein? (im Moment freiwillig)
 
 ## 📝 Notizen und Entscheidungen
+- 08.12.2026: SMS-Anbieter Vonage statt Twilio (Twilio-Konto liess sich nicht einrichten; Kosten ähnlich, ca. 10–13 Rappen pro Code in die Schweiz). Tazkiya-Codes über Vonage Verify v2 (Secrets VONAGE_API_KEY / VONAGE_API_SECRET); Anmeldung in der App vor dem Start in Supabase Auth auf Vonage umstellen.
 - Kernpunkt «Jedes Profil mit Ausweis und Selfie verifiziert» aus dem Prototyp geändert in «Profile mit Selfie verifiziert», weil die Ausweisprüfung laut SPEC erst in Phase 2 kommt.
 - Etappe 2.2: Die Anmeldung liegt jetzt verschlüsselt im Schlüsselbund des Handys (vorher normaler App-Speicher).
 - Etappe 1 (Rest): Pronomen er/sie über Sprach-Platzhalter, Tabs Entdecken/Matches/Profil, ausführliche Logo-Animation.
