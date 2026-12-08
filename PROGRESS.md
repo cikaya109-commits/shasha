@@ -257,7 +257,7 @@ Noch offen aus Etappe 3: CORS «*» und keine Bremse bei photo-links. Testnummer
 
 
 ## Etappe 5: Sicherheit und Verifizierung
-Entscheidungen offen: Anbieter Selfie-Prüfung (Vergleich Veriff/Sumsub/Persona vor 5.5), Bildprüfung (Vorschlag Sightengine), Selfie freiwillig mit Abzeichen (Vorschlag).
+Entscheidungen (8.12.2026): Bildprüfung mit Sightengine (Konto bereit). Selfie-Prüfung mit Veriff (Selfie mit Profilfoto vergleichen, ohne Ausweis), freiwillig mit Abzeichen. Vor 5.5 klärt der Gründer mit Veriff: Preis, Speicherung in der EU, Auftragsverarbeitungsvertrag, Vorfall Dez. 2025.
 
 ### 5.1 Melden
 - Tabelle reports (nur Moderation; App kann weder lesen noch direkt schreiben). Gründe: falsches Profil, unangemessene Fotos, Belästigung, Geld, Kontakt ausserhalb, minderjährig, anderes. Text freiwillig, höchstens 500 Zeichen, unsichtbare Zeichen entfernt.
