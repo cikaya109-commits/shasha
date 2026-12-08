@@ -306,7 +306,7 @@ Entscheidungen (8.12.2026): Bildprüfung mit Sightengine (Konto bereit). Selfie-
 - Migration 20261210130000_foto_links_schutz.sql. Tests: 2 neue DB-Tests (126 total; 120_push zählt jetzt nur eigene Testeinträge), App 312.
 - Live geprüft: fremde Herkunft → 403, ohne Herkunft normal, localhost erlaubt; mit Demo-Konto Omar nach 60 Anfragen in einer Minute → 429 (Testzähler danach gelöscht).
 
-### 5.6 Sicherheits-Check Etappe 5 (Befunde, 08.12.2026 – noch nichts behoben)
+### 5.6 Sicherheits-Check Etappe 5 (Befunde, 08.12.2026 – 1, 2 und 6 behoben)
 Geprüft: alle Tabellen haben RLS (die 3 Tabellen im Bereich «private» sind für die App gar nicht erreichbar); keine Schlüssel in App-Code oder Git-Verlauf; is_gold, verified_level, gender, birthdate, review_paused_at, Prüfergebnisse der Fotos nicht änderbar; Meldungen, Geräte-Adressen, Push-Ausgang und Zähler für die App unlesbar (durch Tests belegt); Fotos nur über kurze Links und nur geprüfte.
 1. Bildprüfungs-Kontingent (mittel): Gratis 500 Operationen/Tag = 250 Fotos/Tag für alle zusammen. Jede Person darf 30 Uploads/Tag (auch abgelehnte kosten). Wenige Konten können das Kontingent leeren; danach bleiben neue Fotos «In Prüfung» und neue Profile unsichtbar, bis nachgeprüft wird (es gibt noch keinen Zeitplan). Vorschlag: Uploads auf 10/Tag senken, Nachprüfung stündlich planen, Warnung bei Kontingent-Ende; vor dem Start bezahltes Paket.
 2. Automatische Pause missbrauchbar (mittel): 3 Konten (3 Telefonnummern) können ein Profil pausieren, das ihnen vorgeschlagen wurde; bis zur Admin-Seite (Etappe 7) bleibt es pausiert. Vorschlag: nur Meldungen von Konten zählen, die mind. 7 Tage alt sind oder mit der Person im Match/Interesse waren; selbst pausierte Melder zählen nicht.
@@ -317,3 +317,10 @@ Geprüft: alle Tabellen haben RLS (die 3 Tabellen im Bereich «private» sind f�
 7. Freitext in Meldungen (tief, für später): Die Admin-Seite (Etappe 7) muss den Text als reinen Text anzeigen (sonst Schadcode möglich). Als Regel für Etappe 7 vormerken.
 8. Datenschutz (tief): Mit eingeschalteter Vorschau gehen Name und Textanfang über Expo (USA) und Apple/Google; Fotos zu Sightengine (Frankreich). In der Datenschutzerklärung nennen (Etappe 7).
 9. Wortfilter (tief, bekannt): Abwandlungen werden nicht erkannt; einzelne Wörter können echte Namen sein (z. B. «Randi»). Vorschlag: Liste beobachten.
+
+**Behoben (OK für 1, 2, 6):** Migration 20261210140000_sicherheit_etappe5.sql, Serverfunktionen photos, photo-links, voice
+- 1: Höchstens 10 Foto-Uploads pro Tag und Person (vorher 30; abgelehnte zählen mit). Ungeprüfte Fotos werden jede Stunde (Minute 17) automatisch nachgeprüft (pg_cron, nur wenn es etwas zu prüfen gibt; eigenes Passwort im Vault). Offen: Warnung bei Kontingent-Ende (braucht E-Mail-Versand, Etappe 7) und bezahltes Sightengine-Paket vor dem Start.
+- 2: Für die automatische Pause zählen nur Meldende, die aktiv und nicht selbst in Prüfung sind und entweder seit mind. 7 Tagen ein Konto haben oder echten Kontakt hatten (Match, oder die gemeldete Person zeigte ihnen Interesse). Eigenes Interesse zählt nicht als Kontakt. Meldungen werden trotzdem alle gespeichert.
+- 6: Herkunfts-Kopfzeilen werden pro Anfrage gesetzt. localhost bleibt erlaubt, solange keine eigene Web-Adresse existiert – vor dem Start ALLOWED_ORIGINS setzen.
+- Tests: 3 neue DB-Tests (129 total), App 312. Live geprüft: fremde Herkunft 403, localhost erlaubt, Foto-Links mit Demo-Konto ok, Nachprüfung mit falschem Passwort abgewiesen, mit Passwort aus der Datenbank ok, Zeitplan aktiv.
+- Vor dem Start: [ ] ALLOWED_ORIGINS setzen, [ ] Sightengine-Paket, [ ] Expo erweiterte Push-Sicherheit (Punkt 4/5)

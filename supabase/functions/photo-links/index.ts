@@ -6,10 +6,9 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { AccessRow, combine, LINK_RATE_LIMITS, LINK_SECONDS, parseOwners, pickKey, allowedOrigins, checkOrigin, corsHeaders } from './logic.ts';
 
 const origins = allowedOrigins(Deno.env.get('ALLOWED_ORIGINS'));
-let cors: Record<string, string> = corsHeaders(null, origins, 'POST, OPTIONS');
 
 const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
+  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
 const url = Deno.env.get('SUPABASE_URL')!;
 const anonKey = pickKey(Deno.env.get('SUPABASE_PUBLISHABLE_KEYS'), Deno.env.get('SUPABASE_ANON_KEY'))!;
@@ -36,12 +35,8 @@ async function sign(bucket: string, paths: string[]): Promise<Map<string, string
   return map;
 }
 
-Deno.serve(async (req) => {
-  const origin = req.headers.get('Origin');
-  // Fremde Webseiten sofort abweisen (vor jeder Arbeit); danach sind nur App oder erlaubte Seiten übrig
-  if (checkOrigin(origin, origins) === 'forbidden') return new Response(JSON.stringify({ error: 'forbidden_origin' }), { status: 403, headers: { 'Content-Type': 'application/json', Vary: 'Origin' } });
-  cors = corsHeaders(origin, origins, 'POST, OPTIONS');
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
+async function handle(req: Request): Promise<Response> {
+  if (req.method === 'OPTIONS') return new Response('ok');
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
 
   const uid = await currentUser(req);
@@ -79,4 +74,21 @@ Deno.serve(async (req) => {
   if (!full || !blur) return json({ error: 'sign_failed' }, 500);
 
   return json({ photos: combine(rows, full, blur), expires_in: LINK_SECONDS });
+}
+
+// Herkunfts-Kopfzeilen pro Anfrage (nicht in einer gemeinsamen Variable: gleichzeitige Anfragen stören sich sonst)
+Deno.serve(async (req) => {
+  const origin = req.headers.get('Origin');
+  // Fremde Webseiten sofort abweisen (vor jeder Arbeit); danach sind nur App oder erlaubte Seiten übrig
+  if (checkOrigin(origin, origins) === 'forbidden') return new Response(JSON.stringify({ error: 'forbidden_origin' }), { status: 403, headers: { 'Content-Type': 'application/json', Vary: 'Origin' } });
+  const cors = corsHeaders(origin, origins, 'POST, OPTIONS');
+  let res: Response;
+  try {
+    res = await handle(req);
+  } catch (e) {
+    console.error(e);
+    res = json({ error: 'unknown' }, 500);
+  }
+  for (const [k, v] of Object.entries(cors)) res.headers.set(k, v);
+  return res;
 });

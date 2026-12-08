@@ -33,10 +33,9 @@ import {
 } from './moderation.ts';
 
 const origins = allowedOrigins(Deno.env.get('ALLOWED_ORIGINS'));
-let cors: Record<string, string> = corsHeaders(null, origins, 'POST, DELETE, OPTIONS');
 
 const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
+  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
 const url = Deno.env.get('SUPABASE_URL')!;
 // Neue Schlüssel (sb_publishable_/sb_secret_); die alten JWT-Schlüssel nur noch als Rückfall
@@ -132,6 +131,14 @@ function sameSecret(a: string, b: string): boolean {
   let diff = x.length ^ y.length;
   for (let i = 0; i < Math.max(x.length, y.length); i++) diff |= (x[i] ?? 0) ^ (y[i] ?? 0);
   return diff === 0;
+}
+
+/** Nachprüfung erlaubt: Passwort des stündlichen Zeitplans (im Vault) oder Dienstschlüssel. */
+async function mayRecheck(token: string): Promise<boolean> {
+  if (!token) return false;
+  if (sameSecret(token, serviceKey)) return true;
+  const { data } = await admin.rpc('photo_recheck_valid', { p_secret: token });
+  return data === true;
 }
 
 async function currentUser(req: Request): Promise<string | null> {
@@ -251,16 +258,12 @@ async function remove(req: Request, uid: string): Promise<Response> {
   return json({ ok: true });
 }
 
-Deno.serve(async (req) => {
-  const origin = req.headers.get('Origin');
-  // Fremde Webseiten sofort abweisen (vor jeder Arbeit); danach sind nur App oder erlaubte Seiten übrig
-  if (checkOrigin(origin, origins) === 'forbidden') return new Response(JSON.stringify({ error: 'forbidden_origin' }), { status: 403, headers: { 'Content-Type': 'application/json', Vary: 'Origin' } });
-  cors = corsHeaders(origin, origins, 'POST, DELETE, OPTIONS');
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
+async function handle(req: Request): Promise<Response> {
+  if (req.method === 'OPTIONS') return new Response('ok');
   // Nachprüfen aller ungeprüften Fotos: nur mit dem Dienstschlüssel (Moderation/Zeitplan)
   if (req.method === 'POST' && new URL(req.url).searchParams.get('action') === 'recheck') {
     const token = req.headers.get('Authorization')?.replace(/^Bearer\s+/i, '') ?? '';
-    if (!token || !sameSecret(token, serviceKey)) return json({ error: 'forbidden' }, 403);
+    if (!(await mayRecheck(token))) return json({ error: 'forbidden' }, 403);
     return json(await recheck({}, 20));
   }
   const uid = await currentUser(req);
@@ -273,4 +276,21 @@ Deno.serve(async (req) => {
     console.error(e);
     return json({ error: 'unknown' }, 500);
   }
+}
+
+// Herkunfts-Kopfzeilen pro Anfrage (nicht in einer gemeinsamen Variable: gleichzeitige Anfragen stören sich sonst)
+Deno.serve(async (req) => {
+  const origin = req.headers.get('Origin');
+  // Fremde Webseiten sofort abweisen (vor jeder Arbeit); danach sind nur App oder erlaubte Seiten übrig
+  if (checkOrigin(origin, origins) === 'forbidden') return new Response(JSON.stringify({ error: 'forbidden_origin' }), { status: 403, headers: { 'Content-Type': 'application/json', Vary: 'Origin' } });
+  const cors = corsHeaders(origin, origins, 'POST, DELETE, OPTIONS');
+  let res: Response;
+  try {
+    res = await handle(req);
+  } catch (e) {
+    console.error(e);
+    res = json({ error: 'unknown' }, 500);
+  }
+  for (const [k, v] of Object.entries(cors)) res.headers.set(k, v);
+  return res;
 });

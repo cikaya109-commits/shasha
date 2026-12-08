@@ -138,7 +138,7 @@ export function blurredVersion(src: Bitmap): Bitmap {
 // Bild-Bombe verhindern: Grösse aus dem Dateikopf lesen, BEVOR das Bild entpackt wird
 // ---------------------------------------------------------------
 export const MAX_PIXELS = 40_000_000;
-export const MAX_UPLOADS_PER_DAY = 30;
+export const MAX_UPLOADS_PER_DAY = 10;
 
 /** Breite und Höhe aus dem Kopf einer JPEG- oder PNG-Datei (null = unbekannt/kaputt). */
 export function imageDimensions(b: Uint8Array): { width: number; height: number } | null {
