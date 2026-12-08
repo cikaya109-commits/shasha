@@ -203,3 +203,12 @@ Entscheidungen: Anrufe mit Stream (Daten in Europa); zuerst 4.1–4.4 (Expo Go),
 - Lesestände in chat_reads, nur über Funktionen: mark_chat_read(), get_partner_read() (nur wenn beide «Gelesen» eingeschaltet haben). Neue Profil-Einstellung read_receipts.
 - get_matches() liefert jetzt auch letzte Nachricht und Zahl der ungelesenen; sortiert nach letzter Bewegung.
 - Tests: 8 neue DB-Tests (87 total), App 185.
+
+### 4.2 Chat-Bildschirm
+- Neuer Bildschirm /chat/[id]: Nachrichten in Echtzeit, Tages-Trennlinien, Uhrzeit, ältere Nachrichten beim Hochscrollen, Zeichen-Zähler ab 450 Zeichen.
+- Ausgeblendete Nachrichten: gestrichelter Hinweis für beide (Text wurde nie gespeichert). Hinweis zur 3-Nachrichten-Regel über dem Eingabefeld, solange man selbst weniger als 3 Nachrichten geschrieben hat.
+- «Gelesen» unter der letzten eigenen gelesenen Nachricht (alle 10 s nachgeschaut), Schalter «Gelesen anzeigen» im Profil.
+- Kopfzeile mit Foto und Name (öffnet das Profil), Menü ⋯: Profil ansehen, Blockieren (gemeinsamer BlockDialog).
+- Matches-Liste: letzte Nachricht («Du: …», «Ausgeblendete Nachricht»), Uhrzeit, rote Zahl ungelesener Nachrichten; Tipp öffnet den Chat. «Nachricht schreiben» (Animation und Profil) öffnet den Chat.
+- Live mit zwei Konten getestet (Amina ↔ Omar): Echtzeit, Ausblenden, Gelesen.
+- Tests: App 194.

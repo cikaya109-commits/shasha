@@ -93,9 +93,13 @@
     "waiting": "Waiting for a free slot",
     "waitingLong": "You are interested in each other. The conversation waits until you both have a free slot.",
     "error": "Your matches could not be loaded.",
-    "open": "Open {{name}}’s profile",
     "notFound": "This match no longer exists.",
-    "chatSoon": "Chat is coming in the next step. Then you can write to each other here."
+    "openChat": "Open chat with {{name}}",
+    "unread": "{{count}} unread",
+    "noMessage": "New match – write the first message.",
+    "hidden": "Hidden message",
+    "voice": "Voice message",
+    "you": "You: {{text}}"
   },
   "match": {
     "title": "Mutual interest!",
@@ -113,6 +117,32 @@
     "cancel": "Cancel",
     "error": "Blocking did not work. Please try again."
   },
+  "chat": {
+    "placeholder": "Write a message …",
+    "send": "Send",
+    "menu": "More",
+    "viewProfile": "View profile",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "read": "Read",
+    "emptyTitle": "Say salam!",
+    "empty_female": "A short greeting and a question about her profile are a good start.",
+    "empty_male": "A short greeting and a question about his profile are a good start.",
+    "rule": "In the first 3 messages, phone numbers, email addresses and links are hidden.",
+    "hiddenMine": "Hidden: phone numbers, email addresses and links are not allowed in the first 3 messages.",
+    "hiddenTheirs": "This message was hidden because it contained contact details.",
+    "voiceSoon": "Voice message",
+    "left": "{{count}} characters left",
+    "loadError": "The chat could not be loaded.",
+    "errors": {
+      "not_available": "This chat is no longer available.",
+      "empty_message": "The message is empty.",
+      "message_too_long": "At most 500 characters per message.",
+      "too_many_messages": "You are writing very fast. Wait a moment and try again.",
+      "network": "No connection. Please try again.",
+      "unknown": "Sending did not work. Please try again."
+    }
+  },
   "profile": {
     "title": "My profile",
     "idealPartner_female": "My ideal partner",
@@ -121,7 +151,9 @@
     "edit": "Edit profile",
     "empty": "Still empty.",
     "unblurTitle": "Don't blur my photos",
-    "unblurHint": "People you are suggested to will see your photos clearly right away. Default: blurred until there is mutual interest."
+    "unblurHint": "People you are suggested to will see your photos clearly right away. Default: blurred until there is mutual interest.",
+    "readTitle": "Show “Read”",
+    "readHint": "Others see when you have read their messages, and you see it for them. If you turn it off, you will not see it for others either."
   },
   "meta": {
     "locale": "en"

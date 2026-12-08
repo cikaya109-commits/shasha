@@ -43,6 +43,20 @@ export default function Matches() {
     setCovers(out);
   }, []);
 
+  const preview = (m: Match) => {
+    if (!m.last_message_at) return t('matches.noMessage');
+    const text = m.last_message_hidden ? t('matches.hidden') : m.last_message_type === 'voice' ? t('matches.voice') : (m.last_message_body ?? '');
+    return m.last_from_me ? t('matches.you', { text }) : text;
+  };
+
+  const when = (iso: string) => {
+    const d = new Date(iso);
+    const sameDay = d.toDateString() === new Date().toDateString();
+    return sameDay
+      ? d.toLocaleTimeString(i18n.language, { hour: '2-digit', minute: '2-digit' })
+      : d.toLocaleDateString(i18n.language, { day: 'numeric', month: 'short' });
+  };
+
   useFocusEffect(
     useCallback(() => {
       load();
@@ -69,8 +83,12 @@ export default function Matches() {
               <Pressable
                 key={m.match_id}
                 accessibilityRole="button"
-                accessibilityLabel={t('matches.open', { name: m.first_name })}
-                onPress={() => router.push({ pathname: '/match/[id]', params: { id: m.match_id } })}
+                accessibilityLabel={`${t('matches.openChat', { name: m.first_name })}${m.unread_count ? ', ' + t('matches.unread', { count: m.unread_count }) : ''}`}
+                onPress={() =>
+                  m.status === 'active'
+                    ? router.push({ pathname: '/chat/[id]', params: { id: m.match_id } })
+                    : router.push({ pathname: '/match/[id]', params: { id: m.match_id } })
+                }
                 style={({ pressed }) => [styles.row, { backgroundColor: app.surface, borderColor: app.border, opacity: pressed ? 0.8 : 1 }]}
               >
                 <View style={[styles.photo, { backgroundColor: app.border }]}>
@@ -81,20 +99,32 @@ export default function Matches() {
                     <Text numberOfLines={1} style={[styles.name, { color: app.text, textAlign: align }]}>
                       {m.first_name}, {m.age}
                     </Text>
-                    {isFreshMatch(m.matched_at) ? (
+                    {!m.last_message_at && isFreshMatch(m.matched_at) ? (
                       <View style={[styles.badge, { backgroundColor: brand.red }]}>
                         <Text style={styles.badgeText}>{t('matches.new')}</Text>
                       </View>
                     ) : null}
                   </View>
-                  {place ? <Text numberOfLines={1} style={[styles.meta, { color: app.textMuted, textAlign: align }]}>{place}</Text> : null}
                   {m.status === 'waiting' ? (
                     <Text style={[styles.meta, { color: app.accent, textAlign: align }]}>{t('matches.waiting')}</Text>
-                  ) : m.percent !== null ? (
-                    <Text style={[styles.meta, { color: app.accent, textAlign: align }]}>{t('match.values', { percent: m.percent })}</Text>
+                  ) : (
+                    <Text
+                      numberOfLines={1}
+                      style={[styles.meta, { color: m.unread_count ? app.text : app.textMuted, fontFamily: m.unread_count ? fonts.bodySemiBold : fonts.bodyMedium, textAlign: align }]}
+                    >
+                      {preview(m)}
+                    </Text>
+                  )}
+                  {place ? <Text numberOfLines={1} style={[styles.place, { color: app.textMuted, textAlign: align }]}>{place}</Text> : null}
+                </View>
+                <View style={styles.side}>
+                  {m.last_message_at ? <Text style={[styles.when, { color: app.textMuted }]}>{when(m.last_message_at)}</Text> : null}
+                  {m.unread_count ? (
+                    <View style={[styles.count, { backgroundColor: brand.red }]}>
+                      <Text style={styles.countText}>{m.unread_count > 99 ? '99+' : m.unread_count}</Text>
+                    </View>
                   ) : null}
                 </View>
-                <Text style={[styles.chevron, { color: app.textMuted }]}>{align === 'right' ? '‹' : '›'}</Text>
               </Pressable>
             );
           })}
@@ -115,5 +145,9 @@ const styles = StyleSheet.create({
   badge: { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
   badgeText: { fontFamily: fonts.bodySemiBold, fontSize: 11, color: '#FFFFFF' },
   meta: { fontFamily: fonts.bodyMedium, fontSize: 14, lineHeight: 19 },
-  chevron: { fontSize: 26, lineHeight: 28 },
+  place: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
+  side: { alignItems: 'flex-end', gap: 6, minWidth: 44 },
+  when: { fontFamily: fonts.body, fontSize: 12 },
+  count: { minWidth: 22, height: 22, borderRadius: 999, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center' },
+  countText: { fontFamily: fonts.bodySemiBold, fontSize: 12, color: '#FFFFFF' },
 });
