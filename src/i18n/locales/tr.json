@@ -337,8 +337,16 @@
       "unknown": "Bir şeyler ters gitti. Lütfen tekrar dene.",
       "saveFailed": "Kaydetme başarısız oldu. Lütfen tekrar dene.",
       "too_many_pixels": "Fotoğrafta çok fazla piksel var. Lütfen daha küçük bir fotoğraf seç.",
-      "rate_limited": "Bugün çok sayıda fotoğraf yükledin. Lütfen yarın tekrar dene."
-    }
+      "rate_limited": "Bugün çok sayıda fotoğraf yükledin. Lütfen yarın tekrar dene.",
+      "photo_not_allowed": "Bu fotoğrafa izin verilmiyor. Lütfen uygun kıyafetli bir fotoğraf seç.",
+      "no_face": "Ana fotoğrafında yüzün net görünmeli. Lütfen başka bir fotoğraf seç.",
+      "main_photo_needs_face": "Bu fotoğrafta yüz görünmüyor. Ana fotoğraf yalnızca yüzünün göründüğü bir fotoğraf olabilir.",
+      "main_photo_rejected": "Reddedilen bir fotoğraf ana fotoğraf olamaz."
+    },
+    "pending": "İnceleniyor",
+    "rejected": "Reddedildi",
+    "mainPending": "Ana fotoğrafın hâlâ inceleniyor. Onaylanana kadar kimsenin önerilerinde görünmezsin.",
+    "mainRejected": "Ana fotoğrafın reddedildi. Lütfen sil ve yüzünün net göründüğü bir fotoğraf seç."
   },
   "values": {
     "intro": {

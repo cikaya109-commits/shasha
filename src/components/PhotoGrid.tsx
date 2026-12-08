@@ -6,6 +6,7 @@ import { Body, ErrorText, SwitchRow } from '@/components/ui';
 import {
   deletePhoto,
   listMyPhotos,
+  mainPhotoNotice,
   MAX_PHOTOS,
   moveToFront,
   pickPhoto,
@@ -66,13 +67,16 @@ export function PhotoGrid({ onCountChange }: { onCountChange?: (count: number) =
 
   async function makeMain(id: string) {
     setBusyId(id);
-    if (!(await setPhotoOrder(moveToFront(photos.map((p) => p.id), id)))) setError('saveFailed');
+    setError(null);
+    const res = await setPhotoOrder(moveToFront(photos.map((p) => p.id), id));
+    if (!res.ok) setError(res.error === 'unknown' || res.error === 'network' ? 'saveFailed' : res.error);
     await reload();
     setBusyId(null);
   }
 
   const slots = Array.from({ length: MAX_PHOTOS }, (_, i) => photos[i] ?? null);
   const firstEmpty = photos.length;
+  const notice = mainPhotoNotice(photos);
 
   return (
     <View style={styles.root}>
@@ -109,6 +113,11 @@ export function PhotoGrid({ onCountChange }: { onCountChange?: (count: number) =
                   <Text style={styles.mainText}>{t('photos.main')}</Text>
                 </View>
               ) : null}
+              {photo.status !== 'approved' ? (
+                <View style={[styles.statusBadge, { backgroundColor: photo.status === 'rejected' ? brand.red : 'rgba(27,42,65,0.75)' }]}>
+                  <Text style={styles.mainText}>{t(photo.status === 'rejected' ? 'photos.rejected' : 'photos.pending')}</Text>
+                </View>
+              ) : null}
               {busy ? (
                 <View style={styles.overlay}>
                   <ActivityIndicator color="#FFFFFF" />
@@ -142,6 +151,8 @@ export function PhotoGrid({ onCountChange }: { onCountChange?: (count: number) =
         <SwitchRow title={t('photos.preview')} hint={t('photos.previewHint')} value={preview} onChange={setPreview} />
       ) : null}
 
+      {notice ? <Body muted style={styles.hint}>{t(notice === 'pending' ? 'photos.mainPending' : 'photos.mainRejected')}</Body> : null}
+
       <ErrorText>{error ? t(`photos.errors.${error}`) : null}</ErrorText>
     </View>
   );
@@ -156,6 +167,7 @@ const styles = StyleSheet.create({
   plus: { fontSize: 32, lineHeight: 36, fontFamily: fonts.body },
   img: { width: '100%', height: '100%' },
   mainBadge: { position: 'absolute', top: 6, left: 6, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3 },
+  statusBadge: { position: 'absolute', top: 6, right: 6, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3 },
   mainText: { color: '#FFFFFF', fontFamily: fonts.bodySemiBold, fontSize: 11 },
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.35)', alignItems: 'center', justifyContent: 'center' },
   actions: { position: 'absolute', bottom: 6, left: 6, right: 6, flexDirection: 'row', justifyContent: 'space-between' },

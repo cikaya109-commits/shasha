@@ -1,4 +1,5 @@
 // Serverfunktion «photos»: Fotos hochladen (POST) und löschen (DELETE).
+// Jedes neue Foto läuft durch die Bildprüfung (Sightengine, Etappe 5.4).
 // Der Server entfernt alle versteckten Bild-Angaben (z. B. Aufnahmeort), verkleinert
 // das Foto und erzeugt selbst die unscharfe Version. Die App kann nicht direkt in
 // die Foto-Ablagen schreiben.
@@ -12,13 +13,21 @@ import {
   imageDimensions,
   MAX_UPLOADS_PER_DAY,
   pickKey,
-  compactPositions,
   FULL_MAX_SIDE,
   isTooSmall,
   MAX_UPLOAD_BYTES,
   nextPosition,
   fitWithin,
 } from './logic.ts';
+import {
+  decidePhoto,
+  MAX_CHECK_ATTEMPTS,
+  orderAfterDelete,
+  parseCheckResponse,
+  SIGHTENGINE_MODELS,
+  SIGHTENGINE_URL,
+  type Cover,
+} from './moderation.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -34,6 +43,96 @@ const url = Deno.env.get('SUPABASE_URL')!;
 const anonKey = pickKey(Deno.env.get('SUPABASE_PUBLISHABLE_KEYS'), Deno.env.get('SUPABASE_ANON_KEY'))!;
 const serviceKey = pickKey(Deno.env.get('SUPABASE_SECRET_KEYS'), Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'))!;
 const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
+const seUser = Deno.env.get('SIGHTENGINE_API_USER')?.trim();
+const seSecret = Deno.env.get('SIGHTENGINE_API_SECRET')?.trim();
+
+/** Foto an Sightengine schicken (die bereits neu kodierte Version ohne versteckte Angaben). */
+async function checkImage(jpeg: Uint8Array): Promise<{ ok: true; check: Record<string, unknown> } | { ok: false; error: string }> {
+  if (!seUser || !seSecret) return { ok: false, error: 'not_configured' };
+  const form = new FormData();
+  form.append('media', new Blob([jpeg], { type: 'image/jpeg' }), 'photo.jpg');
+  form.append('models', SIGHTENGINE_MODELS);
+  form.append('api_user', seUser);
+  form.append('api_secret', seSecret);
+  try {
+    const res = await fetch(SIGHTENGINE_URL, { method: 'POST', body: form, signal: AbortSignal.timeout(20_000) });
+    const body = await res.json().catch(() => null);
+    const parsed = parseCheckResponse(res.status, body);
+    if (!parsed.ok) console.error('sightengine', parsed.error);
+    return parsed;
+  } catch (e) {
+    console.error('sightengine', e instanceof Error ? e.name : e);
+    return { ok: false, error: 'network' };
+  }
+}
+
+type CheckColumns = {
+  moderation_status: 'pending' | 'approved' | 'rejected';
+  moderation_reason: string | null;
+  has_face: boolean | null;
+  moderation_checked_at: string | null;
+};
+
+/** Prüfergebnis in die Spalten der Tabelle photos übersetzen. */
+function toColumns(result: Awaited<ReturnType<typeof checkImage>>, isMain: boolean, cover: Cover): CheckColumns | { reject: string } {
+  if (!result.ok) return { moderation_status: 'pending', moderation_reason: 'unchecked', has_face: null, moderation_checked_at: null };
+  const d = decidePhoto(result.check, { isMain, cover });
+  const now = new Date().toISOString();
+  if (d.action === 'reject') return { reject: d.reason };
+  if (d.action === 'pending') return { moderation_status: 'pending', moderation_reason: 'review', has_face: d.hasFace, moderation_checked_at: now };
+  return { moderation_status: 'approved', moderation_reason: null, has_face: d.hasFace, moderation_checked_at: now };
+}
+
+/**
+ * Fotos nachprüfen, die noch nie geprüft wurden (Prüfdienst war nicht erreichbar oder Foto ist
+ * älter als die Bildprüfung). Wird etwas nachträglich abgelehnt, bleibt es nur für die Person sichtbar.
+ */
+async function recheck(filter: { userId?: string }, limit: number): Promise<{ found: number; checked: number; errors: string[] }> {
+  let q = admin
+    .from('photos')
+    .select('id, user_id, position, path_full, check_attempts')
+    .eq('moderation_status', 'pending')
+    .or('moderation_reason.is.null,moderation_reason.eq.unchecked')
+    .lt('check_attempts', MAX_CHECK_ATTEMPTS)
+    .order('created_at')
+    .limit(limit);
+  if (filter.userId) q = q.eq('user_id', filter.userId);
+  const { data: rows, error } = await q;
+  if (error) console.error('recheck query', error.message);
+  let done = 0;
+  const errors: string[] = [];
+  for (const row of rows ?? []) {
+    const { data: file, error: dlError } = await admin.storage.from('photos-full').download(row.path_full);
+    if (!file) {
+      console.error('recheck download', dlError?.message);
+      continue;
+    }
+    const { data: owner } = await admin.from('profiles').select('cover').eq('id', row.user_id).maybeSingle();
+    const result = await checkImage(new Uint8Array(await file.arrayBuffer()));
+    if (!result.ok) errors.push(result.error);
+    const cols = toColumns(result, row.position === 0, (owner?.cover ?? null) as Cover);
+    const update =
+      'reject' in cols
+        ? { moderation_status: 'rejected', moderation_reason: cols.reject, has_face: cols.reject === 'no_face' ? false : null, moderation_checked_at: new Date().toISOString() }
+        : cols;
+    const { error: upError } = await admin.from('photos').update({ ...update, check_attempts: row.check_attempts + 1 }).eq('id', row.id);
+    if (upError) {
+      console.error('recheck update', upError.message);
+      continue;
+    }
+    if (!('reject' in cols) && cols.moderation_reason === 'unchecked') continue;
+    done++;
+  }
+  return { found: rows?.length ?? 0, checked: done, errors };
+}
+
+/** Vergleich in konstanter Zeit (für den Dienstschlüssel). */
+function sameSecret(a: string, b: string): boolean {
+  const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
+  let diff = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) diff |= (x[i] ?? 0) ^ (y[i] ?? 0);
+  return diff === 0;
+}
 
 async function currentUser(req: Request): Promise<string | null> {
   const token = req.headers.get('Authorization')?.replace(/^Bearer\s+/i, '');
@@ -50,7 +149,7 @@ async function upload(req: Request, uid: string): Promise<Response> {
   const check = checkUpload(req.headers.get('content-type'), bytes.byteLength);
   if (!check.ok) return json({ error: check.error }, 400);
 
-  const { data: profile, error: profileError } = await admin.from('profiles').select('id').eq('id', uid).maybeSingle();
+  const { data: profile, error: profileError } = await admin.from('profiles').select('id, cover').eq('id', uid).maybeSingle();
   if (profileError) {
     console.error('profile lookup', profileError);
     return json({ error: 'db_failed' }, 500);
@@ -94,6 +193,10 @@ async function upload(req: Request, uid: string): Promise<Response> {
   blur.bitmap.set(soft.data);
   const blurJpeg = await blur.encodeJPEG(70);
 
+  // Bildprüfung: Abgelehntes wird gar nicht erst gespeichert
+  const cols = toColumns(await checkImage(fullJpeg), position === 0, (profile.cover ?? null) as Cover);
+  if ('reject' in cols) return json({ error: cols.reject === 'no_face' ? 'no_face' : 'photo_not_allowed' }, 422);
+
   const id = crypto.randomUUID();
   const path = `${uid}/${id}.jpg`;
   const put = (bucket: string, data: Uint8Array) =>
@@ -108,7 +211,7 @@ async function upload(req: Request, uid: string): Promise<Response> {
 
   const { data: row, error } = await admin
     .from('photos')
-    .insert({ id, user_id: uid, path_full: path, path_blur: path, position })
+    .insert({ id, user_id: uid, path_full: path, path_blur: path, position, ...cols, check_attempts: 1 })
     .select('id, position, moderation_status')
     .single();
   if (error) {
@@ -118,6 +221,8 @@ async function upload(req: Request, uid: string): Promise<Response> {
     if (!max) console.error('photo insert', error);
     return json({ error: max ? 'max_6_photos' : 'db_failed' }, max ? 409 : 500);
   }
+  // Eigene, früher nicht geprüfte Fotos gleich mit nachprüfen
+  if (cols.moderation_reason !== 'unchecked') await recheck({ userId: uid }, 2).catch((e) => console.error('recheck', e));
   return json(row, 201);
 }
 
@@ -138,8 +243,9 @@ async function remove(req: Request, uid: string): Promise<Response> {
   await admin.storage.from('photos-blur').remove([photo.path_blur]);
   await admin.from('photos').delete().eq('id', id);
 
-  const { data: rest } = await admin.from('photos').select('id, position').eq('user_id', uid);
-  for (const r of compactPositions(rest ?? [])) {
+  // Lückenlos neu nummerieren; Hauptfoto ohne Gesicht wird durch eines mit Gesicht ersetzt
+  const { data: rest } = await admin.from('photos').select('id, position, has_face').eq('user_id', uid);
+  for (const r of orderAfterDelete(rest ?? [])) {
     await admin.from('photos').update({ position: r.position }).eq('id', r.id);
   }
   return json({ ok: true });
@@ -147,6 +253,12 @@ async function remove(req: Request, uid: string): Promise<Response> {
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
+  // Nachprüfen aller ungeprüften Fotos: nur mit dem Dienstschlüssel (Moderation/Zeitplan)
+  if (req.method === 'POST' && new URL(req.url).searchParams.get('action') === 'recheck') {
+    const token = req.headers.get('Authorization')?.replace(/^Bearer\s+/i, '') ?? '';
+    if (!token || !sameSecret(token, serviceKey)) return json({ error: 'forbidden' }, 403);
+    return json(await recheck({}, 20));
+  }
   const uid = await currentUser(req);
   if (!uid) return json({ error: 'not_authenticated' }, 401);
   try {

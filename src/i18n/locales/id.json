@@ -337,8 +337,16 @@
       "unknown": "Terjadi kesalahan. Silakan coba lagi.",
       "saveFailed": "Penyimpanan gagal. Silakan coba lagi.",
       "too_many_pixels": "Foto memiliki terlalu banyak piksel. Pilih foto yang lebih kecil.",
-      "rate_limited": "Kamu sudah mengunggah banyak foto hari ini. Coba lagi besok."
-    }
+      "rate_limited": "Kamu sudah mengunggah banyak foto hari ini. Coba lagi besok.",
+      "photo_not_allowed": "Foto ini tidak diizinkan. Pilih foto dengan pakaian yang sopan.",
+      "no_face": "Wajahmu harus terlihat jelas di foto utama. Pilih foto lain.",
+      "main_photo_needs_face": "Tidak ada wajah yang terlihat di foto ini. Foto utama harus memperlihatkan wajahmu.",
+      "main_photo_rejected": "Foto yang ditolak tidak bisa menjadi foto utama."
+    },
+    "pending": "Sedang diperiksa",
+    "rejected": "Ditolak",
+    "mainPending": "Foto utamamu masih diperiksa. Sampai disetujui, kamu tidak muncul di saran siapa pun.",
+    "mainRejected": "Foto utamamu ditolak. Hapus foto itu dan pilih foto yang memperlihatkan wajahmu dengan jelas."
   },
   "values": {
     "intro": {

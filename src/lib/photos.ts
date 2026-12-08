@@ -24,14 +24,33 @@ export type PhotoError =
   | 'max_6_photos'
   | 'too_many_pixels'
   | 'rate_limited'
+  | 'photo_not_allowed'
+  | 'no_face'
+  | 'main_photo_needs_face'
+  | 'main_photo_rejected'
   | 'network'
   | 'unknown';
 
-const KNOWN: PhotoError[] = ['too_small', 'too_large', 'unsupported_type', 'unreadable', 'max_6_photos', 'too_many_pixels', 'rate_limited'];
+const KNOWN: PhotoError[] = [
+  'too_small',
+  'too_large',
+  'unsupported_type',
+  'unreadable',
+  'max_6_photos',
+  'too_many_pixels',
+  'rate_limited',
+  'photo_not_allowed',
+  'no_face',
+  'main_photo_needs_face',
+  'main_photo_rejected',
+];
 
 /** Fehlercode der Serverfunktion in einen unserer Texte übersetzen. */
 export function mapPhotoError(code: unknown): PhotoError {
   if (typeof code === 'string' && (KNOWN as string[]).includes(code)) return code as PhotoError;
+  // Datenbank-Fehler kommen als ganzer Satz, z. B. «main_photo_needs_face»
+  const inText = typeof code === 'string' ? KNOWN.find((k) => code.includes(k)) : undefined;
+  if (inText) return inText;
   if (typeof code === 'string' && /network|fetch|failed to send/i.test(code)) return 'network';
   return 'unknown';
 }
@@ -126,8 +145,17 @@ export async function deletePhoto(id: string): Promise<boolean> {
   return !error;
 }
 
-export async function setPhotoOrder(ids: string[]): Promise<boolean> {
-  if (!supabase) return false;
+export async function setPhotoOrder(ids: string[]): Promise<{ ok: true } | { ok: false; error: PhotoError }> {
+  if (!supabase) return { ok: false, error: 'unknown' };
   const { error } = await supabase.rpc('set_photo_order', { p_ids: ids });
-  return !error;
+  return error ? { ok: false, error: mapPhotoError(error.message) } : { ok: true };
+}
+
+/** Hinweis unter den Fotos: Hauptfoto noch in Prüfung oder abgelehnt? */
+export function mainPhotoNotice(photos: Pick<MyPhoto, 'position' | 'status'>[]): 'pending' | 'rejected' | null {
+  const main = photos.find((p) => p.position === 0);
+  if (!main) return null;
+  if (main.status === 'pending') return 'pending';
+  if (main.status === 'rejected') return 'rejected';
+  return null;
 }

@@ -337,8 +337,16 @@
       "unknown": "Something went wrong. Please try again.",
       "saveFailed": "Saving did not work. Please try again.",
       "too_many_pixels": "The photo has too many pixels. Please choose a smaller one.",
-      "rate_limited": "You have uploaded many photos today. Please try again tomorrow."
-    }
+      "rate_limited": "You have uploaded many photos today. Please try again tomorrow.",
+      "photo_not_allowed": "This photo is not allowed. Please choose a photo with appropriate clothing.",
+      "no_face": "Your face must be clearly visible on your main photo. Please choose a different photo.",
+      "main_photo_needs_face": "No face can be seen on this photo. Only a photo showing your face can be your main photo.",
+      "main_photo_rejected": "A rejected photo cannot be your main photo."
+    },
+    "pending": "Under review",
+    "rejected": "Rejected",
+    "mainPending": "Your main photo is still being reviewed. Until it is approved, you won't appear in anyone's suggestions.",
+    "mainRejected": "Your main photo was rejected. Please delete it and choose a photo that clearly shows your face."
   },
   "values": {
     "intro": {

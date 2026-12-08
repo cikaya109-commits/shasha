@@ -337,8 +337,16 @@
       "unknown": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
       "saveFailed": "Speichern hat nicht geklappt. Bitte versuche es erneut.",
       "too_many_pixels": "Das Foto hat zu viele Bildpunkte. Bitte wähle ein kleineres.",
-      "rate_limited": "Du hast heute schon viele Fotos hochgeladen. Bitte versuche es morgen wieder."
-    }
+      "rate_limited": "Du hast heute schon viele Fotos hochgeladen. Bitte versuche es morgen wieder.",
+      "photo_not_allowed": "Dieses Foto ist nicht erlaubt. Bitte wähle ein Foto mit angemessener Kleidung.",
+      "no_face": "Auf dem Hauptfoto muss dein Gesicht gut zu sehen sein. Bitte wähle ein anderes Foto.",
+      "main_photo_needs_face": "Auf diesem Foto ist kein Gesicht zu erkennen. Als Hauptfoto geht nur ein Foto mit deinem Gesicht.",
+      "main_photo_rejected": "Ein abgelehntes Foto kann nicht Hauptfoto sein."
+    },
+    "pending": "In Prüfung",
+    "rejected": "Abgelehnt",
+    "mainPending": "Dein Hauptfoto wird noch geprüft. Bis es freigegeben ist, erscheinst du bei niemandem in den Vorschlägen.",
+    "mainRejected": "Dein Hauptfoto wurde abgelehnt. Bitte lösche es und wähle ein Foto, auf dem dein Gesicht gut zu sehen ist."
   },
   "values": {
     "intro": {

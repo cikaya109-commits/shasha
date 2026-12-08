@@ -90,7 +90,8 @@ begin
   perform tests.expect_eq((select count(*) from public.profiles where id = a), 1::bigint, 'Profil lesbar');
   insert into public.photos (user_id, path_full, path_blur, position) values (a, a || '/s.jpg', a || '/s.jpg', 0);
   update public.photos set position = 1 where user_id = a;
-  perform tests.expect_error(format($q$update public.photos set moderation_status = 'approved' where user_id = %L$q$, a), 'permission denied', 'keine Freigabe');
+  -- Prüfergebnis setzen darf der Server seit der Bildprüfung (5.4), Pfade ändern nicht
+  perform tests.expect_error(format($q$update public.photos set path_full = 'x' where user_id = %L$q$, a), 'permission denied', 'Pfade unveränderlich');
   perform tests.expect_error(format($q$update public.profiles set is_gold = true where id = %L$q$, a), 'permission denied', 'kein Gold');
   perform tests.expect_error(format('select mahr_note from public.private_details where user_id = %L', a), 'permission denied', 'keine privaten Angaben');
   delete from public.photos where user_id = a;

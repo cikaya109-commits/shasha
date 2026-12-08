@@ -337,8 +337,16 @@
       "unknown": "Une erreur est survenue. Réessaie.",
       "saveFailed": "L’enregistrement a échoué. Réessaie.",
       "too_many_pixels": "La photo a trop de pixels. Choisis-en une plus petite.",
-      "rate_limited": "Tu as déjà téléchargé beaucoup de photos aujourd’hui. Réessaie demain."
-    }
+      "rate_limited": "Tu as déjà téléchargé beaucoup de photos aujourd’hui. Réessaie demain.",
+      "photo_not_allowed": "Cette photo n'est pas autorisée. Choisis une photo avec une tenue correcte.",
+      "no_face": "Ton visage doit être bien visible sur ta photo principale. Choisis une autre photo.",
+      "main_photo_needs_face": "Aucun visage n'est visible sur cette photo. Seule une photo de ton visage peut être ta photo principale.",
+      "main_photo_rejected": "Une photo refusée ne peut pas être ta photo principale."
+    },
+    "pending": "En vérification",
+    "rejected": "Refusée",
+    "mainPending": "Ta photo principale est encore en vérification. Tant qu'elle n'est pas validée, tu n'apparais dans les suggestions de personne.",
+    "mainRejected": "Ta photo principale a été refusée. Supprime-la et choisis une photo où l'on voit bien ton visage."
   },
   "values": {
     "intro": {
