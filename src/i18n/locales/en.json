@@ -758,5 +758,11 @@
     "webOnly": "Verification only works in the app on your phone.",
     "duplicate": "This ID has already been used for another account.",
     "backToApp": "Back to shayra"
+  },
+  "header": {
+    "home": "Go to Discover",
+    "filters": "Search criteria",
+    "ghostOn": "Ghost mode on – you are invisible in Discover.",
+    "ghostOff": "Ghost mode off – you are visible again."
   }
 }

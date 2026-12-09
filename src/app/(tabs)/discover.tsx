@@ -1,4 +1,4 @@
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -51,6 +51,11 @@ export default function Discover() {
   const [celebration, setCelebration] = useState<CelebrationMatch | null>(null);
   const [filters, setFilters] = useState<Filters>({});
   const [filterOpen, setFilterOpen] = useState(false);
+  // Filter-Knopf in der Kopfzeile öffnet die Suchkriterien (jedes Antippen mit neuem Wert)
+  const { filters: filterParam } = useLocalSearchParams<{ filters?: string }>();
+  useEffect(() => {
+    if (filterParam) setFilterOpen(true);
+  }, [filterParam]);
   const [filterSaving, setFilterSaving] = useState(false);
   const [filterError, setFilterError] = useState(false);
   const [gold, setGold] = useState(false);

@@ -1,21 +1,24 @@
-import type { ReactNode, RefObject } from 'react';
+import { useEffect, useState, type ReactNode, type RefObject } from 'react';
 import type { ScrollViewInstance } from 'react-native';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { Background } from '@/components/Background';
+import { GhostIcon, TuneIcon } from '@/components/icons';
 import { Logo } from '@/components/Logo';
+import { toggleGhost, useGhost } from '@/lib/ghost';
 import { BRAND_WORDMARK } from '@/lib/brand';
 import { isRTL, type Language } from '@/i18n/languages';
 import { useTheme } from '@/theme/ThemeContext';
-import { fonts } from '@/theme/tokens';
+import { brand, fonts } from '@/theme/tokens';
 
 /** Rahmen für die Innenseiten: weisse Kopfzeile mit Logo, heller Verlauf, Titel. */
 export function AppScreen({ title, children, action, scrollRef }: { title: string; children?: ReactNode; action?: ReactNode; scrollRef?: RefObject<ScrollViewInstance | null> }) {
   const { theme } = useTheme();
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const rtl = isRTL(i18n.language as Language);
   const app = theme.app;
 
@@ -25,9 +28,28 @@ export function AppScreen({ title, children, action, scrollRef }: { title: strin
       <Background colors={app.background} diagonal />
       <SafeAreaView edges={['top']} style={{ backgroundColor: app.surface }}>
         <View style={[styles.header, { borderBottomColor: app.border }]}>
-          <Logo size={44} tileColor={app.logoTile} inkColor="#FFFFFF" animated={false} />
-          <Text style={[styles.wordmark, { color: app.accent }]}>{BRAND_WORDMARK}</Text>
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel={t('header.home')}
+            onPress={() => router.navigate('/discover')}
+            style={({ pressed }) => [styles.brand, { opacity: pressed ? 0.7 : 1 }]}
+          >
+            <Logo size={44} tileColor={app.logoTile} inkColor="#FFFFFF" animated={false} />
+            <Text style={[styles.wordmark, { color: app.accent }]}>{BRAND_WORDMARK}</Text>
+          </Pressable>
+          <View style={styles.headerActions}>
+            <GhostButton />
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t('header.filters')}
+              onPress={() => router.navigate({ pathname: '/discover', params: { filters: String(Date.now()) } })}
+              style={({ pressed }) => [styles.iconButton, { borderColor: app.border, backgroundColor: app.surface, opacity: pressed ? 0.7 : 1 }]}
+            >
+              <TuneIcon color={app.text} size={20} />
+            </Pressable>
+          </View>
         </View>
+        <GhostNote />
       </SafeAreaView>
       <ScrollView ref={scrollRef} contentContainerStyle={styles.content}>
         <View style={styles.titleRow}>
@@ -37,6 +59,63 @@ export function AppScreen({ title, children, action, scrollRef }: { title: strin
         {children}
       </ScrollView>
     </View>
+  );
+}
+
+/** Kurzer Hinweis unter der Kopfzeile nach dem Umschalten (für alle Seiten gemeinsam). */
+let showNote: ((n: string | null) => void) | null = null;
+
+function GhostButton() {
+  const { theme, gender } = useTheme();
+  const { t } = useTranslation();
+  const { on, saving } = useGhost();
+  const app = theme.app;
+  const fill = gender === 'female' ? brand.ghostPink : brand.navy;
+  const eyes = gender === 'female' ? brand.roseDeep : brand.heartBlue;
+  const press = async () => {
+    const res = await toggleGhost(!on);
+    if (res === 'needsGold') {
+      showNote?.(t('ghost.needsGoldNote'));
+      router.push('/gold');
+    } else if (res === 'error') showNote?.(t('ghost.error'));
+    else if (res === 'ok') showNote?.(t(!on ? 'header.ghostOn' : 'header.ghostOff'));
+  };
+  return (
+    <Pressable
+      accessibilityRole="switch"
+      accessibilityLabel={t('ghost.title')}
+      accessibilityState={{ checked: on, busy: saving }}
+      onPress={press}
+      disabled={saving}
+      style={({ pressed }) => [
+        styles.iconButton,
+        { borderColor: on ? fill : app.border, backgroundColor: on ? fill : app.surface, opacity: pressed || saving ? 0.7 : 1 },
+      ]}
+    >
+      {on ? <GhostIcon color="#FFFFFF" eyes={eyes} size={22} /> : <GhostIcon color={app.text} size={20} />}
+    </Pressable>
+  );
+}
+
+function GhostNote() {
+  const { theme } = useTheme();
+  const [note, setNote] = useState<string | null>(null);
+  useEffect(() => {
+    showNote = setNote;
+    return () => {
+      if (showNote === setNote) showNote = null;
+    };
+  }, []);
+  useEffect(() => {
+    if (!note) return;
+    const id = setTimeout(() => setNote(null), 3500);
+    return () => clearTimeout(id);
+  }, [note]);
+  if (!note) return null;
+  return (
+    <Text accessibilityRole="alert" style={[styles.note, { color: theme.app.text, backgroundColor: theme.app.surface, borderBottomColor: theme.app.border }]}>
+      {note}
+    </Text>
   );
 }
 
@@ -57,7 +136,11 @@ export function PlaceholderCard({ heading, text, stage }: { heading?: string; te
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 20, paddingVertical: 12, borderBottomWidth: 1 },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 20, paddingVertical: 12, borderBottomWidth: 1 },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  iconButton: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  note: { fontFamily: fonts.bodyMedium, fontSize: 14, lineHeight: 20, paddingHorizontal: 20, paddingVertical: 8, borderBottomWidth: 1 },
   wordmark: { fontFamily: fonts.heading, fontSize: 28, lineHeight: 34, letterSpacing: -0.7 },
   content: { padding: 20, gap: 20 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },

@@ -6,6 +6,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import type { Gender } from '@/theme/tokens';
 
 import { isComplete, loadMyProfile, type Profile } from './profile';
+import { resetGhost } from './ghost';
 import { forgetStoreUser } from './purchases';
 import { unregisterPush } from './push';
 import { supabase } from './supabase';
@@ -93,6 +94,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await unregisterPush();
         await forgetStoreUser();
         await supabase?.auth.signOut();
+        resetGhost();
         setProfile(null);
       },
     }),

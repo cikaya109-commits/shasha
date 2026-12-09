@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entdecken (Frauen) — shayra.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#1B2A41',
+        'on-navy': '#FFFFFF',
+        'navy-soft': '#ECF1FF',
+        'on-navy-soft': '#1B2A41',
+        'deep-rose': '#7A3E55',
+        'on-deep-rose': '#FFFFFF',
+        'soft-blush': '#F2B8C6',
+        'on-soft-blush': '#38081F',
+        'warm-yellow': '#F6C445',
+        'on-warm-yellow': '#1B2A41',
+        'shasha-gold': '#C9A24A',
+        'on-shasha-gold': '#1B2A41',
+        'success': '#1B6B4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F5EC',
+        'on-success-container': '#0E422C',
+        'light-primary': '#1B2A41',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF1FF',
+        'light-on-primary-container': '#1B2A41',
+        'light-secondary': '#7A3E55',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD9E3',
+        'light-on-secondary-container': '#531E34',
+        'light-tertiary': '#795900',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDF9E',
+        'light-on-tertiary-container': '#261A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#FBF9FB',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F5',
+        'light-surface-container': '#EFEDEF',
+        'light-surface-container-high': '#EAE7EA',
+        'light-surface-container-highest': '#E4E2E4',
+        'light-on-surface': '#1B1B1D',
+        'light-surface-variant': '#E1E2EA',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#E2E1E6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.05px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-gradient-to-br from-light-secondary-container via-light-surface to-navy-soft flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Shell Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-xl py-md flex items-center justify-between gap-md">
+      <a href="#entdecken" class="inline-flex items-center gap-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-rose rounded-sm">
+        <span class="w-11 h-11 rounded-md bg-deep-rose text-on-deep-rose inline-flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3.5C7.2 3.5 3.5 7 3.5 11.2C4.8 10.2 6.4 10.2 7.7 11.2C9 10.2 10.6 10.2 11.9 11.2C13.2 10.2 14.8 10.2 16.1 11.2C17.4 10.2 19 10.2 20.5 11.2C20.5 7 16.8 3.5 12 3.5Z" fill="currentColor"></path>
+            <path d="M12 2V3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M7.2 15.6C7.2 14.7 7.9 14 8.7 14C9.2 14 9.6 14.3 9.6 14.3C9.6 14.3 10 14 10.5 14C11.3 14 12 14.7 12 15.6C12 17 9.6 18.6 9.6 18.6C9.6 18.6 7.2 17 7.2 15.6Z" fill="#93C5FD"></path>
+            <path d="M12 16.1C12 15.2 12.7 14.5 13.5 14.5C14 14.5 14.4 14.8 14.4 14.8C14.4 14.8 14.8 14.5 15.3 14.5C16.1 14.5 16.8 15.2 16.8 16.1C16.8 17.5 14.4 19.1 14.4 19.1C14.4 19.1 12 17.5 12 16.1Z" fill="#F2B8C6"></path>
+          </svg>
+        </span>
+        <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-rose tracking-tight">shayra.</span>
+      </a>
+
+      <div class="flex items-center gap-sm">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ghost-Modus aktivieren" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-rose">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 19.5V11C5 7.13 8.13 4 12 4C15.87 4 19 7.13 19 11V19.5L16.5 17.75L14.25 19.5L12 17.75L9.75 19.5L7.5 17.75L5 19.5Z"></path>
+            <circle cx="9.75" cy="10.75" r="0.85" fill="currentColor" stroke="none"></circle>
+            <circle cx="14.25" cy="10.75" r="0.85" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </button>
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Suchkriterien filtern" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-rose">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-xl pt-lg pb-xl flex flex-col gap-lg">
+
+      <!-- Search Summary Bar -->
+      <!-- COMPONENT: card-interactive-2 -->
+      <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-lg py-md flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-rose">
+        <div class="flex items-center gap-sm min-w-0">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">search</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">22–45 J. · Weltweit · Alle</span>
+        </div>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-rose shrink-0">Ändern</span>
+      </div>
+
+      <!-- Werte-Match Callout Banner (Women's Rose Theme) -->
+      <!-- COMPONENT: card-interactive -->
+      <a href="#werte-match" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-deep-rose text-on-deep-rose p-lg flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-yellow">
+        <div class="flex items-center gap-md">
+          <span class="w-10 h-10 rounded-full bg-light-surface-container-lowest text-deep-rose inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite_border</span>
+          </span>
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-deep-rose">Neu: Dein Werte-Match</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary-container text-pretty">10 kurze Fragen – sieh sofort, wo ihr übereinstimmt.</p>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-on-deep-rose shrink-0" aria-hidden="true">chevron_right</span>
+      </a>
+
+      <!-- Curated Selection Counter -->
+      <div class="flex items-center justify-between gap-md pt-xs">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Heute sorgfältig für dich ausgewählt</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums shrink-0">1 von 6</span>
+      </div>
+
+      <!-- Curated Profile Card (Emre, 32) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+        <!-- Privacy-Protected Portrait Area -->
+        <div class="relative bg-deep-rose text-on-deep-rose px-xl py-2xl flex flex-col items-center justify-center gap-lg min-h-64">
+          <div class="w-full flex items-center justify-between gap-sm">
+            <!-- COMPONENT: chip-action -->
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-xs rounded-full bg-light-surface-container-lowest text-deep-rose border border-light-outline-variant px-md py-xs font-label text-label-md tabular-nums transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-md">Werte-Match 89 %</span>
+            </button>
+
+            <span class="inline-flex items-center gap-xs rounded-full bg-success-container text-on-success-container px-md py-xs font-label text-label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-md">ID-geprüft</span>
+            </span>
+          </div>
+
+          <div class="w-24 h-24 rounded-full border border-soft-blush flex items-center justify-center my-sm">
+            <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-deep-rose">E</span>
+          </div>
+
+          <div class="inline-flex items-center gap-sm text-light-secondary-container">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary-container text-center">Fotos sichtbar nach gegenseitigem Interesse</span>
+          </div>
+        </div>
+
+        <!-- Profile Body -->
+        <div class="p-xl flex flex-col gap-xl">
+
+          <!-- Name, Age & City -->
+          <div class="flex items-baseline justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Emre, 32</h1>
+              <span class="material-symbols-outlined text-title-md text-deep-rose" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Verifiziertes Profil">verified</span>
+            </div>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant shrink-0">Luzern</span>
+          </div>
+
+          <!-- Identity Chips -->
+          <div class="flex flex-wrap items-center gap-sm">
+            <!-- COMPONENT: chip-with-icon -->
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-sm rounded-full bg-light-surface-container-low text-light-on-surface px-md py-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">work</span>
+              <span data-design-text-token="label-md">Software-Ingenieur</span>
+            </button>
+
+            <!-- COMPONENT: chip-with-icon (Turkey Flag) -->
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-sm rounded-full bg-light-surface-container-low text-light-on-surface px-md py-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+              <svg viewBox="0 0 24 16" class="w-5 h-3.5 rounded-sm shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <rect width="24" height="16" fill="#E30A17"></rect>
+                <circle cx="9.5" cy="8" r="4" fill="#FFFFFF"></circle>
+                <circle cx="10.6" cy="8" r="3.2" fill="#E30A17"></circle>
+                <polygon points="14.2,8 15.8,8.5 15.2,7 16.4,6 14.8,6" fill="#FFFFFF"></polygon>
+              </svg>
+              <span data-design-text-token="label-md">Türkei</span>
+            </button>
+          </div>
+
+          <!-- Scannable Values Compatibility Strip -->
+          <section class="rounded-md bg-light-secondary-container p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-secondary-container">Eure Gemeinsamkeiten</h2>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-secondary-container tabular-nums">8 von 10</span>
+            </div>
+            <div class="grid grid-cols-3 gap-sm">
+              <div class="rounded-sm bg-light-surface-container-lowest p-sm flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Gebet</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">5× täglich</span>
+              </div>
+              <div class="rounded-sm bg-light-surface-container-lowest p-sm flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Heirat</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">1–2 Jahre</span>
+              </div>
+              <div class="rounded-sm bg-light-surface-container-lowest p-sm flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Wali</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Offen</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Editorial Bio -->
+          <section class="flex flex-col gap-sm max-w-prose">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Über mich</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              In Luzern zuhause, beruflich in der Softwareentwicklung. Mir sind Ehrlichkeit, Ruhe im Alltag und ein liebevoller Umgang in der Familie besonders wichtig.
+            </p>
+          </section>
+
+          <!-- Structured Key Facts Grid -->
+          <section class="flex flex-col gap-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Eckdaten</h2>
+            <div class="grid grid-cols-2 gap-md">
+              <div class="rounded-md bg-light-surface-container-low p-md flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Grösse</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">1,82 m</span>
+              </div>
+              <div class="rounded-md bg-light-surface-container-low p-md flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Gewicht</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">80 kg</span>
+              </div>
+              <div class="rounded-md bg-light-surface-container-low p-md flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Umzug möglich</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Innerhalb CH</span>
+              </div>
+              <div class="rounded-md bg-light-surface-container-low p-md flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Zivilstand</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ledig</span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Decision Dock + Bottom Navigation -->
+    <div class="mt-auto bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="px-xl py-md grid grid-cols-[auto_1fr] gap-md border-b border-light-outline-variant">
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-lg py-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-rose">
+          <span data-design-text-token="label-lg">Überspringen</span>
+        </button>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm rounded-full bg-warm-yellow text-on-warm-yellow px-lg py-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-rose">
+          <span class="material-symbols-outlined text-title-md text-navy" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+          <span data-design-text-token="label-lg">Interesse zeigen</span>
+        </button>
+      </div>
+
+      <nav aria-label="Hauptnavigation" class="px-xl py-sm grid grid-cols-3 gap-sm">
+        <a href="#entdecken" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-deep-rose">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-rose">Entdecken</span>
+        </a>
+        <a href="#matches" class="flex flex-col items-center justify-center gap-xs py-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat_bubble_outline</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Matches</span>
+        </a>
+        <a href="#profil" class="flex flex-col items-center justify-center gap-xs py-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_outline</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Profil</span>
+        </a>
+      </nav>
+    </div>
+
+  </div>
+
+
+</body></html>

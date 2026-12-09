@@ -7,7 +7,7 @@ import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
 import { ErrorText, LinkButton, SwitchRow } from '@/components/ui';
 import { aboutMe } from '@/i18n/gender';
 import { useAuth } from '@/lib/auth';
-import { loadPlan, setGhost, type Plan } from '@/lib/gold';
+import { refreshGhost, toggleGhost, useGhost } from '@/lib/ghost';
 import { setReadReceipts } from '@/lib/chat';
 import { openPushSettings, pushSupported, registerPush } from '@/lib/push';
 import { saveProfile } from '@/lib/profile';
@@ -67,39 +67,17 @@ export default function Profile() {
   };
   // Ghost-Modus (Etappe 6.4): ob er erlaubt ist, entscheidet der Server (Gold, oder Frau in CH/GCC)
   const verified = (profile?.verified_level ?? 0) >= 1;
-  const [plan, setPlan] = useState<Plan | null>(null);
-  const [ghostOn, setGhostOn] = useState<boolean | null>(null);
-  const [savingGhost, setSavingGhost] = useState(false);
+  const { plan, on: ghostOn, saving: savingGhost } = useGhost();
   const [ghostNote, setGhostNote] = useState<'needsGold' | 'error' | null>(null);
-  const toggleGhost = async (value: boolean) => {
-    if (!plan || savingGhost) return;
+  const onGhost = async (value: boolean) => {
     setGhostNote(null);
-    if (value && !plan.ghost_allowed) {
-      setGhostNote('needsGold');
-      return;
-    }
-    setGhostOn(value);
-    setSavingGhost(true);
-    const res = await setGhost(value);
-    if (res !== 'ok') {
-      setGhostOn(!value);
-      setGhostNote(res === 'not_allowed' ? 'needsGold' : 'error');
-    }
-    const p = await loadPlan();
-    if (p) {
-      setPlan(p);
-      setGhostOn(p.is_ghost);
-    }
-    setSavingGhost(false);
+    const res = await toggleGhost(value);
+    if (res === 'needsGold' || res === 'error') setGhostNote(res);
   };
   useFocusEffect(
     useCallback(() => {
       loadMyAnswers().then((list) => setAnswered(list.length));
-      loadPlan().then((p) => {
-        if (!p) return;
-        setPlan(p);
-        setGhostOn(p.is_ghost);
-      });
+      refreshGhost();
     }, []),
   );
   return (
@@ -121,8 +99,8 @@ export default function Profile() {
           <SwitchRow
             title={t('ghost.title')}
             hint={[t('ghost.hint'), plan.ghost_free ? t('ghost.free') : !plan.ghost_allowed ? t('ghost.needsGold') : null].filter(Boolean).join(' ')}
-            value={!!ghostOn}
-            onChange={toggleGhost}
+            value={ghostOn}
+            onChange={onGhost}
             disabled={savingGhost}
           />
           {ghostNote === 'needsGold' ? (

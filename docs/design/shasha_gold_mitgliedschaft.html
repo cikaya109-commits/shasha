@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>shayra. Gold — Mitgliedschaft</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#1B2A41',
+        'on-navy': '#FFFFFF',
+        'navy-soft': '#ECF1FF',
+        'on-navy-soft': '#1B2A41',
+        'deep-rose': '#7A3E55',
+        'on-deep-rose': '#FFFFFF',
+        'soft-blush': '#F2B8C6',
+        'on-soft-blush': '#38081F',
+        'warm-yellow': '#F6C445',
+        'on-warm-yellow': '#1B2A41',
+        'shasha-gold': '#C9A24A',
+        'on-shasha-gold': '#1B2A41',
+        'success': '#1B6B4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F5EC',
+        'on-success-container': '#0E422C',
+        'light-primary': '#1B2A41',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF1FF',
+        'light-on-primary-container': '#1B2A41',
+        'light-secondary': '#7A3E55',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD9E3',
+        'light-on-secondary-container': '#531E34',
+        'light-tertiary': '#795900',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDF9E',
+        'light-on-tertiary-container': '#261A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#FBF9FB',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F5',
+        'light-surface-container': '#EFEDEF',
+        'light-surface-container-high': '#EAE7EA',
+        'light-surface-container-highest': '#E4E2E4',
+        'light-on-surface': '#1B1B1D',
+        'light-surface-variant': '#E1E2EA',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#E2E1E6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.05px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-navy text-on-navy font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-navy text-on-navy px-xl py-xl flex flex-col justify-between gap-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar -->
+    <header class="flex items-center justify-between gap-md">
+      <span data-design-text-token="label-md" class="font-label text-label-md text-shasha-gold tracking-widest uppercase">shayra. Gold</span>
+      <button data-component-id="button-icon-inverse" data-component-type="button" data-component-variant="icon" type="button" aria-label="Schliessen" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-navy hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <!-- Hero & Benefits -->
+    <main class="flex flex-col gap-2xl">
+      <div class="flex flex-col items-start gap-lg">
+        <span class="w-14 h-14 rounded-full bg-shasha-gold text-on-shasha-gold inline-flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">workspace_premium</span>
+        </span>
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-navy text-balance">
+          Finde schneller, wer zu dir passt
+        </h1>
+      </div>
+
+      <!-- Six Benefits -->
+      <ul class="flex flex-col gap-lg">
+        <li class="flex items-start gap-md">
+          <span class="material-symbols-outlined text-title-md text-shasha-gold shrink-0 mt-xs" aria-hidden="true">check</span>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-navy">Sieh, wer Interesse zeigt</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-navy-soft text-pretty">Keine Chance mehr verpassen</span>
+          </div>
+        </li>
+        <li class="flex items-start gap-md">
+          <span class="material-symbols-outlined text-title-md text-shasha-gold shrink-0 mt-xs" aria-hidden="true">check</span>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-navy">15 statt 5 Vorschläge pro Tag</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-navy-soft text-pretty">Mehr Auswahl, weiterhin sorgfältig ausgewählt</span>
+          </div>
+        </li>
+        <li class="flex items-start gap-md">
+          <span class="material-symbols-outlined text-title-md text-shasha-gold shrink-0 mt-xs" aria-hidden="true">check</span>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-navy">Erweiterte Filter</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-navy-soft text-pretty">Nationalität, Bedeckung, Heiratszeitpunkt, Umzug</span>
+          </div>
+        </li>
+        <li class="flex items-start gap-md">
+          <span class="material-symbols-outlined text-title-md text-shasha-gold shrink-0 mt-xs" aria-hidden="true">check</span>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-navy">Reisemodus</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-navy-soft text-pretty">Suche in einem anderen Land, z. B. GCC oder Schweiz</span>
+          </div>
+        </li>
+        <li class="flex items-start gap-md">
+          <span class="material-symbols-outlined text-title-md text-shasha-gold shrink-0 mt-xs" aria-hidden="true">check</span>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-navy">Ghost-Modus</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-navy-soft text-pretty">Unsichtbar surfen – für Frauen immer kostenlos</span>
+          </div>
+        </li>
+        <li class="flex items-start gap-md">
+          <span class="material-symbols-outlined text-title-md text-shasha-gold shrink-0 mt-xs" aria-hidden="true">check</span>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-navy">1 Boost pro Woche</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-navy-soft text-pretty">Dein Profil wird 30 Minuten lang häufiger gezeigt</span>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Three Pricing Cards (Unclipped, Equal-Height) -->
+      <section aria-label="Abo-Pakete" class="grid grid-cols-3 items-stretch gap-sm pt-md">
+        <!-- 1 Monat -->
+        <button type="button" class="h-full rounded-lg border border-navy-soft/30 bg-light-surface-container-lowest/5 px-sm py-lg flex flex-col items-center justify-between gap-sm text-center hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-navy-soft">1 Monat</span>
+          <div class="flex flex-col items-center gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-navy tabular-nums">CHF 19.90</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy-soft tabular-nums">19.90 / Mt.</span>
+          </div>
+          <span class="h-4" aria-hidden="true"></span>
+        </button>
+
+        <!-- 12 Monate (Highlighted) -->
+        <button type="button" aria-pressed="true" class="relative h-full rounded-lg border-2 border-shasha-gold bg-light-surface-container-lowest/10 px-sm py-lg flex flex-col items-center justify-between gap-sm text-center">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-shasha-gold text-on-shasha-gold px-sm py-xs font-label text-label-sm whitespace-nowrap">
+            <span data-design-text-token="label-sm">BELIEBTESTE</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-navy pt-xs">12 Monate</span>
+          <div class="flex flex-col items-center gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-navy tabular-nums">CHF 119</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy-soft tabular-nums">9.92 / Mt.</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-warm-yellow">Spare 50 %</span>
+        </button>
+
+        <!-- 3 Monate -->
+        <button type="button" class="h-full rounded-lg border border-navy-soft/30 bg-light-surface-container-lowest/5 px-sm py-lg flex flex-col items-center justify-between gap-sm text-center hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-navy-soft">3 Monate</span>
+          <div class="flex flex-col items-center gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-navy tabular-nums">CHF 44.90</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy-soft tabular-nums">14.97 / Mt.</span>
+          </div>
+          <span class="h-4" aria-hidden="true"></span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Bottom CTA & Legal -->
+    <footer class="flex flex-col items-center gap-md text-center">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-navy-soft">
+        Sicherheitsfunktionen bleiben dauerhaft kostenlos.
+      </p>
+
+      <button data-component-id="button-gold" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm h-12 rounded-full bg-shasha-gold text-on-shasha-gold px-2xl font-label text-label-lg tabular-nums transition-opacity duration-state-change ease-state-change hover:opacity-90 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-yellow">
+        <span data-design-text-token="label-lg">Gold starten · CHF 119</span>
+      </button>
+
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-navy-soft/80 text-pretty">
+        CHF 119 pro Jahr. Verlängert sich automatisch, jederzeit im App Store bzw. Google Play kündbar.
+      </p>
+
+      <button type="button" class="font-label text-label-md text-on-navy underline hover:opacity-80">
+        <span data-design-text-token="label-md">Käufe wiederherstellen</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>

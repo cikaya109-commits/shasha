@@ -758,5 +758,11 @@
     "webOnly": "Die Prüfung geht nur in der App auf dem Handy.",
     "duplicate": "Dieser Ausweis wurde schon für ein anderes Konto verwendet.",
     "backToApp": "Zurück zu shayra"
+  },
+  "header": {
+    "home": "Zu Entdecken",
+    "filters": "Suchkriterien",
+    "ghostOn": "Ghost-Modus an – du bist in Entdecken unsichtbar.",
+    "ghostOff": "Ghost-Modus aus – du bist wieder sichtbar."
   }
 }

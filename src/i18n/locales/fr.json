@@ -758,5 +758,11 @@
     "webOnly": "La vérification ne fonctionne que dans l'app sur ton téléphone.",
     "duplicate": "Cette pièce d'identité a déjà été utilisée pour un autre compte.",
     "backToApp": "Retour à shayra"
+  },
+  "header": {
+    "home": "Aller à Découvrir",
+    "filters": "Critères de recherche",
+    "ghostOn": "Mode fantôme activé – tu es invisible dans Découvrir.",
+    "ghostOff": "Mode fantôme désactivé – tu es de nouveau visible."
   }
 }

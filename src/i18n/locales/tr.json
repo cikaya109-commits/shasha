@@ -758,5 +758,11 @@
     "webOnly": "Doğrulama yalnızca telefondaki uygulamada yapılabilir.",
     "duplicate": "Bu kimlik başka bir hesap için zaten kullanıldı.",
     "backToApp": "shayra'ya dön"
+  },
+  "header": {
+    "home": "Keşfet'e git",
+    "filters": "Arama kriterleri",
+    "ghostOn": "Hayalet modu açık – Keşfet'te görünmüyorsun.",
+    "ghostOff": "Hayalet modu kapalı – tekrar görünürsün."
   }
 }

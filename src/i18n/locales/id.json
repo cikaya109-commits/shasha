@@ -758,5 +758,11 @@
     "webOnly": "Verifikasi hanya bisa di aplikasi di ponselmu.",
     "duplicate": "Kartu identitas ini sudah dipakai untuk akun lain.",
     "backToApp": "Kembali ke shayra"
+  },
+  "header": {
+    "home": "Ke Jelajahi",
+    "filters": "Kriteria pencarian",
+    "ghostOn": "Mode hantu aktif – kamu tidak terlihat di Jelajahi.",
+    "ghostOff": "Mode hantu mati – kamu terlihat lagi."
   }
 }

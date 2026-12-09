@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>shayra. — Willkommen (Frauen)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#1B2A41',
+        'on-navy': '#FFFFFF',
+        'navy-soft': '#ECF1FF',
+        'on-navy-soft': '#1B2A41',
+        'deep-rose': '#7A3E55',
+        'on-deep-rose': '#FFFFFF',
+        'soft-blush': '#F2B8C6',
+        'on-soft-blush': '#38081F',
+        'warm-yellow': '#F6C445',
+        'on-warm-yellow': '#1B2A41',
+        'shasha-gold': '#C9A24A',
+        'on-shasha-gold': '#1B2A41',
+        'success': '#1B6B4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F5EC',
+        'on-success-container': '#0E422C',
+        'light-primary': '#1B2A41',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF1FF',
+        'light-on-primary-container': '#1B2A41',
+        'light-secondary': '#7A3E55',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD9E3',
+        'light-on-secondary-container': '#531E34',
+        'light-tertiary': '#795900',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDF9E',
+        'light-on-tertiary-container': '#261A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#FBF9FB',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F5',
+        'light-surface-container': '#EFEDEF',
+        'light-surface-container-high': '#EAE7EA',
+        'light-surface-container-highest': '#E4E2E4',
+        'light-on-surface': '#1B1B1D',
+        'light-surface-variant': '#E1E2EA',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#E2E1E6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.05px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-soft-blush text-on-soft-blush font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-gradient-to-b from-soft-blush via-light-secondary-container to-light-surface text-on-soft-blush px-xl py-xl flex flex-col justify-between gap-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Language Selector Row -->
+    <header class="flex items-center justify-between gap-xs">
+      <button type="button" class="px-sm py-xs rounded-full bg-deep-rose text-on-deep-rose font-label text-label-md">DE</button>
+      <button type="button" class="px-sm py-xs rounded-full border border-deep-rose/25 text-on-soft-blush font-label text-label-md hover:bg-light-surface-container-lowest/50">EN</button>
+      <button type="button" class="px-sm py-xs rounded-full border border-deep-rose/25 text-on-soft-blush font-label text-label-md hover:bg-light-surface-container-lowest/50">FR</button>
+      <button type="button" class="px-sm py-xs rounded-full border border-deep-rose/25 text-on-soft-blush font-label text-label-md hover:bg-light-surface-container-lowest/50">TR</button>
+      <button type="button" class="px-sm py-xs rounded-full border border-deep-rose/25 text-on-soft-blush font-label text-label-md hover:bg-light-surface-container-lowest/50">AR</button>
+      <button type="button" class="px-sm py-xs rounded-full border border-deep-rose/25 text-on-soft-blush font-label text-label-md hover:bg-light-surface-container-lowest/50">UR</button>
+      <button type="button" class="px-sm py-xs rounded-full border border-deep-rose/25 text-on-soft-blush font-label text-label-md hover:bg-light-surface-container-lowest/50">ID</button>
+    </header>
+
+    <!-- Brand Hero & Value Propositions -->
+    <main class="flex flex-col gap-2xl my-auto">
+      <div class="flex flex-col items-start gap-md">
+        <!-- Shasha Emblem -->
+        <span class="w-16 h-16 rounded-lg bg-deep-rose text-on-deep-rose inline-flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3.5C7.2 3.5 3.5 7 3.5 11.2C4.8 10.2 6.4 10.2 7.7 11.2C9 10.2 10.6 10.2 11.9 11.2C13.2 10.2 14.8 10.2 16.1 11.2C17.4 10.2 19 10.2 20.5 11.2C20.5 7 16.8 3.5 12 3.5Z" fill="currentColor"></path>
+            <path d="M12 2V3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M7.2 15.6C7.2 14.7 7.9 14 8.7 14C9.2 14 9.6 14.3 9.6 14.3C9.6 14.3 10 14 10.5 14C11.3 14 12 14.7 12 15.6C12 17 9.6 18.6 9.6 18.6C9.6 18.6 7.2 17 7.2 15.6Z" fill="#93C5FD"></path>
+            <path d="M12 16.1C12 15.2 12.7 14.5 13.5 14.5C14 14.5 14.4 14.8 14.4 14.8C14.4 14.8 14.8 14.5 15.3 14.5C16.1 14.5 16.8 15.2 16.8 16.1C16.8 17.5 14.4 19.1 14.4 19.1C14.4 19.1 12 17.5 12 16.1Z" fill="#F2B8C6"></path>
+          </svg>
+        </span>
+
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-deep-rose tracking-tight">shayra.</h1>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-soft-blush text-balance">
+            Ernsthaft kennenlernen. <span class="text-deep-rose">Mit Werten.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Four Value Statements -->
+      <ul class="flex flex-col gap-lg">
+        <li class="flex items-center gap-md">
+          <span class="material-symbols-outlined text-title-lg text-deep-rose shrink-0" aria-hidden="true">favorite_border</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-soft-blush text-pretty">Nur ernsthafte Absichten – mit dem Ziel Ehe</span>
+        </li>
+        <li class="flex items-center gap-md">
+          <span class="material-symbols-outlined text-title-lg text-deep-rose shrink-0" aria-hidden="true">lock</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-soft-blush text-pretty">Fotos bleiben geschützt bis zum gegenseitigen Interesse</span>
+        </li>
+        <li class="flex items-center gap-md">
+          <span class="material-symbols-outlined text-title-lg text-deep-rose shrink-0" aria-hidden="true">group</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-soft-blush text-pretty">Wali-Modus: Familie auf Wunsch dabei</span>
+        </li>
+        <li class="flex items-center gap-md">
+          <span class="material-symbols-outlined text-title-lg text-deep-rose shrink-0" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-soft-blush text-pretty">Jedes Profil mit Ausweis und Selfie verifiziert</span>
+        </li>
+      </ul>
+    </main>
+
+    <!-- Gender Switch, Primary CTA & Legal -->
+    <footer class="flex flex-col gap-lg">
+      <!-- Segmented Switch -->
+      <div class="rounded-full bg-light-surface-container-lowest/70 border border-deep-rose/20 p-xs grid grid-cols-2 gap-xs">
+        <button type="button" aria-pressed="true" class="rounded-full bg-deep-rose text-on-deep-rose py-sm px-md font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Ich bin eine Frau</span>
+        </button>
+        <button type="button" aria-pressed="false" class="rounded-full text-on-soft-blush py-sm px-md font-label text-label-lg hover:bg-light-surface-container-lowest/50 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Ich bin ein Mann</span>
+        </button>
+      </div>
+
+      <!-- Primary CTA -->
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm h-12 rounded-full bg-warm-yellow text-on-warm-yellow px-2xl font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-rose">
+        <span data-design-text-token="label-lg">Loslegen</span>
+      </button>
+
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-soft-blush/80 text-center text-pretty">
+        Ab 18 Jahren · Weltweit · Datenschutz nach DSG, DSGVO und lokalem Recht
+      </p>
+    </footer>
+
+  </div>
+
+
+</body></html>

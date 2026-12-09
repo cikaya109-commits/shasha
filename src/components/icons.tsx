@@ -58,3 +58,28 @@ export const PersonIcon = (p: IconProps) => (
     <Path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
   </Base>
 );
+
+/** Geist (Ghost-Modus). Mit eyes: gefüllter weisser Geist mit farbigen Augen (aktiv). */
+export const GhostIcon = ({ color, size = 18, eyes }: IconProps & { eyes?: string }) =>
+  eyes ? (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Path d="M5 19.5V11C5 7.13 8.13 4 12 4C15.87 4 19 7.13 19 11V19.5L16.5 17.75L14.25 19.5L12 17.75L9.75 19.5L7.5 17.75L5 19.5Z" fill={color} />
+      <Circle cx="9.75" cy="10.75" r="1.3" fill={eyes} />
+      <Circle cx="14.25" cy="10.75" r="1.3" fill={eyes} />
+    </Svg>
+  ) : (
+    <Base color={color} size={size}>
+      <Path d="M5 19.5V11C5 7.13 8.13 4 12 4C15.87 4 19 7.13 19 11V19.5L16.5 17.75L14.25 19.5L12 17.75L9.75 19.5L7.5 17.75L5 19.5Z" />
+      <Circle cx="9.75" cy="10.75" r="0.85" fill={color as string} stroke="none" />
+      <Circle cx="14.25" cy="10.75" r="0.85" fill={color as string} stroke="none" />
+    </Base>
+  );
+
+/** Schieberegler (Suchkriterien) */
+export const TuneIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+    <Circle cx="15" cy="7" r="2" />
+    <Circle cx="9" cy="17" r="2" />
+  </Base>
+);

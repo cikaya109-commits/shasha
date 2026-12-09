@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matches — shayra.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#1B2A41',
+        'on-navy': '#FFFFFF',
+        'navy-soft': '#ECF1FF',
+        'on-navy-soft': '#1B2A41',
+        'deep-rose': '#7A3E55',
+        'on-deep-rose': '#FFFFFF',
+        'soft-blush': '#F2B8C6',
+        'on-soft-blush': '#38081F',
+        'warm-yellow': '#F6C445',
+        'on-warm-yellow': '#1B2A41',
+        'shasha-gold': '#C9A24A',
+        'on-shasha-gold': '#1B2A41',
+        'success': '#1B6B4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F5EC',
+        'on-success-container': '#0E422C',
+        'light-primary': '#1B2A41',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF1FF',
+        'light-on-primary-container': '#1B2A41',
+        'light-secondary': '#7A3E55',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD9E3',
+        'light-on-secondary-container': '#531E34',
+        'light-tertiary': '#795900',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDF9E',
+        'light-on-tertiary-container': '#261A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#FBF9FB',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F5',
+        'light-surface-container': '#EFEDEF',
+        'light-surface-container-high': '#EAE7EA',
+        'light-surface-container-highest': '#E4E2E4',
+        'light-on-surface': '#1B1B1D',
+        'light-surface-variant': '#E1E2EA',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#E2E1E6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.05px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-gradient-to-br from-navy-soft via-light-surface to-light-secondary-container flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Shell Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-xl py-md flex items-center justify-between gap-md">
+      <a href="#entdecken" class="inline-flex items-center gap-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy rounded-sm">
+        <span class="w-11 h-11 rounded-md bg-navy text-on-navy inline-flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3.5C7.2 3.5 3.5 7 3.5 11.2C4.8 10.2 6.4 10.2 7.7 11.2C9 10.2 10.6 10.2 11.9 11.2C13.2 10.2 14.8 10.2 16.1 11.2C17.4 10.2 19 10.2 20.5 11.2C20.5 7 16.8 3.5 12 3.5Z" fill="currentColor"></path>
+            <path d="M12 2V3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M7.2 15.6C7.2 14.7 7.9 14 8.7 14C9.2 14 9.6 14.3 9.6 14.3C9.6 14.3 10 14 10.5 14C11.3 14 12 14.7 12 15.6C12 17 9.6 18.6 9.6 18.6C9.6 18.6 7.2 17 7.2 15.6Z" fill="#93C5FD"></path>
+            <path d="M12 16.1C12 15.2 12.7 14.5 13.5 14.5C14 14.5 14.4 14.8 14.4 14.8C14.4 14.8 14.8 14.5 15.3 14.5C16.1 14.5 16.8 15.2 16.8 16.1C16.8 17.5 14.4 19.1 14.4 19.1C14.4 19.1 12 17.5 12 16.1Z" fill="#F2B8C6"></path>
+          </svg>
+        </span>
+        <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-navy tracking-tight">shayra.</span>
+      </a>
+
+      <div class="flex items-center gap-sm">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ghost-Modus aktivieren" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 19.5V11C5 7.13 8.13 4 12 4C15.87 4 19 7.13 19 11V19.5L16.5 17.75L14.25 19.5L12 17.75L9.75 19.5L7.5 17.75L5 19.5Z"></path>
+            <circle cx="9.75" cy="10.75" r="0.85" fill="currentColor" stroke="none"></circle>
+            <circle cx="14.25" cy="10.75" r="0.85" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </button>
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Suchkriterien filtern" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-xl pt-xl pb-2xl flex flex-col gap-xl">
+
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Matches</h1>
+
+      <!-- Premium Incoming Interest Card -->
+      <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-navy text-on-navy p-xl flex flex-col gap-lg">
+        <div class="flex items-center gap-lg">
+          <div class="flex items-center shrink-0" aria-hidden="true">
+            <span class="w-11 h-11 rounded-full bg-light-surface-container-lowest/20 border border-shasha-gold flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md text-shasha-gold">person</span>
+            </span>
+            <span class="w-11 h-11 rounded-full bg-navy-soft/20 border border-shasha-gold -ml-md flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md text-shasha-gold">lock</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-navy text-pretty">3 Personen haben Interesse an dir gezeigt</h2>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-navy-soft">Entdecke, wer dich kennenlernen möchte</p>
+          </div>
+        </div>
+
+        <button data-component-id="button-gold" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm h-12 rounded-full bg-shasha-gold text-on-shasha-gold px-xl font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-yellow">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+          <span data-design-text-token="label-lg">Mit shayra. Gold ansehen</span>
+        </button>
+      </section>
+
+      <!-- Conversations List -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tracking-wider uppercase">Gespräche</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">3 aktiv</span>
+        </div>
+
+        <div class="flex flex-col gap-md">
+          <!-- Conversation 1 (Unread / New Match) -->
+          <a href="#chat-amira" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-lg flex items-center gap-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+            <div class="w-12 h-12 rounded-full bg-navy text-on-navy flex items-center justify-center shrink-0">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-navy">A</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-xs min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Amira, 28</span>
+                  <span class="material-symbols-outlined text-body-md text-navy shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Verifiziert">verified</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-navy shrink-0">Neu</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant truncate">
+                Sag Salam – ihr habt gegenseitiges Interesse.
+              </p>
+            </div>
+          </a>
+
+          <!-- Conversation 2 -->
+          <a href="#chat-layla" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-lg flex items-center gap-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+            <div class="w-12 h-12 rounded-full bg-navy-soft text-on-navy-soft flex items-center justify-center shrink-0">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-navy-soft">L</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-xs min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Layla, 26</span>
+                  <span class="material-symbols-outlined text-body-md text-navy shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Verifiziert">verified</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums shrink-0">Gestern</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant truncate">
+                Wa alaikum salam! Sehr gerne, ich bin aus Basel.
+              </p>
+            </div>
+          </a>
+
+          <!-- Conversation 3 -->
+          <a href="#chat-sara" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-lg flex items-center gap-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+            <div class="w-12 h-12 rounded-full bg-navy-soft text-on-navy-soft flex items-center justify-center shrink-0">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-navy-soft">S</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-xs min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sara, 30</span>
+                  <span class="material-symbols-outlined text-body-md text-navy shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Verifiziert">verified</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums shrink-0">Mo</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant truncate">
+                Danke dir, mein Wali ist auch informiert.
+              </p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav aria-label="Hauptnavigation" class="mt-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-xl py-sm grid grid-cols-3 gap-sm">
+      <a href="#entdecken" class="flex flex-col items-center justify-center gap-xs py-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Entdecken</span>
+      </a>
+      <a href="#matches" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-navy">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">chat_bubble</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-navy">Matches</span>
+      </a>
+      <a href="#profil" class="flex flex-col items-center justify-center gap-xs py-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_outline</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Profil</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

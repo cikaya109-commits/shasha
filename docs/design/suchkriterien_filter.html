@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>shayra. — Suchkriterien</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#1B2A41',
+        'on-navy': '#FFFFFF',
+        'navy-soft': '#ECF1FF',
+        'on-navy-soft': '#1B2A41',
+        'deep-rose': '#7A3E55',
+        'on-deep-rose': '#FFFFFF',
+        'soft-blush': '#F2B8C6',
+        'on-soft-blush': '#38081F',
+        'warm-yellow': '#F6C445',
+        'on-warm-yellow': '#1B2A41',
+        'shasha-gold': '#C9A24A',
+        'on-shasha-gold': '#1B2A41',
+        'success': '#1B6B4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F5EC',
+        'on-success-container': '#0E422C',
+        'light-primary': '#1B2A41',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF1FF',
+        'light-on-primary-container': '#1B2A41',
+        'light-secondary': '#7A3E55',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD9E3',
+        'light-on-secondary-container': '#531E34',
+        'light-tertiary': '#795900',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDF9E',
+        'light-on-tertiary-container': '#261A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#FBF9FB',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F5',
+        'light-surface-container': '#EFEDEF',
+        'light-surface-container-high': '#EAE7EA',
+        'light-surface-container-highest': '#E4E2E4',
+        'light-on-surface': '#1B1B1D',
+        'light-surface-variant': '#E1E2EA',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#E2E1E6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.05px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-gradient-to-br from-navy-soft via-light-surface to-light-secondary-container flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-xl py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <button data-component-id="button-icon-ghost" data-component-type="button" data-component-variant="icon-ghost" type="button" aria-label="Zurück" class="w-10 h-10 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-navy">Suchkriterien</h1>
+      </div>
+      <button type="button" onclick="resetFilters()" class="font-label text-label-md text-navy hover:underline">
+        <span data-design-text-token="label-md">Zurücksetzen</span>
+      </button>
+    </header>
+
+    <!-- Main Filter Sections -->
+    <main class="flex-1 px-xl py-xl flex flex-col gap-xl">
+
+      <!-- Alter -->
+      <section class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Alter</h2>
+        <div class="grid grid-cols-2 gap-md">
+          <!-- Von -->
+          <div class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant p-xs flex items-center justify-between gap-xs">
+            <button type="button" onclick="stepAge(&#39;min&#39;, -1)" aria-label="Mindestalter verringern" class="w-9 h-9 rounded-full bg-light-surface-container-low text-navy inline-flex items-center justify-center hover:bg-light-surface-container transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+            </button>
+            <div class="flex flex-col items-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">von</span>
+              <span id="age-min" data-design-text-token="title-md" class="font-title text-title-md text-navy tabular-nums">22</span>
+            </div>
+            <button type="button" onclick="stepAge(&#39;min&#39;, 1)" aria-label="Mindestalter erhöhen" class="w-9 h-9 rounded-full bg-light-surface-container-low text-navy inline-flex items-center justify-center hover:bg-light-surface-container transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            </button>
+          </div>
+
+          <!-- Bis -->
+          <div class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant p-xs flex items-center justify-between gap-xs">
+            <button type="button" onclick="stepAge(&#39;max&#39;, -1)" aria-label="Höchstalter verringern" class="w-9 h-9 rounded-full bg-light-surface-container-low text-navy inline-flex items-center justify-center hover:bg-light-surface-container transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+            </button>
+            <div class="flex flex-col items-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">bis</span>
+              <span id="age-max" data-design-text-token="title-md" class="font-title text-title-md text-navy tabular-nums">45</span>
+            </div>
+            <button type="button" onclick="stepAge(&#39;max&#39;, 1)" aria-label="Höchstalter erhöhen" class="w-9 h-9 rounded-full bg-light-surface-container-low text-navy inline-flex items-center justify-center hover:bg-light-surface-container transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wohnort -->
+      <section class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Wohnort</h2>
+        <div class="flex flex-wrap gap-sm" data-filter-group="wohnort">
+          <button type="button" onclick="selectChip(this, &#39;wohnort&#39;)" class="px-lg py-sm rounded-full bg-navy text-on-navy font-label text-label-md transition-colors duration-state-change">Weltweit</button>
+          <button type="button" onclick="selectChip(this, &#39;wohnort&#39;)" class="px-lg py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-navy font-label text-label-md transition-colors duration-state-change">Europa</button>
+          <button type="button" onclick="selectChip(this, &#39;wohnort&#39;)" class="px-lg py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-navy font-label text-label-md transition-colors duration-state-change">GCC</button>
+          <button type="button" onclick="selectChip(this, &#39;wohnort&#39;)" class="px-lg py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-navy font-label text-label-md transition-colors duration-state-change">Nordamerika</button>
+          <button type="button" onclick="selectChip(this, &#39;wohnort&#39;)" class="px-lg py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-navy font-label text-label-md transition-colors duration-state-change">Asien</button>
+        </div>
+      </section>
+
+      <!-- Nationalität (Gold) -->
+      <section class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Nationalität</h2>
+        <a href="#shasha-gold" class="rounded-lg bg-light-surface-container-lowest border border-dashed border-light-outline-variant px-lg py-md flex items-center justify-between gap-md hover:bg-light-surface-container-low transition-colors">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-title-md text-navy shrink-0" aria-hidden="true">lock</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Mit shayra. Gold nach Nationalität filtern</span>
+          </div>
+          <span class="px-md py-xs rounded-full bg-shasha-gold text-on-shasha-gold font-label text-label-sm shrink-0">GOLD</span>
+        </a>
+      </section>
+
+      <!-- Zivilstand -->
+      <section class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Zivilstand</h2>
+        <div class="flex flex-wrap gap-sm" data-filter-group="zivilstand">
+          <button type="button" onclick="selectChip(this, &#39;zivilstand&#39;)" class="px-lg py-sm rounded-full bg-navy text-on-navy font-label text-label-md transition-colors duration-state-change">Egal</button>
+          <button type="button" onclick="selectChip(this, &#39;zivilstand&#39;)" class="px-lg py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-navy font-label text-label-md transition-colors duration-state-change">Ledig</button>
+          <button type="button" onclick="selectChip(this, &#39;zivilstand&#39;)" class="px-lg py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-navy font-label text-label-md transition-colors duration-state-change">Geschieden/verwitwet</button>
+        </div>
+      </section>
+
+      <!-- Kinder -->
+      <section class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Kinder</h2>
+        <div class="flex flex-wrap gap-sm" data-filter-group="kinder">
+          <button type="button" onclick="selectChip(this, &#39;kinder&#39;)" class="px-lg py-sm rounded-full bg-navy text-on-navy font-label text-label-md transition-colors duration-state-change">Egal</button>
+          <button type="button" onclick="selectChip(this, &#39;kinder&#39;)" class="px-lg py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-navy font-label text-label-md transition-colors duration-state-change">Ohne Kinder</button>
+        </div>
+      </section>
+
+      <!-- Heirat geplant (Gold) -->
+      <section class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Heirat geplant</h2>
+        <a href="#shasha-gold" class="rounded-lg bg-light-surface-container-lowest border border-dashed border-light-outline-variant px-lg py-md flex items-center justify-between gap-md hover:bg-light-surface-container-low transition-colors">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-title-md text-navy shrink-0" aria-hidden="true">lock</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Mit shayra. Gold nach Heirat geplant filtern</span>
+          </div>
+          <span class="px-md py-xs rounded-full bg-shasha-gold text-on-shasha-gold font-label text-label-sm shrink-0">GOLD</span>
+        </a>
+      </section>
+
+      <!-- Umzug (Gold) -->
+      <section class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Umzug</h2>
+        <a href="#shasha-gold" class="rounded-lg bg-light-surface-container-lowest border border-dashed border-light-outline-variant px-lg py-md flex items-center justify-between gap-md hover:bg-light-surface-container-low transition-colors">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-title-md text-navy shrink-0" aria-hidden="true">lock</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Mit shayra. Gold nach Umzug filtern</span>
+          </div>
+          <span class="px-md py-xs rounded-full bg-shasha-gold text-on-shasha-gold font-label text-label-sm shrink-0">GOLD</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom CTA -->
+    <footer class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-xl py-md">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm h-12 rounded-full bg-warm-yellow text-on-warm-yellow px-2xl font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 active:scale-[0.99]">
+        <span data-design-text-token="label-lg">6 Profile anzeigen</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    let ageMin = 22;
+    let ageMax = 45;
+
+    function stepAge(bound, delta) {
+      if (bound === 'min') {
+        ageMin = Math.max(18, Math.min(ageMax - 1, ageMin + delta));
+        document.getElementById('age-min').textContent = String(ageMin);
+      } else {
+        ageMax = Math.min(75, Math.max(ageMin + 1, ageMax + delta));
+        document.getElementById('age-max').textContent = String(ageMax);
+      }
+    }
+
+    function selectChip(btn, groupName) {
+      const group = document.querySelector(`[data-filter-group="${groupName}"]`);
+      group.querySelectorAll('button').forEach((chip) => {
+        chip.classList.remove('bg-navy', 'text-on-navy');
+        chip.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-navy');
+      });
+      btn.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-navy');
+      btn.classList.add('bg-navy', 'text-on-navy');
+    }
+
+    function resetFilters() {
+      ageMin = 22;
+      ageMax = 45;
+      document.getElementById('age-min').textContent = '22';
+      document.getElementById('age-max').textContent = '45';
+      ['wohnort', 'zivilstand', 'kinder'].forEach((groupName) => {
+        const firstBtn = document.querySelector(`[data-filter-group="${groupName}"] button`);
+        if (firstBtn) selectChip(firstBtn, groupName);
+      });
+    }
+  </script>
+
+
+</body></html>
