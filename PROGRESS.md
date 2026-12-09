@@ -159,7 +159,7 @@ Stand: 6. Dezember 2026 (Abend)
 - [ ] AGB und Datenschutzerklärung schreiben und prüfen lassen
 - [ ] Datenschutzerklärung: Bürgende (Name, Text, Telefon-Fingerabdruck), Vonage, Kontaktadresse und Löschweg für Bürgende (5b.6)
 - [ ] Support-Adresse in App und Webseite (Verifizierung verweist bei Abweichungen an den Support) (5.5.3)
-- [ ] Veriff: Live-Integration «shayra Live» anlegen (Webhook-Adresse wie bei «shayra Test»), Tarif «Essential» buchen, Secrets auf Live-Schlüssel umstellen; Datenschutzerklärung: Veriff (Irland, 3 Monate) (5.5.3)
+- [ ] Veriff: Live-Integration «shayra Live» anlegen (Webhook-Adresse wie bei «shayra Test»), Schlüssel als «master signature key» wählen (sonst weist unser Server alle Meldungen mit 403 ab), Tarif «Essential» buchen, Secrets auf Live-Schlüssel umstellen, dann einmal echt prüfen (Fall «passt → Häkchen» ging im Testzugang nicht); Datenschutzerklärung: Veriff (Irland, 3 Monate) (5.5.3)
 - [ ] Konto löschen: auch Veriff-Daten löschen lassen (falls Veriff das anbietet), sonst klarer Satz in der Datenschutzerklärung (bis 3 Monate bei Veriff); Datenschutzerklärung: Ausweis-Fingerabdruck gegen Mehrfachkonten (5.5.4)
 - [ ] Datenschutzerklärung und App-Store-Datenschutz-Etikett: RevenueCat (USA) erhält interne Konto-Nummer und Kaufdaten («Käufe», mit Konto verknüpft) (6.6)
 - [ ] Bürgen-Seite: Schutz gegen Einbetten prüfen, sobald die eigene Domain steht (5b.6)
@@ -470,3 +470,10 @@ Entscheidungen (9.12.2026): Veriff «Essential» (Ausweis + Selfie + Lebendigkei
 - 3 Im Browser: «Die Prüfung geht nur in der App auf dem Handy».
 - 4 Veriff-Daten beim Konto-Löschen → Liste vor dem Start.
 - Migration 20261215110000_sicherheit_55.sql (live), Funktion «veriff» neu hochgeladen (403 ohne Anmeldung / gefälschte Meldung, echter Start geprüft, Test-Sitzung gelöscht). DB 155/155, Jest 390/390.
+
+### Handy-Test Verifizierung (09.12.2026)
+- App über Expo Go vom MacBook gestartet (Code als ZIP von GitHub, Zweig etappe-6/gold; .env mit öffentlicher Supabase-Adresse und Publishable key).
+- Echte Nummern gehen bei der Anmeldung noch nicht (SMS-Versand fehlt) → Testnummer +41 79 000 00 02 (Amina), Code 123456.
+- Erster Versuch: Veriff-Meldungen mit 403 abgewiesen – Schlüssel war bei Veriff nicht als «master signature key» gewählt. Danach angenommen.
+- Ergebnis nach «Approve» im Testzugang: Veriff schickt kein Geburtsdatum → «passt nicht» (Grund no_birthdate), kein Abzeichen – Regel greift wie geplant. Test-Prüfungen danach gelöscht.
+
