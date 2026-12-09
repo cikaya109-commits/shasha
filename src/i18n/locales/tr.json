@@ -738,7 +738,7 @@
     "start": "Şimdi doğrula",
     "checking": "Bilgilerin kontrol ediliyor. Bu genellikle sadece birkaç dakika sürer.",
     "refresh": "Yenile",
-    "doneText": "Teşekkürler! Artık başkaları profilinde kimliğinin doğrulandığını görüyor.",
+    "doneText": "Tamam! shayra'ya geri yönlendiriliyorsun …",
     "declined": "Doğrulama maalesef olmadı, örneğin bulanık bir fotoğraf yüzünden. Tekrar deneyebilirsin.",
     "attemptsLeft": "Kalan deneme: {{count}}",
     "lastTry": "Son deneme: {{date}}",
@@ -756,6 +756,7 @@
       "verify_paused": "Doğrulamaya şu anda çok talep var. Lütfen yarın tekrar dene."
     },
     "webOnly": "Doğrulama yalnızca telefondaki uygulamada yapılabilir.",
-    "duplicate": "Bu kimlik başka bir hesap için zaten kullanıldı."
+    "duplicate": "Bu kimlik başka bir hesap için zaten kullanıldı.",
+    "backToApp": "shayra'ya dön"
   }
 }

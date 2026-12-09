@@ -1,7 +1,8 @@
 // Reine Hilfen für die Serverfunktion «veriff» (ohne Netz, mit Jest getestet).
 
 export const VERIFF_API = 'https://stationapi.veriff.com/v1/sessions';
-export const RETURN_URL = 'shayra://verify-done';
+/** Veriff nimmt nur https an: Wegweiser-Seite, die in die App (shayra://verify-done) weiterleitet. */
+export const RETURN_URL = 'https://shasha.expo.app/verify-done';
 
 const enc = new TextEncoder();
 

@@ -738,7 +738,7 @@
     "start": "Jetzt verifizieren",
     "checking": "Deine Angaben werden geprüft. Das dauert meist nur wenige Minuten.",
     "refresh": "Neu laden",
-    "doneText": "Danke! Andere sehen jetzt auf deinem Profil, dass dein Ausweis geprüft ist.",
+    "doneText": "Fertig! Du wirst zurück zu shayra geleitet …",
     "declined": "Die Prüfung hat leider nicht geklappt, z. B. wegen eines unscharfen Fotos. Du kannst es nochmals versuchen.",
     "attemptsLeft": "Verbleibende Versuche: {{count}}",
     "lastTry": "Letzter Versuch: {{date}}",
@@ -756,6 +756,7 @@
       "verify_paused": "Die Prüfung ist gerade sehr gefragt. Bitte versuche es morgen wieder."
     },
     "webOnly": "Die Prüfung geht nur in der App auf dem Handy.",
-    "duplicate": "Dieser Ausweis wurde schon für ein anderes Konto verwendet."
+    "duplicate": "Dieser Ausweis wurde schon für ein anderes Konto verwendet.",
+    "backToApp": "Zurück zu shayra"
   }
 }

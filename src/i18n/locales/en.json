@@ -738,7 +738,7 @@
     "start": "Verify now",
     "checking": "Your details are being checked. This usually takes only a few minutes.",
     "refresh": "Refresh",
-    "doneText": "Thank you! Others now see on your profile that your ID is verified.",
+    "doneText": "Done! Taking you back to shayra …",
     "declined": "Unfortunately the check didn't work, e.g. because of a blurry photo. You can try again.",
     "attemptsLeft": "Attempts left: {{count}}",
     "lastTry": "Last attempt: {{date}}",
@@ -756,6 +756,7 @@
       "verify_paused": "Verification is in high demand right now. Please try again tomorrow."
     },
     "webOnly": "Verification only works in the app on your phone.",
-    "duplicate": "This ID has already been used for another account."
+    "duplicate": "This ID has already been used for another account.",
+    "backToApp": "Back to shayra"
   }
 }

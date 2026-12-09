@@ -49,7 +49,7 @@ describe('Veriff: Meldung lesen', () => {
 
 describe('Veriff: neue Sitzung', () => {
   it('nur interne Nummer, kein Name', () => {
-    expect(sessionRequest('u1', true)).toEqual({ verification: { vendorData: 'u1', callback: 'shayra://verify-done' } });
+    expect(sessionRequest('u1', true)).toEqual({ verification: { vendorData: 'u1', callback: 'https://shasha.expo.app/verify-done' } });
     expect(sessionRequest('u1', false)).toEqual({ verification: { vendorData: 'u1' } });
   });
 });

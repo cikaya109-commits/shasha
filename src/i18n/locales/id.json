@@ -738,7 +738,7 @@
     "start": "Verifikasi sekarang",
     "checking": "Datamu sedang diperiksa. Biasanya hanya beberapa menit.",
     "refresh": "Muat ulang",
-    "doneText": "Terima kasih! Sekarang orang lain melihat di profilmu bahwa identitasmu terverifikasi.",
+    "doneText": "Selesai! Kamu sedang diarahkan kembali ke shayra …",
     "declined": "Sayangnya verifikasi tidak berhasil, misalnya karena foto buram. Kamu bisa mencoba lagi.",
     "attemptsLeft": "Sisa percobaan: {{count}}",
     "lastTry": "Percobaan terakhir: {{date}}",
@@ -756,6 +756,7 @@
       "verify_paused": "Verifikasi sedang sangat ramai. Silakan coba lagi besok."
     },
     "webOnly": "Verifikasi hanya bisa di aplikasi di ponselmu.",
-    "duplicate": "Kartu identitas ini sudah dipakai untuk akun lain."
+    "duplicate": "Kartu identitas ini sudah dipakai untuk akun lain.",
+    "backToApp": "Kembali ke shayra"
   }
 }

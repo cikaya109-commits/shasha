@@ -738,7 +738,7 @@
     "start": "Vérifier maintenant",
     "checking": "Tes informations sont en cours de vérification. Cela ne prend généralement que quelques minutes.",
     "refresh": "Actualiser",
-    "doneText": "Merci ! Les autres voient maintenant sur ton profil que ta pièce d'identité est vérifiée.",
+    "doneText": "Terminé ! Retour vers shayra …",
     "declined": "La vérification n'a malheureusement pas abouti, p. ex. à cause d'une photo floue. Tu peux réessayer.",
     "attemptsLeft": "Essais restants : {{count}}",
     "lastTry": "Dernier essai : {{date}}",
@@ -756,6 +756,7 @@
       "verify_paused": "La vérification est très demandée en ce moment. Réessaie demain."
     },
     "webOnly": "La vérification ne fonctionne que dans l'app sur ton téléphone.",
-    "duplicate": "Cette pièce d'identité a déjà été utilisée pour un autre compte."
+    "duplicate": "Cette pièce d'identité a déjà été utilisée pour un autre compte.",
+    "backToApp": "Retour à shayra"
   }
 }

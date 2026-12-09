@@ -61,10 +61,13 @@ export async function startVerification(): Promise<{ ok: true; url: string } | {
 }
 
 /** Veriff im App-Browser öffnen; kommt zurück, wenn die Person fertig ist oder schliesst. */
+/** Adresse, mit der sich das Veriff-Fenster in der App schliesst (die Wegweiser-Seite /verify-done leitet dorthin). */
+export const APP_RETURN_URL = 'shayra://verify-done';
+
 export async function openVerification(url: string): Promise<void> {
   if (Platform.OS === 'web') {
     window.open(url, '_blank', 'noopener');
     return;
   }
-  await WebBrowser.openAuthSessionAsync(url, 'shayra://verify-done').catch(() => undefined);
+  await WebBrowser.openAuthSessionAsync(url, APP_RETURN_URL).catch(() => undefined);
 }
