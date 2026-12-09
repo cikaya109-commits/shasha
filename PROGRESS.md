@@ -150,6 +150,7 @@ Stand: 6. Dezember 2026 (Abend)
 - [x] App-Kennung festgelegt: `ch.unickat.shayra` (am 6.12.2026 von `ch.unickat.shasha` geändert, vor der ersten Einreichung)
 - [ ] App Store Connect API-Schlüssel erstellen und bei Expo hinterlegen
 - [ ] Erste iPhone-Test-App über TestFlight
+- [ ] RevenueCat später wieder auf Version 12 heben, sobald Expo den neuen iPhone-Installationsweg (Swift Package Manager) fest unterstützt – im Moment Version 11.1.1, weil Version 12 nicht mehr über CocoaPods kommt (Bau-Fehler 09.12.2026)
 - [ ] Arabisch/Urdu: Tab-Leiste und Navigation ganz spiegeln (braucht einen Neustart der App beim Sprachwechsel)
 - [ ] Übersetzungen von Muttersprachler·innen prüfen lassen (v. a. ar, ur, tr, id)
 - [ ] Schrift für Arabisch und Urdu wählen (Afacad Flux/Instrument Sans haben keine arabischen Buchstaben; im Moment springt die Handy-Schrift ein)
