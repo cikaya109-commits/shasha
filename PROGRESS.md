@@ -446,3 +446,10 @@ Entscheidungen (9.12.2026): Veriff «Essential» (Ausweis + Selfie + Lebendigkei
 - Fotovergleich: private.verify_photo_queue (neu bestanden oder Hauptfoto seither gewechselt), verify_photo_result(user, ok) für die Moderation; passt nicht → Abzeichen weg. Admin-Seite in Etappe 7.
 - Grenzen: 3 Entscheide in 30 Tagen (abgebrochene zählen nicht), höchstens 10 Starts pro Tag.
 - Migration 20261215100000_verifizierung.sql (live). Tests 150_verifizierung.sql (5); DB 153/153.
+
+### 5.5.2 Serverfunktion «veriff»
+- Adresse für Veriff (Webhooks «Decision» und «Events»): https://ftqwvcghdjifdwbmqxvb.supabase.co/functions/v1/veriff
+- App → { action: 'start' } mit Anmelde-Token → prüft Grenzen (verify_can_start) → neue Veriff-Sitzung → { url }. An Veriff geht nur unsere interne Nummer (vendorData), kein Name. Rücksprung in die App über shayra://verify-done (falls Veriff das ablehnt: ohne Rücksprung).
+- Veriff → Meldung nur gültig mit Unterschrift (X-HMAC-SIGNATURE, HMAC-SHA256 mit VERIFF_SHARED_SECRET) und passendem X-AUTH-CLIENT; sonst 403. Gelesen werden nur Stand, Code, Geburtsdatum, Geschlecht. Inhalte nie im Protokoll.
+- Secrets VERIFF_API_KEY / VERIFF_SHARED_SECRET (Sandbox-Integration «shayra Test»).
+- Live geprüft: ohne Anmeldung 403, gefälschte Meldung 403, echter Start mit Testkonto → Veriff-Link (Test-Sitzung danach gelöscht). Jest-Tests veriff.test.ts (Unterschrift inkl. bekanntem Prüfwert, Meldung lesen).
