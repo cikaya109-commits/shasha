@@ -63,7 +63,8 @@
           "color": "#1B2A41"
         }
       ],
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-status-bar"
     ],
     "scheme": "shayra",
     "experiments": {
