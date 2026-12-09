@@ -808,5 +808,22 @@
     "open": "Voir mon profil",
     "blurForOthers": "Les autres voient tes photos floues jusqu'à un intérêt mutuel. Ici, tu les vois nettes.",
     "sharpForOthers": "Tu as désactivé la protection des photos : les personnes à qui tu es proposé·e voient tes photos nettes."
+  },
+  "filters": {
+    "title": "Critères de recherche",
+    "residence": "Lieu de vie",
+    "any": "Peu importe",
+    "locked": "Seulement avec shayra. Gold",
+    "pickCountries": "Choisir des pays",
+    "limit": "{{max}} pays au maximum. Pour plus, choisis « Monde entier » ou « Tous les pays ».",
+    "done": "Terminé ({{n}})",
+    "doneAll": "Terminé – {{all}}",
+    "regions": {
+      "world": "Monde entier",
+      "europe": "Europe",
+      "gcc": "CCG",
+      "northAmerica": "Amérique du Nord",
+      "asia": "Asie"
+    }
   }
 }

@@ -1,10 +1,9 @@
-import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
-import { FilterSheet } from '@/components/FilterSheet';
 import { ProfileCard } from '@/components/ProfileCard';
 import { useEndorsements } from '@/lib/tazkiya';
 import { MatchCelebration, type CelebrationMatch } from '@/components/MatchCelebration';
@@ -21,7 +20,6 @@ import {
   loadFilters,
   loadSuggestions,
   markRated,
-  saveFilters,
   skipProfile,
   type Card,
   type Counts,
@@ -32,7 +30,6 @@ import { countryName } from '@/lib/places';
 import { loadMyAnswers, QUESTIONS } from '@/lib/values';
 import { brand } from '@/theme/tokens';
 import { isRTL, type Language } from '@/i18n/languages';
-import { loadPlan } from '@/lib/gold';
 import { loadPhotoLinks } from '@/lib/photos';
 import { useTheme } from '@/theme/ThemeContext';
 import { fonts } from '@/theme/tokens';
@@ -60,15 +57,6 @@ export default function Discover() {
   const [links, setLinks] = useState<Record<string, { photos: PhotoLink[]; at: number }>>({});
   const [celebration, setCelebration] = useState<CelebrationMatch | null>(null);
   const [filters, setFilters] = useState<Filters>({});
-  const [filterOpen, setFilterOpen] = useState(false);
-  // Filter-Knopf in der Kopfzeile öffnet die Suchkriterien (jedes Antippen mit neuem Wert)
-  const { filters: filterParam } = useLocalSearchParams<{ filters?: string }>();
-  useEffect(() => {
-    if (filterParam) setFilterOpen(true);
-  }, [filterParam]);
-  const [filterSaving, setFilterSaving] = useState(false);
-  const [filterError, setFilterError] = useState(false);
-  const [gold, setGold] = useState(false);
   const [stack, setStack] = useState<Stack>('filter');
   const stackRef = useRef<Stack>('filter');
   stackRef.current = stack;
@@ -90,14 +78,17 @@ export default function Discover() {
     useCallback(() => {
       load();
       refreshRef.current();
-      loadPlan().then((p) => setGold(!!p?.is_gold));
       loadMyAnswers().then((a) => setAnswered(a.length));
     }, [load]),
   );
 
-  useEffect(() => {
-    if (profile?.id) loadFilters(profile.id).then(setFilters);
-  }, [profile?.id]);
+  // Filter bei jedem Öffnen neu lesen (sie werden auf der eigenen Filter-Seite geändert)
+  const profileId = profile?.id;
+  useFocusEffect(
+    useCallback(() => {
+      if (profileId) loadFilters(profileId).then(setFilters);
+    }, [profileId]),
+  );
 
   const idx = cards ? currentIndex(cards) : -1;
   const current = cards && idx >= 0 ? cards[idx] : null;
@@ -170,22 +161,10 @@ export default function Discover() {
     load();
   };
 
-  const onApplyFilters = async (f: Filters) => {
-    setFilterSaving(true);
-    setFilterError(false);
-    const res = await saveFilters(f);
-    setFilterSaving(false);
-    if (!res.ok) {
-      setFilterError(true);
-      return;
-    }
-    setFilters(res.filters);
-    setFilterOpen(false);
-    setCards(null);
-    await load();
-  };
+
 
   const total = cards?.length ?? 0;
+  const openFilters = () => router.push('/filters');
   const paused = !!profile?.review_paused_at;
   const other = cardGender(gender);
   const filtered = hasFilters(filters);
@@ -240,7 +219,7 @@ export default function Discover() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={`${t('discover.filters')}: ${summary}`}
-            onPress={() => setFilterOpen(true)}
+            onPress={() => openFilters()}
             style={({ pressed }) => [styles.summary, { backgroundColor: app.surface, borderColor: filtered ? app.accent : app.border, opacity: pressed ? 0.7 : 1 }]}
           >
             <SearchIcon color={app.text} size={18} />
@@ -307,12 +286,12 @@ export default function Discover() {
           ) : stack === 'outside' && !filtered ? (
             <View style={styles.center}>
               <PlaceholderCard heading={t('discover.stackOutside')} text={t('discover.outsideNoFilter')} />
-              <LinkButton label={t('discover.change')} onPress={() => setFilterOpen(true)} />
+              <LinkButton label={t('discover.change')} onPress={() => openFilters()} />
             </View>
           ) : total === 0 ? (
             <View style={styles.center}>
               <PlaceholderCard heading={t('discover.emptyTitle')} text={t(stack === 'outside' ? 'discover.outsideEmpty' : 'discover.emptyText')} />
-              <LinkButton label={t('discover.filters')} onPress={() => setFilterOpen(true)} />
+              <LinkButton label={t('discover.filters')} onPress={() => openFilters()} />
             </View>
           ) : !current ? (
             <View style={styles.center}>
@@ -352,21 +331,6 @@ export default function Discover() {
           )}
         </>
       )}
-
-      <FilterSheet
-        visible={filterOpen}
-        initial={filters}
-        gender={cardGender(gender)}
-        saving={filterSaving}
-        error={filterError}
-        onApply={onApplyFilters}
-        onClose={() => setFilterOpen(false)}
-        gold={gold}
-        onGold={() => {
-          setFilterOpen(false);
-          router.push('/gold');
-        }}
-      />
 
       <MatchCelebration
         match={celebration}

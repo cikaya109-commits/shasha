@@ -58,7 +58,7 @@ export function AppScreen({
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={t('header.filters')}
-              onPress={() => router.navigate({ pathname: '/discover', params: { filters: String(Date.now()) } })}
+              onPress={() => router.push('/filters')}
               style={({ pressed }) => [styles.iconButton, { borderColor: app.border, backgroundColor: app.surface, opacity: pressed ? 0.7 : 1 }]}
             >
               <TuneIcon color={app.text} size={20} />

@@ -808,5 +808,22 @@
     "open": "Mein Profil ansehen",
     "blurForOthers": "Andere sehen deine Fotos unscharf, bis ihr gegenseitig Interesse habt. Du siehst sie hier scharf.",
     "sharpForOthers": "Du hast den Fotoschutz ausgeschaltet: Wem du vorgeschlagen wirst, sieht deine Fotos scharf."
+  },
+  "filters": {
+    "title": "Suchkriterien",
+    "residence": "Wohnort",
+    "any": "Egal",
+    "locked": "Nur mit shayra. Gold",
+    "pickCountries": "Länder einzeln wählen",
+    "limit": "Höchstens {{max}} Länder. Für mehr wähle «Weltweit» bzw. «Alle Länder».",
+    "done": "Fertig ({{n}})",
+    "doneAll": "Fertig – {{all}}",
+    "regions": {
+      "world": "Weltweit",
+      "europe": "Europa",
+      "gcc": "GCC",
+      "northAmerica": "Nordamerika",
+      "asia": "Asien"
+    }
   }
 }

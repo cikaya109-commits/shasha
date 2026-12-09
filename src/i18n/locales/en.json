@@ -808,5 +808,22 @@
     "open": "View my profile",
     "blurForOthers": "Others see your photos blurred until you both show interest. You see them clearly here.",
     "sharpForOthers": "You turned photo protection off: people you are suggested to see your photos clearly."
+  },
+  "filters": {
+    "title": "Search criteria",
+    "residence": "Lives in",
+    "any": "Any",
+    "locked": "Only with shayra. Gold",
+    "pickCountries": "Choose countries",
+    "limit": "At most {{max}} countries. For more, choose “Worldwide” or “All countries”.",
+    "done": "Done ({{n}})",
+    "doneAll": "Done – {{all}}",
+    "regions": {
+      "world": "Worldwide",
+      "europe": "Europe",
+      "gcc": "GCC",
+      "northAmerica": "North America",
+      "asia": "Asia"
+    }
   }
 }

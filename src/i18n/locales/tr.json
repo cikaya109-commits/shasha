@@ -808,5 +808,22 @@
     "open": "Profilimi gör",
     "blurForOthers": "Karşılıklı ilgiye kadar başkaları fotoğraflarını bulanık görür. Burada sen net görürsün.",
     "sharpForOthers": "Fotoğraf korumasını kapattın: önerildiğin kişiler fotoğraflarını net görür."
+  },
+  "filters": {
+    "title": "Arama kriterleri",
+    "residence": "Yaşadığı yer",
+    "any": "Farketmez",
+    "locked": "Sadece shayra. Gold ile",
+    "pickCountries": "Ülkeleri seç",
+    "limit": "En fazla {{max}} ülke. Daha fazlası için «Tüm dünya» veya «Tüm ülkeler»i seç.",
+    "done": "Tamam ({{n}})",
+    "doneAll": "Tamam – {{all}}",
+    "regions": {
+      "world": "Tüm dünya",
+      "europe": "Avrupa",
+      "gcc": "Körfez (GCC)",
+      "northAmerica": "Kuzey Amerika",
+      "asia": "Asya"
+    }
   }
 }

@@ -808,5 +808,22 @@
     "open": "Lihat profilku",
     "blurForOthers": "Orang lain melihat fotomu buram sampai kalian saling tertarik. Di sini kamu melihatnya jelas.",
     "sharpForOthers": "Kamu mematikan perlindungan foto: orang yang menerima saranmu melihat fotomu dengan jelas."
+  },
+  "filters": {
+    "title": "Kriteria pencarian",
+    "residence": "Tempat tinggal",
+    "any": "Bebas",
+    "locked": "Hanya dengan shayra. Gold",
+    "pickCountries": "Pilih negara",
+    "limit": "Maksimal {{max}} negara. Untuk lebih, pilih «Seluruh dunia» atau «Semua negara».",
+    "done": "Selesai ({{n}})",
+    "doneAll": "Selesai – {{all}}",
+    "regions": {
+      "world": "Seluruh dunia",
+      "europe": "Eropa",
+      "gcc": "Negara Teluk (GCC)",
+      "northAmerica": "Amerika Utara",
+      "asia": "Asia"
+    }
   }
 }
