@@ -693,5 +693,14 @@
     "autoRenew": "The subscription renews automatically unless you cancel it at least 24 hours before it ends. Payment and cancellation go through your app store.",
     "profileRow": "shayra Gold",
     "profileHint": "More suggestions, see who's interested, advanced filters."
+  },
+  "ghost": {
+    "title": "Ghost mode",
+    "hint": "You're invisible in Discover. Only people you show interest in can see you. Your matches stay.",
+    "free": "Free for women in your country.",
+    "needsGold": "Part of Gold.",
+    "needsGoldNote": "Ghost mode is part of Gold. With Gold you can turn it on any time.",
+    "toGold": "See Gold",
+    "error": "That didn't work. Please try again."
   }
 }

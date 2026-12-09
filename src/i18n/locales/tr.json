@@ -693,5 +693,14 @@
     "autoRenew": "Abonelik, bitişinden en az 24 saat önce iptal etmezsen otomatik olarak yenilenir. Ödeme ve iptal uygulama mağazan üzerinden yapılır.",
     "profileRow": "shayra Gold",
     "profileHint": "Daha fazla öneri, kimin ilgilendiğini gör, gelişmiş filtreler."
+  },
+  "ghost": {
+    "title": "Hayalet modu",
+    "hint": "Keşfet'te görünmezsin. Yalnızca ilgi gösterdiğin kişiler seni görebilir. Eşleşmelerin kalır.",
+    "free": "Ülkende kadınlar için ücretsiz.",
+    "needsGold": "Gold'a dahildir.",
+    "needsGoldNote": "Hayalet modu Gold'a dahildir. Gold ile istediğin zaman açabilirsin.",
+    "toGold": "Gold'u gör",
+    "error": "Olmadı. Lütfen tekrar dene."
   }
 }

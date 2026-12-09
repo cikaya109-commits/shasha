@@ -4,9 +4,10 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
-import { SwitchRow } from '@/components/ui';
+import { ErrorText, LinkButton, SwitchRow } from '@/components/ui';
 import { aboutMe } from '@/i18n/gender';
 import { useAuth } from '@/lib/auth';
+import { loadPlan, setGhost, type Plan } from '@/lib/gold';
 import { setReadReceipts } from '@/lib/chat';
 import { openPushSettings, pushSupported, registerPush } from '@/lib/push';
 import { saveProfile } from '@/lib/profile';
@@ -64,9 +65,40 @@ export default function Profile() {
     if (patch.push_enabled === false) setPushDenied(false);
     setSavingPush(false);
   };
+  // Ghost-Modus (Etappe 6.4): ob er erlaubt ist, entscheidet der Server (Gold, oder Frau in CH/GCC)
+  const [plan, setPlan] = useState<Plan | null>(null);
+  const [ghostOn, setGhostOn] = useState<boolean | null>(null);
+  const [savingGhost, setSavingGhost] = useState(false);
+  const [ghostNote, setGhostNote] = useState<'needsGold' | 'error' | null>(null);
+  const toggleGhost = async (value: boolean) => {
+    if (!plan || savingGhost) return;
+    setGhostNote(null);
+    if (value && !plan.ghost_allowed) {
+      setGhostNote('needsGold');
+      return;
+    }
+    setGhostOn(value);
+    setSavingGhost(true);
+    const res = await setGhost(value);
+    if (res !== 'ok') {
+      setGhostOn(!value);
+      setGhostNote(res === 'not_allowed' ? 'needsGold' : 'error');
+    }
+    const p = await loadPlan();
+    if (p) {
+      setPlan(p);
+      setGhostOn(p.is_ghost);
+    }
+    setSavingGhost(false);
+  };
   useFocusEffect(
     useCallback(() => {
       loadMyAnswers().then((list) => setAnswered(list.length));
+      loadPlan().then((p) => {
+        if (!p) return;
+        setPlan(p);
+        setGhostOn(p.is_ghost);
+      });
     }, []),
   );
   return (
@@ -83,6 +115,25 @@ export default function Profile() {
       </Pressable>
       <SwitchRow title={t('profile.unblurTitle')} hint={t('profile.unblurHint')} value={showUnblurred} onChange={toggleUnblur} disabled={savingUnblur} />
       <SwitchRow title={t('profile.readTitle')} hint={t('profile.readHint')} value={showRead} onChange={toggleRead} disabled={savingRead} />
+      {plan ? (
+        <>
+          <SwitchRow
+            title={t('ghost.title')}
+            hint={[t('ghost.hint'), plan.ghost_free ? t('ghost.free') : !plan.ghost_allowed ? t('ghost.needsGold') : null].filter(Boolean).join(' ')}
+            value={!!ghostOn}
+            onChange={toggleGhost}
+            disabled={savingGhost}
+          />
+          {ghostNote === 'needsGold' ? (
+            <>
+              <Text accessibilityRole="alert" style={[styles.rowHint, { color: theme.app.text }]}>{t('ghost.needsGoldNote')}</Text>
+              <LinkButton label={t('ghost.toGold')} onPress={() => router.push('/gold')} />
+            </>
+          ) : ghostNote === 'error' ? (
+            <ErrorText>{t('ghost.error')}</ErrorText>
+          ) : null}
+        </>
+      ) : null}
       {pushSupported ? (
         <>
           <SwitchRow

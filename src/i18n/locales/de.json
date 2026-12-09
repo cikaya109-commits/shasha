@@ -693,5 +693,14 @@
     "autoRenew": "Das Abo verlängert sich automatisch, wenn du es nicht spätestens 24 Stunden vor Ablauf kündigst. Bezahlt und gekündigt wird über deinen App Store.",
     "profileRow": "shayra Gold",
     "profileHint": "Mehr Vorschläge, sehen wer Interesse hat, erweiterte Filter."
+  },
+  "ghost": {
+    "title": "Ghost-Modus",
+    "hint": "Du bist in Entdecken unsichtbar. Nur wer von dir Interesse bekommt, kann dich sehen. Deine Matches bleiben.",
+    "free": "In deinem Land für Frauen gratis.",
+    "needsGold": "Gehört zu Gold.",
+    "needsGoldNote": "Der Ghost-Modus gehört zu Gold. Mit Gold kannst du ihn jederzeit einschalten.",
+    "toGold": "Gold ansehen",
+    "error": "Das hat nicht geklappt. Bitte versuche es noch einmal."
   }
 }

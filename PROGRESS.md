@@ -414,3 +414,10 @@ Entscheidungen (8.12.2026):
 - Texte in 7 Sprachen; Tests: __tests__/gold.test.ts (Reihenfolge, Ersparnis, Testphase, Vergleich, Texte vollständig). Jest 371/371.
 - Funktion «revenuecat» Version 3: Fremde ohne Anmeldung → 403 (live geprüft).
 - Offen bei dir: RevenueCat-Projekt einrichten (Entitlement «gold», Schlüssel), später App-Store-Produkte und die öffentlichen SDK-Schlüssel in .env.
+
+### 6.4 Ghost-Schalter
+- Profil → Schalter «Ghost-Modus». Wer ihn einschaltet, ist in Entdecken unsichtbar; sichtbar nur für Personen, denen man selbst Interesse gezeigt hat (Regel war schon in der Datenbank, Test 050). Matches bleiben.
+- Frauen in der Schweiz und im GCC-Raum: gratis (Hinweis im Schalter). Alle anderen: nur mit Gold. Ohne Gold bleibt der Schalter aus, es erscheint der Hinweis und «Gold ansehen».
+- Erlaubt oder nicht entscheidet nur der Server (set_ghost, Test 140). Endet Gold, geht Ghost automatisch aus (ausser gratis).
+- Texte in 7 Sprachen. Im Browser geprüft: Amina ein/aus klappt, Yusuf (ohne Gold) bleibt aus. Jest 371/371.
+- RevenueCat-Webhook mit Passwort eingerichtet, Test-Meldung von RevenueCat: 200.

@@ -693,5 +693,14 @@
     "autoRenew": "L'abonnement se renouvelle automatiquement si tu ne le résilies pas au moins 24 heures avant la fin. Le paiement et la résiliation passent par ton app store.",
     "profileRow": "shayra Gold",
     "profileHint": "Plus de suggestions, voir qui est intéressé, filtres avancés."
+  },
+  "ghost": {
+    "title": "Mode fantôme",
+    "hint": "Tu es invisible dans Découvrir. Seules les personnes à qui tu montres de l'intérêt peuvent te voir. Tes matchs restent.",
+    "free": "Gratuit pour les femmes dans ton pays.",
+    "needsGold": "Fait partie de Gold.",
+    "needsGoldNote": "Le mode fantôme fait partie de Gold. Avec Gold, tu peux l'activer à tout moment.",
+    "toGold": "Voir Gold",
+    "error": "Ça n'a pas marché. Réessaie, s'il te plaît."
   }
 }

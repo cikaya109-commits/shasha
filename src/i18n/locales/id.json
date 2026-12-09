@@ -693,5 +693,14 @@
     "autoRenew": "Langganan diperpanjang otomatis kecuali kamu membatalkannya paling lambat 24 jam sebelum berakhir. Pembayaran dan pembatalan melalui app store-mu.",
     "profileRow": "shayra Gold",
     "profileHint": "Lebih banyak saran, lihat siapa yang tertarik, filter lanjutan."
+  },
+  "ghost": {
+    "title": "Mode hantu",
+    "hint": "Kamu tidak terlihat di Jelajahi. Hanya orang yang kamu beri ketertarikan yang bisa melihatmu. Kecocokanmu tetap ada.",
+    "free": "Gratis untuk perempuan di negaramu.",
+    "needsGold": "Bagian dari Gold.",
+    "needsGoldNote": "Mode hantu adalah bagian dari Gold. Dengan Gold kamu bisa menyalakannya kapan saja.",
+    "toGold": "Lihat Gold",
+    "error": "Itu tidak berhasil. Silakan coba lagi."
   }
 }
