@@ -485,4 +485,5 @@ Entscheidungen (9.12.2026): Veriff «Essential» (Ausweis + Selfie + Lebendigkei
 - Expo-Bausteine auf SDK-58-Stand gebracht; RevenueCat 11.1.1 statt 12 (12 nur noch über Swift Package Manager).
 - Geschäftliches bei Apple: Händler nach EU-Gesetz über digitale Dienste, W-8BEN-E übermittelt. Offen: Bankkonto (Bank nicht in Apples Liste) – nötig, bevor Gold-Abos getestet werden können.
 - Rücksprung nach Veriff: Veriff lehnt `shayra://` ab («Only HTTPS return URLs are allowed», per Protokoll bestätigt). Neu: Wegweiser-Seite https://shasha.expo.app/verify-done leitet sofort nach shayra://verify-done weiter (Knopf «Zurück zu shayra» als Rückfall, noindex, liest und speichert nichts); in der App führt der Link direkt zur Prüfseite. Funktion «veriff» gibt Veriff diese Adresse (erst hochladen, wenn die Webseite neu veröffentlicht ist). Kein neuer App-Bau nötig.
+- Webseite neu veröffentlicht (EAS Hosting, vom Mac), Funktion «veriff» Version 4 live. Am 09.12.2026 in der TestFlight-App geprüft: nach «Continue» schliesst sich das Veriff-Fenster und die App ist zurück auf «Wird geprüft».
 
