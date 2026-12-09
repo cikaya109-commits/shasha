@@ -90,3 +90,27 @@ begin
   delete from public.daily_suggestions where user_id = w;
   perform tests.expect_eq(cardinality(tests.suggested(w)), 3, 'ohne Gold: alle 3 Männer');
 end $$;
+
+-- TEST: Sicherheit 6: Testkäufe geben nur Testkonten Gold; Interesse älter als 90 Tage zählt nicht
+do $$
+declare n  uuid := tests.complete_user('41791001971', 'female');
+        tt uuid := tests.complete_user('41791001972', 'female');
+        m1 uuid := tests.complete_user('41791001973', 'male');
+        m2 uuid := tests.complete_user('41791001974', 'male');
+begin
+  update public.profiles set is_tester = true where id = tt;
+  perform tests.expect_eq(public.apply_subscription(n, 'gold_1m', 'app_store', 'active', now() + interval '30 days', true, true), false, 'Testkauf, normales Konto: kein Gold');
+  perform tests.expect_eq((select is_gold from public.profiles where id = n), false, 'normales Konto bleibt ohne Gold');
+  perform tests.expect_eq(public.apply_subscription(tt, 'gold_1m', 'app_store', 'active', now() + interval '30 days', true, true), true, 'Testkauf, Testkonto: Gold');
+  perform tests.expect_eq(public.apply_subscription(n, 'gold_1m', 'app_store', 'active', now() + interval '30 days', true, false), true, 'echter Kauf: Gold');
+  perform tests.expect_eq(public.apply_subscription(n, 'gold_1m', 'app_store', 'active', now() + interval '30 days', true, true), false, 'danach nur noch Testkauf: Gold weg');
+  perform tests.expect_eq((select is_gold from public.profiles where id = n), false, 'Gold weg');
+
+  insert into public.likes (from_id, to_id, action, created_at) values
+    (m1, tt, 'interest', now() - interval '91 days'),
+    (m2, tt, 'interest', now() - interval '10 days');
+  perform tests.as_user(tt);
+  perform tests.expect_eq(public.get_admirer_count(), 1, 'nur das Interesse der letzten 90 Tage');
+  perform tests.expect_eq((select array_agg(id) from public.get_admirers()), array[m2], 'Liste ebenso');
+  perform tests.expect_error(format('select * from public.express_interest(%L)', m1), 'not_available', 'altes Interesse: keine Direktantwort');
+end $$;

@@ -43,8 +43,11 @@ describe('RevenueCat: Passwort', () => {
 describe('RevenueCat: Stand bestimmen', () => {
   it('bezahlt und läuft', () => {
     expect(planFrom(resp({ expires_date: iso(NOW + 20 * day) }), NOW)).toEqual({
-      product: 'gold_1m', store: 'app_store', status: 'active', expiresAt: iso(NOW + 20 * day), willRenew: true,
+      product: 'gold_1m', store: 'app_store', status: 'active', expiresAt: iso(NOW + 20 * day), willRenew: true, sandbox: false,
     });
+  });
+  it('Testkauf wird als solcher markiert', () => {
+    expect(planFrom(resp({ expires_date: iso(NOW + 5 * day) }, { is_sandbox: true }), NOW)?.sandbox).toBe(true);
   });
   it('Testphase', () => {
     expect(planFrom(resp({ expires_date: iso(NOW + 5 * day) }, { period_type: 'trial' }), NOW)?.status).toBe('trial');

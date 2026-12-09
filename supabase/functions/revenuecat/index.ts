@@ -36,6 +36,7 @@ async function refresh(userId: string): Promise<'gold' | 'none' | 'unknown_user'
     p_status: plan.status,
     p_expires_at: plan.expiresAt,
     p_will_renew: plan.willRenew,
+    p_sandbox: plan.sandbox,
   });
   if (error) {
     if (error.message.includes('unknown_user')) return 'unknown_user';

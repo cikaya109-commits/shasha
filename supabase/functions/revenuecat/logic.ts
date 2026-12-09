@@ -32,7 +32,7 @@ export function sameSecret(given: string | null, expected: string | undefined): 
 
 export type Store = 'app_store' | 'play_store' | 'test';
 export type Status = 'trial' | 'active' | 'grace' | 'cancelled' | 'expired';
-export type Plan = { product: string; store: Store; status: Status; expiresAt: string | null; willRenew: boolean } | null;
+export type Plan = { product: string; store: Store; status: Status; expiresAt: string | null; willRenew: boolean; sandbox: boolean } | null;
 
 type RcSub = {
   expires_date?: string | null;
@@ -42,6 +42,7 @@ type RcSub = {
   unsubscribe_detected_at?: string | null;
   billing_issues_detected_at?: string | null;
   refunded_at?: string | null;
+  is_sandbox?: boolean;
 };
 type RcEnt = { expires_date?: string | null; grace_period_expires_date?: string | null; product_identifier?: string };
 
@@ -75,6 +76,8 @@ export function planFrom(subscriberResponse: unknown, now: number = Date.now()):
     status,
     expiresAt: lifetime ? null : new Date(end).toISOString(),
     willRenew: !sub.unsubscribe_detected_at && !sub.billing_issues_detected_at,
+    // Testkauf (Sandbox/TestFlight): der Server gibt dafür nur Testkonten Gold
+    sandbox: sub.is_sandbox === true,
   };
 }
 

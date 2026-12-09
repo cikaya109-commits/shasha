@@ -92,7 +92,7 @@ export default function Matches() {
           onPress={() => router.push('/admirers')}
           style={({ pressed }) => [styles.admirers, { backgroundColor: app.surface, borderColor: brand.gold, opacity: pressed ? 0.7 : 1 }]}
         >
-          <Text style={[styles.focusTitle, { color: brand.gold, textAlign: align }]}>{t('admirers.count', { count: admirers })}</Text>
+          <Text style={[styles.focusTitle, { color: brand.gold, textAlign: align }]}>{t('admirers.count', { count: admirers > 99 ? '99+' : admirers })}</Text>
           <Text style={[styles.focusHint, { color: app.textMuted, textAlign: align }]}>{t('admirers.bannerHint')}</Text>
         </Pressable>
       ) : null}

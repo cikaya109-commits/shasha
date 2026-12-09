@@ -147,7 +147,7 @@ export default function Admirers() {
           <ActivityIndicator color={app.accent} style={{ marginTop: 40 }} />
         ) : !gold ? (
           <View style={[styles.card, { backgroundColor: app.surface, borderColor: brand.gold }]}>
-            <Text style={[styles.big, { color: app.text, textAlign: align }]}>{t('admirers.count', { count: count ?? 0 })}</Text>
+            <Text style={[styles.big, { color: app.text, textAlign: align }]}>{t('admirers.count', { count: (count ?? 0) > 99 ? '99+' : count ?? 0 })}</Text>
             <Text style={[styles.body, { color: app.textMuted, textAlign: align }]}>{t('admirers.goldOnly')}</Text>
             <PrimaryButton label={t('admirers.toGold')} onPress={() => router.push('/gold')} />
           </View>

@@ -158,6 +158,7 @@ Stand: 6. Dezember 2026 (Abend)
 - [ ] SMS-Anbieter Vonage einrichten (Konto, Geld aufladen, Supabase Auth umstellen) – vor dem Start
 - [ ] AGB und Datenschutzerklärung schreiben und prüfen lassen
 - [ ] Datenschutzerklärung: Bürgende (Name, Text, Telefon-Fingerabdruck), Vonage, Kontaktadresse und Löschweg für Bürgende (5b.6)
+- [ ] Datenschutzerklärung und App-Store-Datenschutz-Etikett: RevenueCat (USA) erhält interne Konto-Nummer und Kaufdaten («Käufe», mit Konto verknüpft) (6.6)
 - [ ] Bürgen-Seite: Schutz gegen Einbetten prüfen, sobald die eigene Domain steht (5b.6)
 - [ ] Entscheiden: Einkommensstufen (im Moment netto pro Monat in CHF/EUR: unter 3000 … über 12 000) – passt das für Türkei, Pakistan, Indonesien?
 - [ ] Bildprüfung (Nacktheit, kein Gesicht im Hauptfoto) – Etappe 5; bis dahin haben neue Fotos den Status «wartet»
@@ -428,3 +429,10 @@ Entscheidungen (8.12.2026):
 - Server prüft alles: Liste und Antworten nur mit Gold (gold_required / not_available), Gold-Filter ohne Gold abgelehnt, Bedeckungs-Filter nur für Männer, Grössen-Filter nur für Frauen.
 - Migration 20261214100000_gold_funktionen.sql (live). Tests: 141_gold_funktionen.sql; DB 147/147, Jest 375/375.
 - Im Browser geprüft mit und ohne Gold (Amina bekam kurz ein Test-Abo, danach wieder entfernt).
+
+### 6.6 Sicherheits-Check Etappe 6
+- 1 Testkäufe (Apple Sandbox/TestFlight) geben nur noch Testkonten (is_tester) Gold. Spalte subscriptions.sandbox; apply_subscription hat p_sandbox; Funktion «revenuecat» schickt das Kennzeichen mit (Version live, 403 ohne Anmeldung geprüft).
+- 2 RevenueCat in Datenschutzerklärung und App-Store-Etikett → Liste vor dem Start.
+- 3 «Interesse an dir»: nur die letzten 90 Tage, höchstens 100, Anzeige «99+».
+- Migration 20261214110000_sicherheit_6.sql (live). DB 148/148, Jest 376/376.
+- Etappe 6 damit abgeschlossen.
