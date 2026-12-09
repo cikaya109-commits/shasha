@@ -44,6 +44,8 @@ async function start(authHeader: string | null): Promise<Response> {
 
   // Rücksprung in die App; falls Veriff die App-Adresse nicht annimmt, ohne Rücksprung
   let res = await createSession(user.id, true).catch(() => null);
+  // Vorübergehend: zeigt nur, ob Veriff die Rücksprung-Adresse annimmt (keine persönlichen Daten)
+  console.log('veriff callback', res ? res.status : 'network', res && res.status === 400 ? (await res.clone().text().catch(() => '')).slice(0, 200) : '');
   if (res && res.status === 400) res = await createSession(user.id, false).catch(() => null);
   if (!res || !res.ok) {
     console.error('veriff session', res?.status ?? 'network');
