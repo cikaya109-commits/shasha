@@ -146,10 +146,10 @@ Stand: 6. Dezember 2026 (Abend)
 ## ⏳ Offen – nächste Schritte
 - [ ] Neues Logo für «shayra.» (danach App-Symbol und Startbild ersetzen)
 - [ ] Marke «shayra.» im Markenregister prüfen und anmelden, Domain sichern
-- [ ] Apple Developer Program: Freigabe abwarten
+- [x] Apple Developer Program: freigegeben (09.12.2026)
 - [x] App-Kennung festgelegt: `ch.unickat.shayra` (am 6.12.2026 von `ch.unickat.shasha` geändert, vor der ersten Einreichung)
 - [ ] App Store Connect API-Schlüssel erstellen und bei Expo hinterlegen
-- [ ] Erste iPhone-Test-App über TestFlight
+- [x] Erste iPhone-Test-App über TestFlight (09.12.2026, Bau vom Mac der Gründerin mit EAS)
 - [ ] RevenueCat später wieder auf Version 12 heben, sobald Expo den neuen iPhone-Installationsweg (Swift Package Manager) fest unterstützt – im Moment Version 11.1.1, weil Version 12 nicht mehr über CocoaPods kommt (Bau-Fehler 09.12.2026)
 - [ ] Arabisch/Urdu: Tab-Leiste und Navigation ganz spiegeln (braucht einen Neustart der App beim Sprachwechsel)
 - [ ] Übersetzungen von Muttersprachler·innen prüfen lassen (v. a. ar, ur, tr, id)
@@ -477,4 +477,11 @@ Entscheidungen (9.12.2026): Veriff «Essential» (Ausweis + Selfie + Lebendigkei
 - Echte Nummern gehen bei der Anmeldung noch nicht (SMS-Versand fehlt) → Testnummer +41 79 000 00 02 (Amina), Code 123456.
 - Erster Versuch: Veriff-Meldungen mit 403 abgewiesen – Schlüssel war bei Veriff nicht als «master signature key» gewählt. Danach angenommen.
 - Ergebnis nach «Approve» im Testzugang: Veriff schickt kein Geburtsdatum → «passt nicht» (Grund no_birthdate), kein Abzeichen – Regel greift wie geplant. Test-Prüfungen danach gelöscht.
+
+### Erste TestFlight-Version (09.12.2026)
+- App Store Connect: App «shayra.» (ch.unickat.shayra, Firma UniCKat Aesthetics GmbH) von Hand angelegt (Expo konnte den Firmennamen beim ersten Mal nicht setzen). TestFlight-Gruppe «Team (Expo)».
+- Bau: `EAS_NO_VCS=1 npx eas-cli@latest build -p ios --profile production` (Code als ZIP, darum ohne Git), Upload: `… submit -p ios --latest`. Zertifikate, Push-Schlüssel und App-Store-Connect-Schlüssel (Rolle APP_MANAGER) liegen bei Expo.
+- EAS-Umgebung production: EXPO_PUBLIC_SUPABASE_URL und EXPO_PUBLIC_SUPABASE_ANON_KEY (öffentlich).
+- Expo-Bausteine auf SDK-58-Stand gebracht; RevenueCat 11.1.1 statt 12 (12 nur noch über Swift Package Manager).
+- Geschäftliches bei Apple: Händler nach EU-Gesetz über digitale Dienste, W-8BEN-E übermittelt. Offen: Bankkonto (Bank nicht in Apples Liste) – nötig, bevor Gold-Abos getestet werden können.
 
