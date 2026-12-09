@@ -193,7 +193,28 @@
     "unblurTitle": "Don't blur my photos",
     "unblurHint": "People you are suggested to will see your photos clearly right away. Default: blurred until there is mutual interest.",
     "readTitle": "Show “Read”",
-    "readHint": "Others see when you have read their messages, and you see it for them. If you turn it off, you will not see it for others either."
+    "readHint": "Others see when you have read their messages, and you see it for them. If you turn it off, you will not see it for others either.",
+    "goldBanner": "See who is interested and use all filters",
+    "goldActive": "Gold is active – thank you!",
+    "notVerified": "Not verified yet",
+    "complete": "Profile complete",
+    "protectTitle": "Protect photos",
+    "protectHint": "Show photos clearly only after mutual interest",
+    "language": "Language",
+    "tileValues": "Your values",
+    "tileEndorse": "Endorsements",
+    "tileVerify": "Verification",
+    "tileGold": "shayra. Gold",
+    "tips": {
+      "photo": "Tip: Upload a photo – without one you will rarely be suggested.",
+      "photos3": "Tip: With 3 photos you get much more interest.",
+      "about": "Tip: Write a few sentences about yourself.",
+      "ideal": "Tip: Describe who you are looking for.",
+      "values3": "Tip: Answer 3 values questions – profiles with a values match get much more interest.",
+      "valuesAll": "Tip: Answer all values questions for a more accurate match.",
+      "verified": "Tip: Verify yourself with ID and selfie – it builds trust.",
+      "endorsement": "Tip: Ask someone you trust for an endorsement (Tazkiya)."
+    }
   },
   "meta": {
     "locale": "en"
@@ -764,5 +785,11 @@
     "filters": "Search criteria",
     "ghostOn": "Ghost mode on – you are invisible in Discover.",
     "ghostOff": "Ghost mode off – you are visible again."
+  },
+  "preview": {
+    "title": "How others see you",
+    "open": "View my profile",
+    "blurForOthers": "Others see your photos blurred until you both show interest. You see them clearly here.",
+    "sharpForOthers": "You turned photo protection off: people you are suggested to see your photos clearly."
   }
 }

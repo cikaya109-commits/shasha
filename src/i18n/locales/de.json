@@ -193,7 +193,28 @@
     "unblurTitle": "Fotos nicht unscharf zeigen",
     "unblurHint": "Dann sehen Personen, denen du vorgeschlagen wirst, deine Fotos sofort scharf. Normal: unscharf bis zum gegenseitigen Interesse.",
     "readTitle": "«Gelesen» anzeigen",
-    "readHint": "Andere sehen, wann du ihre Nachrichten gelesen hast, und du siehst es bei ihnen. Schaltest du es aus, siehst du es auch bei anderen nicht."
+    "readHint": "Andere sehen, wann du ihre Nachrichten gelesen hast, und du siehst es bei ihnen. Schaltest du es aus, siehst du es auch bei anderen nicht.",
+    "goldBanner": "Sieh, wer Interesse zeigt, und nutze alle Filter",
+    "goldActive": "Gold ist aktiv – danke!",
+    "notVerified": "Noch nicht verifiziert",
+    "complete": "Profil vollständig",
+    "protectTitle": "Fotos schützen",
+    "protectHint": "Fotos erst nach gegenseitigem Interesse scharf zeigen",
+    "language": "Sprache",
+    "tileValues": "Deine Werte",
+    "tileEndorse": "Empfehlungen",
+    "tileVerify": "Verifizierung",
+    "tileGold": "shayra. Gold",
+    "tips": {
+      "photo": "Tipp: Lade ein Foto hoch – ohne Foto wirst du kaum vorgeschlagen.",
+      "photos3": "Tipp: Mit 3 Fotos bekommst du deutlich mehr Interesse.",
+      "about": "Tipp: Schreib ein paar Sätze über dich.",
+      "ideal": "Tipp: Beschreibe, wen du suchst.",
+      "values3": "Tipp: Beantworte 3 Werte-Fragen – Profile mit Werte-Match erhalten deutlich mehr Interesse.",
+      "valuesAll": "Tipp: Beantworte alle Werte-Fragen für einen genaueren Werte-Match.",
+      "verified": "Tipp: Verifiziere dich mit Ausweis und Selfie – das schafft Vertrauen.",
+      "endorsement": "Tipp: Bitte eine Vertrauensperson um eine Empfehlung (Tazkiya)."
+    }
   },
   "meta": {
     "locale": "de-CH"
@@ -764,5 +785,11 @@
     "filters": "Suchkriterien",
     "ghostOn": "Ghost-Modus an – du bist in Entdecken unsichtbar.",
     "ghostOff": "Ghost-Modus aus – du bist wieder sichtbar."
+  },
+  "preview": {
+    "title": "So sehen dich andere",
+    "open": "Mein Profil ansehen",
+    "blurForOthers": "Andere sehen deine Fotos unscharf, bis ihr gegenseitig Interesse habt. Du siehst sie hier scharf.",
+    "sharpForOthers": "Du hast den Fotoschutz ausgeschaltet: Wem du vorgeschlagen wirst, sieht deine Fotos scharf."
   }
 }

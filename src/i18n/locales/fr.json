@@ -193,7 +193,28 @@
     "unblurTitle": "Ne pas flouter mes photos",
     "unblurHint": "Les personnes à qui ton profil est proposé verront tes photos nettes tout de suite. Par défaut : floues jusqu'à l'intérêt mutuel.",
     "readTitle": "Afficher « Lu »",
-    "readHint": "Les autres voient quand tu as lu leurs messages, et tu le vois chez eux. Si tu le désactives, tu ne le vois plus chez les autres non plus."
+    "readHint": "Les autres voient quand tu as lu leurs messages, et tu le vois chez eux. Si tu le désactives, tu ne le vois plus chez les autres non plus.",
+    "goldBanner": "Vois qui s'intéresse à toi et utilise tous les filtres",
+    "goldActive": "Gold est actif – merci !",
+    "notVerified": "Pas encore vérifié",
+    "complete": "Profil complet",
+    "protectTitle": "Protéger les photos",
+    "protectHint": "Photos nettes seulement après un intérêt mutuel",
+    "language": "Langue",
+    "tileValues": "Tes valeurs",
+    "tileEndorse": "Recommandations",
+    "tileVerify": "Vérification",
+    "tileGold": "shayra. Gold",
+    "tips": {
+      "photo": "Astuce : ajoute une photo – sans photo, tu seras rarement proposé·e.",
+      "photos3": "Astuce : avec 3 photos, tu reçois beaucoup plus d'intérêt.",
+      "about": "Astuce : écris quelques phrases sur toi.",
+      "ideal": "Astuce : décris qui tu cherches.",
+      "values3": "Astuce : réponds à 3 questions sur les valeurs – ces profils reçoivent beaucoup plus d'intérêt.",
+      "valuesAll": "Astuce : réponds à toutes les questions pour un résultat plus précis.",
+      "verified": "Astuce : vérifie-toi avec pièce d'identité et selfie – cela inspire confiance.",
+      "endorsement": "Astuce : demande une recommandation à une personne de confiance (Tazkiya)."
+    }
   },
   "meta": {
     "locale": "fr"
@@ -764,5 +785,11 @@
     "filters": "Critères de recherche",
     "ghostOn": "Mode fantôme activé – tu es invisible dans Découvrir.",
     "ghostOff": "Mode fantôme désactivé – tu es de nouveau visible."
+  },
+  "preview": {
+    "title": "Comment les autres te voient",
+    "open": "Voir mon profil",
+    "blurForOthers": "Les autres voient tes photos floues jusqu'à un intérêt mutuel. Ici, tu les vois nettes.",
+    "sharpForOthers": "Tu as désactivé la protection des photos : les personnes à qui tu es proposé·e voient tes photos nettes."
   }
 }

@@ -83,3 +83,26 @@ export const TuneIcon = (p: IconProps) => (
     <Circle cx="9" cy="17" r="2" />
   </Base>
 );
+
+/** Auszeichnung (Gold) */
+export const AwardIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Circle cx="12" cy="9" r="5" />
+    <Path d="M9 13.5L8 21l4-2 4 2-1-7.5" />
+  </Base>
+);
+
+/** Pfeil nach rechts (in RTL gespiegelt durch den Aufrufer) */
+export const ChevronIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Path d="M9 6l6 6-6 6" />
+  </Base>
+);
+
+/** Auge (Profil ansehen) */
+export const EyeIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+    <Circle cx="12" cy="12" r="3" />
+  </Base>
+);

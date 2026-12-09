@@ -1,8 +1,9 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getLocales } from 'expo-localization';
 
-import { FALLBACK_LANGUAGE, pickInitialLanguage, type Language } from './languages';
+import { FALLBACK_LANGUAGE, isSupportedLanguage, pickInitialLanguage, type Language } from './languages';
 import de from './locales/de.json';
 import en from './locales/en.json';
 import fr from './locales/fr.json';
@@ -30,5 +31,19 @@ i18n.use(initReactI18next).init({
   interpolation: { escapeValue: false },
   returnNull: false,
 });
+
+// Gewählte Sprache auf dem Handy merken (sonst gilt nach jedem Neustart wieder die Handy-Sprache)
+const LANGUAGE_KEY = 'shayra.language';
+const isLanguage = (v: unknown): v is Language => typeof v === 'string' && isSupportedLanguage(v);
+AsyncStorage.getItem(LANGUAGE_KEY)
+  .then((saved) => {
+    if (isLanguage(saved) && saved !== i18n.language) i18n.changeLanguage(saved);
+  })
+  .catch(() => undefined)
+  .finally(() => {
+    i18n.on('languageChanged', (lng) => {
+      if (isLanguage(lng)) AsyncStorage.setItem(LANGUAGE_KEY, lng).catch(() => undefined);
+    });
+  });
 
 export default i18n;

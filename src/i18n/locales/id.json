@@ -193,7 +193,28 @@
     "unblurTitle": "Jangan buramkan fotoku",
     "unblurHint": "Orang yang menerima profilmu sebagai saran akan langsung melihat fotomu dengan jelas. Bawaan: buram sampai ada ketertarikan timbal balik.",
     "readTitle": "Tampilkan «Dibaca»",
-    "readHint": "Orang lain melihat kapan kamu membaca pesan mereka, dan kamu melihatnya pada mereka. Jika dimatikan, kamu juga tidak melihatnya pada orang lain."
+    "readHint": "Orang lain melihat kapan kamu membaca pesan mereka, dan kamu melihatnya pada mereka. Jika dimatikan, kamu juga tidak melihatnya pada orang lain.",
+    "goldBanner": "Lihat siapa yang tertarik dan gunakan semua filter",
+    "goldActive": "Gold aktif – terima kasih!",
+    "notVerified": "Belum diverifikasi",
+    "complete": "Profil lengkap",
+    "protectTitle": "Lindungi foto",
+    "protectHint": "Tampilkan foto jelas hanya setelah saling tertarik",
+    "language": "Bahasa",
+    "tileValues": "Nilai-nilaimu",
+    "tileEndorse": "Rekomendasi",
+    "tileVerify": "Verifikasi",
+    "tileGold": "shayra. Gold",
+    "tips": {
+      "photo": "Tips: Unggah foto – tanpa foto kamu jarang disarankan.",
+      "photos3": "Tips: Dengan 3 foto kamu mendapat jauh lebih banyak minat.",
+      "about": "Tips: Tulis beberapa kalimat tentang dirimu.",
+      "ideal": "Tips: Jelaskan siapa yang kamu cari.",
+      "values3": "Tips: Jawab 3 pertanyaan nilai – profil seperti ini mendapat jauh lebih banyak minat.",
+      "valuesAll": "Tips: Jawab semua pertanyaan untuk kecocokan yang lebih akurat.",
+      "verified": "Tips: Verifikasi dengan KTP dan selfie – ini membangun kepercayaan.",
+      "endorsement": "Tips: Minta rekomendasi dari orang yang kamu percaya (Tazkiya)."
+    }
   },
   "meta": {
     "locale": "id"
@@ -764,5 +785,11 @@
     "filters": "Kriteria pencarian",
     "ghostOn": "Mode hantu aktif – kamu tidak terlihat di Jelajahi.",
     "ghostOff": "Mode hantu mati – kamu terlihat lagi."
+  },
+  "preview": {
+    "title": "Bagaimana orang lain melihatmu",
+    "open": "Lihat profilku",
+    "blurForOthers": "Orang lain melihat fotomu buram sampai kalian saling tertarik. Di sini kamu melihatnya jelas.",
+    "sharpForOthers": "Kamu mematikan perlindungan foto: orang yang menerima saranmu melihat fotomu dengan jelas."
   }
 }

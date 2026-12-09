@@ -26,3 +26,14 @@ export function pickInitialLanguage(deviceLanguageCodes: readonly (string | null
   }
   return FALLBACK_LANGUAGE;
 }
+
+/** Namen der Sprachen in ihrer eigenen Sprache (für Bildschirmleser bei der Sprachwahl). */
+export const LANGUAGE_NAMES: Record<Language, string> = {
+  de: 'Deutsch',
+  en: 'English',
+  fr: 'Français',
+  tr: 'Türkçe',
+  ar: 'العربية',
+  ur: 'اردو',
+  id: 'Bahasa Indonesia',
+};

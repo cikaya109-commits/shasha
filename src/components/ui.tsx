@@ -240,11 +240,26 @@ export function SelectButton({ text, placeholder, onPress, label }: { text?: str
 }
 
 /** Zeile mit Titel, Erklärung und Schalter (z. B. Foto-Einstellungen). */
-export function SwitchRow({ title, hint, value, onChange, disabled }: { title: string; hint?: string; value: boolean; onChange: (v: boolean) => void; disabled?: boolean }) {
+export function SwitchRow({
+  title,
+  hint,
+  value,
+  onChange,
+  disabled,
+  grouped,
+}: {
+  title: string;
+  hint?: string;
+  value: boolean;
+  onChange: (v: boolean) => void;
+  disabled?: boolean;
+  /** In einer SwitchGroup: ohne eigenen Rahmen, mit Trennlinie */
+  grouped?: boolean;
+}) {
   const { theme } = useTheme();
   const app = theme.app;
   return (
-    <View style={[styles.switchRow, { borderColor: app.border, backgroundColor: app.surface }]}>
+    <View style={[styles.switchRow, grouped ? { borderWidth: 0, borderRadius: 0, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: app.border } : { borderColor: app.border, backgroundColor: app.surface }]}>
       <View style={{ flex: 1 }}>
         <Text style={[styles.switchTitle, { color: app.text }]}>{title}</Text>
         {hint ? <Text style={[styles.switchHint, { color: app.textMuted }]}>{hint}</Text> : null}
@@ -262,7 +277,14 @@ export function SwitchRow({ title, hint, value, onChange, disabled }: { title: s
   );
 }
 
+/** Karte, die mehrere SwitchRow (grouped) zusammenfasst – wie im Stitch-Entwurf. */
+export function SwitchGroup({ children }: { children: ReactNode }) {
+  const { theme } = useTheme();
+  return <View style={[styles.group, { borderColor: theme.app.border, backgroundColor: theme.app.surface }]}>{children}</View>;
+}
+
 const styles = StyleSheet.create({
+  group: { borderWidth: 1, borderRadius: 18, overflow: 'hidden' },
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 14, padding: 14 },
   switchTitle: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
   switchHint: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },

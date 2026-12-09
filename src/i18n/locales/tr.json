@@ -193,7 +193,28 @@
     "unblurTitle": "Fotoğraflarımı bulanık gösterme",
     "unblurHint": "Önerildiğin kişiler fotoğraflarını hemen net görür. Varsayılan: karşılıklı ilgiye kadar bulanık.",
     "readTitle": "«Okundu» göster",
-    "readHint": "Diğerleri mesajlarını ne zaman okuduğunu görür, sen de onlarınkini görürsün. Kapatırsan başkalarınınkini de göremezsin."
+    "readHint": "Diğerleri mesajlarını ne zaman okuduğunu görür, sen de onlarınkini görürsün. Kapatırsan başkalarınınkini de göremezsin.",
+    "goldBanner": "Kimin ilgilendiğini gör ve tüm filtreleri kullan",
+    "goldActive": "Gold aktif – teşekkürler!",
+    "notVerified": "Henüz doğrulanmadı",
+    "complete": "Profil tamamlandı",
+    "protectTitle": "Fotoğrafları koru",
+    "protectHint": "Fotoğrafları yalnızca karşılıklı ilgiden sonra net göster",
+    "language": "Dil",
+    "tileValues": "Değerlerin",
+    "tileEndorse": "Tavsiyeler",
+    "tileVerify": "Doğrulama",
+    "tileGold": "shayra. Gold",
+    "tips": {
+      "photo": "İpucu: Bir fotoğraf yükle – fotoğrafsız nadiren önerilirsin.",
+      "photos3": "İpucu: 3 fotoğrafla çok daha fazla ilgi görürsün.",
+      "about": "İpucu: Kendin hakkında birkaç cümle yaz.",
+      "ideal": "İpucu: Kimi aradığını anlat.",
+      "values3": "İpucu: 3 değer sorusunu yanıtla – bu profiller çok daha fazla ilgi görür.",
+      "valuesAll": "İpucu: Daha doğru bir eşleşme için tüm soruları yanıtla.",
+      "verified": "İpucu: Kimlik ve selfie ile doğrulan – bu güven verir.",
+      "endorsement": "İpucu: Güvendiğin birinden tavsiye iste (Tazkiya)."
+    }
   },
   "meta": {
     "locale": "tr"
@@ -764,5 +785,11 @@
     "filters": "Arama kriterleri",
     "ghostOn": "Hayalet modu açık – Keşfet'te görünmüyorsun.",
     "ghostOff": "Hayalet modu kapalı – tekrar görünürsün."
+  },
+  "preview": {
+    "title": "Başkaları seni nasıl görüyor",
+    "open": "Profilimi gör",
+    "blurForOthers": "Karşılıklı ilgiye kadar başkaları fotoğraflarını bulanık görür. Burada sen net görürsün.",
+    "sharpForOthers": "Fotoğraf korumasını kapattın: önerildiğin kişiler fotoğraflarını net görür."
   }
 }
