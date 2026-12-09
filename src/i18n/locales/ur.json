@@ -128,7 +128,14 @@
     "noMessage": "نیا میچ – پہلا پیغام لکھیں۔",
     "hidden": "چھپا ہوا پیغام",
     "voice": "صوتی پیغام",
-    "you": "آپ: {{text}}"
+    "you": "آپ: {{text}}",
+    "admirersTitle": "{{n}} لوگوں نے آپ میں دلچسپی دکھائی",
+    "admirersHint": "دیکھیں کون آپ کو جاننا چاہتا ہے",
+    "admirersGold": "shayra. Gold کے ساتھ دیکھیں",
+    "admirersOpen": "ابھی دیکھیں",
+    "conversations": "گفتگو",
+    "activeOf": "{{max}} میں سے {{active}} فعال",
+    "admirersTitleOne": "1 شخص نے آپ میں دلچسپی دکھائی"
   },
   "match": {
     "title": "باہمی دلچسپی!",

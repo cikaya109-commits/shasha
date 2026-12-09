@@ -4,14 +4,15 @@ import { ActivityIndicator, Image, Pressable, StyleSheet, Text, View } from 'rea
 import { useTranslation } from 'react-i18next';
 
 import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
+import { AwardIcon, LockIcon, PersonIcon, VerifiedIcon } from '@/components/icons';
 import { LinkButton } from '@/components/ui';
 import { aboutMe, aboutOther } from '@/i18n/gender';
 import { isRTL, type Language } from '@/i18n/languages';
 import { activeCount, DEFAULT_FOCUS_MAX, isFreshMatch, loadFocusMax, loadMatches, silenceDaysLeft, type Match } from '@/lib/matches';
 import { loadAdmirerCount } from '@/lib/discover';
+import { loadPlan } from '@/lib/gold';
 import { useNotifications } from '@/lib/notifications';
 import { loadPhotoLinks } from '@/lib/photos';
-import { countryName, flagOf } from '@/lib/places';
 import { useTheme } from '@/theme/ThemeContext';
 import { brand, fonts } from '@/theme/tokens';
 
@@ -30,9 +31,11 @@ export default function Matches() {
   }, []);
 
   const [admirers, setAdmirers] = useState<number | null>(null);
+  const [gold, setGold] = useState(false);
   const load = useCallback(async () => {
     setError(false);
     loadAdmirerCount().then(setAdmirers);
+    loadPlan().then((p) => setGold(!!p?.is_gold));
     const res = await loadMatches();
     if (!res.ok) {
       setList((l) => l ?? []);
@@ -87,14 +90,30 @@ export default function Matches() {
   return (
     <AppScreen title={t('tabs.matches')}>
       {admirers ? (
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.push('/admirers')}
-          style={({ pressed }) => [styles.admirers, { backgroundColor: app.surface, borderColor: brand.gold, opacity: pressed ? 0.7 : 1 }]}
-        >
-          <Text style={[styles.focusTitle, { color: brand.gold, textAlign: align }]}>{t('admirers.count', { count: admirers > 99 ? '99+' : admirers })}</Text>
-          <Text style={[styles.focusHint, { color: app.textMuted, textAlign: align }]}>{t('admirers.bannerHint')}</Text>
-        </Pressable>
+        <View style={styles.admirers}>
+          <View style={styles.admirersTop}>
+            <View style={styles.circles}>
+              <View style={styles.circle}>
+                <PersonIcon color={brand.gold} size={20} />
+              </View>
+              <View style={[styles.circle, styles.circle2]}>
+                <LockIcon color={brand.gold} size={20} />
+              </View>
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.admirersTitle, { textAlign: align }]}>{admirers === 1 ? t('matches.admirersTitleOne') : t('matches.admirersTitle', { n: admirers > 99 ? '99+' : admirers })}</Text>
+              <Text style={[styles.admirersHint, { textAlign: align }]}>{t('matches.admirersHint')}</Text>
+            </View>
+          </View>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push('/admirers')}
+            style={({ pressed }) => [styles.admirersBtn, { opacity: pressed ? 0.8 : 1 }]}
+          >
+            <AwardIcon color={brand.navy} size={18} />
+            <Text style={styles.admirersBtnText}>{t(gold ? 'matches.admirersOpen' : 'matches.admirersGold')}</Text>
+          </Pressable>
+        </View>
       ) : null}
       {list === null ? (
         <ActivityIndicator color={app.accent} style={{ marginTop: 40 }} />
@@ -107,14 +126,14 @@ export default function Matches() {
         <PlaceholderCard text={t('matches.empty', aboutOther(gender))} />
       ) : (
         <View style={styles.list}>
-          <View accessible style={[styles.focus, { backgroundColor: app.surface, borderColor: app.border }]}>
-            <Text style={[styles.focusTitle, { color: app.accent, textAlign: align }]}>{t('focus.card', { active: activeCount(list), max: focusMax })}</Text>
-            <Text style={[styles.focusHint, { color: app.textMuted, textAlign: align }]}>{t('focus.cardHint', { max: focusMax })}</Text>
+          <View accessible accessibilityHint={t('focus.cardHint', { max: focusMax })} style={styles.sectionRow}>
+            <Text style={[styles.sectionLabel, { color: app.textMuted, textAlign: align }]}>{t('matches.conversations').toUpperCase()}</Text>
+            <Text style={[styles.sectionCount, { color: app.text }]}>{t('matches.activeOf', { active: activeCount(list), max: focusMax })}</Text>
           </View>
           {list.map((m) => {
             const soon = silenceDaysLeft(m) !== null;
             const uri = covers[m.id];
-            const place = [m.city, m.country ? `${flagOf(m.country)} ${countryName(m.country, i18n.language)}` : null].filter(Boolean).join(', ');
+            const fresh = !m.last_message_at && isFreshMatch(m.matched_at);
             return (
               <Pressable
                 key={m.match_id}
@@ -127,19 +146,19 @@ export default function Matches() {
                 }
                 style={({ pressed }) => [styles.row, { backgroundColor: app.surface, borderColor: app.border, opacity: pressed ? 0.8 : m.status === 'ended' ? 0.7 : 1 }]}
               >
-                <View style={[styles.photo, { backgroundColor: app.border }]}>
-                  {uri ? <Image source={{ uri }} style={styles.img} resizeMode="cover" /> : null}
+                <View style={[styles.photo, { backgroundColor: fresh ? brand.navy : '#E8EEFB' }]}>
+                  {uri ? (
+                    <Image source={{ uri }} style={styles.img} resizeMode="cover" />
+                  ) : (
+                    <Text style={[styles.initial, { color: fresh ? '#FFFFFF' : brand.navy }]}>{m.first_name.slice(0, 1).toUpperCase()}</Text>
+                  )}
                 </View>
                 <View style={styles.info}>
                   <View style={styles.nameRow}>
                     <Text numberOfLines={1} style={[styles.name, { color: app.text, textAlign: align }]}>
                       {m.first_name}, {m.age}
                     </Text>
-                    {!m.last_message_at && isFreshMatch(m.matched_at) ? (
-                      <View style={[styles.badge, { backgroundColor: brand.red }]}>
-                        <Text style={styles.badgeText}>{t('matches.new')}</Text>
-                      </View>
-                    ) : null}
+                    {m.verified_level >= 1 ? <VerifiedIcon color={brand.navy} size={16} /> : null}
                   </View>
                   {m.status === 'waiting' ? (
                     <Text style={[styles.meta, { color: app.accent, textAlign: align }]}>{t('matches.waiting')}</Text>
@@ -152,10 +171,13 @@ export default function Matches() {
                     </Text>
                   )}
                   {soon ? <Text numberOfLines={1} style={[styles.place, { color: app.accent, textAlign: align }]}>{t('focus.endsSoon')}</Text> : null}
-                  {place ? <Text numberOfLines={1} style={[styles.place, { color: app.textMuted, textAlign: align }]}>{place}</Text> : null}
                 </View>
                 <View style={styles.side}>
-                  {m.last_message_at ? <Text style={[styles.when, { color: app.textMuted }]}>{when(m.last_message_at)}</Text> : null}
+                  {fresh ? (
+                    <Text style={[styles.newText, { color: app.text }]}>{t('matches.new')}</Text>
+                  ) : m.last_message_at ? (
+                    <Text style={[styles.when, { color: app.textMuted }]}>{when(m.last_message_at)}</Text>
+                  ) : null}
                   {m.unread_count ? (
                     <View style={[styles.count, { backgroundColor: brand.red }]}>
                       <Text style={styles.countText}>{m.unread_count > 99 ? '99+' : m.unread_count}</Text>
@@ -172,19 +194,27 @@ export default function Matches() {
 }
 
 const styles = StyleSheet.create({
-  admirers: { borderWidth: 2, borderRadius: 18, padding: 14, gap: 4 },
+  admirers: { backgroundColor: brand.navy, borderRadius: 20, padding: 18, gap: 16 },
+  admirersTop: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  circles: { flexDirection: 'row', direction: 'ltr' },
+  circle: { width: 44, height: 44, borderRadius: 22, borderWidth: 1.5, borderColor: brand.gold, backgroundColor: 'rgba(201,162,74,0.15)', alignItems: 'center', justifyContent: 'center' },
+  circle2: { marginLeft: -12 },
+  admirersTitle: { fontFamily: fonts.bodySemiBold, fontSize: 17, lineHeight: 23, color: '#FFFFFF' },
+  admirersHint: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: 'rgba(255,255,255,0.8)', marginTop: 4 },
+  admirersBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: brand.gold, borderRadius: 999, paddingVertical: 14 },
+  admirersBtnText: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: brand.navy },
+  sectionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 4 },
+  sectionLabel: { fontFamily: fonts.bodySemiBold, fontSize: 13, letterSpacing: 0.6 },
+  sectionCount: { fontFamily: fonts.bodySemiBold, fontSize: 13 },
+  initial: { fontFamily: fonts.bodySemiBold, fontSize: 20 },
+  newText: { fontFamily: fonts.bodySemiBold, fontSize: 12 },
   list: { gap: 12 },
-  focus: { borderWidth: 1, borderRadius: 18, padding: 14, gap: 4 },
-  focusTitle: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
-  focusHint: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 1, borderRadius: 18, padding: 12 },
-  photo: { width: 64, height: 64, borderRadius: 999, overflow: 'hidden' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 1, borderRadius: 18, paddingVertical: 16, paddingHorizontal: 16 },
+  photo: { width: 52, height: 52, borderRadius: 999, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   img: { width: '100%', height: '100%' },
   info: { flex: 1, gap: 3 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  name: { fontFamily: fonts.heading, fontSize: 20, lineHeight: 26, flexShrink: 1 },
-  badge: { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
-  badgeText: { fontFamily: fonts.bodySemiBold, fontSize: 11, color: '#FFFFFF' },
+  name: { fontFamily: fonts.bodySemiBold, fontSize: 17, lineHeight: 22, flexShrink: 1 },
   meta: { fontFamily: fonts.bodyMedium, fontSize: 14, lineHeight: 19 },
   place: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
   side: { alignItems: 'flex-end', gap: 6, minWidth: 44 },

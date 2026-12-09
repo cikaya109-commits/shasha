@@ -128,7 +128,14 @@
     "noMessage": "Neuer Match – schreib die erste Nachricht.",
     "hidden": "Ausgeblendete Nachricht",
     "voice": "Sprachnachricht",
-    "you": "Du: {{text}}"
+    "you": "Du: {{text}}",
+    "admirersTitle": "{{n}} Personen haben Interesse an dir gezeigt",
+    "admirersHint": "Entdecke, wer dich kennenlernen möchte",
+    "admirersGold": "Mit shayra. Gold ansehen",
+    "admirersOpen": "Jetzt ansehen",
+    "conversations": "Gespräche",
+    "activeOf": "{{active}} von {{max}} aktiv",
+    "admirersTitleOne": "1 Person hat Interesse an dir gezeigt"
   },
   "match": {
     "title": "Gegenseitiges Interesse!",

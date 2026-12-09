@@ -120,3 +120,14 @@ export const HeartFilledIcon = ({ color, size = 18 }: IconProps) => (
     <Path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill={color} />
   </Svg>
 );
+
+/** Abzeichen «verifiziert»: gefüllte Rosette mit Häkchen */
+export const VerifiedIcon = ({ color, size = 16 }: IconProps) => (
+  <Svg width={size} height={size} viewBox="0 0 24 24">
+    <Path
+      d="M12 2l2.4 1.8 3-.2 1 2.8 2.5 1.7-.9 2.9.9 2.9-2.5 1.7-1 2.8-3-.2L12 22l-2.4-1.8-3 .2-1-2.8L3.1 15.9l.9-2.9-.9-2.9 2.5-1.7 1-2.8 3 .2z"
+      fill={color}
+    />
+    <Path d="M8.5 12.2l2.3 2.3 4.7-4.9" stroke="#FFFFFF" strokeWidth={2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  </Svg>
+);

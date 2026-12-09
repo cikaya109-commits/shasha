@@ -128,7 +128,14 @@
     "noMessage": "New match – write the first message.",
     "hidden": "Hidden message",
     "voice": "Voice message",
-    "you": "You: {{text}}"
+    "you": "You: {{text}}",
+    "admirersTitle": "{{n}} people have shown interest in you",
+    "admirersHint": "Find out who wants to get to know you",
+    "admirersGold": "See them with shayra. Gold",
+    "admirersOpen": "View now",
+    "conversations": "Conversations",
+    "activeOf": "{{active}} of {{max}} active",
+    "admirersTitleOne": "1 person has shown interest in you"
   },
   "match": {
     "title": "Mutual interest!",

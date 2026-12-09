@@ -128,7 +128,14 @@
     "noMessage": "Yeni eşleşme – ilk mesajı yaz.",
     "hidden": "Gizlenen mesaj",
     "voice": "Sesli mesaj",
-    "you": "Sen: {{text}}"
+    "you": "Sen: {{text}}",
+    "admirersTitle": "{{n}} kişi sana ilgi gösterdi",
+    "admirersHint": "Seni kimin tanımak istediğini keşfet",
+    "admirersGold": "shayra. Gold ile gör",
+    "admirersOpen": "Şimdi gör",
+    "conversations": "Sohbetler",
+    "activeOf": "{{max}} sohbetten {{active}} aktif",
+    "admirersTitleOne": "1 kişi sana ilgi gösterdi"
   },
   "match": {
     "title": "Karşılıklı ilgi!",

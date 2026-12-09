@@ -128,7 +128,14 @@
     "noMessage": "Nouveau match – écris le premier message.",
     "hidden": "Message masqué",
     "voice": "Message vocal",
-    "you": "Toi : {{text}}"
+    "you": "Toi : {{text}}",
+    "admirersTitle": "{{n}} personnes s'intéressent à toi",
+    "admirersHint": "Découvre qui souhaite te connaître",
+    "admirersGold": "Voir avec shayra. Gold",
+    "admirersOpen": "Voir maintenant",
+    "conversations": "Conversations",
+    "activeOf": "{{active}} sur {{max}} actives",
+    "admirersTitleOne": "1 personne s'intéresse à toi"
   },
   "match": {
     "title": "Intérêt mutuel !",

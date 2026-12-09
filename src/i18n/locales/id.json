@@ -128,7 +128,14 @@
     "noMessage": "Kecocokan baru – tulis pesan pertama.",
     "hidden": "Pesan disembunyikan",
     "voice": "Pesan suara",
-    "you": "Kamu: {{text}}"
+    "you": "Kamu: {{text}}",
+    "admirersTitle": "{{n}} orang tertarik padamu",
+    "admirersHint": "Temukan siapa yang ingin mengenalmu",
+    "admirersGold": "Lihat dengan shayra. Gold",
+    "admirersOpen": "Lihat sekarang",
+    "conversations": "Percakapan",
+    "activeOf": "{{active}} dari {{max}} aktif",
+    "admirersTitleOne": "1 orang tertarik padamu"
   },
   "match": {
     "title": "Saling tertarik!",

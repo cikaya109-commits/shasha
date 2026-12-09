@@ -128,7 +128,14 @@
     "noMessage": "توافق جديد – اكتب الرسالة الأولى.",
     "hidden": "رسالة مخفية",
     "voice": "رسالة صوتية",
-    "you": "أنت: {{text}}"
+    "you": "أنت: {{text}}",
+    "admirersTitle": "{{n}} أشخاص أبدوا اهتمامًا بك",
+    "admirersHint": "اكتشف من يريد التعرف عليك",
+    "admirersGold": "شاهدهم مع shayra. Gold",
+    "admirersOpen": "شاهد الآن",
+    "conversations": "المحادثات",
+    "activeOf": "{{active}} من {{max}} نشطة",
+    "admirersTitleOne": "شخص واحد أبدى اهتمامًا بك"
   },
   "match": {
     "title": "اهتمام متبادل!",

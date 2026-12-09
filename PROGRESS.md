@@ -487,3 +487,22 @@ Entscheidungen (9.12.2026): Veriff «Essential» (Ausweis + Selfie + Lebendigkei
 - Rücksprung nach Veriff: Veriff lehnt `shayra://` ab («Only HTTPS return URLs are allowed», per Protokoll bestätigt). Neu: Wegweiser-Seite https://shasha.expo.app/verify-done leitet sofort nach shayra://verify-done weiter (Knopf «Zurück zu shayra» als Rückfall, noindex, liest und speichert nichts); in der App führt der Link direkt zur Prüfseite. Funktion «veriff» gibt Veriff diese Adresse (erst hochladen, wenn die Webseite neu veröffentlicht ist). Kein neuer App-Bau nötig.
 - Webseite neu veröffentlicht (EAS Hosting, vom Mac), Funktion «veriff» Version 4 live. Am 09.12.2026 in der TestFlight-App geprüft: nach «Continue» schliesst sich das Veriff-Fenster und die App ist zurück auf «Wird geprüft».
 
+
+## Design-Etappe (09.12.2026) – App wie die Stitch-Entwürfe (docs/design)
+Vergleichsbilder (Entwurf links, App rechts) in docs/design/vergleich.
+
+- D1 Kopfzeile auf jeder Seite: Logo → Entdecken, Ghost-Knopf (an = gefüllt), Filter-Knopf.
+- D2 Profil wie Entwurf: Gold-Banner, Karte «Dein Profil» mit Foto, Verifizierung, «Profil vollständig X %» mit Tipp, «Mein Profil ansehen», Schaltergruppe (Ghost, Fotos schützen, Gelesen, Push), Sprache wählbar und gespeichert, Kacheln.
+- D3 Entdecken wie Entwurf: Filterleiste «22–45 J. · Weltweit · Alle – Ändern», Werte-Match-Hinweis (unter 3 Antworten), «Heute sorgfältig für dich ausgewählt · 1 von 6», feste Knöpfe «Überspringen» / «Interesse zeigen».
+  - A) Zeile «9 Männer aktiv · 3 passen zu deinem Filter» (Server: get_discover_counts).
+  - B) Zweiter Stapel «Ausserhalb meines Filters»: gratis 3, Gold 10 pro Tag (app_config daily_outside_free/gold). Filterwechsel füllt ihn nicht neu. Ohne Filter leer (mit Hinweis).
+  - Migration 20261216100000_entdecken_zwei_stapel.sql (live). DB 156/156.
+- D4 Suchkriterien als eigene Seite: Regionen Weltweit/Europa/GCC/Nordamerika/Asien, Länderliste bleibt offen mit Häkchen, «Alle Länder», «Fertig (n)», Hinweis bei mehr als 60 Ländern. Gleiche Liste für Nationalitäten (Gold). Gold-Felder ohne Gold gesperrt mit «GOLD»-Schild.
+- D5 Matches wie Entwurf: dunkles Banner «X Personen haben Interesse an dir gezeigt» mit Gold-Knopf, «GESPRÄCHE · 1 von 3 aktiv», runde Bilder mit Anfangsbuchstabe, Verifiziert-Zeichen, «Neu».
+- Jest 410/410. Abweichung vom Entwurf: Filterseite zeigt «Anwenden» statt «6 Profile anzeigen».
+
+### Sicherheits-Check Design-Etappe
+- 1 Zähler «aktiv / im Filter»: zählt nur, wer für dich ohnehin sichtbar ist (Ghost, Blockierte, Pausierte usw. nicht). Risiko gering. Bei sehr vielen Profilen wird das Zählen langsam → später zwischenspeichern.
+- 2 Aussen-Stapel: Grenze 3/10 nur auf dem Server; kein Weg, ihn durch Filterwechsel neu zu füllen (Test). Gratis-Personen sehen dadurch bis 8 statt 5 Profile pro Tag (so gewünscht).
+- 3 Grenzen 3/10 stehen im Hinweistext noch fest in der App; wenn sie in app_config geändert werden, Text anpassen.
+- 4 Keine neuen Daten, die andere lesen könnten; Tabelle der Vorschläge bleibt für die App gesperrt (Test).
