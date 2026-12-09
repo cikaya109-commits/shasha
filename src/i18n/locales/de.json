@@ -62,9 +62,9 @@
     "nationality": "Nationalität",
     "height": "{{cm}} cm",
     "childrenCount": "{{count}} Kinder",
-    "childrenNone": "Keine Kinder",
+    "childrenNone": "Ohne Kinder",
     "wantsToMarry": "Heiraten",
-    "relocate": "Umzug",
+    "relocate": "Bereit umzuziehen",
     "languages": "Sprachen",
     "job": "Beruf",
     "education": "Ausbildung",
@@ -87,7 +87,16 @@
     },
     "endorsedBy": "Empfohlen von {{count}}",
     "endorsements": "Empfehlungen (Tazkiya)",
-    "endorsementTextLater": "Den Text der Empfehlungen siehst du nach einem Match."
+    "endorsementTextLater": "Den Text der Empfehlungen siehst du nach einem Match.",
+    "goldFilters": "Erweiterte Filter (Gold)",
+    "goldFiltersHint_cover": "Mit Gold filterst du zusätzlich nach Nationalität, Kindern, Heiratszeitpunkt, Umzug und Kopftuch/Niqab.",
+    "goldFiltersHint_height": "Mit Gold filterst du zusätzlich nach Nationalität, Kindern, Heiratszeitpunkt, Umzug und Grösse.",
+    "allNationalities": "Alle Nationalitäten",
+    "addNationality": "Nationalität hinzufügen",
+    "childrenHas": "Mit Kindern",
+    "timing": "Heiratszeitpunkt",
+    "coverHint": "Profile ohne Angabe werden dann nicht gezeigt.",
+    "goldFiltersEmpty": "Nichts ausgewählt heisst: alle."
   },
   "matches": {
     "empty_female": "Noch keine Matches. Zeig Interesse – wenn sie es auch tut, erscheint sie hier.",
@@ -702,5 +711,14 @@
     "needsGoldNote": "Der Ghost-Modus gehört zu Gold. Mit Gold kannst du ihn jederzeit einschalten.",
     "toGold": "Gold ansehen",
     "error": "Das hat nicht geklappt. Bitte versuche es noch einmal."
+  },
+  "admirers": {
+    "title": "Wer hat Interesse gezeigt",
+    "count": "Interesse an dir: {{count}}",
+    "bannerHint": "Antippen zum Ansehen.",
+    "goldOnly": "Mit Gold siehst du, wer dir Interesse gezeigt hat, und kannst direkt antworten. Fotos bleiben unscharf bis zum Match.",
+    "toGold": "Gold ansehen",
+    "empty": "Gerade wartet niemand auf deine Antwort. Schau später wieder vorbei.",
+    "left": "Noch offen: {{count}}"
   }
 }

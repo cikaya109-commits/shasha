@@ -62,9 +62,9 @@
     "nationality": "الجنسية",
     "height": "{{cm}} سم",
     "childrenCount": "الأطفال: {{count}}",
-    "childrenNone": "بلا أطفال",
+    "childrenNone": "بدون أطفال",
     "wantsToMarry": "الزواج",
-    "relocate": "الانتقال",
+    "relocate": "مستعد للانتقال",
     "languages": "اللغات",
     "job": "المهنة",
     "education": "التعليم",
@@ -87,7 +87,16 @@
     },
     "endorsedBy": "التزكيات: {{count}}",
     "endorsements": "التزكيات",
-    "endorsementTextLater": "سترى نص التزكيات بعد التوافق."
+    "endorsementTextLater": "سترى نص التزكيات بعد التوافق.",
+    "goldFilters": "فلاتر متقدمة (Gold)",
+    "goldFiltersHint_cover": "مع Gold يمكنك أيضًا التصفية حسب الجنسية والأطفال وموعد الزواج والاستعداد للانتقال والحجاب/النقاب.",
+    "goldFiltersHint_height": "مع Gold يمكنك أيضًا التصفية حسب الجنسية والأطفال وموعد الزواج والاستعداد للانتقال والطول.",
+    "allNationalities": "كل الجنسيات",
+    "addNationality": "إضافة جنسية",
+    "childrenHas": "لديه أطفال",
+    "timing": "موعد الزواج",
+    "coverHint": "لن تظهر الملفات التي لا تحتوي على هذه المعلومة.",
+    "goldFiltersEmpty": "عدم اختيار شيء يعني: الجميع."
   },
   "matches": {
     "empty_female": "لا توجد توافقات بعد. أظهِر اهتمامك – وإذا أبدت اهتمامها أيضًا فستظهر هنا.",
@@ -702,5 +711,14 @@
     "needsGoldNote": "وضع التخفي جزء من Gold. مع Gold يمكنك تفعيله في أي وقت.",
     "toGold": "عرض Gold",
     "error": "لم ينجح ذلك. يرجى المحاولة مرة أخرى."
+  },
+  "admirers": {
+    "title": "من أبدى اهتمامًا",
+    "count": "الاهتمام بك: {{count}}",
+    "bannerHint": "اضغط للعرض.",
+    "goldOnly": "مع Gold ترى من أبدى اهتمامًا بك ويمكنك الرد مباشرة. تبقى الصور ضبابية حتى التوافق.",
+    "toGold": "عرض Gold",
+    "empty": "لا أحد ينتظر ردك الآن. عد لاحقًا.",
+    "left": "بانتظار الرد: {{count}}"
   }
 }

@@ -421,3 +421,10 @@ Entscheidungen (8.12.2026):
 - Erlaubt oder nicht entscheidet nur der Server (set_ghost, Test 140). Endet Gold, geht Ghost automatisch aus (ausser gratis).
 - Texte in 7 Sprachen. Im Browser geprüft: Amina ein/aus klappt, Yusuf (ohne Gold) bleibt aus. Jest 371/371.
 - RevenueCat-Webhook mit Passwort eingerichtet, Test-Meldung von RevenueCat: 200.
+
+### 6.5 Gold-Funktionen
+- **Wer hat Interesse gezeigt:** goldener Kasten oben in «Matches» («Interesse an dir: 2»). Ohne Gold: nur die Anzahl und der Weg zu Gold. Mit Gold: die Personen nacheinander als Karte, mit Herz (→ Match) oder Überspringen. Fotos wie bei Vorschlägen (unscharf bis zum Match). Blockierte, pausierte usw. erscheinen nicht.
+- **Erweiterte Filter (Gold):** Nationalität, Kinder, Heiratszeitpunkt, Umzug; Männer zusätzlich Kopftuch/Niqab, Frauen zusätzlich Grösse (5-cm-Schritte). Ohne Gold: Kasten mit Hinweis und «Gold ansehen». Endet Gold, wirken diese Filter nicht mehr.
+- Server prüft alles: Liste und Antworten nur mit Gold (gold_required / not_available), Gold-Filter ohne Gold abgelehnt, Bedeckungs-Filter nur für Männer, Grössen-Filter nur für Frauen.
+- Migration 20261214100000_gold_funktionen.sql (live). Tests: 141_gold_funktionen.sql; DB 147/147, Jest 375/375.
+- Im Browser geprüft mit und ohne Gold (Amina bekam kurz ein Test-Abo, danach wieder entfernt).

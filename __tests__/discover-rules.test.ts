@@ -44,3 +44,21 @@ describe('Entdecken: Filter', () => {
     expect(mapServerError('irgendwas')).toBe('unknown');
   });
 });
+
+describe('Gold-Filter (Etappe 6.5)', () => {
+  const { hasGoldFilters, withoutGold } = jest.requireActual('@/lib/discover');
+  test('Standardwerte fallen weg, Listen sortiert, Grösse begrenzt', () => {
+    expect(normalizeFilters({ nationalities: [], timing: [], relocate: [], cover: [], height_min: 140, height_max: 220 })).toEqual({});
+    expect(normalizeFilters({ nationalities: ['TR', 'CH', 'TR'], children: 'none' })).toEqual({ nationalities: ['CH', 'TR'], children: 'none' });
+    expect(normalizeFilters({ height_min: 100, height_max: 300 })).toEqual({});
+    expect(normalizeFilters({ height_min: 190, height_max: 170 })).toEqual({ height_min: 170, height_max: 190 });
+  });
+  test('Gold-Filter erkennen und entfernen', () => {
+    expect(hasGoldFilters({ countries: ['CH'] })).toBe(false);
+    expect(hasGoldFilters({ cover: ['hijab'] })).toBe(true);
+    expect(withoutGold({ countries: ['CH'], cover: ['hijab'], height_min: 170 })).toEqual({ countries: ['CH'] });
+  });
+  test('Server-Fehler «gold_required» wird erkannt', () => {
+    expect(mapServerError('gold_required')).toBe('gold_required');
+  });
+});

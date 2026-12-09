@@ -173,11 +173,11 @@ export function RadioRow({ selected, onPress, label }: { selected: boolean; onPr
 }
 
 /** Zahl mit − und + innerhalb von Grenzen. */
-export function Stepper({ value, onChange, min, max, label }: { value: number; onChange: (v: number) => void; min: number; max: number; label: string }) {
+export function Stepper({ value, onChange, min, max, label, step = 1 }: { value: number; onChange: (v: number) => void; min: number; max: number; label: string; step?: number }) {
   const { theme } = useTheme();
   const btn = (sign: -1 | 1, text: string) => {
-    const next = value + sign;
-    const disabled = next < min || next > max;
+    const next = Math.min(max, Math.max(min, value + sign * step));
+    const disabled = next === value;
     return (
       <Pressable
         accessibilityRole="button"

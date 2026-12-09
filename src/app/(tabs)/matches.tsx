@@ -8,6 +8,7 @@ import { LinkButton } from '@/components/ui';
 import { aboutMe, aboutOther } from '@/i18n/gender';
 import { isRTL, type Language } from '@/i18n/languages';
 import { activeCount, DEFAULT_FOCUS_MAX, isFreshMatch, loadFocusMax, loadMatches, silenceDaysLeft, type Match } from '@/lib/matches';
+import { loadAdmirerCount } from '@/lib/discover';
 import { useNotifications } from '@/lib/notifications';
 import { loadPhotoLinks } from '@/lib/photos';
 import { countryName, flagOf } from '@/lib/places';
@@ -28,8 +29,10 @@ export default function Matches() {
     loadFocusMax().then(setFocusMax);
   }, []);
 
+  const [admirers, setAdmirers] = useState<number | null>(null);
   const load = useCallback(async () => {
     setError(false);
+    loadAdmirerCount().then(setAdmirers);
     const res = await loadMatches();
     if (!res.ok) {
       setList((l) => l ?? []);
@@ -83,6 +86,16 @@ export default function Matches() {
 
   return (
     <AppScreen title={t('tabs.matches')}>
+      {admirers ? (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push('/admirers')}
+          style={({ pressed }) => [styles.admirers, { backgroundColor: app.surface, borderColor: brand.gold, opacity: pressed ? 0.7 : 1 }]}
+        >
+          <Text style={[styles.focusTitle, { color: brand.gold, textAlign: align }]}>{t('admirers.count', { count: admirers })}</Text>
+          <Text style={[styles.focusHint, { color: app.textMuted, textAlign: align }]}>{t('admirers.bannerHint')}</Text>
+        </Pressable>
+      ) : null}
       {list === null ? (
         <ActivityIndicator color={app.accent} style={{ marginTop: 40 }} />
       ) : error && list.length === 0 ? (
@@ -159,6 +172,7 @@ export default function Matches() {
 }
 
 const styles = StyleSheet.create({
+  admirers: { borderWidth: 2, borderRadius: 18, padding: 14, gap: 4 },
   list: { gap: 12 },
   focus: { borderWidth: 1, borderRadius: 18, padding: 14, gap: 4 },
   focusTitle: { fontFamily: fonts.bodySemiBold, fontSize: 15 },

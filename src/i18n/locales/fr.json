@@ -62,9 +62,9 @@
     "nationality": "Nationalité",
     "height": "{{cm}} cm",
     "childrenCount": "{{count}} enfants",
-    "childrenNone": "Pas d'enfants",
+    "childrenNone": "Sans enfants",
     "wantsToMarry": "Mariage",
-    "relocate": "Déménagement",
+    "relocate": "Prêt·e à déménager",
     "languages": "Langues",
     "job": "Métier",
     "education": "Formation",
@@ -87,7 +87,16 @@
     },
     "endorsedBy": "Recommandé·e par {{count}}",
     "endorsements": "Recommandations (Tazkiya)",
-    "endorsementTextLater": "Tu verras le texte des recommandations après un match."
+    "endorsementTextLater": "Tu verras le texte des recommandations après un match.",
+    "goldFilters": "Filtres avancés (Gold)",
+    "goldFiltersHint_cover": "Avec Gold, tu peux aussi filtrer par nationalité, enfants, moment du mariage, déménagement et foulard/niqab.",
+    "goldFiltersHint_height": "Avec Gold, tu peux aussi filtrer par nationalité, enfants, moment du mariage, déménagement et taille.",
+    "allNationalities": "Toutes les nationalités",
+    "addNationality": "Ajouter une nationalité",
+    "childrenHas": "Avec enfants",
+    "timing": "Moment du mariage",
+    "coverHint": "Les profils sans cette information ne seront pas affichés.",
+    "goldFiltersEmpty": "Rien de sélectionné = tout le monde."
   },
   "matches": {
     "empty_female": "Pas encore de match. Montre ton intérêt – si elle est aussi intéressée, elle apparaîtra ici.",
@@ -702,5 +711,14 @@
     "needsGoldNote": "Le mode fantôme fait partie de Gold. Avec Gold, tu peux l'activer à tout moment.",
     "toGold": "Voir Gold",
     "error": "Ça n'a pas marché. Réessaie, s'il te plaît."
+  },
+  "admirers": {
+    "title": "Qui a montré de l'intérêt",
+    "count": "Intérêt pour toi : {{count}}",
+    "bannerHint": "Touche pour voir.",
+    "goldOnly": "Avec Gold, tu vois qui t'a montré de l'intérêt et tu peux répondre directement. Les photos restent floues jusqu'au match.",
+    "toGold": "Voir Gold",
+    "empty": "Personne n'attend ta réponse pour l'instant. Reviens plus tard.",
+    "left": "Encore en attente : {{count}}"
   }
 }

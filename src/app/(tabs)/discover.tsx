@@ -23,6 +23,7 @@ import {
   type Card,
   type Filters,
 } from '@/lib/discover';
+import { loadPlan } from '@/lib/gold';
 import { loadPhotoLinks } from '@/lib/photos';
 import { useTheme } from '@/theme/ThemeContext';
 import { fonts } from '@/theme/tokens';
@@ -52,6 +53,7 @@ export default function Discover() {
   const [filterOpen, setFilterOpen] = useState(false);
   const [filterSaving, setFilterSaving] = useState(false);
   const [filterError, setFilterError] = useState(false);
+  const [gold, setGold] = useState(false);
 
   const load = useCallback(async () => {
     setLoadError(false);
@@ -67,6 +69,7 @@ export default function Discover() {
     useCallback(() => {
       load();
       refreshRef.current();
+      loadPlan().then((p) => setGold(!!p?.is_gold));
     }, [load]),
   );
 
@@ -228,6 +231,11 @@ export default function Discover() {
         error={filterError}
         onApply={onApplyFilters}
         onClose={() => setFilterOpen(false)}
+        gold={gold}
+        onGold={() => {
+          setFilterOpen(false);
+          router.push('/gold');
+        }}
       />
 
       <MatchCelebration

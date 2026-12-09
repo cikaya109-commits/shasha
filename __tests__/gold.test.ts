@@ -52,8 +52,12 @@ describe('Gold-Hilfen', () => {
         expect(String(v).trim()).not.toBe('');
       }
     }
-    const g = keys(de.ghost).sort();
-    for (const l of [en, fr, tr, ar, ur, id]) expect(keys(l.ghost).sort()).toEqual(g);
+    for (const sec of ['ghost', 'admirers'] as const) {
+      const g = keys(de[sec]).sort();
+      for (const l of [en, fr, tr, ar, ur, id]) expect(keys(l[sec]).sort()).toEqual(g);
+    }
+    const dk = Object.keys(de.discover).sort();
+    for (const l of [en, fr, tr, ar, ur, id]) expect(Object.keys(l.discover).sort()).toEqual(dk);
     for (const r of compareRows({ free: 5, gold: 25 }, false)) expect(want).toContain(`rows.${r.key}`);
   });
 });

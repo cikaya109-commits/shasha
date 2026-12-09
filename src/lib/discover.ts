@@ -36,7 +36,27 @@ export type Card = {
   my_action: 'interest' | 'pass' | null;
 };
 
-export type Filters = { age_min?: number; age_max?: number; countries?: string[]; marital?: string[] };
+export type Filters = {
+  age_min?: number;
+  age_max?: number;
+  countries?: string[];
+  marital?: string[];
+  // Gold (erweiterte Filter)
+  nationalities?: string[];
+  children?: 'none' | 'has';
+  timing?: string[];
+  relocate?: string[];
+  /** nur für Männer (sie sehen Frauen) */
+  cover?: string[];
+  /** nur für Frauen (sie sehen Männer) */
+  height_min?: number;
+  height_max?: number;
+};
+
+export const HEIGHT_MIN = 140;
+export const HEIGHT_MAX = 220;
+/** Schlüssel, die nur mit Gold gespeichert werden dürfen */
+export const GOLD_FILTER_KEYS = ['nationalities', 'children', 'timing', 'relocate', 'cover', 'height_min', 'height_max'] as const;
 
 export const AGE_MIN = 18;
 export const AGE_MAX = 99;
@@ -61,7 +81,34 @@ export function normalizeFilters(f: Filters): Filters {
   if (max !== AGE_MAX) out.age_max = max;
   if (f.countries?.length) out.countries = [...new Set(f.countries)].sort();
   if (f.marital?.length) out.marital = [...new Set(f.marital)].sort();
+  if (f.nationalities?.length) out.nationalities = [...new Set(f.nationalities)].sort();
+  if (f.children === 'none' || f.children === 'has') out.children = f.children;
+  if (f.timing?.length) out.timing = [...new Set(f.timing)].sort();
+  if (f.relocate?.length) out.relocate = [...new Set(f.relocate)].sort();
+  if (f.cover?.length) out.cover = [...new Set(f.cover)].sort();
+  let hmin = clampH(f.height_min ?? HEIGHT_MIN);
+  let hmax = clampH(f.height_max ?? HEIGHT_MAX);
+  if (hmin > hmax) [hmin, hmax] = [hmax, hmin];
+  if (hmin !== HEIGHT_MIN) out.height_min = hmin;
+  if (hmax !== HEIGHT_MAX) out.height_max = hmax;
   return out;
+}
+
+/** Gold-Filter entfernen (z. B. wenn Gold abgelaufen ist) */
+export function withoutGold(f: Filters): Filters {
+  const out = { ...f };
+  for (const k of GOLD_FILTER_KEYS) delete out[k];
+  return out;
+}
+
+/** Sind Gold-Filter gesetzt? */
+export function hasGoldFilters(f: Filters): boolean {
+  const n = normalizeFilters(f);
+  return GOLD_FILTER_KEYS.some((k) => k in n);
+}
+
+function clampH(n: number): number {
+  return Math.min(HEIGHT_MAX, Math.max(HEIGHT_MIN, Math.round(n)));
 }
 
 function clamp(n: number): number {
@@ -78,11 +125,11 @@ export function cardGender(viewer: Gender): Gender {
   return viewer === 'female' ? 'male' : 'female';
 }
 
-export type ServerError = 'not_available' | 'profile_incomplete' | 'account_banned' | 'invalid_filters' | 'network' | 'unknown';
+export type ServerError = 'not_available' | 'profile_incomplete' | 'account_banned' | 'invalid_filters' | 'gold_required' | 'network' | 'unknown';
 
 export function mapServerError(message: string | undefined): ServerError {
   const m = message ?? '';
-  for (const code of ['not_available', 'profile_incomplete', 'account_banned', 'invalid_filters'] as const) {
+  for (const code of ['not_available', 'profile_incomplete', 'account_banned', 'invalid_filters', 'gold_required'] as const) {
     if (m.includes(code)) return code;
   }
   if (/network|fetch/i.test(m)) return 'network';
@@ -121,4 +168,22 @@ export async function saveFilters(f: Filters): Promise<{ ok: true; filters: Filt
   const { data, error } = await supabase.rpc('set_discovery_filters', { p_filters: normalizeFilters(f) });
   if (error) return { ok: false, error: mapServerError(error.message) };
   return { ok: true, filters: (data ?? {}) as Filters };
+}
+
+// ---------------------------------------------------------------
+// Wer hat Interesse gezeigt (Etappe 6.5): Anzahl für alle, Liste nur mit Gold
+// ---------------------------------------------------------------
+export type Admirer = Omit<Card, 'rank' | 'my_action'> & { liked_at: string };
+
+export async function loadAdmirerCount(): Promise<number | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('get_admirer_count');
+  return error ? null : Number(data ?? 0);
+}
+
+export async function loadAdmirers(): Promise<{ ok: true; list: Admirer[] } | { ok: false; error: ServerError }> {
+  if (!supabase) return { ok: false, error: 'unknown' };
+  const { data, error } = await supabase.rpc('get_admirers');
+  if (error) return { ok: false, error: mapServerError(error.message) };
+  return { ok: true, list: (data ?? []) as Admirer[] };
 }

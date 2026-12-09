@@ -62,9 +62,9 @@
     "nationality": "Uyruk",
     "height": "{{cm}} cm",
     "childrenCount": "{{count}} çocuk",
-    "childrenNone": "Çocuk yok",
+    "childrenNone": "Çocuksuz",
     "wantsToMarry": "Evlilik",
-    "relocate": "Taşınma",
+    "relocate": "Taşınmaya hazır",
     "languages": "Diller",
     "job": "Meslek",
     "education": "Eğitim",
@@ -87,7 +87,16 @@
     },
     "endorsedBy": "Tavsiye edenler: {{count}}",
     "endorsements": "Tavsiyeler (Tezkiye)",
-    "endorsementTextLater": "Tavsiyelerin metnini eşleşmeden sonra görürsün."
+    "endorsementTextLater": "Tavsiyelerin metnini eşleşmeden sonra görürsün.",
+    "goldFilters": "Gelişmiş filtreler (Gold)",
+    "goldFiltersHint_cover": "Gold ile ayrıca uyruk, çocuk, evlilik zamanı, taşınma ve başörtüsü/peçeye göre filtreleyebilirsin.",
+    "goldFiltersHint_height": "Gold ile ayrıca uyruk, çocuk, evlilik zamanı, taşınma ve boya göre filtreleyebilirsin.",
+    "allNationalities": "Tüm uyruklar",
+    "addNationality": "Uyruk ekle",
+    "childrenHas": "Çocuklu",
+    "timing": "Evlilik zamanı",
+    "coverHint": "Bu bilgiyi vermeyen profiller gösterilmez.",
+    "goldFiltersEmpty": "Hiçbir şey seçilmezse: herkes."
   },
   "matches": {
     "empty_female": "Henüz eşleşme yok. İlgini göster – o da ilgi gösterirse burada görünecek.",
@@ -702,5 +711,14 @@
     "needsGoldNote": "Hayalet modu Gold'a dahildir. Gold ile istediğin zaman açabilirsin.",
     "toGold": "Gold'u gör",
     "error": "Olmadı. Lütfen tekrar dene."
+  },
+  "admirers": {
+    "title": "Kim ilgi gösterdi",
+    "count": "Sana ilgi: {{count}}",
+    "bannerHint": "Görmek için dokun.",
+    "goldOnly": "Gold ile sana kimin ilgi gösterdiğini görür ve doğrudan yanıt verebilirsin. Fotoğraflar eşleşmeye kadar bulanık kalır.",
+    "toGold": "Gold'u gör",
+    "empty": "Şu anda kimse yanıtını beklemiyor. Daha sonra tekrar bak.",
+    "left": "Bekleyen: {{count}}"
   }
 }

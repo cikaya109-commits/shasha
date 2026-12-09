@@ -64,7 +64,7 @@
     "childrenCount": "{{count}} children",
     "childrenNone": "No children",
     "wantsToMarry": "Marriage",
-    "relocate": "Relocation",
+    "relocate": "Willing to relocate",
     "languages": "Languages",
     "job": "Job",
     "education": "Education",
@@ -87,7 +87,16 @@
     },
     "endorsedBy": "Recommended by {{count}}",
     "endorsements": "Recommendations (Tazkiya)",
-    "endorsementTextLater": "You will see the text of the recommendations after a match."
+    "endorsementTextLater": "You will see the text of the recommendations after a match.",
+    "goldFilters": "Advanced filters (Gold)",
+    "goldFiltersHint_cover": "With Gold you can also filter by nationality, children, marriage timing, relocation and hijab/niqab.",
+    "goldFiltersHint_height": "With Gold you can also filter by nationality, children, marriage timing, relocation and height.",
+    "allNationalities": "All nationalities",
+    "addNationality": "Add nationality",
+    "childrenHas": "Has children",
+    "timing": "Marriage timing",
+    "coverHint": "Profiles without this information won't be shown.",
+    "goldFiltersEmpty": "Nothing selected means: everyone."
   },
   "matches": {
     "empty_female": "No matches yet. Show interest – if she is interested too, she will appear here.",
@@ -702,5 +711,14 @@
     "needsGoldNote": "Ghost mode is part of Gold. With Gold you can turn it on any time.",
     "toGold": "See Gold",
     "error": "That didn't work. Please try again."
+  },
+  "admirers": {
+    "title": "Who showed interest",
+    "count": "Interest in you: {{count}}",
+    "bannerHint": "Tap to see.",
+    "goldOnly": "With Gold you see who showed interest in you and can reply directly. Photos stay blurred until you match.",
+    "toGold": "See Gold",
+    "empty": "Nobody is waiting for your answer right now. Check back later.",
+    "left": "Still open: {{count}}"
   }
 }

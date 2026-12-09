@@ -62,9 +62,9 @@
     "nationality": "Kewarganegaraan",
     "height": "{{cm}} cm",
     "childrenCount": "{{count}} anak",
-    "childrenNone": "Tidak punya anak",
+    "childrenNone": "Tanpa anak",
     "wantsToMarry": "Menikah",
-    "relocate": "Pindah",
+    "relocate": "Bersedia pindah",
     "languages": "Bahasa",
     "job": "Pekerjaan",
     "education": "Pendidikan",
@@ -87,7 +87,16 @@
     },
     "endorsedBy": "Direkomendasikan oleh {{count}}",
     "endorsements": "Rekomendasi (Tazkiyah)",
-    "endorsementTextLater": "Teks rekomendasi akan terlihat setelah cocok."
+    "endorsementTextLater": "Teks rekomendasi akan terlihat setelah cocok.",
+    "goldFilters": "Filter lanjutan (Gold)",
+    "goldFiltersHint_cover": "Dengan Gold kamu juga bisa memfilter berdasarkan kewarganegaraan, anak, waktu menikah, pindah dan jilbab/niqab.",
+    "goldFiltersHint_height": "Dengan Gold kamu juga bisa memfilter berdasarkan kewarganegaraan, anak, waktu menikah, pindah dan tinggi badan.",
+    "allNationalities": "Semua kewarganegaraan",
+    "addNationality": "Tambah kewarganegaraan",
+    "childrenHas": "Punya anak",
+    "timing": "Waktu menikah",
+    "coverHint": "Profil tanpa informasi ini tidak akan ditampilkan.",
+    "goldFiltersEmpty": "Tidak memilih apa pun berarti: semua."
   },
   "matches": {
     "empty_female": "Belum ada kecocokan. Tunjukkan minatmu – jika dia juga tertarik, dia akan muncul di sini.",
@@ -702,5 +711,14 @@
     "needsGoldNote": "Mode hantu adalah bagian dari Gold. Dengan Gold kamu bisa menyalakannya kapan saja.",
     "toGold": "Lihat Gold",
     "error": "Itu tidak berhasil. Silakan coba lagi."
+  },
+  "admirers": {
+    "title": "Siapa yang tertarik",
+    "count": "Ketertarikan padamu: {{count}}",
+    "bannerHint": "Ketuk untuk melihat.",
+    "goldOnly": "Dengan Gold kamu melihat siapa yang tertarik padamu dan bisa langsung membalas. Foto tetap buram sampai cocok.",
+    "toGold": "Lihat Gold",
+    "empty": "Saat ini tidak ada yang menunggu jawabanmu. Lihat lagi nanti.",
+    "left": "Masih menunggu: {{count}}"
   }
 }

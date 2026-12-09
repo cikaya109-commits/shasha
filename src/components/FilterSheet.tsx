@@ -6,13 +6,13 @@ import { useTranslation } from 'react-i18next';
 import { CountryPicker } from '@/components/CountryPicker';
 import { Body, Chips, ErrorText, Field, LinkButton, PrimaryButton, Stepper } from '@/components/ui';
 import { isRTL, type Language } from '@/i18n/languages';
-import { AGE_MAX, AGE_MIN, type Filters } from '@/lib/discover';
+import { AGE_MAX, AGE_MIN, HEIGHT_MAX, HEIGHT_MIN, type Filters } from '@/lib/discover';
 import { countryName, flagOf } from '@/lib/places';
-import { MARITAL } from '@/lib/profile';
+import { COVER, MARITAL, RELOCATE, TIMING } from '@/lib/profile';
 import { useTheme } from '@/theme/ThemeContext';
-import { fonts, type Gender } from '@/theme/tokens';
+import { brand, fonts, type Gender } from '@/theme/tokens';
 
-/** Grundfilter: Alter, Wohnländer (mehrere, Standard alle), Zivilstand. */
+/** Grundfilter: Alter, Wohnländer (mehrere, Standard alle), Zivilstand. Mit Gold: erweiterte Filter. */
 export function FilterSheet({
   visible,
   initial,
@@ -21,6 +21,8 @@ export function FilterSheet({
   error,
   onApply,
   onClose,
+  gold,
+  onGold,
 }: {
   visible: boolean;
   initial: Filters;
@@ -30,6 +32,10 @@ export function FilterSheet({
   error: boolean;
   onApply: (f: Filters) => void;
   onClose: () => void;
+  /** Gold aktiv → erweiterte Filter bearbeitbar */
+  gold: boolean;
+  /** Zur Gold-Seite (wenn kein Gold) */
+  onGold: () => void;
 }) {
   const { t: tt, i18n } = useTranslation();
   const t = tt as unknown as (key: string, opts?: object) => string;
@@ -40,7 +46,17 @@ export function FilterSheet({
   const [max, setMax] = useState(initial.age_max ?? AGE_MAX);
   const [countries, setCountries] = useState<string[]>(initial.countries ?? []);
   const [marital, setMarital] = useState<string[]>(initial.marital ?? []);
-  const [picker, setPicker] = useState(false);
+  const [picker, setPicker] = useState<'countries' | 'nationalities' | null>(null);
+  const [nationalities, setNationalities] = useState<string[]>(initial.nationalities ?? []);
+  const [children, setChildren] = useState<string[]>(initial.children ? [initial.children] : []);
+  const [timing, setTiming] = useState<string[]>(initial.timing ?? []);
+  const [relocate, setRelocate] = useState<string[]>(initial.relocate ?? []);
+  const [cover, setCover] = useState<string[]>(initial.cover ?? []);
+  const [hMin, setHMin] = useState(initial.height_min ?? HEIGHT_MIN);
+  const [hMax, setHMax] = useState(initial.height_max ?? HEIGHT_MAX);
+  /** Bedeckung nur, wenn Frauen gesucht werden; Grösse nur, wenn Männer gesucht werden */
+  const showCover = gender === 'female';
+  const showHeight = gender === 'male';
 
   useEffect(() => {
     if (!visible) return;
@@ -48,9 +64,36 @@ export function FilterSheet({
     setMax(initial.age_max ?? AGE_MAX);
     setCountries(initial.countries ?? []);
     setMarital(initial.marital ?? []);
+    setNationalities(initial.nationalities ?? []);
+    setChildren(initial.children ? [initial.children] : []);
+    setTiming(initial.timing ?? []);
+    setRelocate(initial.relocate ?? []);
+    setCover(initial.cover ?? []);
+    setHMin(initial.height_min ?? HEIGHT_MIN);
+    setHMax(initial.height_max ?? HEIGHT_MAX);
   }, [visible, initial]);
 
-  const toggleMarital = (m: string) => setMarital((list) => (list.includes(m) ? list.filter((x) => x !== m) : [...list, m]));
+  const toggle = (set: (f: (l: string[]) => string[]) => void) => (v: string) => set((list) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]));
+  const toggleMarital = toggle(setMarital);
+
+  /** Ohne Gold nur die Grundfilter schicken (der Server lehnt Gold-Filter sonst ab) */
+  const collect = (): Filters => {
+    const base: Filters = { age_min: min, age_max: max, countries, marital };
+    if (!gold) return base;
+    return {
+      ...base,
+      nationalities,
+      children: children[0] as Filters['children'],
+      timing,
+      relocate,
+      ...(showCover ? { cover } : {}),
+      ...(showHeight ? { height_min: hMin, height_max: hMax } : {}),
+    };
+  };
+
+  const chipList = (list: { value: string; label: string }[], values: string[], onSelect: (v: string) => void) => (
+    <Chips options={list} values={values} onSelect={onSelect} />
+  );
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
@@ -91,7 +134,7 @@ export function FilterSheet({
               </Pressable>
             ))}
           </View>
-          <LinkButton label={`+ ${t('discover.addCountry')}`} onPress={() => setPicker(true)} />
+          <LinkButton label={`+ ${t('discover.addCountry')}`} onPress={() => setPicker('countries')} />
 
           <Text style={[styles.section, { color: app.accent }]}>{t('discover.marital')}</Text>
           <Chips
@@ -101,9 +144,81 @@ export function FilterSheet({
           />
           {marital.length === 0 ? <Body muted>{t('discover.allMarital')}</Body> : null}
 
+          {/* Erweiterte Filter (Gold) */}
+          <View style={[styles.goldBox, { borderColor: brand.gold }]}>
+            <Text style={[styles.section, { color: brand.gold, marginTop: 0 }]}>{t('discover.goldFilters')}</Text>
+            {!gold ? (
+              <>
+                <Body muted>{t(showCover ? 'discover.goldFiltersHint_cover' : 'discover.goldFiltersHint_height')}</Body>
+                <LinkButton label={t('ghost.toGold')} onPress={onGold} />
+              </>
+            ) : (
+              <>
+                <Text style={[styles.sub, { color: app.text }]}>{t('setup.nationality')}</Text>
+                {nationalities.length === 0 ? <Body muted>{t('discover.allNationalities')}</Body> : null}
+                <View style={styles.countryList}>
+                  {nationalities.map((c) => (
+                    <Pressable
+                      key={c}
+                      accessibilityRole="button"
+                      accessibilityLabel={t('discover.removeCountry', { country: countryName(c, i18n.language) })}
+                      onPress={() => setNationalities((list) => list.filter((x) => x !== c))}
+                      style={[styles.countryChip, { borderColor: app.accent, backgroundColor: app.accent }]}
+                    >
+                      <Text style={styles.countryText}>
+                        {flagOf(c)} {countryName(c, i18n.language)}  ✕
+                      </Text>
+                    </Pressable>
+                  ))}
+                </View>
+                <LinkButton label={`+ ${t('discover.addNationality')}`} onPress={() => setPicker('nationalities')} />
+
+                <Text style={[styles.sub, { color: app.text }]}>{t('setup.children')}</Text>
+                {chipList(
+                  [
+                    { value: 'none', label: t('discover.childrenNone') },
+                    { value: 'has', label: t('discover.childrenHas') },
+                  ],
+                  children,
+                  (v) => setChildren((l) => (l[0] === v ? [] : [v])),
+                )}
+
+                <Text style={[styles.sub, { color: app.text }]}>{t('discover.timing')}</Text>
+                {chipList(TIMING.map((v) => ({ value: v as string, label: t(`setup.timing.${v}`) })), timing, toggle(setTiming))}
+
+                <Text style={[styles.sub, { color: app.text }]}>{t('discover.relocate')}</Text>
+                {chipList(RELOCATE.map((v) => ({ value: v as string, label: t(`setup.relocateOpt.${v}`) })), relocate, toggle(setRelocate))}
+
+                {showCover ? (
+                  <>
+                    <Text style={[styles.sub, { color: app.text }]}>{t('setup.cover')}</Text>
+                    {chipList(COVER.map((v) => ({ value: v as string, label: t(`setup.coverOpt.${v}`) })), cover, toggle(setCover))}
+                    {cover.length ? <Body muted>{t('discover.coverHint')}</Body> : null}
+                  </>
+                ) : null}
+
+                {showHeight ? (
+                  <View style={styles.ageRow}>
+                    <View style={{ flex: 1 }}>
+                      <Field label={`${t('setup.height')} ${t('discover.ageFrom')}`}>
+                        <Stepper label={`${t('setup.height')} ${t('discover.ageFrom')}`} value={hMin} min={HEIGHT_MIN} max={hMax} onChange={setHMin} step={5} />
+                      </Field>
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <Field label={`${t('setup.height')} ${t('discover.ageTo')}`}>
+                        <Stepper label={`${t('setup.height')} ${t('discover.ageTo')}`} value={hMax} min={hMin} max={HEIGHT_MAX} onChange={setHMax} step={5} />
+                      </Field>
+                    </View>
+                  </View>
+                ) : null}
+                <Body muted>{t('discover.goldFiltersEmpty')}</Body>
+              </>
+            )}
+          </View>
+
           <Body muted>{t('discover.filterHint')}</Body>
           <ErrorText>{error ? t('discover.error') : null}</ErrorText>
-          <PrimaryButton label={t('discover.apply')} loading={saving} onPress={() => onApply({ age_min: min, age_max: max, countries, marital })} />
+          <PrimaryButton label={t('discover.apply')} loading={saving} onPress={() => onApply(collect())} />
           <LinkButton
             label={t('discover.reset')}
             onPress={() => {
@@ -111,17 +226,25 @@ export function FilterSheet({
               setMax(AGE_MAX);
               setCountries([]);
               setMarital([]);
+              setNationalities([]);
+              setChildren([]);
+              setTiming([]);
+              setRelocate([]);
+              setCover([]);
+              setHMin(HEIGHT_MIN);
+              setHMax(HEIGHT_MAX);
             }}
           />
         </ScrollView>
         <CountryPicker
-          visible={picker}
-          title={t('discover.addCountry')}
+          visible={!!picker}
+          title={t(picker === 'nationalities' ? 'discover.addNationality' : 'discover.addCountry')}
           onSelect={(iso) => {
-            setCountries((list) => (list.includes(iso) ? list : [...list, iso]));
-            setPicker(false);
+            const set = picker === 'nationalities' ? setNationalities : setCountries;
+            set((list) => (list.includes(iso) ? list : [...list, iso]));
+            setPicker(null);
           }}
-          onClose={() => setPicker(false)}
+          onClose={() => setPicker(null)}
         />
       </SafeAreaView>
     </Modal>
@@ -137,5 +260,7 @@ const styles = StyleSheet.create({
   ageRow: { flexDirection: 'row', gap: 16 },
   countryList: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   countryChip: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8 },
+  goldBox: { borderWidth: 2, borderRadius: 18, padding: 14, gap: 10, marginTop: 8 },
+  sub: { fontFamily: fonts.bodySemiBold, fontSize: 15, marginTop: 4 },
   countryText: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: '#FFFFFF' },
 });
