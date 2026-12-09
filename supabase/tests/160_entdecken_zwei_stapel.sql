@@ -28,11 +28,11 @@ begin
   select array_agg(id) into ids from public.get_daily_suggestions();
   perform tests.expect_eq(m1 = any(ids) and not (ids && array[m2, m3, m4, m5]), true, 'Filter-Stapel: nur Schweiz');
 
-  select array_agg(id) into ids from public.get_outside_suggestions();
-  perform tests.expect_eq(cardinality(ids), 3, 'Aussen-Stapel: gratis 3 pro Tag');
+  select array_agg(id) into ids from public.get_outside_suggestions() where not locked;
+  perform tests.expect_eq(cardinality(ids), 3, 'Aussen-Stapel: gratis 3 offen');
   perform tests.expect_eq((select bool_and(c <> 'CH') from public.get_outside_suggestions() o, lateral (select o.country) x(c)), true, 'Aussen-Stapel: nur ausserhalb des Filters');
   perform tests.expect_eq(not (m1 = any(ids)), true, 'Aussen-Stapel ohne Personen aus dem Filter-Stapel');
-  perform tests.expect_eq((select array_agg(id) from public.get_outside_suggestions()), ids, 'gleicher Tag = gleiche Auswahl');
+  perform tests.expect_eq((select array_agg(id) from public.get_outside_suggestions() where not locked), ids, 'gleicher Tag = gleiche Auswahl');
 
   -- Antworten auf den Aussen-Stapel geht
   perform public.skip_profile(ids[1]);
@@ -40,7 +40,7 @@ begin
 
   -- Filterwechsel füllt den Aussen-Stapel nicht neu
   perform public.set_discovery_filters('{"countries": ["DE"]}');
-  perform tests.expect_eq((select count(*) from public.get_outside_suggestions()), 3::bigint, 'Filterwechsel: Aussen-Stapel bleibt bei 3');
+  perform tests.expect_eq((select count(*) from public.get_outside_suggestions() where not locked), 3::bigint, 'Filterwechsel: Aussen-Stapel bleibt gleich');
 
   -- Gold: 10 pro Tag
   perform tests.as_admin();

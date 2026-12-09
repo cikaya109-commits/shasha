@@ -185,7 +185,7 @@ do $$
 declare a uuid := tests.registered('41790000041', 'male');
 begin
   perform tests.as_anon();
-  perform tests.expect_eq((select value from public.app_config where key = 'daily_free'), '5'::jsonb, 'daily_free = 5');
+  perform tests.expect_eq((select value from public.app_config where key = 'daily_free'), '10'::jsonb, 'daily_free = 10');
   perform tests.expect_error($q$update public.app_config set value = '99' where key = 'daily_free'$q$, 'permission denied', 'Besucher ändern nichts');
   perform tests.as_user(a);
   perform tests.expect_eq((select value from public.app_config where key = 'max_active_conversations'), '3'::jsonb, 'Fokus-Regel = 3');

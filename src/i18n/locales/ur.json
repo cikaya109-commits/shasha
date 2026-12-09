@@ -113,7 +113,13 @@
     "valuesBannerTitle": "نیا: آپ کا اقدار میچ",
     "valuesBannerText": "{{n}} مختصر سوالات – فوراً دیکھیں کہ آپ کہاں متفق ہیں۔",
     "countriesN": "{{n}} ممالک",
-    "stackOutsideShort": "فلٹر سے باہر"
+    "stackOutsideShort": "فلٹر سے باہر",
+    "lockedTitle_male": "آج مزید {{n}} مرد آپ کے منتظر ہیں",
+    "lockedTitle_female": "آج مزید {{n}} خواتین آپ کی منتظر ہیں",
+    "lockedTitleOne_male": "آج ایک اور مرد آپ کا منتظر ہے",
+    "lockedTitleOne_female": "آج ایک اور خاتون آپ کی منتظر ہے",
+    "lockedText": "shayra. Gold کے ساتھ انہیں کھولیں اور روزانہ {{n}} تجاویز تک دیکھیں۔ باہمی دلچسپی تک تصاویر محفوظ رہتی ہیں۔",
+    "lockedButton": "Gold کے ساتھ کھولیں"
   },
   "matches": {
     "empty_female": "ابھی کوئی میچ نہیں۔ دلچسپی ظاہر کریں – اگر وہ بھی دلچسپی ظاہر کرے تو وہ یہاں نظر آئیں گی۔",

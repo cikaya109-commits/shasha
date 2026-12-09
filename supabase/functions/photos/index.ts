@@ -106,10 +106,10 @@ async function recheck(filter: { userId?: string }, limit: number): Promise<{ fo
       console.error('recheck download', dlError?.message);
       continue;
     }
-    const { data: owner } = await admin.from('profiles').select('cover').eq('id', row.user_id).maybeSingle();
+    const { data: owner } = await admin.from('profiles').select('cover, is_demo').eq('id', row.user_id).maybeSingle();
     const result = await checkImage(new Uint8Array(await file.arrayBuffer()));
     if (!result.ok) errors.push(result.error);
-    const cols = toColumns(result, row.position === 0, (owner?.cover ?? null) as Cover);
+    const cols = toColumns(result, row.position === 0 && !owner?.is_demo, (owner?.cover ?? null) as Cover);
     const update =
       'reject' in cols
         ? { moderation_status: 'rejected', moderation_reason: cols.reject, has_face: cols.reject === 'no_face' ? false : null, moderation_checked_at: new Date().toISOString() }
@@ -156,7 +156,7 @@ async function upload(req: Request, uid: string): Promise<Response> {
   const check = checkUpload(req.headers.get('content-type'), bytes.byteLength);
   if (!check.ok) return json({ error: check.error }, 400);
 
-  const { data: profile, error: profileError } = await admin.from('profiles').select('id, cover').eq('id', uid).maybeSingle();
+  const { data: profile, error: profileError } = await admin.from('profiles').select('id, cover, is_demo').eq('id', uid).maybeSingle();
   if (profileError) {
     console.error('profile lookup', profileError);
     return json({ error: 'db_failed' }, 500);
@@ -201,7 +201,9 @@ async function upload(req: Request, uid: string): Promise<Response> {
   const blurJpeg = await blur.encodeJPEG(70);
 
   // Bildprüfung: Abgelehntes wird gar nicht erst gespeichert
-  const cols = toColumns(await checkImage(fullJpeg), position === 0, (profile.cover ?? null) as Cover);
+  // Testprofile (is_demo, nur von der Verwaltung gesetzt, nur für Testkonten sichtbar) haben gezeichnete
+  // Bilder: dort keine Gesichtspflicht. Die Prüfung auf Nacktheit gilt weiterhin.
+  const cols = toColumns(await checkImage(fullJpeg), position === 0 && !profile.is_demo, (profile.cover ?? null) as Cover);
   if ('reject' in cols) return json({ error: cols.reject === 'no_face' ? 'no_face' : 'photo_not_allowed' }, 422);
 
   const id = crypto.randomUUID();

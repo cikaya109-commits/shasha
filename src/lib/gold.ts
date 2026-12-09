@@ -32,16 +32,19 @@ export async function setGhost(on: boolean): Promise<'ok' | 'not_allowed' | 'err
   return error.message.includes('ghost_not_allowed') ? 'not_allowed' : 'error';
 }
 
-/** Tageslimits aus app_config (ohne neue App-Version änderbar) */
+/**
+ * Tageslimits aus app_config (ohne neue App-Version änderbar).
+ * Gratis zählen nur die offenen Vorschläge (die übrigen sind gesperrt).
+ */
 export async function loadDailyLimits(): Promise<{ free: number; gold: number }> {
   const fallback = { free: 5, gold: 25 };
   if (!supabase) return fallback;
-  const { data } = await supabase.from('app_config').select('key, value').in('key', ['daily_free', 'daily_gold']);
+  const { data } = await supabase.from('app_config').select('key, value').in('key', ['open_free', 'daily_gold']);
   const get = (k: string, d: number) => {
     const n = Number(data?.find((r) => r.key === k)?.value);
     return Number.isInteger(n) && n > 0 ? n : d;
   };
-  return { free: get('daily_free', fallback.free), gold: get('daily_gold', fallback.gold) };
+  return { free: get('open_free', fallback.free), gold: get('daily_gold', fallback.gold) };
 }
 
 /**

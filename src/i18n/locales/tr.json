@@ -113,7 +113,13 @@
     "valuesBannerTitle": "Yeni: Değer eşleşmen",
     "valuesBannerText": "{{n}} kısa soru – nerede uyuştuğunuzu hemen gör.",
     "countriesN": "{{n}} ülke",
-    "stackOutsideShort": "Filtre dışı"
+    "stackOutsideShort": "Filtre dışı",
+    "lockedTitle_male": "Bugün {{n}} erkek daha seni bekliyor",
+    "lockedTitle_female": "Bugün {{n}} kadın daha seni bekliyor",
+    "lockedTitleOne_male": "Bugün 1 erkek daha seni bekliyor",
+    "lockedTitleOne_female": "Bugün 1 kadın daha seni bekliyor",
+    "lockedText": "shayra. Gold ile kilidi aç ve günde {{n}} öneriye kadar gör. Fotoğraflar karşılıklı ilgiye kadar korunur.",
+    "lockedButton": "Gold ile kilidi aç"
   },
   "matches": {
     "empty_female": "Henüz eşleşme yok. İlgini göster – o da ilgi gösterirse burada görünecek.",

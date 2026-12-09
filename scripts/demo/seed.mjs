@@ -93,6 +93,8 @@ async function add(dir) {
     const fields = ['first_name', 'city', 'country', 'nationality', 'job', 'education', 'height_cm', 'marital_status',
       'children', 'marriage_timing', 'relocate', 'languages', 'about', 'ideal_partner', p.gender === 'female' ? 'cover' : 'income_range'];
     await rest(u, 'PATCH', `profiles?id=eq.${u.id}`, Object.fromEntries(fields.map((f) => [f, p[f] ?? null])));
+    // vor dem Foto als Testprofil markieren (gezeichnete Bilder: keine Gesichtspflicht)
+    await sql(`update public.profiles set is_demo = true where id = '${u.id}'`);
 
     const photos = await rest(u, 'GET', `photos?select=id&user_id=eq.${u.id}`);
     for (let n = photos.length; n < (p.photos ?? 1); n++) {

@@ -113,7 +113,13 @@
     "valuesBannerTitle": "New: your values match",
     "valuesBannerText": "{{n}} short questions – see right away where you agree.",
     "countriesN": "{{n}} countries",
-    "stackOutsideShort": "Outside"
+    "stackOutsideShort": "Outside",
+    "lockedTitle_male": "{{n}} more men are waiting for you today",
+    "lockedTitle_female": "{{n}} more women are waiting for you today",
+    "lockedTitleOne_male": "1 more man is waiting for you today",
+    "lockedTitleOne_female": "1 more woman is waiting for you today",
+    "lockedText": "Unlock them with shayra. Gold and see up to {{n}} suggestions a day. Photos stay protected until mutual interest.",
+    "lockedButton": "Unlock with Gold"
   },
   "matches": {
     "empty_female": "No matches yet. Show interest – if she is interested too, she will appear here.",

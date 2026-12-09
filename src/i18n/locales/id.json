@@ -113,7 +113,13 @@
     "valuesBannerTitle": "Baru: kecocokan nilaimu",
     "valuesBannerText": "{{n}} pertanyaan singkat – langsung lihat di mana kalian sepakat.",
     "countriesN": "{{n}} negara",
-    "stackOutsideShort": "Di luar filter"
+    "stackOutsideShort": "Di luar filter",
+    "lockedTitle_male": "Masih ada {{n}} pria menunggumu hari ini",
+    "lockedTitle_female": "Masih ada {{n}} wanita menunggumu hari ini",
+    "lockedTitleOne_male": "Masih ada 1 pria menunggumu hari ini",
+    "lockedTitleOne_female": "Masih ada 1 wanita menunggumu hari ini",
+    "lockedText": "Buka dengan shayra. Gold dan lihat hingga {{n}} saran per hari. Foto tetap terlindungi sampai ada minat bersama.",
+    "lockedButton": "Buka dengan Gold"
   },
   "matches": {
     "empty_female": "Belum ada kecocokan. Tunjukkan minatmu – jika dia juga tertarik, dia akan muncul di sini.",

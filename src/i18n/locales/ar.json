@@ -113,7 +113,13 @@
     "valuesBannerTitle": "جديد: توافق القيم",
     "valuesBannerText": "{{n}} أسئلة قصيرة – اعرف فورًا أين تتفقان.",
     "countriesN": "{{n}} دول",
-    "stackOutsideShort": "خارج الفلتر"
+    "stackOutsideShort": "خارج الفلتر",
+    "lockedTitle_male": "عدد الرجال الآخرين الذين ينتظرونك اليوم: {{n}}",
+    "lockedTitle_female": "عدد النساء الأخريات اللواتي ينتظرنك اليوم: {{n}}",
+    "lockedTitleOne_male": "رجل آخر ينتظرك اليوم",
+    "lockedTitleOne_female": "امرأة أخرى تنتظرك اليوم",
+    "lockedText": "افتحها مع shayra. Gold وشاهد حتى {{n}} اقتراحًا يوميًا. تبقى الصور محمية حتى الاهتمام المتبادل.",
+    "lockedButton": "افتح مع Gold"
   },
   "matches": {
     "empty_female": "لا توجد توافقات بعد. أظهِر اهتمامك – وإذا أبدت اهتمامها أيضًا فستظهر هنا.",

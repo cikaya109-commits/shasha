@@ -139,11 +139,27 @@ export function mapServerError(message: string | undefined): ServerError {
 /** Welcher Tagesstapel: passend zum Filter oder «Ausserhalb meines Filters» */
 export type Stack = 'filter' | 'outside';
 
-export async function loadSuggestions(stack: Stack = 'filter'): Promise<{ ok: true; cards: Card[] } | { ok: false; error: ServerError }> {
+export async function loadSuggestions(
+  stack: Stack = 'filter',
+): Promise<{ ok: true; cards: Card[]; locked: number } | { ok: false; error: ServerError }> {
   if (!supabase) return { ok: false, error: 'unknown' };
   const { data, error } = await supabase.rpc(stack === 'filter' ? 'get_daily_suggestions' : 'get_outside_suggestions');
   if (error) return { ok: false, error: mapServerError(error.message) };
-  return { ok: true, cards: (data ?? []) as Card[] };
+  return { ok: true, ...splitLocked((data ?? []) as (Card & { locked?: boolean })[]) };
+}
+
+/**
+ * Gesperrte Vorschläge (ohne Gold) kommen vom Server ohne Profildaten.
+ * Die App zeigt nur die offenen Karten und zählt die gesperrten.
+ */
+export function splitLocked(rows: (Card & { locked?: boolean })[]): { cards: Card[]; locked: number } {
+  const cards: Card[] = [];
+  let locked = 0;
+  for (const { locked: l, ...c } of rows) {
+    if (l || !c.id) locked += 1;
+    else cards.push(c);
+  }
+  return { cards, locked };
 }
 
 export async function expressInterest(id: string): Promise<{ ok: true; matched: boolean; matchId: string | null } | { ok: false; error: ServerError }> {

@@ -113,7 +113,13 @@
     "valuesBannerTitle": "Nouveau : ton match de valeurs",
     "valuesBannerText": "{{n}} courtes questions – vois tout de suite où vous êtes d'accord.",
     "countriesN": "{{n}} pays",
-    "stackOutsideShort": "Hors filtre"
+    "stackOutsideShort": "Hors filtre",
+    "lockedTitle_male": "Encore {{n}} hommes t’attendent aujourd’hui",
+    "lockedTitle_female": "Encore {{n}} femmes t’attendent aujourd’hui",
+    "lockedTitleOne_male": "Encore 1 homme t’attend aujourd’hui",
+    "lockedTitleOne_female": "Encore 1 femme t’attend aujourd’hui",
+    "lockedText": "Débloque-les avec shayra. Gold et vois jusqu’à {{n}} suggestions par jour. Les photos restent protégées jusqu’à l’intérêt mutuel.",
+    "lockedButton": "Débloquer avec Gold"
   },
   "matches": {
     "empty_female": "Pas encore de match. Montre ton intérêt – si elle est aussi intéressée, elle apparaîtra ici.",

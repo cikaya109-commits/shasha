@@ -506,3 +506,24 @@ Vergleichsbilder (Entwurf links, App rechts) in docs/design/vergleich.
 - 2 Aussen-Stapel: Grenze 3/10 nur auf dem Server; kein Weg, ihn durch Filterwechsel neu zu füllen (Test). Gratis-Personen sehen dadurch bis 8 statt 5 Profile pro Tag (so gewünscht).
 - 3 Grenzen 3/10 stehen im Hinweistext noch fest in der App; wenn sie in app_config geändert werden, Text anpassen.
 - 4 Keine neuen Daten, die andere lesen könnten; Tabelle der Vorschläge bleibt für die App gesperrt (Test).
+
+## Gesperrte Vorschläge und mehr Test-Männer (09.12.2026)
+Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohnt sich trotzdem.
+
+| | Mein Filter | Ausserhalb |
+|---|---|---|
+| Gratis | 10 pro Tag, davon 5 offen, 5 gesperrt | 5 pro Tag, davon 3 offen, 2 gesperrt |
+| Gold | 25 pro Tag, alle offen | 10 pro Tag, alle offen |
+
+- «Gesperrt»: Karte mit Schloss «Noch 5 Männer warten heute auf dich – Mit Gold freischalten». Der Server schickt für gesperrte Karten keine Daten (keine ID, kein Name, keine Fotos); Interesse/Überspringen dort abgelehnt. Mit Gold sofort offen.
+- Fotos bleiben für alle (auch Gold) unscharf bis zum gegenseitigen Interesse (Entscheid: Weg A, Versprechen der Startseite bleibt).
+- Zahlen in app_config: daily_free=10, daily_gold=25, daily_outside_free=5, daily_outside_gold=10, open_free=5, open_outside_free=3 (ohne neue App-Version änderbar). Gold-Seite zeigt gratis «5».
+- Migration 20261217100000_gesperrte_vorschlaege.sql (live). DB 157/157, Jest 411/411.
+- 30 neue Test-Männer (insgesamt 40 Männer, 10 Frauen, alle «Testprofil», nur für Testkonten). Entfernen vor dem Start: `node scripts/demo/seed.mjs remove`.
+- Foto-Funktion (Version 47): Testprofile (is_demo, nur von der Verwaltung setzbar) brauchen kein erkanntes Gesicht (gezeichnete Bilder); Nacktheitsprüfung gilt weiter.
+- Braucht neuen App-Bau (alte Version zeigt gesperrte Karten leer an).
+
+### Sicherheits-Check gesperrte Vorschläge
+- 1 Gesperrte Karten: keine Profildaten, keine Foto-Links, keine Aktionen (Tests). Risiko gering.
+- 2 Ausnahme Gesichtspflicht für Testprofile: nur mit is_demo, das Nutzer nicht setzen können (Test). Risiko gering; vor dem Start mit den Testprofilen entfernen.
+- 3 Alte App-Version (Build 3) zeigt nach 5 Karten leere Karten. Risiko gering (nur Testerinnen); neuer Bau nötig.

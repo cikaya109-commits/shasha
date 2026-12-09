@@ -1,6 +1,6 @@
 jest.mock('@/lib/supabase', () => ({ supabase: null }));
 
-import { cardGender, currentIndex, filterSummary, hasFilters, mapServerError, markRated, normalizeFilters, type Card } from '@/lib/discover';
+import { cardGender, currentIndex, filterSummary, hasFilters, mapServerError, markRated, normalizeFilters, splitLocked, type Card } from '@/lib/discover';
 import de from '@/i18n/locales/de.json';
 import { QUESTIONS } from '@/lib/values';
 
@@ -12,6 +12,20 @@ describe('Entdecken: Karten', () => {
     expect(currentIndex(cards)).toBe(1);
     expect(currentIndex(markRated(cards, 'b', 'interest'))).toBe(2);
     expect(currentIndex([card('a', 'pass')])).toBe(-1);
+  });
+  it('gesperrte Vorschläge werden nur gezählt, nicht gezeigt', () => {
+    const rows = [
+      { ...card('a'), locked: false },
+      { ...card('b'), locked: false },
+      { ...({ id: null, my_action: null } as unknown as Card), locked: true },
+      { ...({ id: null, my_action: null } as unknown as Card), locked: true },
+    ];
+    const r = splitLocked(rows);
+    expect(r.cards.map((c) => c.id)).toEqual(['a', 'b']);
+    expect(r.locked).toBe(2);
+    expect('locked' in r.cards[0]).toBe(false);
+    // alte Antwort ohne «locked»: alles offen
+    expect(splitLocked([card('x')])).toEqual({ cards: [card('x')], locked: 0 });
   });
   it('Karten zeigen immer das andere Geschlecht', () => {
     expect(cardGender('female')).toBe('male');

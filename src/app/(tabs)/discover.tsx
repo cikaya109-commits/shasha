@@ -8,7 +8,7 @@ import { ProfileCard } from '@/components/ProfileCard';
 import { useEndorsements } from '@/lib/tazkiya';
 import { MatchCelebration, type CelebrationMatch } from '@/components/MatchCelebration';
 import { LinkButton } from '@/components/ui';
-import { ChevronIcon, HeartFilledIcon, HeartIcon, SearchIcon } from '@/components/icons';
+import { AwardIcon, ChevronIcon, HeartFilledIcon, HeartIcon, LockIcon, SearchIcon } from '@/components/icons';
 import { useAuth } from '@/lib/auth';
 import {
   cardGender,
@@ -51,6 +51,8 @@ export default function Discover() {
   const scrollRef = useRef<ScrollViewInstance>(null);
 
   const [cards, setCards] = useState<Card[] | null>(null);
+  /** gesperrte Vorschläge heute (ohne Gold), nur die Anzahl */
+  const [locked, setLocked] = useState(0);
   const [loadError, setLoadError] = useState(false);
   const [actionError, setActionError] = useState(false);
   const [busy, setBusy] = useState<'interest' | 'skip' | null>(null);
@@ -67,8 +69,10 @@ export default function Discover() {
     setLoadError(false);
     loadCounts().then(setCounts);
     const res = await loadSuggestions(stackRef.current);
-    if (res.ok) setCards(res.cards);
-    else {
+    if (res.ok) {
+      setCards(res.cards);
+      setLocked(res.locked);
+    } else {
       setCards((c) => c ?? []);
       setLoadError(true);
     }
@@ -157,13 +161,14 @@ export default function Discover() {
     stackRef.current = s;
     setStack(s);
     setCards(null);
+    setLocked(0);
     setActionError(false);
     load();
   };
 
 
 
-  const total = cards?.length ?? 0;
+  const total = (cards?.length ?? 0) + locked;
   const openFilters = () => router.push('/filters');
   const paused = !!profile?.review_paused_at;
   const other = cardGender(gender);
@@ -293,11 +298,36 @@ export default function Discover() {
               <PlaceholderCard heading={t('discover.emptyTitle')} text={t(stack === 'outside' ? 'discover.outsideEmpty' : 'discover.emptyText')} />
               <LinkButton label={t('discover.filters')} onPress={() => openFilters()} />
             </View>
+          ) : !current && locked > 0 ? (
+            <View accessibilityRole="summary" style={styles.lockedCard}>
+              <View style={styles.lockedFaces}>
+                {[0, 1, 2].map((i) => (
+                  <View key={i} style={[styles.lockedFace, i === 1 && styles.lockedFaceMid]}>
+                    <LockIcon color={brand.gold} size={i === 1 ? 26 : 20} />
+                  </View>
+                ))}
+              </View>
+              <Text style={styles.lockedTitle}>
+                {locked === 1 ? t('discover.lockedTitleOne', { context: other }) : t('discover.lockedTitle', { context: other, n: locked })}
+              </Text>
+              <Text style={styles.lockedText}>
+                {t('discover.lockedText', { n: stack === 'filter' ? 25 : 10 })}
+              </Text>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push('/gold')}
+                style={({ pressed }) => [styles.lockedBtn, { opacity: pressed ? 0.8 : 1 }]}
+              >
+                <AwardIcon color={brand.navy} size={18} />
+                <Text style={styles.lockedBtnText}>{t('discover.lockedButton')}</Text>
+              </Pressable>
+              <Text style={styles.lockedFoot}>{t('discover.doneText')}</Text>
+            </View>
           ) : !current ? (
             <View style={styles.center}>
               <PlaceholderCard
                 heading={t('discover.doneTitle')}
-                text={stack === 'outside' ? t('discover.outsideDone', { free: 3, gold: 10 }) : t('discover.doneText')}
+                text={stack === 'outside' ? t('discover.outsideDone', { free: 5, gold: 10 }) : t('discover.doneText')}
               />
               {stack === 'filter' && filtered ? <LinkButton label={t('discover.stackOutside')} onPress={() => chooseStack('outside')} /> : null}
             </View>
@@ -368,5 +398,20 @@ const styles = StyleSheet.create({
   skipBtnText: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
   interestBtn: { flex: 2, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 999, paddingVertical: 14, minHeight: 50, backgroundColor: brand.yellow },
   interestText: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
+  lockedCard: { backgroundColor: brand.navy, borderRadius: 24, paddingVertical: 28, paddingHorizontal: 22, gap: 12, alignItems: 'center' },
+  lockedFaces: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
+  lockedFace: {
+    width: 58, height: 58, borderRadius: 29, marginHorizontal: -6, borderWidth: 1.5, borderColor: brand.gold,
+    backgroundColor: '#2A3B55', alignItems: 'center', justifyContent: 'center',
+  },
+  lockedFaceMid: { width: 74, height: 74, borderRadius: 37, zIndex: 1, backgroundColor: '#34486A' },
+  lockedTitle: { fontFamily: fonts.heading, fontSize: 22, lineHeight: 28, color: '#FFFFFF', textAlign: 'center' },
+  lockedText: { fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: 'rgba(255,255,255,0.85)', textAlign: 'center' },
+  lockedBtn: {
+    alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
+    backgroundColor: brand.gold, borderRadius: 999, paddingVertical: 15, marginTop: 6,
+  },
+  lockedBtnText: { fontFamily: fonts.bodySemiBold, fontSize: 16, color: brand.navy },
+  lockedFoot: { fontFamily: fonts.body, fontSize: 13, color: 'rgba(255,255,255,0.65)', textAlign: 'center' },
   error: { fontFamily: fonts.body, fontSize: 14, color: '#B42318', textAlign: 'center' },
 });

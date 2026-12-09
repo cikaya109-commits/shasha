@@ -112,7 +112,7 @@ create function tests.suggested(p_user uuid) returns uuid[] language plpgsql as 
 declare r uuid[];
 begin
   perform tests.as_user(p_user);
-  select coalesce(array_agg(id order by rank), '{}') into r from public.get_daily_suggestions();
+  select coalesce(array_agg(id order by rank), '{}') into r from public.get_daily_suggestions() where not locked;
   perform tests.as_admin();
   return r;
 end $$;
