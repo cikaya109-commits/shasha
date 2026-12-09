@@ -136,9 +136,12 @@ export function mapServerError(message: string | undefined): ServerError {
   return 'unknown';
 }
 
-export async function loadSuggestions(): Promise<{ ok: true; cards: Card[] } | { ok: false; error: ServerError }> {
+/** Welcher Tagesstapel: passend zum Filter oder «Ausserhalb meines Filters» */
+export type Stack = 'filter' | 'outside';
+
+export async function loadSuggestions(stack: Stack = 'filter'): Promise<{ ok: true; cards: Card[] } | { ok: false; error: ServerError }> {
   if (!supabase) return { ok: false, error: 'unknown' };
-  const { data, error } = await supabase.rpc('get_daily_suggestions');
+  const { data, error } = await supabase.rpc(stack === 'filter' ? 'get_daily_suggestions' : 'get_outside_suggestions');
   if (error) return { ok: false, error: mapServerError(error.message) };
   return { ok: true, cards: (data ?? []) as Card[] };
 }
@@ -186,4 +189,39 @@ export async function loadAdmirers(): Promise<{ ok: true; list: Admirer[] } | { 
   const { data, error } = await supabase.rpc('get_admirers');
   if (error) return { ok: false, error: mapServerError(error.message) };
   return { ok: true, list: (data ?? []) as Admirer[] };
+}
+
+// ---------------------------------------------------------------
+// Zähler: wie viele sind gerade aktiv, wie viele passen zum Filter
+// ---------------------------------------------------------------
+export type Counts = { active: number; in_filter: number };
+
+export async function loadCounts(): Promise<Counts | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('get_discover_counts');
+  if (error) return null;
+  const row = (Array.isArray(data) ? data[0] : data) as Counts | undefined;
+  return row ? { active: Number(row.active), in_filter: Number(row.in_filter) } : null;
+}
+
+/** Kurze Zusammenfassung der Filter für die Leiste oben: Alter · Länder · Zivilstand */
+export function filterSummary(
+  f: Filters,
+  label: {
+    age: (min: number, max: number) => string;
+    worldwide: string;
+    country: (iso: string) => string;
+    countries: (n: number) => string;
+    allMarital: string;
+    marital: (code: string) => string;
+    maritalCount: (n: number) => string;
+  },
+): string {
+  const n = normalizeFilters(f);
+  const age = label.age(n.age_min ?? AGE_MIN, n.age_max ?? AGE_MAX);
+  const c = n.countries ?? [];
+  const where = c.length === 0 ? label.worldwide : c.length === 1 ? label.country(c[0]) : label.countries(c.length);
+  const m = n.marital ?? [];
+  const status = m.length === 0 ? label.allMarital : m.length === 1 ? label.marital(m[0]) : label.maritalCount(m.length);
+  return [age, where, status].join(' · ');
 }

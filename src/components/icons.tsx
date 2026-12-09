@@ -106,3 +106,17 @@ export const EyeIcon = (p: IconProps) => (
     <Circle cx="12" cy="12" r="3" />
   </Base>
 );
+
+export const SearchIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Circle cx="11" cy="11" r="6.5" />
+    <Path d="M16 16l4.5 4.5" />
+  </Base>
+);
+
+/** Gefülltes Herz (z. B. im Knopf «Interesse zeigen») */
+export const HeartFilledIcon = ({ color, size = 18 }: IconProps) => (
+  <Svg width={size} height={size} viewBox="0 0 24 24">
+    <Path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill={color} />
+  </Svg>
+);

@@ -1,6 +1,6 @@
 jest.mock('@/lib/supabase', () => ({ supabase: null }));
 
-import { cardGender, currentIndex, hasFilters, mapServerError, markRated, normalizeFilters, type Card } from '@/lib/discover';
+import { cardGender, currentIndex, filterSummary, hasFilters, mapServerError, markRated, normalizeFilters, type Card } from '@/lib/discover';
 import de from '@/i18n/locales/de.json';
 import { QUESTIONS } from '@/lib/values';
 
@@ -60,5 +60,26 @@ describe('Gold-Filter (Etappe 6.5)', () => {
   });
   test('Server-Fehler «gold_required» wird erkannt', () => {
     expect(mapServerError('gold_required')).toBe('gold_required');
+  });
+});
+
+describe('Filter-Zusammenfassung für die Leiste oben', () => {
+  const label = {
+    age: (a: number, b: number) => `${a}–${b} J.`,
+    worldwide: 'Weltweit',
+    country: (iso: string) => ({ CH: 'Schweiz', DE: 'Deutschland' })[iso] ?? iso,
+    countries: (n: number) => `${n} Länder`,
+    allMarital: 'Alle',
+    marital: (c: string) => (c === 'single' ? 'Ledig' : c),
+    maritalCount: (n: number) => `${n} Zivilstände`,
+  };
+  it('ohne Filter: ganzes Alter, weltweit, alle', () => {
+    expect(filterSummary({}, label)).toBe('18–99 J. · Weltweit · Alle');
+  });
+  it('ein Land und ein Zivilstand werden beim Namen genannt', () => {
+    expect(filterSummary({ age_min: 22, age_max: 45, countries: ['CH'], marital: ['single'] }, label)).toBe('22–45 J. · Schweiz · Ledig');
+  });
+  it('mehrere Länder und Zivilstände werden gezählt (doppelte nur einmal)', () => {
+    expect(filterSummary({ countries: ['CH', 'DE', 'CH'], marital: ['single', 'divorced'] }, label)).toBe('18–99 J. · 2 Länder · 2 Zivilstände');
   });
 });

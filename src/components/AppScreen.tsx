@@ -16,7 +16,23 @@ import { useTheme } from '@/theme/ThemeContext';
 import { brand, fonts } from '@/theme/tokens';
 
 /** Rahmen für die Innenseiten: weisse Kopfzeile mit Logo, heller Verlauf, Titel. */
-export function AppScreen({ title, children, action, scrollRef }: { title: string; children?: ReactNode; action?: ReactNode; scrollRef?: RefObject<ScrollViewInstance | null> }) {
+export function AppScreen({
+  title,
+  children,
+  action,
+  scrollRef,
+  hideTitle,
+  footer,
+}: {
+  title: string;
+  children?: ReactNode;
+  action?: ReactNode;
+  scrollRef?: RefObject<ScrollViewInstance | null>;
+  /** Seitentitel nicht anzeigen (z. B. Entdecken: die Filterleiste steht oben) */
+  hideTitle?: boolean;
+  /** Fest unten stehender Bereich über der Tab-Leiste (z. B. Knöpfe) */
+  footer?: ReactNode;
+}) {
   const { theme } = useTheme();
   const { t, i18n } = useTranslation();
   const rtl = isRTL(i18n.language as Language);
@@ -52,12 +68,15 @@ export function AppScreen({ title, children, action, scrollRef }: { title: strin
         <GhostNote />
       </SafeAreaView>
       <ScrollView ref={scrollRef} contentContainerStyle={styles.content}>
-        <View style={styles.titleRow}>
-          <Text style={[styles.title, { color: app.text, textAlign: rtl ? 'right' : 'left', flex: 1 }]}>{title}</Text>
-          {action}
-        </View>
+        {hideTitle ? null : (
+          <View style={styles.titleRow}>
+            <Text style={[styles.title, { color: app.text, textAlign: rtl ? 'right' : 'left', flex: 1 }]}>{title}</Text>
+            {action}
+          </View>
+        )}
         {children}
       </ScrollView>
+      {footer ? <View style={[styles.footer, { backgroundColor: app.surface, borderTopColor: app.border }]}>{footer}</View> : null}
     </View>
   );
 }
@@ -136,6 +155,7 @@ export function PlaceholderCard({ heading, text, stage }: { heading?: string; te
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
+  footer: { flexDirection: 'row', gap: 12, paddingHorizontal: 20, paddingVertical: 12, borderTopWidth: 1 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 20, paddingVertical: 12, borderBottomWidth: 1 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },

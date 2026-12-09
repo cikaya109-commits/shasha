@@ -54,7 +54,7 @@ function Questionnaire({ userId }: { userId: string }) {
 
   if (step === 0) {
     return (
-      <RegisterFrame title={t('values.intro.title')} onBack={from === 'profile' ? done : null}>
+      <RegisterFrame title={t('values.intro.title')} onBack={from === 'profile' || from === 'discover' ? done : null}>
         <Body>{t('values.intro.text')}</Body>
         <Body muted>{t('values.intro.privacy')}</Body>
         <PrimaryButton label={t('values.intro.start')} onPress={() => setStep(1)} />
