@@ -752,7 +752,10 @@
       "profile_incomplete": "Lütfen önce profilini tamamla.",
       "rate_limited": "Bugün çok fazla deneme. Lütfen yarın tekrar dene.",
       "not_configured": "Doğrulama şu anda kullanılamıyor. Lütfen daha sonra dene.",
-      "error": "Olmadı. Lütfen tekrar dene."
-    }
+      "error": "Olmadı. Lütfen tekrar dene.",
+      "verify_paused": "Doğrulamaya şu anda çok talep var. Lütfen yarın tekrar dene."
+    },
+    "webOnly": "Doğrulama yalnızca telefondaki uygulamada yapılabilir.",
+    "duplicate": "Bu kimlik başka bir hesap için zaten kullanıldı."
   }
 }

@@ -16,7 +16,7 @@ const secret = Deno.env.get('VERIFF_SHARED_SECRET');
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
-const KNOWN = ['not_available', 'profile_incomplete', 'already_verified', 'too_many_attempts', 'rate_limited'];
+const KNOWN = ['not_available', 'profile_incomplete', 'already_verified', 'too_many_attempts', 'rate_limited', 'verify_paused'];
 
 async function createSession(userId: string, withCallback: boolean): Promise<Response> {
   return fetch(VERIFF_API, {
@@ -85,6 +85,8 @@ async function webhook(raw: string, req: Request): Promise<Response> {
     p_code: u.code,
     p_birthdate: u.birthdate,
     p_gender: u.gender,
+    p_doc_country: u.docCountry,
+    p_doc_number: u.docNumber,
   });
   if (error) {
     console.error('verify_update', error.message);

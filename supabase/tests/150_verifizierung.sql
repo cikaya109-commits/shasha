@@ -33,7 +33,7 @@ begin
   perform public.verify_session_created(w, 'sess-c');
   perform tests.expect_eq(public.verify_update('sess-c', 'approved', 9001, null, 'F'), 'mismatch', 'kein Geburtsdatum');
   perform tests.expect_eq((select verified_level from public.profiles where id = w), 0::smallint, 'kein Abzeichen');
-  perform tests.expect_eq((select array_agg(reason order by created_at) from public.verifications where user_id = w), array['birthdate', 'gender', 'no_birthdate'], 'Gründe');
+  perform tests.expect_eq((select array_agg(reason order by provider_ref) from public.verifications where user_id = w), array['birthdate', 'gender', 'no_birthdate'], 'Gründe');
   perform tests.expect_error(format('select public.verify_can_start(%L)', w), 'too_many_attempts', '3 Entscheide in 30 Tagen → Schluss');
 end $$;
 
@@ -80,4 +80,34 @@ begin
   perform tests.expect_error(format('select public.verify_update(%L, %L)', 'x', 'approved'), 'permission denied', 'Meldung nur vom Server');
   perform tests.expect_error(format('select public.verify_can_start(%L)', w), 'permission denied', 'Start nur über den Server');
   perform tests.expect_error(format('select public.verify_photo_result(%L, true)', w), 'permission denied', 'Fotovergleich nur Moderation');
+end $$;
+
+-- TEST: Sicherheit 5.5: derselbe Ausweis verifiziert kein zweites Konto; Nummer wird nicht gespeichert
+do $$
+declare a uuid := tests.complete_user('41791002051', 'female', date '1995-05-05');
+        b uuid := tests.complete_user('41791002052', 'female', date '1995-05-05');
+begin
+  perform public.verify_session_created(a, 'da');
+  perform tests.expect_eq(public.verify_update('da', 'approved', 9001, date '1995-05-05', 'F', 'CH', 'X1234567'), 'approved', 'erstes Konto');
+  perform public.verify_session_created(b, 'db');
+  perform tests.expect_eq(public.verify_update('db', 'approved', 9001, date '1995-05-05', 'F', 'ch', 'x 123-4567'), 'mismatch', 'gleicher Ausweis (andere Schreibweise) beim zweiten Konto');
+  perform tests.expect_eq((select reason from public.verifications where provider_ref = 'db'), 'duplicate', 'Grund: doppelt');
+  perform tests.expect_eq((select verified_level from public.profiles where id = b), 0::smallint, 'kein Abzeichen');
+  perform tests.expect_eq((select count(*) from public.verifications where doc_hash like '%1234567%'), 0::bigint, 'Nummer nicht im Klartext');
+  perform tests.expect_eq((select length(doc_hash) from public.verifications where provider_ref = 'da'), 64, 'nur Fingerabdruck');
+  perform tests.as_user(a);
+  perform tests.expect_error('select doc_hash from public.verifications', 'permission denied', 'Fingerabdruck für die App unsichtbar');
+end $$;
+
+-- TEST: Sicherheit 5.5: Tagesgrenze für alle zusammen; Grenze für die App unsichtbar
+do $$
+declare w uuid := tests.complete_user('41791002061', 'male');
+        n integer := (select count(*) from public.verifications where created_at > now() - interval '24 hours');
+begin
+  update public.app_config set value = to_jsonb(n + 1) where key = 'verify_daily_cap';
+  perform tests.expect_eq(public.verify_can_start(w), 'ok', 'unter der Grenze');
+  perform public.verify_session_created(w, 'cap1');
+  perform tests.expect_error(format('select public.verify_can_start(%L)', w), 'verify_paused', 'Grenze erreicht → Pause');
+  perform tests.as_user(w);
+  perform tests.expect_eq((select count(*) from public.app_config where key = 'verify_daily_cap'), 0::bigint, 'Grenze nicht lesbar');
 end $$;

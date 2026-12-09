@@ -5,7 +5,7 @@
 import { Redirect, router, useFocusEffect } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
@@ -121,7 +121,7 @@ export default function Verify() {
           </View>
         ) : view === 'mismatch' ? (
           <View style={card}>
-            <Text style={text}>{t(state?.reason === 'photo' ? 'verify.photoMismatch' : 'verify.mismatch')}</Text>
+            <Text style={text}>{t(state?.reason === 'photo' ? 'verify.photoMismatch' : state?.reason === 'duplicate' ? 'verify.duplicate' : 'verify.mismatch')}</Text>
             <Text style={muted}>{t('verify.support')}</Text>
           </View>
         ) : view === 'blocked' ? (
@@ -149,7 +149,11 @@ export default function Verify() {
             </View>
             <Text style={muted}>{t('verify.voluntary')}</Text>
             {error ? <ErrorText>{t(`verify.errors.${error}`)}</ErrorText> : null}
-            <PrimaryButton label={t('verify.start')} onPress={onStart} loading={busy} />
+            {Platform.OS === 'web' ? (
+              <Text style={text}>{t('verify.webOnly')}</Text>
+            ) : (
+              <PrimaryButton label={t('verify.start')} onPress={onStart} loading={busy} />
+            )}
             {state?.last_at && view === 'retry' ? <Text style={muted}>{t('verify.lastTry', { date: date(state.last_at) })}</Text> : null}
           </>
         )}

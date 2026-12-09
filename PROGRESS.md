@@ -160,6 +160,7 @@ Stand: 6. Dezember 2026 (Abend)
 - [ ] Datenschutzerklärung: Bürgende (Name, Text, Telefon-Fingerabdruck), Vonage, Kontaktadresse und Löschweg für Bürgende (5b.6)
 - [ ] Support-Adresse in App und Webseite (Verifizierung verweist bei Abweichungen an den Support) (5.5.3)
 - [ ] Veriff: Live-Integration «shayra Live» anlegen (Webhook-Adresse wie bei «shayra Test»), Tarif «Essential» buchen, Secrets auf Live-Schlüssel umstellen; Datenschutzerklärung: Veriff (Irland, 3 Monate) (5.5.3)
+- [ ] Konto löschen: auch Veriff-Daten löschen lassen (falls Veriff das anbietet), sonst klarer Satz in der Datenschutzerklärung (bis 3 Monate bei Veriff); Datenschutzerklärung: Ausweis-Fingerabdruck gegen Mehrfachkonten (5.5.4)
 - [ ] Datenschutzerklärung und App-Store-Datenschutz-Etikett: RevenueCat (USA) erhält interne Konto-Nummer und Kaufdaten («Käufe», mit Konto verknüpft) (6.6)
 - [ ] Bürgen-Seite: Schutz gegen Einbetten prüfen, sobald die eigene Domain steht (5b.6)
 - [ ] Entscheiden: Einkommensstufen (im Moment netto pro Monat in CHF/EUR: unter 3000 … über 12 000) – passt das für Türkei, Pakistan, Indonesien?
@@ -462,3 +463,10 @@ Entscheidungen (9.12.2026): Veriff «Essential» (Ausweis + Selfie + Lebendigkei
 - Abzeichen «✓ Ausweis geprüft» auf der Profilkarte (Entdecken, Interesse, Match) und im eigenen Profil.
 - Startseite: «Freiwillige Prüfung mit Ausweis und Selfie». Texte in 7 Sprachen. Jest 390/390.
 - Neues Modul expo-web-browser → neuer App-Build nötig (kein Update über die Luft).
+
+### 5.5.4 Sicherheits-Check Verifizierung
+- 1 Ein Ausweis verifiziert nur ein Konto: Fingerabdruck (HMAC, Schlüssel «doc_hash_key» im Vault) aus Land + Ausweisnummer, nur bei bestandener Prüfung gespeichert; Nummer selbst nie. Gleicher Ausweis beim zweiten Konto → kein Abzeichen, Grund «duplicate», Hinweis an den Support. Für die App unsichtbar.
+- 2 Notbremse Kosten: app_config «verify_daily_cap» = 50 neue Prüfungen in 24 Stunden für alle zusammen (für die App unsichtbar); darüber «Prüfung gerade sehr gefragt».
+- 3 Im Browser: «Die Prüfung geht nur in der App auf dem Handy».
+- 4 Veriff-Daten beim Konto-Löschen → Liste vor dem Start.
+- Migration 20261215110000_sicherheit_55.sql (live), Funktion «veriff» neu hochgeladen (403 ohne Anmeldung / gefälschte Meldung, echter Start geprüft, Test-Sitzung gelöscht). DB 155/155, Jest 390/390.

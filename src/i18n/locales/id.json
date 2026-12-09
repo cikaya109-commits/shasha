@@ -752,7 +752,10 @@
       "profile_incomplete": "Silakan lengkapi profilmu dulu.",
       "rate_limited": "Terlalu banyak percobaan hari ini. Silakan coba lagi besok.",
       "not_configured": "Verifikasi sedang tidak tersedia. Silakan coba nanti.",
-      "error": "Itu tidak berhasil. Silakan coba lagi."
-    }
+      "error": "Itu tidak berhasil. Silakan coba lagi.",
+      "verify_paused": "Verifikasi sedang sangat ramai. Silakan coba lagi besok."
+    },
+    "webOnly": "Verifikasi hanya bisa di aplikasi di ponselmu.",
+    "duplicate": "Kartu identitas ini sudah dipakai untuk akun lain."
   }
 }

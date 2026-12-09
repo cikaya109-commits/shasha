@@ -752,7 +752,10 @@
       "profile_incomplete": "Bitte vervollständige zuerst dein Profil.",
       "rate_limited": "Zu viele Versuche heute. Bitte versuche es morgen wieder.",
       "not_configured": "Die Prüfung ist gerade nicht verfügbar. Bitte versuche es später.",
-      "error": "Das hat nicht geklappt. Bitte versuche es noch einmal."
-    }
+      "error": "Das hat nicht geklappt. Bitte versuche es noch einmal.",
+      "verify_paused": "Die Prüfung ist gerade sehr gefragt. Bitte versuche es morgen wieder."
+    },
+    "webOnly": "Die Prüfung geht nur in der App auf dem Handy.",
+    "duplicate": "Dieser Ausweis wurde schon für ein anderes Konto verwendet."
   }
 }

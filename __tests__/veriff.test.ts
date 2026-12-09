@@ -31,10 +31,11 @@ describe('Veriff: Meldung lesen', () => {
       status: 'success',
       verification: { id: SID, status: 'approved', code: 9001, person: { firstName: 'Amina', idNumber: '123', dateOfBirth: '1995-05-05', gender: 'f' }, document: { number: 'X1' } },
     });
-    expect(u).toEqual({ ref: SID, status: 'approved', code: 9001, birthdate: '1995-05-05', gender: 'F' });
+    expect(u).toEqual({ ref: SID, status: 'approved', code: 9001, birthdate: '1995-05-05', gender: 'F', docCountry: null, docNumber: 'X1' });
+    expect(parseWebhook({ verification: { id: SID, status: 'approved', document: { country: 'ch', number: 'X1' } } })?.docCountry).toBe('CH');
   });
   it('Ereignis «submitted»', () => {
-    expect(parseWebhook({ id: SID, action: 'submitted', code: 7002 })).toEqual({ ref: SID, status: 'submitted', code: 7002, birthdate: null, gender: null });
+    expect(parseWebhook({ id: SID, action: 'submitted', code: 7002 })).toEqual({ ref: SID, status: 'submitted', code: 7002, birthdate: null, gender: null, docCountry: null, docNumber: null });
   });
   it('ungültige Werte werden verworfen', () => {
     expect(parseWebhook({ verification: { id: 'x', status: 'approved' } })).toBeNull();

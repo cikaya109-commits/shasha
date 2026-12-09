@@ -11,11 +11,11 @@ export type VerifyStatus = 'started' | 'submitted' | 'approved' | 'declined' | '
 export type MyVerification = {
   verified: boolean;
   status: VerifyStatus | null;
-  reason: 'birthdate' | 'gender' | 'no_birthdate' | 'photo' | null;
+  reason: 'birthdate' | 'gender' | 'no_birthdate' | 'photo' | 'duplicate' | null;
   attempts_left: number;
   last_at: string | null;
 };
-export type StartError = 'already_verified' | 'too_many_attempts' | 'profile_incomplete' | 'rate_limited' | 'not_configured' | 'error';
+export type StartError = 'already_verified' | 'too_many_attempts' | 'profile_incomplete' | 'rate_limited' | 'verify_paused' | 'not_configured' | 'error';
 
 /** Was die Seite zeigen soll */
 export type View = 'verified' | 'checking' | 'mismatch' | 'retry' | 'blocked' | 'start';
@@ -52,7 +52,7 @@ export async function startVerification(): Promise<{ ok: true; url: string } | {
     });
     const body = (await res.json().catch(() => null)) as { url?: string; error?: string } | null;
     if (res.ok && body?.url?.startsWith('https://')) return { ok: true, url: body.url };
-    const known: StartError[] = ['already_verified', 'too_many_attempts', 'profile_incomplete', 'rate_limited', 'not_configured'];
+    const known: StartError[] = ['already_verified', 'too_many_attempts', 'profile_incomplete', 'rate_limited', 'verify_paused', 'not_configured'];
     const e = known.find((k) => k === body?.error);
     return { ok: false, error: e ?? 'error' };
   } catch {

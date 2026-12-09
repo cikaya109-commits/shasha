@@ -27,7 +27,16 @@ export async function validSignature(secret: string | undefined, body: string, s
   return sameText(await hmacHex(secret, body), signature.trim().toLowerCase());
 }
 
-export type Update = { ref: string; status: string; code: number | null; birthdate: string | null; gender: string | null };
+export type Update = {
+  ref: string;
+  status: string;
+  code: number | null;
+  birthdate: string | null;
+  gender: string | null;
+  /** Nur für den Fingerabdruck in der Datenbank – wird nie gespeichert oder protokolliert */
+  docCountry: string | null;
+  docNumber: string | null;
+};
 
 const SESSION = /^[0-9a-f-]{36}$/i;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -48,12 +57,15 @@ export function parseWebhook(body: unknown): Update | null {
     const person = (v.person ?? {}) as Record<string, unknown>;
     const dob = typeof person.dateOfBirth === 'string' && DATE.test(person.dateOfBirth) ? person.dateOfBirth : null;
     const g = typeof person.gender === 'string' && /^[MF]$/i.test(person.gender) ? person.gender.toUpperCase() : null;
-    return { ref, status, code: typeof v.code === 'number' ? v.code : null, birthdate: dob, gender: g };
+    const doc = (v.document ?? {}) as Record<string, unknown>;
+    const country = typeof doc.country === 'string' && /^[A-Z]{2}$/i.test(doc.country) ? doc.country.toUpperCase() : null;
+    const number = typeof doc.number === 'string' && doc.number.length <= 40 ? doc.number : null;
+    return { ref, status, code: typeof v.code === 'number' ? v.code : null, birthdate: dob, gender: g, docCountry: country, docNumber: number };
   }
   const ref = String(b.id ?? '');
   const action = String(b.action ?? '');
   if (SESSION.test(ref) && (action === 'started' || action === 'submitted')) {
-    return { ref, status: action, code: typeof b.code === 'number' ? b.code : null, birthdate: null, gender: null };
+    return { ref, status: action, code: typeof b.code === 'number' ? b.code : null, birthdate: null, gender: null, docCountry: null, docNumber: null };
   }
   return null;
 }

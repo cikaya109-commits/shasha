@@ -752,7 +752,10 @@
       "profile_incomplete": "Complète d'abord ton profil.",
       "rate_limited": "Trop d'essais aujourd'hui. Réessaie demain.",
       "not_configured": "La vérification n'est pas disponible pour le moment. Réessaie plus tard.",
-      "error": "Ça n'a pas marché. Réessaie, s'il te plaît."
-    }
+      "error": "Ça n'a pas marché. Réessaie, s'il te plaît.",
+      "verify_paused": "La vérification est très demandée en ce moment. Réessaie demain."
+    },
+    "webOnly": "La vérification ne fonctionne que dans l'app sur ton téléphone.",
+    "duplicate": "Cette pièce d'identité a déjà été utilisée pour un autre compte."
   }
 }

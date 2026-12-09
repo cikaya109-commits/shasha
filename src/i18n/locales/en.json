@@ -752,7 +752,10 @@
       "profile_incomplete": "Please complete your profile first.",
       "rate_limited": "Too many attempts today. Please try again tomorrow.",
       "not_configured": "Verification isn't available right now. Please try later.",
-      "error": "That didn't work. Please try again."
-    }
+      "error": "That didn't work. Please try again.",
+      "verify_paused": "Verification is in high demand right now. Please try again tomorrow."
+    },
+    "webOnly": "Verification only works in the app on your phone.",
+    "duplicate": "This ID has already been used for another account."
   }
 }
