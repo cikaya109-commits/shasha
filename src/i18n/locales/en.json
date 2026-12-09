@@ -5,7 +5,7 @@
     "pointMarriage": "Only serious intentions – with marriage as the goal",
     "pointPhotos": "Photos stay protected until interest is mutual",
     "pointWali": "Wali mode: family involved if you wish",
-    "pointVerified": "Profiles verified with a selfie",
+    "pointVerified": "Optional verification with ID and selfie",
     "iAmWoman": "I am a woman",
     "iAmMan": "I am a man",
     "getStarted": "Get started",
@@ -720,5 +720,39 @@
     "toGold": "See Gold",
     "empty": "Nobody is waiting for your answer right now. Check back later.",
     "left": "Still open: {{count}}"
+  },
+  "verify": {
+    "title": "Verify",
+    "badge": "ID verified",
+    "profileRow": "Verify your profile",
+    "profileHint": "With ID and selfie. Optional – you get the badge «ID verified».",
+    "profileDone": "Your profile shows the badge.",
+    "intro": "Show others that you're real. After the check, your profile shows the badge «ID verified».",
+    "howTitle": "How it works",
+    "step1": "Take a photo of your ID (passport, ID card or driving licence).",
+    "step2": "Record a short selfie video. This shows it's really you.",
+    "step3": "You get the result within a few minutes.",
+    "privacyTitle": "Your data",
+    "privacy": "The check is done by our partner Veriff. Your ID and selfie are stored in the EU (Ireland) and deleted after 3 months. shayra only stores the result – never your ID or selfie. The date of birth and gender on your ID must match your profile.",
+    "voluntary": "Optional. You can use shayra without verifying.",
+    "start": "Verify now",
+    "checking": "Your details are being checked. This usually takes only a few minutes.",
+    "refresh": "Refresh",
+    "doneText": "Thank you! Others now see on your profile that your ID is verified.",
+    "declined": "Unfortunately the check didn't work, e.g. because of a blurry photo. You can try again.",
+    "attemptsLeft": "Attempts left: {{count}}",
+    "lastTry": "Last attempt: {{date}}",
+    "mismatch": "The details on your ID don't match your profile (date of birth or gender).",
+    "photoMismatch": "Your main photo doesn't match the selfie from the check. The badge has therefore been removed.",
+    "support": "Please contact our support so we can sort it out together.",
+    "blocked": "You've used your 3 attempts for this month. You can try again in 30 days.",
+    "errors": {
+      "already_verified": "Your profile is already verified.",
+      "too_many_attempts": "You've used your 3 attempts for this month.",
+      "profile_incomplete": "Please complete your profile first.",
+      "rate_limited": "Too many attempts today. Please try again tomorrow.",
+      "not_configured": "Verification isn't available right now. Please try later.",
+      "error": "That didn't work. Please try again."
+    }
   }
 }

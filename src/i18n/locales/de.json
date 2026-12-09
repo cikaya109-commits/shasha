@@ -5,7 +5,7 @@
     "pointMarriage": "Nur ernsthafte Absichten – mit dem Ziel Ehe",
     "pointPhotos": "Fotos bleiben geschützt bis zum gegenseitigen Interesse",
     "pointWali": "Wali-Modus: Familie auf Wunsch dabei",
-    "pointVerified": "Profile mit Selfie verifiziert",
+    "pointVerified": "Freiwillige Prüfung mit Ausweis und Selfie",
     "iAmWoman": "Ich bin eine Frau",
     "iAmMan": "Ich bin ein Mann",
     "getStarted": "Loslegen",
@@ -720,5 +720,39 @@
     "toGold": "Gold ansehen",
     "empty": "Gerade wartet niemand auf deine Antwort. Schau später wieder vorbei.",
     "left": "Noch offen: {{count}}"
+  },
+  "verify": {
+    "title": "Verifizieren",
+    "badge": "Ausweis geprüft",
+    "profileRow": "Profil verifizieren",
+    "profileHint": "Mit Ausweis und Selfie. Freiwillig – du bekommst das Abzeichen «Ausweis geprüft».",
+    "profileDone": "Dein Profil zeigt das Abzeichen.",
+    "intro": "Zeig anderen, dass du echt bist. Nach der Prüfung erscheint auf deinem Profil das Abzeichen «Ausweis geprüft».",
+    "howTitle": "So geht es",
+    "step1": "Fotografiere deinen Ausweis (Pass, Identitätskarte oder Führerschein).",
+    "step2": "Mach ein kurzes Selfie-Video. So sehen wir, dass wirklich du es bist.",
+    "step3": "Nach wenigen Minuten bekommst du das Ergebnis.",
+    "privacyTitle": "Deine Daten",
+    "privacy": "Die Prüfung macht unser Partner Veriff. Ausweis und Selfie werden in der EU (Irland) gespeichert und nach 3 Monaten gelöscht. shayra speichert nur das Ergebnis – nie deinen Ausweis oder dein Selfie. Geburtsdatum und Geschlecht auf dem Ausweis müssen zu deinem Profil passen.",
+    "voluntary": "Freiwillig. Du kannst shayra auch ohne Prüfung nutzen.",
+    "start": "Jetzt verifizieren",
+    "checking": "Deine Angaben werden geprüft. Das dauert meist nur wenige Minuten.",
+    "refresh": "Neu laden",
+    "doneText": "Danke! Andere sehen jetzt auf deinem Profil, dass dein Ausweis geprüft ist.",
+    "declined": "Die Prüfung hat leider nicht geklappt, z. B. wegen eines unscharfen Fotos. Du kannst es nochmals versuchen.",
+    "attemptsLeft": "Verbleibende Versuche: {{count}}",
+    "lastTry": "Letzter Versuch: {{date}}",
+    "mismatch": "Die Angaben auf deinem Ausweis passen nicht zu deinem Profil (Geburtsdatum oder Geschlecht).",
+    "photoMismatch": "Dein Hauptfoto passt nicht zum Selfie aus der Prüfung. Das Abzeichen wurde deshalb entfernt.",
+    "support": "Bitte melde dich bei unserem Support, damit wir es gemeinsam klären können.",
+    "blocked": "Du hast die 3 Versuche für diesen Monat aufgebraucht. In 30 Tagen kannst du es wieder versuchen.",
+    "errors": {
+      "already_verified": "Dein Profil ist schon geprüft.",
+      "too_many_attempts": "Du hast die 3 Versuche für diesen Monat aufgebraucht.",
+      "profile_incomplete": "Bitte vervollständige zuerst dein Profil.",
+      "rate_limited": "Zu viele Versuche heute. Bitte versuche es morgen wieder.",
+      "not_configured": "Die Prüfung ist gerade nicht verfügbar. Bitte versuche es später.",
+      "error": "Das hat nicht geklappt. Bitte versuche es noch einmal."
+    }
   }
 }

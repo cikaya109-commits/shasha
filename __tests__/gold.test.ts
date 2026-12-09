@@ -52,7 +52,7 @@ describe('Gold-Hilfen', () => {
         expect(String(v).trim()).not.toBe('');
       }
     }
-    for (const sec of ['ghost', 'admirers'] as const) {
+    for (const sec of ['ghost', 'admirers', 'verify'] as const) {
       const g = keys(de[sec]).sort();
       for (const l of [en, fr, tr, ar, ur, id]) expect(keys(l[sec]).sort()).toEqual(g);
     }

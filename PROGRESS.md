@@ -158,6 +158,8 @@ Stand: 6. Dezember 2026 (Abend)
 - [ ] SMS-Anbieter Vonage einrichten (Konto, Geld aufladen, Supabase Auth umstellen) – vor dem Start
 - [ ] AGB und Datenschutzerklärung schreiben und prüfen lassen
 - [ ] Datenschutzerklärung: Bürgende (Name, Text, Telefon-Fingerabdruck), Vonage, Kontaktadresse und Löschweg für Bürgende (5b.6)
+- [ ] Support-Adresse in App und Webseite (Verifizierung verweist bei Abweichungen an den Support) (5.5.3)
+- [ ] Veriff: Live-Integration «shayra Live» anlegen (Webhook-Adresse wie bei «shayra Test»), Tarif «Essential» buchen, Secrets auf Live-Schlüssel umstellen; Datenschutzerklärung: Veriff (Irland, 3 Monate) (5.5.3)
 - [ ] Datenschutzerklärung und App-Store-Datenschutz-Etikett: RevenueCat (USA) erhält interne Konto-Nummer und Kaufdaten («Käufe», mit Konto verknüpft) (6.6)
 - [ ] Bürgen-Seite: Schutz gegen Einbetten prüfen, sobald die eigene Domain steht (5b.6)
 - [ ] Entscheiden: Einkommensstufen (im Moment netto pro Monat in CHF/EUR: unter 3000 … über 12 000) – passt das für Türkei, Pakistan, Indonesien?
@@ -453,3 +455,10 @@ Entscheidungen (9.12.2026): Veriff «Essential» (Ausweis + Selfie + Lebendigkei
 - Veriff → Meldung nur gültig mit Unterschrift (X-HMAC-SIGNATURE, HMAC-SHA256 mit VERIFF_SHARED_SECRET) und passendem X-AUTH-CLIENT; sonst 403. Gelesen werden nur Stand, Code, Geburtsdatum, Geschlecht. Inhalte nie im Protokoll.
 - Secrets VERIFF_API_KEY / VERIFF_SHARED_SECRET (Sandbox-Integration «shayra Test»).
 - Live geprüft: ohne Anmeldung 403, gefälschte Meldung 403, echter Start mit Testkonto → Veriff-Link (Test-Sitzung danach gelöscht). Jest-Tests veriff.test.ts (Unterschrift inkl. bekanntem Prüfwert, Meldung lesen).
+
+### 5.5.3 App
+- Profil → «Profil verifizieren» → Erklärseite (/verify): was passiert, Daten bei Veriff (Irland, 3 Monate), shayra speichert nur das Ergebnis, freiwillig. «Jetzt verifizieren» öffnet Veriff im App-Browser (expo-web-browser, Rücksprung shayra://verify-done); danach «Wird geprüft …» (lädt alle 5 s nach, höchstens 2 Minuten), dann Ergebnis.
+- Zustände: geprüft, wird geprüft, abgelehnt (nochmals, mit verbleibenden Versuchen), aufgebraucht (30 Tage), Abweichung Geburtsdatum/Geschlecht oder Foto → Support.
+- Abzeichen «✓ Ausweis geprüft» auf der Profilkarte (Entdecken, Interesse, Match) und im eigenen Profil.
+- Startseite: «Freiwillige Prüfung mit Ausweis und Selfie». Texte in 7 Sprachen. Jest 390/390.
+- Neues Modul expo-web-browser → neuer App-Build nötig (kein Update über die Luft).

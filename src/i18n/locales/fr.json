@@ -5,7 +5,7 @@
     "pointMarriage": "Uniquement des intentions sérieuses – en vue du mariage",
     "pointPhotos": "Les photos restent protégées jusqu’à l’intérêt mutuel",
     "pointWali": "Mode wali : la famille présente si vous le souhaitez",
-    "pointVerified": "Profils vérifiés par selfie",
+    "pointVerified": "Vérification facultative avec pièce d'identité et selfie",
     "iAmWoman": "Je suis une femme",
     "iAmMan": "Je suis un homme",
     "getStarted": "Commencer",
@@ -720,5 +720,39 @@
     "toGold": "Voir Gold",
     "empty": "Personne n'attend ta réponse pour l'instant. Reviens plus tard.",
     "left": "Encore en attente : {{count}}"
+  },
+  "verify": {
+    "title": "Vérifier",
+    "badge": "Pièce d'identité vérifiée",
+    "profileRow": "Vérifier ton profil",
+    "profileHint": "Avec pièce d'identité et selfie. Facultatif – tu reçois le badge «Pièce d'identité vérifiée».",
+    "profileDone": "Ton profil affiche le badge.",
+    "intro": "Montre aux autres que tu es une vraie personne. Après la vérification, ton profil affiche le badge «Pièce d'identité vérifiée».",
+    "howTitle": "Comment ça marche",
+    "step1": "Photographie ta pièce d'identité (passeport, carte d'identité ou permis de conduire).",
+    "step2": "Fais une courte vidéo selfie. Ainsi, on voit que c'est bien toi.",
+    "step3": "Tu reçois le résultat en quelques minutes.",
+    "privacyTitle": "Tes données",
+    "privacy": "La vérification est faite par notre partenaire Veriff. Ta pièce d'identité et ton selfie sont stockés dans l'UE (Irlande) et supprimés après 3 mois. shayra ne garde que le résultat – jamais ta pièce d'identité ni ton selfie. La date de naissance et le sexe sur ta pièce doivent correspondre à ton profil.",
+    "voluntary": "Facultatif. Tu peux utiliser shayra sans vérification.",
+    "start": "Vérifier maintenant",
+    "checking": "Tes informations sont en cours de vérification. Cela ne prend généralement que quelques minutes.",
+    "refresh": "Actualiser",
+    "doneText": "Merci ! Les autres voient maintenant sur ton profil que ta pièce d'identité est vérifiée.",
+    "declined": "La vérification n'a malheureusement pas abouti, p. ex. à cause d'une photo floue. Tu peux réessayer.",
+    "attemptsLeft": "Essais restants : {{count}}",
+    "lastTry": "Dernier essai : {{date}}",
+    "mismatch": "Les informations de ta pièce d'identité ne correspondent pas à ton profil (date de naissance ou sexe).",
+    "photoMismatch": "Ta photo principale ne correspond pas au selfie de la vérification. Le badge a donc été retiré.",
+    "support": "Contacte notre support pour que nous puissions clarifier cela ensemble.",
+    "blocked": "Tu as utilisé tes 3 essais ce mois-ci. Tu pourras réessayer dans 30 jours.",
+    "errors": {
+      "already_verified": "Ton profil est déjà vérifié.",
+      "too_many_attempts": "Tu as utilisé tes 3 essais ce mois-ci.",
+      "profile_incomplete": "Complète d'abord ton profil.",
+      "rate_limited": "Trop d'essais aujourd'hui. Réessaie demain.",
+      "not_configured": "La vérification n'est pas disponible pour le moment. Réessaie plus tard.",
+      "error": "Ça n'a pas marché. Réessaie, s'il te plaît."
+    }
   }
 }

@@ -5,7 +5,7 @@
     "pointMarriage": "Hanya niat yang serius – dengan tujuan menikah",
     "pointPhotos": "Foto tetap terlindungi sampai ada ketertarikan dari kedua pihak",
     "pointWali": "Mode wali: keluarga ikut serta jika Anda mau",
-    "pointVerified": "Profil diverifikasi dengan swafoto",
+    "pointVerified": "Verifikasi opsional dengan kartu identitas dan selfie",
     "iAmWoman": "Saya seorang perempuan",
     "iAmMan": "Saya seorang laki-laki",
     "getStarted": "Mulai",
@@ -720,5 +720,39 @@
     "toGold": "Lihat Gold",
     "empty": "Saat ini tidak ada yang menunggu jawabanmu. Lihat lagi nanti.",
     "left": "Masih menunggu: {{count}}"
+  },
+  "verify": {
+    "title": "Verifikasi",
+    "badge": "Identitas terverifikasi",
+    "profileRow": "Verifikasi profilmu",
+    "profileHint": "Dengan kartu identitas dan selfie. Opsional – kamu mendapat lencana «Identitas terverifikasi».",
+    "profileDone": "Profilmu menampilkan lencana.",
+    "intro": "Tunjukkan bahwa kamu orang sungguhan. Setelah verifikasi, profilmu menampilkan lencana «Identitas terverifikasi».",
+    "howTitle": "Caranya",
+    "step1": "Foto kartu identitasmu (paspor, KTP atau SIM).",
+    "step2": "Rekam video selfie singkat. Dengan begitu terlihat bahwa itu memang kamu.",
+    "step3": "Kamu mendapat hasilnya dalam beberapa menit.",
+    "privacyTitle": "Datamu",
+    "privacy": "Verifikasi dilakukan oleh mitra kami Veriff. Kartu identitas dan selfiemu disimpan di UE (Irlandia) dan dihapus setelah 3 bulan. shayra hanya menyimpan hasilnya – tidak pernah kartu identitas atau selfiemu. Tanggal lahir dan jenis kelamin di kartu identitas harus sesuai dengan profilmu.",
+    "voluntary": "Opsional. Kamu bisa memakai shayra tanpa verifikasi.",
+    "start": "Verifikasi sekarang",
+    "checking": "Datamu sedang diperiksa. Biasanya hanya beberapa menit.",
+    "refresh": "Muat ulang",
+    "doneText": "Terima kasih! Sekarang orang lain melihat di profilmu bahwa identitasmu terverifikasi.",
+    "declined": "Sayangnya verifikasi tidak berhasil, misalnya karena foto buram. Kamu bisa mencoba lagi.",
+    "attemptsLeft": "Sisa percobaan: {{count}}",
+    "lastTry": "Percobaan terakhir: {{date}}",
+    "mismatch": "Data di kartu identitasmu tidak sesuai dengan profilmu (tanggal lahir atau jenis kelamin).",
+    "photoMismatch": "Foto utamamu tidak sesuai dengan selfie dari verifikasi. Karena itu lencana dihapus.",
+    "support": "Silakan hubungi tim dukungan kami agar kita bisa menyelesaikannya bersama.",
+    "blocked": "Kamu sudah memakai 3 percobaan bulan ini. Kamu bisa mencoba lagi dalam 30 hari.",
+    "errors": {
+      "already_verified": "Profilmu sudah terverifikasi.",
+      "too_many_attempts": "Kamu sudah memakai 3 percobaan bulan ini.",
+      "profile_incomplete": "Silakan lengkapi profilmu dulu.",
+      "rate_limited": "Terlalu banyak percobaan hari ini. Silakan coba lagi besok.",
+      "not_configured": "Verifikasi sedang tidak tersedia. Silakan coba nanti.",
+      "error": "Itu tidak berhasil. Silakan coba lagi."
+    }
   }
 }

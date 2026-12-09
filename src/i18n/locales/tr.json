@@ -5,7 +5,7 @@
     "pointMarriage": "Yalnızca ciddi niyetler – hedef evlilik",
     "pointPhotos": "Fotoğraflar karşılıklı ilgiye kadar korunur",
     "pointWali": "Veli modu: dilerseniz aileniz de yanınızda",
-    "pointVerified": "Profiller selfie ile doğrulanır",
+    "pointVerified": "Kimlik ve selfie ile isteğe bağlı doğrulama",
     "iAmWoman": "Ben bir kadınım",
     "iAmMan": "Ben bir erkeğim",
     "getStarted": "Başla",
@@ -720,5 +720,39 @@
     "toGold": "Gold'u gör",
     "empty": "Şu anda kimse yanıtını beklemiyor. Daha sonra tekrar bak.",
     "left": "Bekleyen: {{count}}"
+  },
+  "verify": {
+    "title": "Doğrula",
+    "badge": "Kimlik doğrulandı",
+    "profileRow": "Profilini doğrula",
+    "profileHint": "Kimlik ve selfie ile. İsteğe bağlı – «Kimlik doğrulandı» rozetini alırsın.",
+    "profileDone": "Profilinde rozet görünüyor.",
+    "intro": "Başkalarına gerçek biri olduğunu göster. Doğrulamadan sonra profilinde «Kimlik doğrulandı» rozeti görünür.",
+    "howTitle": "Nasıl çalışır",
+    "step1": "Kimliğinin fotoğrafını çek (pasaport, kimlik kartı veya ehliyet).",
+    "step2": "Kısa bir selfie videosu çek. Böylece gerçekten sen olduğun görülür.",
+    "step3": "Sonucu birkaç dakika içinde alırsın.",
+    "privacyTitle": "Verilerin",
+    "privacy": "Doğrulamayı ortağımız Veriff yapar. Kimliğin ve selfie'n AB'de (İrlanda) saklanır ve 3 ay sonra silinir. shayra yalnızca sonucu saklar – kimliğini veya selfie'ni asla. Kimlikteki doğum tarihi ve cinsiyet profilinle uyuşmalıdır.",
+    "voluntary": "İsteğe bağlı. shayra'yı doğrulama yapmadan da kullanabilirsin.",
+    "start": "Şimdi doğrula",
+    "checking": "Bilgilerin kontrol ediliyor. Bu genellikle sadece birkaç dakika sürer.",
+    "refresh": "Yenile",
+    "doneText": "Teşekkürler! Artık başkaları profilinde kimliğinin doğrulandığını görüyor.",
+    "declined": "Doğrulama maalesef olmadı, örneğin bulanık bir fotoğraf yüzünden. Tekrar deneyebilirsin.",
+    "attemptsLeft": "Kalan deneme: {{count}}",
+    "lastTry": "Son deneme: {{date}}",
+    "mismatch": "Kimliğindeki bilgiler profilinle uyuşmuyor (doğum tarihi veya cinsiyet).",
+    "photoMismatch": "Ana fotoğrafın doğrulamadaki selfie ile uyuşmuyor. Bu yüzden rozet kaldırıldı.",
+    "support": "Lütfen birlikte çözebilmemiz için destek ekibimize başvur.",
+    "blocked": "Bu ayki 3 deneme hakkını kullandın. 30 gün sonra tekrar deneyebilirsin.",
+    "errors": {
+      "already_verified": "Profilin zaten doğrulandı.",
+      "too_many_attempts": "Bu ayki 3 deneme hakkını kullandın.",
+      "profile_incomplete": "Lütfen önce profilini tamamla.",
+      "rate_limited": "Bugün çok fazla deneme. Lütfen yarın tekrar dene.",
+      "not_configured": "Doğrulama şu anda kullanılamıyor. Lütfen daha sonra dene.",
+      "error": "Olmadı. Lütfen tekrar dene."
+    }
   }
 }

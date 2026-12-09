@@ -70,6 +70,7 @@ export function ProfileCard({ card, gender, photos, photosLoading, onInterest, b
           {photosLoading && !uri ? <ActivityIndicator color={app.accent} /> : null}
           <View style={styles.badges}>
             {card.is_demo ? <Badge label={t('discover.demo')} /> : null}
+            {card.verified_level >= 1 ? <Badge label={`✓ ${t('verify.badge')}`} /> : null}
             {card.is_new ? <Badge label={t('discover.new')} /> : null}
             {endorsements?.length ? <Badge label={t('discover.endorsedBy', { count: endorsements.length })} /> : null}
           </View>
@@ -196,7 +197,7 @@ const styles = StyleSheet.create({
   photoWrap: { position: 'relative', zIndex: 2, elevation: 4 },
   img: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%' },
   photo: { aspectRatio: 3 / 4, borderTopLeftRadius: 20, borderTopRightRadius: 20, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
-  badges: { position: 'absolute', top: 12, start: 12, flexDirection: 'row', gap: 6 },
+  badges: { position: 'absolute', top: 12, start: 12, end: 12, flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   badge: { backgroundColor: 'rgba(255,255,255,0.92)', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
   badgeText: { fontFamily: fonts.bodySemiBold, fontSize: 12, color: brand.navy },
   dots: { position: 'absolute', top: 10, alignSelf: 'center', flexDirection: 'row', gap: 5 },

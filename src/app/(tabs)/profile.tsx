@@ -66,6 +66,7 @@ export default function Profile() {
     setSavingPush(false);
   };
   // Ghost-Modus (Etappe 6.4): ob er erlaubt ist, entscheidet der Server (Gold, oder Frau in CH/GCC)
+  const verified = (profile?.verified_level ?? 0) >= 1;
   const [plan, setPlan] = useState<Plan | null>(null);
   const [ghostOn, setGhostOn] = useState<boolean | null>(null);
   const [savingGhost, setSavingGhost] = useState(false);
@@ -152,6 +153,16 @@ export default function Profile() {
           />
         </>
       ) : null}
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => router.push('/verify')}
+        style={({ pressed }) => [styles.row, { borderColor: theme.app.border, backgroundColor: theme.app.surface, opacity: pressed ? 0.7 : 1 }]}
+      >
+        <Text style={[styles.rowTitle, { color: theme.app.accent }]}>
+          {verified ? `✓ ${t('verify.badge')}` : t('verify.profileRow')}
+        </Text>
+        <Text style={[styles.rowHint, { color: theme.app.textMuted }]}>{verified ? t('verify.profileDone') : t('verify.profileHint')}</Text>
+      </Pressable>
       <Pressable
         accessibilityRole="button"
         onPress={() => router.push('/gold')}
