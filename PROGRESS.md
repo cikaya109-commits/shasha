@@ -436,3 +436,13 @@ Entscheidungen (8.12.2026):
 - 3 «Interesse an dir»: nur die letzten 90 Tage, höchstens 100, Anzeige «99+».
 - Migration 20261214110000_sicherheit_6.sql (live). DB 148/148, Jest 376/376.
 - Etappe 6 damit abgeschlossen.
+
+## Etappe 5.5: Ausweis + Selfie (Veriff)
+Entscheidungen (9.12.2026): Veriff «Essential» (Ausweis + Selfie + Lebendigkeitstest; Selfie allein gibt es nur im Grosskunden-Vertrag). Freiwillig mit Abzeichen «Ausweis geprüft». A1: Abzeichen sofort nach Bestehen, wenn Geburtsdatum und Geschlecht passen; danach vergleicht die Moderation Veriff-Selfie und Hauptfoto. Höchstens 3 Prüfungen in 30 Tagen. Abweichung beim Geburtsdatum/Geschlecht → kein Abzeichen, Hinweis an den Support. Bis zum Start mit dem Veriff-Testkonto, bezahlter Tarif (mind. 49 USD/Monat) erst ab Start. Daten bei Veriff in Irland, Löschung nach 3 Monaten.
+
+### 5.5.1 Datenbank
+- Tabelle verifications: nur Stand (gestartet, eingereicht, bestanden, abgelehnt, Abweichung …), Grund, Zeitpunkt. Nie Ausweisnummer, Ausweisbild oder Selfie. Person sieht nur Stand und Grund, nicht die Sitzungsnummer.
+- verified_level 1 = Ausweis + Selfie geprüft. Setzt nur der Server (verify_update), doppelte/späte Meldungen ändern einen Entscheid nicht.
+- Fotovergleich: private.verify_photo_queue (neu bestanden oder Hauptfoto seither gewechselt), verify_photo_result(user, ok) für die Moderation; passt nicht → Abzeichen weg. Admin-Seite in Etappe 7.
+- Grenzen: 3 Entscheide in 30 Tagen (abgebrochene zählen nicht), höchstens 10 Starts pro Tag.
+- Migration 20261215100000_verifizierung.sql (live). Tests 150_verifizierung.sql (5); DB 153/153.
