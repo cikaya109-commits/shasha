@@ -292,7 +292,8 @@
       "alreadyRegistered": "You are already registered.",
       "network": "No connection. Please check your internet.",
       "unknown": "Something went wrong. Please try again.",
-      "invalidBirthdate": "Please enter a valid date."
+      "invalidBirthdate": "Please enter a valid date.",
+      "phoneBlocked": "This number is blocked for shayra."
     }
   },
   "legal": {
@@ -873,5 +874,30 @@
     "discoverText": "Nobody sees you right now and you get no new suggestions. Your chats continue.",
     "end": "End pause",
     "error": "That didn't work. Please try again."
+  },
+  "deleteAccount": {
+    "title": "Delete account",
+    "intro": "We're sorry to see you go. This is what happens when you delete your account:",
+    "point1": "Your profile is immediately invisible to everyone.",
+    "point2": "Your matches and chats disappear, for the others too.",
+    "point3": "After 30 days everything is permanently deleted: profile, photos, voice messages and answers.",
+    "point4": "Until then you can change your mind: just log in again and tap «Keep account».",
+    "storeHint": "Your Gold subscription keeps running. Please cancel it yourself in your phone's settings (Apple ID → Subscriptions).",
+    "word": "DELETE",
+    "typeLabel": "To be safe: type {{word}}",
+    "confirm": "Delete account",
+    "cancel": "Cancel",
+    "error": "That didn't work. Please try again.",
+    "doneTitle": "Your account is being deleted",
+    "doneText": "You are now invisible to everyone. On {{date}} everything will be permanently deleted. Until then you can log in again and keep your account.",
+    "doneButton": "Done",
+    "pendingTitle": "Account being deleted",
+    "pendingText": "You deleted your account. On {{date}} everything will be permanently deleted. Would you like to keep your account?",
+    "keep": "Keep account"
+  },
+  "lastChance": {
+    "title": "Important notice",
+    "text": "Your previous account was blocked for breaking the shayra rules. This is your last chance: if you break the rules again, your number will be blocked permanently.",
+    "ok": "Understood"
   }
 }

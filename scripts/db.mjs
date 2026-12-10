@@ -85,7 +85,9 @@ async function test() {
   const dir = path.join(root, 'supabase', 'tests');
   const pending = process.argv.includes('--pending') ? (await pendingMigrations()).join('\n;\n') : '';
   const prelude = pending + '\n' + fs.readFileSync(path.join(dir, '_helpers.sql'), 'utf8');
-  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.sql') && !f.startsWith('_')).sort();
+  const onlyAt = process.argv.indexOf('--only');            // z. B. --only 190 (nur diese Test-Datei)
+  const only = onlyAt > 0 ? process.argv[onlyAt + 1] : '';
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.sql') && !f.startsWith('_') && f.startsWith(only)).sort();
   let passed = 0;
   let failed = 0;
   for (const file of files) {

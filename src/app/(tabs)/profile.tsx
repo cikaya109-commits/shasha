@@ -307,6 +307,9 @@ export default function Profile() {
       >
         <Text style={[styles.linkText, { color: app.accent }]}>{t('profile.signOut')}</Text>
       </Pressable>
+      <Pressable accessibilityRole="button" onPress={() => router.push('/delete-account')} style={({ pressed }) => [styles.deleteLink, { opacity: pressed ? 0.6 : 1 }]}>
+        <Text style={[styles.linkText, { color: app.error }]}>{t('deleteAccount.title')}</Text>
+      </Pressable>
     </AppScreen>
   );
 }
@@ -314,6 +317,7 @@ export default function Profile() {
 const styles = StyleSheet.create({
   link: { height: 48, borderRadius: 999, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
   linkText: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
+  deleteLink: { height: 44, alignItems: 'center', justifyContent: 'center' },
   row: { borderRadius: 18, borderWidth: 1, padding: 16, gap: 4 },
   rowTitle: { fontFamily: fonts.bodySemiBold, fontSize: 16 },
   rowHint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20 },

@@ -292,7 +292,8 @@
       "alreadyRegistered": "Du bist bereits registriert.",
       "network": "Keine Verbindung. Bitte prüfe dein Internet.",
       "unknown": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
-      "invalidBirthdate": "Bitte gib ein gültiges Datum ein."
+      "invalidBirthdate": "Bitte gib ein gültiges Datum ein.",
+      "phoneBlocked": "Diese Nummer ist für shayra gesperrt."
     }
   },
   "legal": {
@@ -873,5 +874,30 @@
     "discoverText": "Niemand sieht dich gerade, und du bekommst keine neuen Vorschläge. Deine Chats laufen weiter.",
     "end": "Pause beenden",
     "error": "Das hat nicht geklappt. Bitte versuche es nochmal."
+  },
+  "deleteAccount": {
+    "title": "Konto löschen",
+    "intro": "Schade, dass du gehst. Das passiert, wenn du dein Konto löschst:",
+    "point1": "Dein Profil ist sofort für alle unsichtbar.",
+    "point2": "Deine Matches und Chats verschwinden, auch bei den anderen.",
+    "point3": "Nach 30 Tagen wird alles endgültig gelöscht: Profil, Fotos, Sprachnachrichten und Antworten.",
+    "point4": "Bis dahin kannst du es dir anders überlegen: einfach wieder anmelden und «Konto behalten» tippen.",
+    "storeHint": "Dein Gold-Abo läuft weiter. Bitte kündige es selbst in den Einstellungen deines Handys (Apple-ID → Abonnements).",
+    "word": "LÖSCHEN",
+    "typeLabel": "Zur Sicherheit: Tippe {{word}} ein",
+    "confirm": "Konto löschen",
+    "cancel": "Abbrechen",
+    "error": "Das hat nicht geklappt. Bitte versuche es nochmal.",
+    "doneTitle": "Dein Konto wird gelöscht",
+    "doneText": "Du bist jetzt für alle unsichtbar. Am {{date}} wird alles endgültig gelöscht. Bis dahin kannst du dich wieder anmelden und dein Konto behalten.",
+    "doneButton": "Fertig",
+    "pendingTitle": "Konto wird gelöscht",
+    "pendingText": "Du hast dein Konto gelöscht. Am {{date}} wird alles endgültig gelöscht. Möchtest du dein Konto behalten?",
+    "keep": "Konto behalten"
+  },
+  "lastChance": {
+    "title": "Wichtiger Hinweis",
+    "text": "Dein früheres Konto wurde wegen Verstössen gegen die Regeln von shayra gesperrt. Das ist deine letzte Chance: Bei einem weiteren Verstoss wird deine Nummer dauerhaft gesperrt.",
+    "ok": "Verstanden"
   }
 }

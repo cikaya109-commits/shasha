@@ -15,12 +15,14 @@ export default function TabsLayout() {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const app = theme.app;
-  const { loading, registered, complete } = useAuth();
+  const { loading, registered, complete, profile } = useAuth();
   const { count } = useNotifications();
 
   // Die App-Seiten gibt es nur nach abgeschlossener Registrierung
   if (loading) return null;
   if (!registered) return <Redirect href="/" />;
+  if (profile?.deletion_requested_at) return <Redirect href="/account-deleting" />;
+  if (profile?.last_chance && !profile.last_chance_seen_at) return <Redirect href="/last-chance" />;
   if (!complete) return <Redirect href="/setup" />;
 
   return (

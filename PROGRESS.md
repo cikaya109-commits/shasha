@@ -547,3 +547,18 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - 1 Nur man selbst kann die eigene Pause ein- und ausschalten (Datenbank-Regel, Test). Risiko gering.
 - 2 Pausierte Person bleibt in bestehenden Chats sichtbar (gewollt: Pause stoppt nur Neues). Risiko gering; wer jemanden nicht mehr sehen will, nutzt «Blockieren».
 - 3 Keine neuen Daten, die andere lesen können. Risiko keins.
+
+## Konto löschen und Nummern-Sperre (10.12.2026)
+- Profil → ganz unten roter Link «Konto löschen» → Erklär-Seite (sofort unsichtbar; Matches/Chats weg, auch bei den anderen; nach 30 Tagen endgültig; bis dahin «Konto behalten»). Bei Gold mit Verlängerung: Hinweis, das Apple-Abo selbst zu kündigen.
+- Bestätigung: Wort eintippen (DE «LÖSCHEN», in jeder Sprache ein eigenes Wort; Gross/klein und Umlaute egal). Danach Bestätigung mit Datum, dann abmelden.
+- Wieder anmelden innerhalb von 30 Tagen → Seite «Konto wird gelöscht» mit «Konto behalten» oder «Abmelden». Sonst kann das Konto nichts mehr tun (Server: account_deleting).
+- Endgültig: neue Serverfunktion **account-purge** (stündlich per Zeitplan, Passwort im Vault). Löscht Fotos (beide Ablagen), Sprachnachrichten der gelöschten Gespräche und die Anmeldung; alles Verknüpfte verschwindet mit. Live getestet mit einem Wegwerf-Konto (gelöscht, nichts übrig). Aufruf ohne Passwort → abgelehnt (403).
+- Nummern-Sperre (Entscheid: höchstens 2 Möglichkeiten): Bei einer Sperre speichert der Server nur einen unlesbaren Fingerabdruck der Nummer (HMAC, eigener Schlüssel im Vault) mit Zähler. 1 Sperre → Neuanmeldung möglich, vorher Seite «Wichtiger Hinweis – letzte Chance» mit «Verstanden». 2 Sperren → Nummer dauerhaft gesperrt («Diese Nummer ist für shayra gesperrt.»). Entsperren (Irrtum) zählt zurück. Normale Konten hinterlassen nichts.
+- Migration 20261219100000_konto_loeschen.sql (live). DB 160/160 (neu: Test 190), Jest 431/431, Typprüfung ok. Bild: docs/design/vergleich/k1_konto_loeschen.png. Braucht neuen App-Bau.
+- Neu: `node scripts/db.mjs test --only 190` testet nur eine Datei.
+
+### Sicherheits-Check Konto löschen
+- 1 Nur man selbst kann das eigene Konto löschen oder behalten; endgültig löschen kann nur der Server (Tests). Risiko gering.
+- 2 Fingerabdrücke gesperrter Nummern: nicht zurückrechenbar ohne den Schlüssel im Vault; die App kann sie nicht lesen (Test). Muss in der Datenschutzerklärung stehen (Etappe 7: rechtliche Seiten). Risiko gering.
+- 3 Daten bei Fremdanbietern bleiben nach dem Löschen: Veriff (Ausweisprüfung) und RevenueCat (Kaufverlauf) haben eigene Löschfristen. Vorschlag: in der Datenschutzerklärung nennen; bei Bedarf später automatisch dort Löschung anfragen. Risiko mittel (rechtlich), braucht deinen Entscheid.
+- 4 Google Play verlangt zusätzlich einen Lösch-Link im Web. Vorschlag: zusammen mit den rechtlichen Seiten bauen. Risiko gering (nur für Android).

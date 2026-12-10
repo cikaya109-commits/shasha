@@ -292,7 +292,8 @@
       "alreadyRegistered": "Zaten kayıtlısın.",
       "network": "Bağlantı yok. Lütfen internetini kontrol et.",
       "unknown": "Bir şeyler ters gitti. Lütfen tekrar dene.",
-      "invalidBirthdate": "Lütfen geçerli bir tarih gir."
+      "invalidBirthdate": "Lütfen geçerli bir tarih gir.",
+      "phoneBlocked": "Bu numara shayra için engellendi."
     }
   },
   "legal": {
@@ -873,5 +874,30 @@
     "discoverText": "Şu anda kimse seni görmüyor ve yeni öneri almıyorsun. Sohbetlerin devam ediyor.",
     "end": "Duraklatmayı bitir",
     "error": "Olmadı. Lütfen tekrar dene."
+  },
+  "deleteAccount": {
+    "title": "Hesabı sil",
+    "intro": "Gitmene üzüldük. Hesabını sildiğinde şunlar olur:",
+    "point1": "Profilin hemen herkes için görünmez olur.",
+    "point2": "Eşleşmelerin ve sohbetlerin kaybolur, karşı taraf için de.",
+    "point3": "30 gün sonra her şey kalıcı olarak silinir: profil, fotoğraflar, sesli mesajlar ve cevaplar.",
+    "point4": "O zamana kadar fikrini değiştirebilirsin: tekrar giriş yap ve «Hesabı koru»ya dokun.",
+    "storeHint": "Gold aboneliğin devam ediyor. Lütfen telefonunun ayarlarından kendin iptal et (Apple Kimliği → Abonelikler).",
+    "word": "SİL",
+    "typeLabel": "Güvenlik için {{word}} yaz",
+    "confirm": "Hesabı sil",
+    "cancel": "Vazgeç",
+    "error": "Olmadı. Lütfen tekrar dene.",
+    "doneTitle": "Hesabın siliniyor",
+    "doneText": "Artık herkes için görünmezsin. {{date}} tarihinde her şey kalıcı olarak silinecek. O zamana kadar tekrar giriş yapıp hesabını koruyabilirsin.",
+    "doneButton": "Tamam",
+    "pendingTitle": "Hesap siliniyor",
+    "pendingText": "Hesabını sildin. {{date}} tarihinde her şey kalıcı olarak silinecek. Hesabını korumak ister misin?",
+    "keep": "Hesabı koru"
+  },
+  "lastChance": {
+    "title": "Önemli uyarı",
+    "text": "Önceki hesabın shayra kurallarını ihlal ettiği için engellendi. Bu son şansın: Bir ihlal daha olursa numaran kalıcı olarak engellenir.",
+    "ok": "Anladım"
   }
 }

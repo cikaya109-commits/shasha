@@ -292,7 +292,8 @@
       "alreadyRegistered": "Kamu sudah terdaftar.",
       "network": "Tidak ada koneksi. Periksa internetmu.",
       "unknown": "Terjadi kesalahan. Silakan coba lagi.",
-      "invalidBirthdate": "Masukkan tanggal yang valid."
+      "invalidBirthdate": "Masukkan tanggal yang valid.",
+      "phoneBlocked": "Nomor ini diblokir untuk shayra."
     }
   },
   "legal": {
@@ -873,5 +874,30 @@
     "discoverText": "Saat ini tidak ada yang melihatmu dan kamu tidak mendapat saran baru. Chat-mu tetap berjalan.",
     "end": "Akhiri jeda",
     "error": "Itu tidak berhasil. Silakan coba lagi."
+  },
+  "deleteAccount": {
+    "title": "Hapus akun",
+    "intro": "Sayang sekali kamu pergi. Ini yang terjadi saat kamu menghapus akun:",
+    "point1": "Profilmu langsung tidak terlihat oleh siapa pun.",
+    "point2": "Match dan chat-mu hilang, juga di pihak lain.",
+    "point3": "Setelah 30 hari semuanya dihapus permanen: profil, foto, pesan suara, dan jawaban.",
+    "point4": "Sampai saat itu kamu bisa berubah pikiran: masuk lagi dan ketuk «Simpan akun».",
+    "storeHint": "Langganan Gold-mu tetap berjalan. Batalkan sendiri di pengaturan ponselmu (Apple ID → Langganan).",
+    "word": "HAPUS",
+    "typeLabel": "Demi keamanan: ketik {{word}}",
+    "confirm": "Hapus akun",
+    "cancel": "Batal",
+    "error": "Itu tidak berhasil. Silakan coba lagi.",
+    "doneTitle": "Akunmu sedang dihapus",
+    "doneText": "Kamu sekarang tidak terlihat oleh siapa pun. Pada {{date}} semuanya akan dihapus permanen. Sampai saat itu kamu bisa masuk lagi dan menyimpan akunmu.",
+    "doneButton": "Selesai",
+    "pendingTitle": "Akun sedang dihapus",
+    "pendingText": "Kamu telah menghapus akunmu. Pada {{date}} semuanya akan dihapus permanen. Mau menyimpan akunmu?",
+    "keep": "Simpan akun"
+  },
+  "lastChance": {
+    "title": "Pemberitahuan penting",
+    "text": "Akunmu sebelumnya diblokir karena melanggar aturan shayra. Ini kesempatan terakhirmu: jika melanggar lagi, nomormu akan diblokir permanen.",
+    "ok": "Mengerti"
   }
 }

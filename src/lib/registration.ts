@@ -12,6 +12,7 @@ export type RegistrationError =
   | 'phoneNotConfirmed'
   | 'consentsMissing'
   | 'alreadyRegistered'
+  | 'phoneBlocked'
   | 'network'
   | 'unknown';
 
@@ -23,6 +24,7 @@ export function mapError(error: unknown): RegistrationError {
   if (msg.includes('phone_not_confirmed')) return 'phoneNotConfirmed';
   if (msg.includes('consents_missing')) return 'consentsMissing';
   if (msg.includes('already_registered')) return 'alreadyRegistered';
+  if (msg.includes('phone_blocked')) return 'phoneBlocked';
   if (code === 'otp_expired' || msg.includes('expired or is invalid') || msg.includes('invalid otp')) return 'codeInvalid';
   if (code === 'over_sms_send_rate_limit' || code === 'over_request_rate_limit' || msg.includes('rate limit') || msg.includes('for security purposes'))
     return 'tooManyRequests';

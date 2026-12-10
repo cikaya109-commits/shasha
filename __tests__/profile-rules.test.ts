@@ -12,6 +12,9 @@ const empty: Omit<Profile, 'id' | 'gender'> = {
   push_enabled: true,
   push_preview: false,
   is_paused: false,
+  deletion_requested_at: null,
+  last_chance: false,
+  last_chance_seen_at: null,
   review_paused_at: null,
   photo_count: 0,
 };

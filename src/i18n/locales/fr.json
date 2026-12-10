@@ -292,7 +292,8 @@
       "alreadyRegistered": "Tu es déjà inscrit·e.",
       "network": "Pas de connexion. Vérifie ton accès internet.",
       "unknown": "Une erreur est survenue. Réessaie.",
-      "invalidBirthdate": "Saisis une date valide."
+      "invalidBirthdate": "Saisis une date valide.",
+      "phoneBlocked": "Ce numéro est bloqué sur shayra."
     }
   },
   "legal": {
@@ -873,5 +874,30 @@
     "discoverText": "Personne ne te voit en ce moment et tu ne reçois pas de nouvelles suggestions. Tes chats continuent.",
     "end": "Terminer la pause",
     "error": "Cela n'a pas fonctionné. Réessaie, s'il te plaît."
+  },
+  "deleteAccount": {
+    "title": "Supprimer le compte",
+    "intro": "Dommage que tu partes. Voici ce qui se passe quand tu supprimes ton compte :",
+    "point1": "Ton profil devient immédiatement invisible pour tout le monde.",
+    "point2": "Tes matchs et tes chats disparaissent, aussi chez les autres.",
+    "point3": "Après 30 jours, tout est supprimé définitivement : profil, photos, messages vocaux et réponses.",
+    "point4": "D'ici là, tu peux changer d'avis : reconnecte-toi et appuie sur « Garder le compte ».",
+    "storeHint": "Ton abonnement Gold continue. Résilie-le toi-même dans les réglages de ton téléphone (identifiant Apple → Abonnements).",
+    "word": "SUPPRIMER",
+    "typeLabel": "Par sécurité : tape {{word}}",
+    "confirm": "Supprimer le compte",
+    "cancel": "Annuler",
+    "error": "Cela n'a pas fonctionné. Réessaie, s'il te plaît.",
+    "doneTitle": "Ton compte va être supprimé",
+    "doneText": "Tu es maintenant invisible pour tout le monde. Le {{date}}, tout sera supprimé définitivement. D'ici là, tu peux te reconnecter et garder ton compte.",
+    "doneButton": "Terminé",
+    "pendingTitle": "Compte en cours de suppression",
+    "pendingText": "Tu as supprimé ton compte. Le {{date}}, tout sera supprimé définitivement. Veux-tu garder ton compte ?",
+    "keep": "Garder le compte"
+  },
+  "lastChance": {
+    "title": "Avis important",
+    "text": "Ton ancien compte a été bloqué pour non-respect des règles de shayra. C'est ta dernière chance : en cas de nouvelle infraction, ton numéro sera bloqué définitivement.",
+    "ok": "Compris"
   }
 }

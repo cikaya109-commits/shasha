@@ -40,6 +40,8 @@ export default function ProfileSetup() {
   const { loading, profile } = useAuth();
   if (loading) return null;
   if (!profile) return <Redirect href="/" />;
+  if (profile.deletion_requested_at) return <Redirect href="/account-deleting" />;
+  if (profile.last_chance && !profile.last_chance_seen_at) return <Redirect href="/last-chance" />;
   return <Wizard profile={profile} />;
 }
 
