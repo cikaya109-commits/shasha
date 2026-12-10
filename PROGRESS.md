@@ -586,7 +586,7 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Neue Serverfunktion **admin-photos** (scharfe Fotos, Links 5 Min., nur vom Browser der erlaubten Seite, Rechte prüft die Datenbank mit dem Login der Person).
 - Supabase-Anmeldung: E-Mail eingeschaltet (nur für die Verwaltung), Passwort mind. 12 Zeichen, Rücksprung nur auf /admin.
 - Migration 20261220100000_verwaltung.sql (live). DB 162/162 (neu: Test 200), Jest 447/447. Bild: docs/design/vergleich/a1_verwaltung_login.png (Anmeldung; fremde Adresse abgelehnt). Webseite vom Mac neu veröffentlichen.
-- Offen: Admin-E-Mail in private.admin_emails eintragen (sobald genannt).
+- Admin-E-Mail eingetragen (die Adresse des Supabase-Kontos; steht nur in der Datenbank, nicht im Code).
 
 ### Sicherheits-Check Verwaltung
 - 1 E-Mail-Anmeldung ist für das ganze Projekt eingeschaltet, aber fremde Adressen werden von der Datenbank abgelehnt (Test, live geprüft: kein Konto entstanden). Risiko gering.
