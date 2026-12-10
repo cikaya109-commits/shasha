@@ -612,3 +612,4 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - 4 Missbrauch (viele Anfragen): höchstens 1 pro Tag und Person, Dateien höchstens 50 MB. Risiko gering.
 - 5 Die Serverfunktion lässt jede Herkunft zu (die App hat keine), braucht aber immer ein gültiges Login. Risiko gering.
 - 10.12.2026: Build 11 war noch mit altem Code gebaut (Zeile fehlte). Fehler behoben: auf dem iPhone erschien auf Rechtliches/Tazkiya/Verifizierung die Meldung «Expo Head: Add the handoff origin …». Seitentitel jetzt nur noch im Web (src/components/WebHead.tsx). Jest 454/454.
+- 10.12.2026: Build 12 auf dem Handy getestet: «Meine Daten herunterladen» (ZIP, Tagessperre) und Datenschutz-Seite ohne Meldung funktionieren.
