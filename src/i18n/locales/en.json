@@ -904,5 +904,22 @@
     "title": "Important notice",
     "text": "Your previous account was blocked for breaking the shayra rules. This is your last chance: if you break the rules again, your number will be blocked permanently.",
     "ok": "Understood"
+  },
+  "myData": {
+    "title": "Download my data",
+    "intro": "You can request a copy of all the data shayra. has stored about you. You will get a ZIP file.",
+    "includedTitle": "What's included",
+    "in1": "Account and profile, your answers and settings",
+    "in2": "Your own photos",
+    "in3": "Your matches (first name only) and your own messages",
+    "in4": "Your reports, blocks, endorsements, subscription and verifications",
+    "notIncluded": "Not included: other people's messages and profiles, and who reported you. This protects others.",
+    "rules": "The download link is valid for 1 hour. The file is deleted after 24 hours. You can request once per day.",
+    "request": "Request my data",
+    "readyTitle": "Your file is ready",
+    "readyText": "Tap «Download». The link is valid for 1 hour.",
+    "download": "Download",
+    "errorLimit": "You already made a request today. Please try again tomorrow.",
+    "errorFailed": "That didn't work. Please try again later."
   }
 }

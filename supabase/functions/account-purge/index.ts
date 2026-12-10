@@ -10,7 +10,7 @@ const url = Deno.env.get('SUPABASE_URL')!;
 const serviceKey = pickKey(Deno.env.get('SUPABASE_SECRET_KEYS'), Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'))!;
 const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
 
-const PHOTO_BUCKETS = ['photos-full', 'photos-blur'];
+const PHOTO_BUCKETS = ['photos-full', 'photos-blur', 'exports']; // eigene Ordner <id>/ (Fotos und Daten-Exporte)
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });

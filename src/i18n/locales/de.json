@@ -904,5 +904,22 @@
     "title": "Wichtiger Hinweis",
     "text": "Dein früheres Konto wurde wegen Verstössen gegen die Regeln von shayra gesperrt. Das ist deine letzte Chance: Bei einem weiteren Verstoss wird deine Nummer dauerhaft gesperrt.",
     "ok": "Verstanden"
+  },
+  "myData": {
+    "title": "Meine Daten herunterladen",
+    "intro": "Du kannst eine Kopie aller Daten anfordern, die shayra. über dich gespeichert hat. Du bekommst eine ZIP-Datei.",
+    "includedTitle": "Das ist enthalten",
+    "in1": "Konto und Profil, deine Antworten und Einstellungen",
+    "in2": "Deine eigenen Fotos",
+    "in3": "Deine Matches (nur Vorname) und deine eigenen Nachrichten",
+    "in4": "Deine Meldungen, Blockierungen, Empfehlungen, Abo und Verifizierungen",
+    "notIncluded": "Nicht enthalten: Nachrichten und Profile anderer Personen und wer dich gemeldet hat. Das schützt die anderen.",
+    "rules": "Der Download-Link gilt 1 Stunde. Die Datei wird nach 24 Stunden gelöscht. Du kannst einmal pro Tag anfordern.",
+    "request": "Daten anfordern",
+    "readyTitle": "Deine Datei ist bereit",
+    "readyText": "Tippe auf «Herunterladen». Der Link gilt 1 Stunde.",
+    "download": "Herunterladen",
+    "errorLimit": "Du hast heute schon angefordert. Bitte versuche es morgen wieder.",
+    "errorFailed": "Das hat nicht geklappt. Bitte versuche es später noch einmal."
   }
 }

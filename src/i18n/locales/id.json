@@ -904,5 +904,22 @@
     "title": "Pemberitahuan penting",
     "text": "Akunmu sebelumnya diblokir karena melanggar aturan shayra. Ini kesempatan terakhirmu: jika melanggar lagi, nomormu akan diblokir permanen.",
     "ok": "Mengerti"
+  },
+  "myData": {
+    "title": "Unduh dataku",
+    "intro": "Kamu bisa meminta salinan semua data yang disimpan shayra. tentang kamu. Kamu akan mendapat file ZIP.",
+    "includedTitle": "Yang termasuk",
+    "in1": "Akun dan profil, jawaban dan pengaturanmu",
+    "in2": "Foto-fotomu sendiri",
+    "in3": "Match-mu (hanya nama depan) dan pesanmu sendiri",
+    "in4": "Laporan, blokir, rekomendasi, langganan, dan verifikasimu",
+    "notIncluded": "Tidak termasuk: pesan dan profil orang lain, serta siapa yang melaporkanmu. Ini melindungi orang lain.",
+    "rules": "Tautan unduhan berlaku 1 jam. File dihapus setelah 24 jam. Kamu bisa meminta sekali sehari.",
+    "request": "Minta dataku",
+    "readyTitle": "File-mu sudah siap",
+    "readyText": "Ketuk «Unduh». Tautan berlaku 1 jam.",
+    "download": "Unduh",
+    "errorLimit": "Kamu sudah meminta hari ini. Silakan coba lagi besok.",
+    "errorFailed": "Itu tidak berhasil. Silakan coba lagi nanti."
   }
 }

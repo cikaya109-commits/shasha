@@ -904,5 +904,22 @@
     "title": "Önemli uyarı",
     "text": "Önceki hesabın shayra kurallarını ihlal ettiği için engellendi. Bu son şansın: Bir ihlal daha olursa numaran kalıcı olarak engellenir.",
     "ok": "Anladım"
+  },
+  "myData": {
+    "title": "Verilerimi indir",
+    "intro": "shayra.'nın senin hakkında kaydettiği tüm verilerin bir kopyasını isteyebilirsin. Bir ZIP dosyası alırsın.",
+    "includedTitle": "İçinde neler var",
+    "in1": "Hesap ve profil, cevapların ve ayarların",
+    "in2": "Kendi fotoğrafların",
+    "in3": "Eşleşmelerin (sadece ad) ve kendi mesajların",
+    "in4": "Şikâyetlerin, engellemelerin, tavsiyeler, abonelik ve doğrulamalar",
+    "notIncluded": "İçinde olmayanlar: başkalarının mesajları ve profilleri, seni kimin şikâyet ettiği. Bu, diğer kişileri korur.",
+    "rules": "İndirme bağlantısı 1 saat geçerlidir. Dosya 24 saat sonra silinir. Günde bir kez isteyebilirsin.",
+    "request": "Verilerimi iste",
+    "readyTitle": "Dosyan hazır",
+    "readyText": "«İndir»e dokun. Bağlantı 1 saat geçerlidir.",
+    "download": "İndir",
+    "errorLimit": "Bugün zaten istekte bulundun. Lütfen yarın tekrar dene.",
+    "errorFailed": "Olmadı. Lütfen daha sonra tekrar dene."
   }
 }

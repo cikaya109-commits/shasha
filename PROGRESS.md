@@ -596,3 +596,18 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - 4 Supabase verschickt Bestätigungs-E-Mails ohne eigenen Mail-Dienst nur an Mitglieder des Supabase-Teams und nur wenige pro Stunde. Vorschlag: als Admin-Adresse die E-Mail des Supabase-Kontos nehmen; später eigenen Mail-Dienst (z. B. für support@). Risiko gering.
 - 5 Die Verwaltung sieht Nummern, scharfe Fotos und gemeldete Chats. Jedes Lesen eines Chats steht im Protokoll; das Protokoll kann niemand ändern. Risiko gering.
 - 6 Beim Bildschirmfoto: ein Wegwerf-Admin-Konto anzulegen wurde von der Sicherheitsprüfung abgelehnt (richtig so). Darum gibt es nur Bilder der Anmeldeseite; die Bereiche dahinter sind durch Tests geprüft.
+
+## Daten herunterladen (10.12.2026)
+- App: Profil → Rechtliches → **«Meine Daten herunterladen»** (Seite /my-data). Erklärt, was drin ist und was nicht; Knopf «Daten anfordern», danach «Herunterladen» (öffnet den Link im Browser; kein neues Zusatzteil in der App).
+- Neue Serverfunktion **data-export**: fragt die Datenbank mit dem Login der Person (export_my_data), lädt die eigenen Fotos, baut eine ZIP-Datei (README.txt, data.json, photos/), legt sie privat im Speicher «exports/<id>/» ab und gibt einen Link zurück, der **1 Stunde** gilt.
+- Enthalten: Konto (Nummer, Zustimmungen), Profil, private Angaben, Werte-Antworten, Fotos, gegebenes Interesse, Matches (nur Vorname), **nur eigene Nachrichten**, Blockierungen, eigene Meldungen, Empfehlungen, Abo, Verifizierungen. Nicht enthalten: fremde Nachrichten/Profile, IDs anderer Personen, wer mich gemeldet hat, interne Felder und Speicherpfade.
+- **1 Anforderung pro Tag** (fehlgeschlagene zählen nicht). Datei wird nach **24 Stunden** gelöscht (stündliche Aufräum-Funktion); beim endgültigen Löschen eines Kontos wird auch der Export-Ordner geleert (account-purge v3).
+- Datenschutzerklärung Abschnitt 7 ergänzt. Texte in 7 Sprachen.
+- Migration 20261221100000_daten_export.sql (live). DB 163/163 (neu: Test 210), Jest 452/452, Typprüfung ok. Live geprüft mit Testkonto Omar: ZIP mit data.json und Foto, keine Speicherpfade drin; Tagessperre danach für Tests wieder freigegeben. Bild: docs/design/vergleich/daten-herunterladen.png.
+
+### Sicherheits-Check Daten herunterladen
+- 1 Wer den Download-Link hat, kann die Datei 1 Stunde lang laden (auch ohne Anmeldung). Der Link ist lang und zufällig und wird nur der Person angezeigt. Risiko gering; Vorschlag: so lassen.
+- 2 Nur eigene Daten: die Datenbank liest nur Zeilen der angemeldeten Person; der Server nimmt nur Fotos aus dem eigenen Ordner (Tests). Risiko gering.
+- 3 Sprachnachrichten: in data.json steht nur, dass es eine Sprachnachricht war (Dauer), die Tondatei selbst ist nicht in der ZIP. Vorschlag: später eigene Sprachnachrichten mit in die ZIP nehmen. Risiko gering (rechtlich: vollständige Kopie).
+- 4 Missbrauch (viele Anfragen): höchstens 1 pro Tag und Person, Dateien höchstens 50 MB. Risiko gering.
+- 5 Die Serverfunktion lässt jede Herkunft zu (die App hat keine), braucht aber immer ein gültiges Login. Risiko gering.

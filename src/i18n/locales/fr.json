@@ -904,5 +904,22 @@
     "title": "Avis important",
     "text": "Ton ancien compte a été bloqué pour non-respect des règles de shayra. C'est ta dernière chance : en cas de nouvelle infraction, ton numéro sera bloqué définitivement.",
     "ok": "Compris"
+  },
+  "myData": {
+    "title": "Télécharger mes données",
+    "intro": "Tu peux demander une copie de toutes les données que shayra. a enregistrées sur toi. Tu recevras un fichier ZIP.",
+    "includedTitle": "Ce qui est inclus",
+    "in1": "Compte et profil, tes réponses et réglages",
+    "in2": "Tes propres photos",
+    "in3": "Tes matchs (prénom seulement) et tes propres messages",
+    "in4": "Tes signalements, blocages, recommandations, abonnement et vérifications",
+    "notIncluded": "Non inclus : les messages et profils des autres personnes, ni qui t'a signalé·e. Cela protège les autres.",
+    "rules": "Le lien est valable 1 heure. Le fichier est supprimé après 24 heures. Tu peux faire une demande par jour.",
+    "request": "Demander mes données",
+    "readyTitle": "Ton fichier est prêt",
+    "readyText": "Appuie sur « Télécharger ». Le lien est valable 1 heure.",
+    "download": "Télécharger",
+    "errorLimit": "Tu as déjà fait une demande aujourd'hui. Réessaie demain.",
+    "errorFailed": "Cela n'a pas fonctionné. Réessaie plus tard."
   }
 }
