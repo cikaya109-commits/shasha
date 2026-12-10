@@ -196,7 +196,8 @@
       "micDenied": "Les messages vocaux ont besoin du micro. Tu peux l’autoriser dans les réglages du téléphone.",
       "upload": "Le message vocal n’a pas pu être envoyé. Merci de réessayer.",
       "discard": "Supprimer l’enregistrement",
-      "send": "Envoyer le message vocal"
+      "send": "Envoyer le message vocal",
+      "openSettings": "Ouvrir les réglages"
     },
     "safety": {
       "title": "Faire connaissance en sécurité",

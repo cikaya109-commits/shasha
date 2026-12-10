@@ -196,7 +196,8 @@
       "micDenied": "Sesli mesaj için mikrofon izni gerekir. Telefon ayarlarından izin verebilirsin.",
       "upload": "Sesli mesaj gönderilemedi. Lütfen tekrar dene.",
       "discard": "Kaydı sil",
-      "send": "Sesli mesajı gönder"
+      "send": "Sesli mesajı gönder",
+      "openSettings": "Ayarları aç"
     },
     "safety": {
       "title": "Güvenle tanışmak",

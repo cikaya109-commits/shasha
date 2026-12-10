@@ -196,7 +196,8 @@
       "micDenied": "Voice messages need access to the microphone. You can allow it in your phone settings.",
       "upload": "The voice message could not be sent. Please try again.",
       "discard": "Delete recording",
-      "send": "Send voice message"
+      "send": "Send voice message",
+      "openSettings": "Open settings"
     },
     "safety": {
       "title": "Getting to know each other safely",

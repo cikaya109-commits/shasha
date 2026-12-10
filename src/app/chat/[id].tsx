@@ -6,6 +6,7 @@ import {
   FlatList,
   Image,
   KeyboardAvoidingView,
+  Linking,
   Modal,
   Platform,
   Pressable,
@@ -476,6 +477,11 @@ export default function Chat() {
             ) : null}
             {sendError ? <Text accessibilityRole="alert" style={[styles.sendError, { color: app.error }]}>{t(`chat.errors.${sendError}`)}</Text> : null}
             {voiceHint ? <Text accessibilityRole="alert" style={[styles.sendError, { color: app.error }]}>{t(`chat.voice.${voiceHint}`)}</Text> : null}
+            {voiceHint === 'micDenied' && Platform.OS !== 'web' ? (
+              <Pressable accessibilityRole="button" onPress={() => Linking.openSettings().catch(() => undefined)} hitSlop={8} style={styles.settingsLink}>
+                <Text style={[styles.settingsLinkText, { color: app.accent }]}>{t('chat.voice.openSettings')}</Text>
+              </Pressable>
+            ) : null}
             {preview ? (
               <View style={[styles.inputBar, styles.previewBar]}>
                 <Pressable accessibilityRole="button" onPress={discardPreview} disabled={sending} hitSlop={8} style={styles.iconBtn} accessibilityLabel={t('chat.voice.discard')}>
@@ -695,6 +701,8 @@ const styles = StyleSheet.create({
   read: { fontFamily: fonts.bodyMedium, fontSize: 12, marginTop: 3, marginHorizontal: 6 },
   rule: { fontFamily: fonts.body, fontSize: 12, lineHeight: 17, textAlign: 'center', paddingHorizontal: 16, paddingTop: 8 },
   sendError: { fontFamily: fonts.bodyMedium, fontSize: 13, textAlign: 'center', paddingHorizontal: 16, paddingTop: 6 },
+  settingsLink: { alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: 16 },
+  settingsLinkText: { fontFamily: fonts.bodySemiBold, fontSize: 14, textDecorationLine: 'underline' },
   inputBar: { flexDirection: 'row', alignItems: 'flex-end', gap: 8, padding: 10, borderTopWidth: 0 },
   input: { flex: 1, minHeight: 44, maxHeight: 140, borderWidth: 1, borderRadius: 22, paddingHorizontal: 16, paddingTop: 11, paddingBottom: 11, fontFamily: fonts.body, fontSize: 16 },
   sendBtn: { width: 44, height: 44, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },

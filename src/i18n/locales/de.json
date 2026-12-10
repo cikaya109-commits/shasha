@@ -196,7 +196,8 @@
       "micDenied": "Ohne Zugriff aufs Mikrofon geht keine Sprachnachricht. Du kannst ihn in den Einstellungen des Handys erlauben.",
       "upload": "Die Sprachnachricht konnte nicht übertragen werden. Bitte versuche es erneut.",
       "discard": "Aufnahme löschen",
-      "send": "Sprachnachricht senden"
+      "send": "Sprachnachricht senden",
+      "openSettings": "Einstellungen öffnen"
     },
     "safety": {
       "title": "Sicher kennenlernen",

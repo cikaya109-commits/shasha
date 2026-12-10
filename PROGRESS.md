@@ -626,3 +626,4 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - 1 Fremde Sprachnachrichten: doppelt ausgeschlossen (Datenbank: nur eigene; Server: nur eigener Ordner). Risiko gering.
 - 2 Ältere Sprachnachrichten über 40 MB fehlen in der ZIP. Vorschlag: auf Anfrage von Hand senden (steht in README und Datenschutz). Risiko gering.
 - 3 Der Vorname der anderen Person steht im Dateinamen (wie schon in data.json). Risiko gering.
+- 10.12.2026: Chat: bei abgelehntem Mikrofon steht unter der Meldung der Knopf «Einstellungen öffnen» (springt in die iPhone-Einstellungen von shayra; nur in der App, nicht im Web). 7 Sprachen. Jest 457/457.

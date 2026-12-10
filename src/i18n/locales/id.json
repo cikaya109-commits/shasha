@@ -196,7 +196,8 @@
       "micDenied": "Pesan suara memerlukan akses mikrofon. Kamu bisa mengizinkannya di pengaturan ponsel.",
       "upload": "Pesan suara gagal dikirim. Silakan coba lagi.",
       "discard": "Hapus rekaman",
-      "send": "Kirim pesan suara"
+      "send": "Kirim pesan suara",
+      "openSettings": "Buka pengaturan"
     },
     "safety": {
       "title": "Berkenalan dengan aman",
