@@ -299,7 +299,12 @@
   "legal": {
     "termsTitle": "Kullanım koşulları",
     "privacyTitle": "Gizlilik politikası",
-    "draft": "Bu metin henüz bir taslaktır. Nihai sürüm, yayından önce bir uzman tarafından kontrol edilecektir."
+    "draft": "Bu metin henüz bir taslaktır. Nihai sürüm, yayından önce bir uzman tarafından kontrol edilecektir.",
+    "sectionTitle": "Yasal",
+    "rulesTitle": "shayra. kuralları",
+    "imprintTitle": "Künye",
+    "deleteTitle": "Hesabı sil",
+    "germanOnly": "Çeviri gelecek. O zamana kadar Almanca metin geçerlidir."
   },
   "setup": {
     "search": "Ara",

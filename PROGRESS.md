@@ -563,3 +563,17 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - 3 Daten bei Fremdanbietern bleiben nach dem Löschen: Veriff (Ausweisprüfung) und RevenueCat (Kaufverlauf) haben eigene Löschfristen. Vorschlag: in der Datenschutzerklärung nennen; bei Bedarf später automatisch dort Löschung anfragen. Risiko mittel (rechtlich), braucht deinen Entscheid.
 - 4 Google Play verlangt zusätzlich einen Lösch-Link im Web. Vorschlag: zusammen mit den rechtlichen Seiten bauen. Risiko gering (nur für Android).
 - Testkonten (10.12.2026): Omar ist jetzt Testkonto (sieht die 10 Test-Frauen). Siti, Hana und Fatima (Testprofile) zeigen Omar Interesse → sofortiges Match beim Testen. Aminas Konto wurde beim Testen aus Versehen gelöscht (Match/Chat mit Omar weg); zurück mit «Konto behalten» bis 09.01.2027.
+
+## Rechtliche Seiten – Entwurf (10.12.2026)
+- Deutsche Entwürfe: Datenschutzerklärung, Nutzungsbedingungen, Regeln von shayra., Impressum, Konto löschen (src/legal/de.ts). Anbieterin: UniCKat Aesthetics GmbH (Entscheid 10.12.2026).
+- Platzhalter an einer Stelle (src/legal/company.ts): [ADRESSE FOLGT], [E-MAIL FOLGT], [UID-NUMMER FOLGT]. Vor dem Start LEGAL_FINAL = true setzen (Test prüft dann, dass keine Platzhalter mehr da sind).
+- Offen in den AGB: [ZU PRÜFEN] Art. 406a ff. OR für Gold (Fachperson).
+- Datenschutz nennt alle Dienstleister (Supabase Frankfurt, Sightengine, Veriff, Vonage, Expo, RevenueCat, Apple/Google), die 30-Tage-Löschung, den Fingerabdruck gesperrter Nummern und dass Veriff/RevenueCat eigene Fristen haben (Entscheid: so erwähnen).
+- App: Profil → Bereich «Rechtliches» (4 Seiten); Gold-Seite und Registrierung verlinken AGB/Datenschutz; Warnung «letzte Chance» verlinkt die Regeln. Andere Sprachen zeigen vorerst die deutsche Fassung mit Hinweis; Übersetzungen nach der Prüfung.
+- Web (ohne Anmeldung): /legal/privacy, /legal/terms, /legal/rules, /legal/imprint, /legal/delete (Lösch-Seite für Google Play). Muss vom Mac neu veröffentlicht werden.
+- Jest 438/438, Typprüfung ok. Bild: docs/design/vergleich/r1_rechtliches.png.
+
+### Sicherheits-Check rechtliche Seiten
+- 1 Nur Text, keine neuen Daten oder Rechte. Risiko keins.
+- 2 Texte sind Entwürfe ohne Rechtsprüfung. Risiko mittel (rechtlich); Vorschlag: vor dem Start von einer Fachperson prüfen lassen (SPEC).
+- 3 Lösch-Anfrage per E-Mail ohne App: Identität muss geprüft werden (z. B. SMS-Code an die Nummer), sonst könnte jemand fremde Konten löschen lassen. Vorschlag: im Admin-Bereich (Etappe 7) eine Löschung nur nach Code-Bestätigung. Risiko mittel.

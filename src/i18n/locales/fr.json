@@ -299,7 +299,12 @@
   "legal": {
     "termsTitle": "Conditions d'utilisation",
     "privacyTitle": "Politique de confidentialité",
-    "draft": "Ce texte est encore un brouillon. La version finale sera vérifiée par un spécialiste avant le lancement."
+    "draft": "Ce texte est encore un brouillon. La version finale sera vérifiée par un spécialiste avant le lancement.",
+    "sectionTitle": "Mentions légales",
+    "rulesTitle": "Règles de shayra.",
+    "imprintTitle": "Mentions légales",
+    "deleteTitle": "Supprimer le compte",
+    "germanOnly": "La traduction suivra. D'ici là, la version allemande fait foi."
   },
   "setup": {
     "search": "Rechercher",

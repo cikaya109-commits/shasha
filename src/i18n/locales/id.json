@@ -299,7 +299,12 @@
   "legal": {
     "termsTitle": "Ketentuan penggunaan",
     "privacyTitle": "Kebijakan privasi",
-    "draft": "Teks ini masih berupa draf. Versi akhir akan diperiksa oleh ahli sebelum peluncuran."
+    "draft": "Teks ini masih berupa draf. Versi akhir akan diperiksa oleh ahli sebelum peluncuran.",
+    "sectionTitle": "Hukum",
+    "rulesTitle": "Aturan shayra.",
+    "imprintTitle": "Impresum",
+    "deleteTitle": "Hapus akun",
+    "germanOnly": "Terjemahan akan menyusul. Sampai saat itu, versi bahasa Jerman yang berlaku."
   },
   "setup": {
     "search": "Cari",

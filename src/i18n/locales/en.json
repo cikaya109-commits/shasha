@@ -299,7 +299,12 @@
   "legal": {
     "termsTitle": "Terms of use",
     "privacyTitle": "Privacy policy",
-    "draft": "This text is still a draft. The final version will be reviewed by an expert before launch."
+    "draft": "This text is still a draft. The final version will be reviewed by an expert before launch.",
+    "sectionTitle": "Legal",
+    "rulesTitle": "shayra. rules",
+    "imprintTitle": "Imprint",
+    "deleteTitle": "Delete account",
+    "germanOnly": "The translation will follow. Until then, the German version applies."
   },
   "setup": {
     "search": "Search",

@@ -299,7 +299,12 @@
   "legal": {
     "termsTitle": "Nutzungsbedingungen",
     "privacyTitle": "Datenschutzerklärung",
-    "draft": "Dieser Text ist noch ein Entwurf. Die endgültige Fassung wird vor dem Start von einer Fachperson geprüft."
+    "draft": "Dieser Text ist noch ein Entwurf. Die endgültige Fassung wird vor dem Start von einer Fachperson geprüft.",
+    "sectionTitle": "Rechtliches",
+    "rulesTitle": "Regeln von shayra.",
+    "imprintTitle": "Impressum",
+    "deleteTitle": "Konto löschen",
+    "germanOnly": "Die Übersetzung folgt. Bis dahin gilt die deutsche Fassung."
   },
   "setup": {
     "search": "Suchen",

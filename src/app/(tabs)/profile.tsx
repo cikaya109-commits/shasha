@@ -297,6 +297,16 @@ export default function Profile() {
         {tile('gold', <AwardIcon color={brand.gold} size={20} />, t('profile.tileGold'), () => router.push('/gold'))}
       </View>
 
+      <View style={[styles.legalBox, { backgroundColor: app.surface, borderColor: app.border }]}>
+        <Text style={[styles.legalHead, { color: app.textMuted }]}>{t('legal.sectionTitle')}</Text>
+        {(['privacy', 'terms', 'rules', 'imprint'] as const).map((d) => (
+          <Pressable key={d} accessibilityRole="link" onPress={() => router.push(`/legal/${d}`)} style={({ pressed }) => [styles.legalRow, { borderTopColor: app.border, opacity: pressed ? 0.6 : 1 }]}>
+            <Text style={[styles.legalText, { color: app.text }]}>{t(`legal.${d}Title`)}</Text>
+            <Text style={[styles.legalText, { color: app.textMuted }]}>›</Text>
+          </Pressable>
+        ))}
+      </View>
+
       <Pressable
         accessibilityRole="button"
         onPress={async () => {
@@ -318,6 +328,10 @@ const styles = StyleSheet.create({
   link: { height: 48, borderRadius: 999, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
   linkText: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
   deleteLink: { height: 44, alignItems: 'center', justifyContent: 'center' },
+  legalBox: { borderRadius: 18, borderWidth: 1, paddingHorizontal: 16, paddingTop: 12 },
+  legalHead: { fontFamily: fonts.bodySemiBold, fontSize: 13, letterSpacing: 0.6, textTransform: 'uppercase', paddingBottom: 6 },
+  legalRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 48, borderTopWidth: 1 },
+  legalText: { fontFamily: fonts.body, fontSize: 15 },
   row: { borderRadius: 18, borderWidth: 1, padding: 16, gap: 4 },
   rowTitle: { fontFamily: fonts.bodySemiBold, fontSize: 16 },
   rowHint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20 },

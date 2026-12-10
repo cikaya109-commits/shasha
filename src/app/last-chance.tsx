@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { ShieldIcon } from '@/components/icons';
 import { PlainPage } from '@/components/PlainPage';
-import { ErrorText, PrimaryButton } from '@/components/ui';
+import { ErrorText, LinkButton, PrimaryButton } from '@/components/ui';
 import { acknowledgeLastChance } from '@/lib/account';
 import { useAuth } from '@/lib/auth';
 import { useTheme } from '@/theme/ThemeContext';
@@ -42,6 +42,7 @@ export default function LastChance() {
       <Text style={[styles.text, { color: app.text }]}>{t('lastChance.text')}</Text>
       {error ? <ErrorText>{t('deleteAccount.error')}</ErrorText> : null}
       <PrimaryButton label={t('lastChance.ok')} onPress={ok} loading={busy} />
+      <LinkButton label={t('legal.rulesTitle')} onPress={() => router.push('/legal/rules')} />
     </PlainPage>
   );
 }

@@ -1,0 +1,250 @@
+/**
+ * Rechtliche Texte (Deutsch, Originalfassung). ENTWURF – vor dem Start von einer Fachperson prüfen lassen.
+ * Die Übersetzungen folgen erst, wenn die deutsche Fassung geprüft ist.
+ */
+import { COMPANY, LEGAL_UPDATED } from './company';
+
+export type LegalSection = { h: string; p: string[] };
+export type LegalDoc = { title: string; sections: LegalSection[] };
+export type LegalDocId = 'privacy' | 'terms' | 'rules' | 'imprint' | 'delete';
+
+const c = COMPANY;
+
+const privacy: LegalDoc = {
+  title: 'Datenschutzerklärung',
+  sections: [
+    {
+      h: '1. Wer ist verantwortlich?',
+      p: [
+        `Verantwortlich für die App «shayra.» ist die ${c.name}, ${c.address}. Kontakt für alle Fragen zum Datenschutz: ${c.email}.`,
+        'Diese Erklärung gilt für die App und für unsere Webseiten. Sie richtet sich nach dem Schweizer Datenschutzgesetz (DSG) und, für Personen in der EU und in Grossbritannien, nach der Datenschutz-Grundverordnung (DSGVO bzw. UK-GDPR).',
+      ],
+    },
+    {
+      h: '2. Welche Daten wir bearbeiten',
+      p: [
+        'Anmeldung: deine Handynummer (für den SMS-Code und die Anmeldung).',
+        'Profil: Vorname, Geschlecht, Geburtsdatum (andere sehen nur dein Alter), Land, Stadt, Nationalität, Beruf, Ausbildung, Grösse, Gewicht (freiwillig), Familienstand, Kinder, Sprachen, gewünschter Zeitpunkt der Heirat, Umzugsbereitschaft, Einkommensbereich (freiwillig), deine Texte («Über mich», «Idealer Partner») und deine Fotos.',
+        'Glaube und Werte: deine Antworten im Werte-Fragebogen (z. B. zu Gebet, Kopftuch, Familie). Das sind besonders schützenswerte Personendaten (Art. 5 DSG) bzw. besondere Kategorien von Daten (Art. 9 DSGVO). Wir bearbeiten sie nur mit deiner ausdrücklichen Einwilligung, die du bei der Registrierung separat gibst.',
+        'Nutzung: wem du Interesse zeigst oder wen du überspringst, deine Matches, Nachrichten und Sprachnachrichten, Lesebestätigungen, Meldungen und Blockierungen, Einstellungen (z. B. Pause, Ghost, Benachrichtigungen).',
+        'Empfehlungen (Tazkiya): Name, Beziehung und Text der Person, die dich empfiehlt. Ihre Handynummer speichern wir nur als unlesbaren Fingerabdruck, damit niemand mehrfach empfehlen kann.',
+        'Verifizierung (freiwillig): Das Ergebnis der Ausweis- und Gesichtsprüfung (verifiziert ja/nein). Ausweisbilder und Selfie bearbeitet nur unser Dienstleister Veriff; wir erhalten sie nicht.',
+        'Abo (Gold): ob und bis wann du Gold hast. Zahlungsdaten sehen wir nie; die Zahlung läuft über Apple oder Google.',
+        'Technisch: eine Kennung für Push-Mitteilungen, Zeitzone, App-Sprache, Zeitpunkte von Anmeldung und Aktionen.',
+      ],
+    },
+    {
+      h: '3. Wofür wir die Daten verwenden',
+      p: [
+        'Um dir passende Vorschläge zu zeigen, Matches und Chats zu ermöglichen und die App zu betreiben (Vertrag).',
+        'Für deine Sicherheit und die der anderen: Fotoprüfung, Erkennen von Kontaktdaten und Links in Texten, Bearbeiten von Meldungen, Sperren bei Verstössen (berechtigtes Interesse).',
+        'Glaubens- und Werteangaben verwenden wir nur, um die Übereinstimmung zu berechnen und anderen deine Antworten zu zeigen (Einwilligung).',
+        'Wir verkaufen keine Daten, zeigen keine Werbung und erstellen keine Werbeprofile.',
+      ],
+    },
+    {
+      h: '4. Wer deine Daten sieht',
+      p: [
+        'Andere Mitglieder sehen dein Profil erst, wenn ihr euch gegenseitig vorgeschlagen werdet. Deine Fotos bleiben unscharf, bis ihr beide Interesse gezeigt habt. Telefonnummer, Geburtsdatum und deine privaten Angaben sieht niemand.',
+        'Nachrichten sehen nur die zwei Personen eines Matches. Unser Team sieht Inhalte nur, wenn sie gemeldet wurden oder wir einen Missbrauch prüfen müssen.',
+      ],
+    },
+    {
+      h: '5. Dienstleister',
+      p: [
+        'Wir arbeiten mit sorgfältig ausgewählten Dienstleistern, die deine Daten nur in unserem Auftrag bearbeiten:',
+        'Supabase (Datenbank, Speicher, Anmeldung) – Server in Frankfurt (EU).',
+        'Sightengine (Prüfung neuer Fotos auf Nacktheit und Gesicht) – Frankreich (EU).',
+        'Veriff (Ausweis- und Gesichtsprüfung, nur wenn du dich verifizierst) – Estland (EU).',
+        'Vonage (Versand des SMS-Codes) – Grossbritannien/USA.',
+        'Expo (Zustellung von Push-Mitteilungen und Webseiten) – USA. Wenn du «Vorschau in Mitteilungen» ausschaltest, enthält die Mitteilung keinen Nachrichtentext.',
+        'RevenueCat (Verwaltung des Gold-Abos; erhält eine zufällige Konto-Kennung und die Kaufdaten, keinen Namen) – USA.',
+        'Apple und Google (App-Stores, Zahlung des Abos) nach deren eigenen Datenschutzbestimmungen.',
+        'Bei Dienstleistern in Ländern ohne angemessenes Datenschutzniveau (z. B. USA) sichern wir die Übermittlung mit den Standardvertragsklauseln der EU-Kommission oder einer gleichwertigen Garantie ab.',
+      ],
+    },
+    {
+      h: '6. Wie lange wir Daten aufbewahren',
+      p: [
+        'Solange dein Konto besteht. Beendete Gespräche bleiben 7 Tage lesbar und sind danach für beide nicht mehr sichtbar.',
+        'Wenn du dein Konto löschst, bist du sofort unsichtbar und deine Matches und Chats verschwinden. Nach 30 Tagen löschen wir dein Konto mit allen Daten, Fotos und Sprachnachrichten endgültig. Bis dahin kannst du die Löschung zurücknehmen.',
+        'Ausnahme Sperren: Wurde ein Konto wegen Verstössen gegen die Regeln gesperrt, speichern wir nach der Löschung nur einen unlesbaren Fingerabdruck der Handynummer und die Zahl der Sperren. Er kann ohne unseren geheimen Schlüssel nicht in die Nummer zurückgerechnet werden. Damit verhindern wir, dass gesperrte Personen sich beliebig oft neu anmelden (nach 2 Sperren ist die Nummer dauerhaft gesperrt).',
+        'Veriff und RevenueCat bewahren Daten nach ihren eigenen Fristen auf (z. B. wegen gesetzlicher Pflichten). Auf Wunsch fordern wir sie zur Löschung auf.',
+        'Daten, die wir von Gesetzes wegen aufbewahren müssen (z. B. Buchhaltung), bewahren wir so lange auf wie vorgeschrieben.',
+      ],
+    },
+    {
+      h: '7. Deine Rechte',
+      p: [
+        'Du kannst jederzeit Auskunft über deine Daten verlangen, falsche Daten berichtigen, Daten löschen lassen, eine Kopie deiner Daten erhalten und einer Bearbeitung widersprechen. Viele Angaben kannst du direkt in der App ändern; dein Konto löschst du unter Profil → «Konto löschen».',
+        'Eine Einwilligung (z. B. zu den Glaubensangaben) kannst du jederzeit widerrufen. Da die App ohne diese Angaben nicht funktioniert, bedeutet ein Widerruf, dass du dein Konto löschst.',
+        `Schreib uns dazu an ${c.email}. Du kannst dich auch beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) oder bei der Datenschutzbehörde deines Landes beschweren.`,
+      ],
+    },
+    {
+      h: '8. Sicherheit',
+      p: [
+        'Daten werden verschlüsselt übertragen. Der Zugriff ist durch strenge Regeln in der Datenbank begrenzt: Jede Person sieht nur, was sie sehen darf. Fotos werden nur über kurz gültige Links ausgeliefert; versteckte Bildangaben (z. B. der Aufnahmeort) entfernen wir beim Hochladen.',
+      ],
+    },
+    {
+      h: '9. Alter',
+      p: ['shayra. ist nur für Personen ab 18 Jahren. Konten von jüngeren Personen löschen wir.'],
+    },
+    {
+      h: '10. Änderungen',
+      p: [`Wenn wir diese Erklärung wesentlich ändern, informieren wir dich in der App. Stand: ${LEGAL_UPDATED}.`],
+    },
+  ],
+};
+
+const terms: LegalDoc = {
+  title: 'Nutzungsbedingungen',
+  sections: [
+    {
+      h: '1. Anbieterin und Geltung',
+      p: [
+        `Die App «shayra.» wird von der ${c.name}, ${c.address} («wir») betrieben. Diese Bedingungen gelten für alle, die die App oder unsere Webseiten nutzen. Mit der Registrierung stimmst du ihnen zu.`,
+      ],
+    },
+    {
+      h: '2. Wer mitmachen darf',
+      p: [
+        'shayra. ist für Musliminnen und Muslime ab 18 Jahren, die ernsthaft eine Ehe suchen. Du darfst nur ein Konto haben und musst wahre Angaben machen.',
+        'Wir können ein Konto ablehnen, pausieren oder sperren, wenn diese Voraussetzungen fehlen oder die Regeln von shayra verletzt werden.',
+      ],
+    },
+    {
+      h: '3. Was wir bieten',
+      p: [
+        'Wir zeigen dir täglich Vorschläge, die zu deinem Filter und deinen Werten passen, und ermöglichen nach gegenseitigem Interesse einen Chat. Wir vermitteln keine Ehe und garantieren keinen Erfolg. Wir prüfen die Angaben anderer Mitglieder nicht vollständig; eine Verifizierung bestätigt nur Ausweis und Gesicht.',
+        'Sicherheitsfunktionen (Fotoschutz, Melden, Blockieren, Verifizierung) sind immer kostenlos.',
+      ],
+    },
+    {
+      h: '4. Gold-Abo',
+      p: [
+        'Mit Gold erhältst du zusätzliche Funktionen (z. B. mehr Vorschläge pro Tag, Ghost-Modus, sehen, wer Interesse zeigt). Preis und Laufzeit siehst du vor dem Kauf in der App.',
+        'Der Kauf und die Zahlung laufen über Apple (App Store) oder Google (Google Play). Das Abo verlängert sich automatisch, wenn du es nicht spätestens 24 Stunden vor Ablauf in den Einstellungen deines Handys kündigst. Erstattungen richten sich nach den Regeln von Apple bzw. Google.',
+        'Wenn du dein Konto löschst, läuft das Abo beim Store weiter. Bitte kündige es selbst in den Einstellungen deines Handys.',
+        '[ZU PRÜFEN: Gilt für Gold Art. 406a ff. OR (Ehe- und Partnerschaftsvermittlung) mit Schriftform und Widerrufsrecht? Text nach Rechtsberatung anpassen.]',
+      ],
+    },
+    {
+      h: '5. Deine Pflichten',
+      p: [
+        'Halte dich an die Regeln von shayra. Du bist für deine Inhalte (Texte, Fotos, Nachrichten) verantwortlich und darfst nur Fotos hochladen, die dich zeigen und an denen du die Rechte hast.',
+        'Du gibst uns das Recht, deine Inhalte in der App anzuzeigen, solange dein Konto besteht. Du darfst die App nicht für Werbung, Geldforderungen oder andere geschäftliche Zwecke nutzen.',
+      ],
+    },
+    {
+      h: '6. Sperren',
+      p: [
+        'Bei Verstössen können wir Inhalte entfernen und dein Konto pausieren oder sperren. Nach einer Sperre ist eine Neuanmeldung mit derselben Nummer einmal möglich; nach einer zweiten Sperre ist die Nummer dauerhaft gesperrt.',
+      ],
+    },
+    {
+      h: '7. Konto löschen',
+      p: [
+        'Du kannst dein Konto jederzeit in der App löschen (Profil → «Konto löschen»). Du bist dann sofort unsichtbar; nach 30 Tagen wird alles endgültig gelöscht (siehe Datenschutzerklärung).',
+      ],
+    },
+    {
+      h: '8. Haftung',
+      p: [
+        'Triff dich mit Personen aus der App mit Vorsicht: an einem öffentlichen Ort, informiere deine Familie und schicke nie Geld. Wir haften nicht für das Verhalten anderer Mitglieder. Im Übrigen haften wir nur für Vorsatz und grobe Fahrlässigkeit, soweit das Gesetz es zulässt.',
+        'Wir bemühen uns, dass die App immer funktioniert, können das aber nicht garantieren.',
+      ],
+    },
+    {
+      h: '9. Änderungen',
+      p: ['Wir können diese Bedingungen ändern. Über wesentliche Änderungen informieren wir dich in der App; wenn nötig, bitten wir dich erneut um Zustimmung.'],
+    },
+    {
+      h: '10. Recht und Gerichtsstand',
+      p: [
+        `Es gilt Schweizer Recht. Gerichtsstand ist der Sitz der ${c.name}. Zwingende Rechte von Konsumentinnen und Konsumenten in ihrem Wohnsitzland bleiben vorbehalten. Stand: ${LEGAL_UPDATED}.`,
+      ],
+    },
+  ],
+};
+
+const rules: LegalDoc = {
+  title: 'Regeln von shayra.',
+  sections: [
+    {
+      h: 'Wofür shayra. da ist',
+      p: ['shayra. ist für Musliminnen und Muslime, die ernsthaft heiraten möchten. Behandle alle so, wie du und deine Familie behandelt werden möchten.'],
+    },
+    {
+      h: 'Das ist erwünscht',
+      p: [
+        'Ehrliche Angaben und echte, aktuelle Fotos von dir.',
+        'Respektvolle, anständige Sprache – auch wenn du kein Interesse hast.',
+        'Ein Gespräch freundlich beenden, statt einfach zu verschwinden.',
+        'Die Familie einbeziehen, wenn es ernst wird.',
+      ],
+    },
+    {
+      h: 'Das ist nicht erlaubt',
+      p: [
+        'Unter 18 Jahren oder ohne ernsthafte Heiratsabsicht dabei sein.',
+        'Falsche Angaben, fremde Fotos oder mehrere Konten.',
+        'Beleidigungen, Drohungen, Belästigung oder Druck.',
+        'Anzügliche oder freizügige Fotos und Nachrichten.',
+        'Nach Geld fragen, Geschäfte, Werbung oder Links zu anderen Diensten.',
+        'Telefonnummern oder Profilnamen in öffentliche Profiltexte schreiben (im Chat nach dem Match darfst du selbst entscheiden).',
+        'Hass gegen andere wegen Herkunft, Hautfarbe, Rechtsschule oder Glaubenspraxis.',
+      ],
+    },
+    {
+      h: 'Was bei Verstössen passiert',
+      p: [
+        'Melde Verstösse direkt im Profil oder Chat. Wir prüfen Meldungen so schnell wie möglich, in der Regel innerhalb von 24 Stunden. Wer gemeldet wurde, erfährt nicht, von wem.',
+        'Je nach Schwere: Hinweis, Pause oder Sperre. Nach einer Sperre gibt es mit derselben Nummer eine letzte Chance; nach der zweiten Sperre ist die Nummer dauerhaft gesperrt.',
+        'Bei Gefahr für Leib und Leben wende dich sofort an die Polizei.',
+      ],
+    },
+  ],
+};
+
+const imprint: LegalDoc = {
+  title: 'Impressum',
+  sections: [
+    {
+      h: 'Anbieterin',
+      p: [c.name, c.address, `E-Mail: ${c.email}`, `UID: ${c.uid}`],
+    },
+    {
+      h: 'Verantwortlich für den Inhalt',
+      p: [`${c.name}, vertreten durch die Geschäftsführung.`],
+    },
+  ],
+};
+
+const deletion: LegalDoc = {
+  title: 'Konto löschen',
+  sections: [
+    {
+      h: 'In der App (am einfachsten)',
+      p: [
+        'Öffne shayra. → Profil → ganz unten «Konto löschen». Tippe zur Bestätigung das angezeigte Wort ein.',
+        'Du bist sofort für alle unsichtbar; deine Matches und Chats verschwinden. Nach 30 Tagen werden dein Konto, deine Fotos, Sprachnachrichten und Antworten endgültig gelöscht. Bis dahin kannst du dich wieder anmelden und «Konto behalten» wählen.',
+      ],
+    },
+    {
+      h: 'Ohne App',
+      p: [
+        `Du hast die App nicht mehr? Schreib uns von dir aus an ${c.email} mit der Handynummer deines Kontos. Wir bestätigen dir die Löschung, nachdem wir geprüft haben, dass das Konto dir gehört.`,
+      ],
+    },
+    {
+      h: 'Was bleibt',
+      p: [
+        'Nur wenn ein Konto wegen Verstössen gesperrt war: ein unlesbarer Fingerabdruck der Handynummer und die Zahl der Sperren (siehe Datenschutzerklärung). Ein Gold-Abo bei Apple oder Google musst du selbst in den Einstellungen deines Handys kündigen.',
+      ],
+    },
+  ],
+};
+
+export const DOCS_DE: Record<LegalDocId, LegalDoc> = { privacy, terms, rules, imprint, delete: deletion };
