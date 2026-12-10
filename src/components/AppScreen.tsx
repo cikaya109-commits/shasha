@@ -23,6 +23,7 @@ export function AppScreen({
   scrollRef,
   hideTitle,
   footer,
+  bigBrand,
 }: {
   title: string;
   children?: ReactNode;
@@ -32,26 +33,29 @@ export function AppScreen({
   hideTitle?: boolean;
   /** Fest unten stehender Bereich über der Tab-Leiste (z. B. Knöpfe) */
   footer?: ReactNode;
+  /** Startseite (Entdecken): grösseres Logo und Slogan unter der Kopfzeile */
+  bigBrand?: boolean;
 }) {
   const { theme } = useTheme();
   const { t, i18n } = useTranslation();
   const rtl = isRTL(i18n.language as Language);
   const app = theme.app;
+  const logoSize = bigBrand ? 56 : 44;
 
   return (
     <View style={[styles.root, { direction: rtl ? 'rtl' : 'ltr' }]}>
       <StatusBar style="dark" />
       <Background colors={app.background} diagonal />
       <SafeAreaView edges={['top']} style={{ backgroundColor: app.surface }}>
-        <View style={[styles.header, { borderBottomColor: app.border }]}>
+        <View style={[styles.header, { borderBottomColor: app.border }, bigBrand && { borderBottomWidth: 0 }]}>
           <Pressable
             accessibilityRole="link"
             accessibilityLabel={t('header.home')}
             onPress={() => router.navigate('/discover')}
             style={({ pressed }) => [styles.brand, { opacity: pressed ? 0.7 : 1 }]}
           >
-            <Logo size={44} tileColor={app.logoTile} inkColor="#FFFFFF" animated={false} />
-            <Text style={[styles.wordmark, { color: app.accent }]}>{BRAND_WORDMARK}</Text>
+            <Logo size={logoSize} tileColor={app.logoTile} inkColor="#FFFFFF" animated={false} />
+            <Text style={[styles.wordmark, bigBrand && styles.wordmarkBig, { color: app.accent }]}>{BRAND_WORDMARK}</Text>
           </Pressable>
           <View style={styles.headerActions}>
             <GhostButton />
@@ -59,12 +63,18 @@ export function AppScreen({
               accessibilityRole="button"
               accessibilityLabel={t('header.filters')}
               onPress={() => router.push('/filters')}
-              style={({ pressed }) => [styles.iconButton, { borderColor: app.border, backgroundColor: app.surface, opacity: pressed ? 0.7 : 1 }]}
+              style={({ pressed }) => [styles.filterButton, { borderColor: app.accent, backgroundColor: app.surface, opacity: pressed ? 0.7 : 1 }]}
             >
-              <TuneIcon color={app.text} size={20} />
+              <TuneIcon color={app.accent} size={22} />
+              <Text style={[styles.filterText, { color: app.accent }]}>{t('header.filterShort')}</Text>
             </Pressable>
           </View>
         </View>
+        {bigBrand ? (
+          <Text style={[styles.slogan, { color: app.text, borderBottomColor: app.border }]}>
+            {t('welcome.sloganStart')} <Text style={{ color: app.accent }}>{t('welcome.sloganEnd')}</Text>
+          </Text>
+        ) : null}
         <GhostNote />
       </SafeAreaView>
       <ScrollView ref={scrollRef} contentContainerStyle={styles.content}>
@@ -159,9 +169,13 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 20, paddingVertical: 12, borderBottomWidth: 1 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  iconButton: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  iconButton: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  filterButton: { height: 44, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 14, borderRadius: 22, borderWidth: 1.5 },
+  filterText: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
+  slogan: { fontFamily: fonts.bodyMedium, fontSize: 15, lineHeight: 20, textAlign: 'center', paddingHorizontal: 20, paddingBottom: 12, marginTop: -2, borderBottomWidth: 1 },
   note: { fontFamily: fonts.bodyMedium, fontSize: 14, lineHeight: 20, paddingHorizontal: 20, paddingVertical: 8, borderBottomWidth: 1 },
   wordmark: { fontFamily: fonts.heading, fontSize: 28, lineHeight: 34, letterSpacing: -0.7 },
+  wordmarkBig: { fontSize: 34, lineHeight: 40, letterSpacing: -0.9 },
   content: { padding: 20, gap: 20 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   title: { fontFamily: fonts.heading, fontSize: 28, lineHeight: 34, letterSpacing: -0.4 },

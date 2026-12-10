@@ -814,7 +814,8 @@
     "home": "Aller à Découvrir",
     "filters": "Critères de recherche",
     "ghostOn": "Mode fantôme activé – tu es invisible dans Découvrir.",
-    "ghostOff": "Mode fantôme désactivé – tu es de nouveau visible."
+    "ghostOff": "Mode fantôme désactivé – tu es de nouveau visible.",
+    "filterShort": "Filtres"
   },
   "preview": {
     "title": "Comment les autres te voient",
@@ -837,6 +838,27 @@
       "gcc": "CCG",
       "northAmerica": "Amérique du Nord",
       "asia": "Asie"
+    }
+  },
+  "quotes": {
+    "title": "Une parole sur le mariage",
+    "quran": "Coran {{ref}}",
+    "hadith": "Hadith · {{ref}}",
+    "collections": {
+      "tirmidhi": "Tirmidhi",
+      "bukhari_muslim": "Boukhari et Mouslim"
+    },
+    "items": {
+      "q30_21": "Et parmi Ses signes, Il a créé de vous, pour vous, des épouses pour que vous viviez en tranquillité avec elles, et Il a mis entre vous de l’affection et de la bonté.",
+      "q2_187": "Elles sont un vêtement pour vous et vous êtes un vêtement pour elles.",
+      "h_best_family": "Le meilleur d’entre vous est celui qui est le meilleur envers sa famille, et je suis le meilleur d’entre vous envers ma famille.",
+      "q25_74": "Seigneur, donne-nous, en nos épouses et nos descendants, la joie des yeux, et fais de nous un guide pour les pieux.",
+      "h_four": "On épouse une femme pour quatre choses : ses biens, son lignage, sa beauté et sa religion. Choisis celle qui a la religion, tu réussiras.",
+      "q51_49": "Et de toute chose Nous avons créé des couples, afin que vous vous souveniez.",
+      "h_character": "Les croyants à la foi la plus complète sont ceux qui ont le meilleur caractère, et les meilleurs d’entre vous sont les meilleurs envers leurs épouses.",
+      "q4_1": "Ô hommes, craignez votre Seigneur qui vous a créés d’un seul être, et a créé de celui-ci son épouse.",
+      "h_proposal": "Si quelqu’un dont vous agréez la religion et le caractère demande votre fille en mariage, mariez-la-lui.",
+      "q24_32": "Mariez les célibataires d’entre vous … S’ils sont pauvres, Allah les rendra riches par Sa grâce."
     }
   }
 }

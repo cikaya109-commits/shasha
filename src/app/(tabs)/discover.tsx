@@ -27,6 +27,7 @@ import {
   type Stack,
 } from '@/lib/discover';
 import { countryName } from '@/lib/places';
+import { quoteFor } from '@/lib/quotes';
 import { loadMyAnswers, QUESTIONS } from '@/lib/values';
 import { brand } from '@/theme/tokens';
 import { isRTL, type Language } from '@/i18n/languages';
@@ -174,6 +175,8 @@ export default function Discover() {
   const other = cardGender(gender);
   const filtered = hasFilters(filters);
   const align = rtl ? 'right' : 'left';
+  const quote = quoteFor(new Date());
+  const rose = gender === 'female';
 
   const summary = filterSummary(filters, {
     age: (min, max) => t('discover.summaryAge', { min, max }),
@@ -215,11 +218,24 @@ export default function Discover() {
     ) : null;
 
   return (
-    <AppScreen title={t('tabs.discover')} hideTitle scrollRef={scrollRef} footer={footer}>
+    <AppScreen title={t('tabs.discover')} hideTitle bigBrand scrollRef={scrollRef} footer={footer}>
       {paused ? (
         <PlaceholderCard heading={t('review.title')} text={t('review.text')} />
       ) : (
         <>
+          {/* Wort zur Ehe: wechselt alle 3 Tage */}
+          <View style={[styles.quote, { backgroundColor: app.surface, borderColor: app.border }]}>
+            <Text style={[styles.quoteTitle, { color: app.accent, textAlign: align }]}>{t('quotes.title')}</Text>
+            <Text style={[styles.quoteText, { color: app.text, textAlign: align }]}>
+              {i18n.language === 'ar' ? t(`quotes.items.${quote.id}`) : `«${t(`quotes.items.${quote.id}`)}»`}
+            </Text>
+            <Text style={[styles.quoteSource, { color: app.textMuted, textAlign: align }]}>
+              {quote.kind === 'quran'
+                ? t('quotes.quran', { ref: quote.ref })
+                : t('quotes.hadith', { ref: t(`quotes.collections.${quote.ref}`) })}
+            </Text>
+          </View>
+
           {/* Filterleiste: Zusammenfassung + Ändern */}
           <Pressable
             accessibilityRole="button"
@@ -227,11 +243,11 @@ export default function Discover() {
             onPress={() => openFilters()}
             style={({ pressed }) => [styles.summary, { backgroundColor: app.surface, borderColor: filtered ? app.accent : app.border, opacity: pressed ? 0.7 : 1 }]}
           >
-            <SearchIcon color={app.text} size={18} />
+            <SearchIcon color={app.text} size={20} />
             <Text numberOfLines={1} style={[styles.summaryText, { color: app.text, textAlign: align }]}>
               {summary}
             </Text>
-            <Text style={[styles.summaryChange, { color: app.text }]}>{t('discover.change')}</Text>
+            <Text style={[styles.summaryChange, { color: app.accent }]}>{t('discover.change')}</Text>
           </Pressable>
 
           {/* A: wie viele sind aktiv, wie viele passen */}
@@ -299,29 +315,29 @@ export default function Discover() {
               <LinkButton label={t('discover.filters')} onPress={() => openFilters()} />
             </View>
           ) : !current && locked > 0 ? (
-            <View accessibilityRole="summary" style={styles.lockedCard}>
+            <View accessibilityRole="summary" style={[styles.lockedCard, rose && styles.lockedCardRose]}>
               <View style={styles.lockedFaces}>
                 {[0, 1, 2].map((i) => (
-                  <View key={i} style={[styles.lockedFace, i === 1 && styles.lockedFaceMid]}>
-                    <LockIcon color={brand.gold} size={i === 1 ? 26 : 20} />
+                  <View key={i} style={[styles.lockedFace, rose && styles.lockedFaceRose, i === 1 && styles.lockedFaceMid, i === 1 && rose && styles.lockedFaceMidRose]}>
+                    <LockIcon color={rose ? ROSE.gold : brand.gold} size={i === 1 ? 26 : 20} />
                   </View>
                 ))}
               </View>
-              <Text style={styles.lockedTitle}>
+              <Text style={[styles.lockedTitle, rose && { color: ROSE.ink }]}>
                 {locked === 1 ? t('discover.lockedTitleOne', { context: other }) : t('discover.lockedTitle', { context: other, n: locked })}
               </Text>
-              <Text style={styles.lockedText}>
+              <Text style={[styles.lockedText, rose && { color: ROSE.inkSoft }]}>
                 {t('discover.lockedText', { n: stack === 'filter' ? 25 : 10 })}
               </Text>
               <Pressable
                 accessibilityRole="button"
                 onPress={() => router.push('/gold')}
-                style={({ pressed }) => [styles.lockedBtn, { opacity: pressed ? 0.8 : 1 }]}
+                style={({ pressed }) => [styles.lockedBtn, rose && { backgroundColor: ROSE.button }, { opacity: pressed ? 0.8 : 1 }]}
               >
-                <AwardIcon color={brand.navy} size={18} />
-                <Text style={styles.lockedBtnText}>{t('discover.lockedButton')}</Text>
+                <AwardIcon color={rose ? '#FFFFFF' : brand.navy} size={18} />
+                <Text style={[styles.lockedBtnText, rose && { color: '#FFFFFF' }]}>{t('discover.lockedButton')}</Text>
               </Pressable>
-              <Text style={styles.lockedFoot}>{t('discover.doneText')}</Text>
+              <Text style={[styles.lockedFoot, rose && { color: ROSE.inkSoft }]}>{t('discover.doneText')}</Text>
             </View>
           ) : !current ? (
             <View style={styles.center}>
@@ -375,14 +391,32 @@ export default function Discover() {
   );
 }
 
+/** Gold-Karte für Frauen: Puderrosa und Roségold (Entwurf «Shayra – der neue Auftritt») */
+const ROSE = {
+  powder: '#F8EEEB',
+  line: '#EBD3CE',
+  gold: '#B76E79',
+  face: '#FFFBFA',
+  button: '#8E4A61', // dunkles Roségold: weisse Schrift gut lesbar
+  ink: '#3A2A2E',
+  inkSoft: '#5E4A4F',
+} as const;
+
 const styles = StyleSheet.create({
+  quote: { borderWidth: 1, borderRadius: 18, paddingHorizontal: 18, paddingVertical: 16, gap: 8 },
+  quoteTitle: { fontFamily: fonts.bodySemiBold, fontSize: 12, letterSpacing: 1.4, textTransform: 'uppercase' },
+  quoteText: { fontFamily: fonts.heading, fontSize: 18, lineHeight: 26 },
+  quoteSource: { fontFamily: fonts.bodyMedium, fontSize: 13 },
+  lockedCardRose: { backgroundColor: ROSE.powder, borderWidth: 1, borderColor: ROSE.line },
+  lockedFaceRose: { backgroundColor: ROSE.face, borderColor: ROSE.gold },
+  lockedFaceMidRose: { backgroundColor: '#FFFFFF' },
   report: { alignSelf: 'center', paddingVertical: 8, paddingHorizontal: 16 },
   reportText: { fontFamily: fonts.bodyMedium, fontSize: 13, textDecorationLine: 'underline' },
   stack: { gap: 12 },
   center: { gap: 12 },
-  summary: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 14 },
+  summary: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1.5, borderRadius: 18, paddingHorizontal: 18, paddingVertical: 17, minHeight: 58 },
   summaryText: { flex: 1, fontFamily: fonts.bodyMedium, fontSize: 15 },
-  summaryChange: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
+  summaryChange: { fontFamily: fonts.bodySemiBold, fontSize: 16 },
   counts: { fontFamily: fonts.bodyMedium, fontSize: 13, marginTop: -8 },
   tabs: { flexDirection: 'row', borderWidth: 1, borderRadius: 999, padding: 4, gap: 4 },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 999, paddingVertical: 10, paddingHorizontal: 8 },

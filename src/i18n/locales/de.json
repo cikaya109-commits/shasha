@@ -814,7 +814,8 @@
     "home": "Zu Entdecken",
     "filters": "Suchkriterien",
     "ghostOn": "Ghost-Modus an – du bist in Entdecken unsichtbar.",
-    "ghostOff": "Ghost-Modus aus – du bist wieder sichtbar."
+    "ghostOff": "Ghost-Modus aus – du bist wieder sichtbar.",
+    "filterShort": "Filter"
   },
   "preview": {
     "title": "So sehen dich andere",
@@ -837,6 +838,27 @@
       "gcc": "GCC",
       "northAmerica": "Nordamerika",
       "asia": "Asien"
+    }
+  },
+  "quotes": {
+    "title": "Wort zur Ehe",
+    "quran": "Koran {{ref}}",
+    "hadith": "Hadith · {{ref}}",
+    "collections": {
+      "tirmidhi": "Tirmidhi",
+      "bukhari_muslim": "Bukhari und Muslim"
+    },
+    "items": {
+      "q30_21": "Und zu Seinen Zeichen gehört, dass Er euch aus euch selbst Gattinnen erschaffen hat, damit ihr bei ihnen Ruhe findet; und Er hat zwischen euch Zuneigung und Barmherzigkeit gesetzt.",
+      "q2_187": "Sie sind euch ein Gewand, und ihr seid ihnen ein Gewand.",
+      "h_best_family": "Der Beste von euch ist der, der am besten zu seiner Familie ist, und ich bin von euch der Beste zu meiner Familie.",
+      "q25_74": "Unser Herr, schenke uns an unseren Gattinnen und unseren Nachkommen Augentrost und mache uns zu einem Vorbild für die Gottesfürchtigen.",
+      "h_four": "Eine Frau wird wegen vier Dingen geheiratet: wegen ihres Vermögens, ihrer Abstammung, ihrer Schönheit und ihrer Religion. Wähle die mit der Religion, so wirst du Erfolg haben.",
+      "q51_49": "Und von allem haben Wir Paare erschaffen, auf dass ihr bedenken möget.",
+      "h_character": "Die Gläubigen mit dem vollkommensten Glauben sind die mit dem besten Charakter, und die Besten unter euch sind die, die am besten zu ihren Frauen sind.",
+      "q4_1": "O ihr Menschen, fürchtet euren Herrn, der euch aus einem einzigen Wesen erschaffen hat und aus ihm seine Gattin erschuf.",
+      "h_proposal": "Wenn jemand um eure Tochter anhält, mit dessen Religion und Charakter ihr zufrieden seid, dann verheiratet sie mit ihm.",
+      "q24_32": "Und verheiratet die Ledigen unter euch … Wenn sie arm sind, wird Allah sie aus Seiner Huld reich machen."
     }
   }
 }

@@ -814,7 +814,8 @@
     "home": "Keşfet'e git",
     "filters": "Arama kriterleri",
     "ghostOn": "Hayalet modu açık – Keşfet'te görünmüyorsun.",
-    "ghostOff": "Hayalet modu kapalı – tekrar görünürsün."
+    "ghostOff": "Hayalet modu kapalı – tekrar görünürsün.",
+    "filterShort": "Filtre"
   },
   "preview": {
     "title": "Başkaları seni nasıl görüyor",
@@ -837,6 +838,27 @@
       "gcc": "Körfez (GCC)",
       "northAmerica": "Kuzey Amerika",
       "asia": "Asya"
+    }
+  },
+  "quotes": {
+    "title": "Evlilik üzerine",
+    "quran": "Kur’an {{ref}}",
+    "hadith": "Hadis · {{ref}}",
+    "collections": {
+      "tirmidhi": "Tirmizî",
+      "bukhari_muslim": "Buhârî ve Müslim"
+    },
+    "items": {
+      "q30_21": "Kendileriyle huzur bulasınız diye size kendi türünüzden eşler yaratması ve aranıza sevgi ve merhamet koyması da O’nun ayetlerindendir.",
+      "q2_187": "Onlar sizin için bir elbise, siz de onlar için bir elbisesiniz.",
+      "h_best_family": "Sizin en hayırlınız, ailesine karşı en hayırlı olanınızdır; ben de aileme karşı sizin en hayırlınızım.",
+      "q25_74": "Rabbimiz! Bize eşlerimizden ve çocuklarımızdan göz aydınlığı bağışla ve bizi takva sahiplerine önder kıl.",
+      "h_four": "Kadınla dört şey için evlenilir: malı, soyu, güzelliği ve dini için. Sen dindar olanı seç ki kazanasın.",
+      "q51_49": "Düşünüp öğüt alasınız diye her şeyi çift çift yarattık.",
+      "h_character": "Mü’minlerin iman bakımından en olgunu, ahlakı en güzel olanıdır. Sizin en hayırlınız, hanımlarına karşı en hayırlı olanınızdır.",
+      "q4_1": "Ey insanlar! Sizi tek bir candan yaratan ve ondan da eşini yaratan Rabbinizden sakının.",
+      "h_proposal": "Dininden ve ahlakından razı olduğunuz biri kızınızı istemeye gelirse, onu evlendirin.",
+      "q24_32": "İçinizdeki bekârları evlendirin … Eğer fakir iseler, Allah onları lütfuyla zenginleştirir."
     }
   }
 }

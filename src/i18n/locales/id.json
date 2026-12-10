@@ -814,7 +814,8 @@
     "home": "Ke Jelajahi",
     "filters": "Kriteria pencarian",
     "ghostOn": "Mode hantu aktif – kamu tidak terlihat di Jelajahi.",
-    "ghostOff": "Mode hantu mati – kamu terlihat lagi."
+    "ghostOff": "Mode hantu mati – kamu terlihat lagi.",
+    "filterShort": "Filter"
   },
   "preview": {
     "title": "Bagaimana orang lain melihatmu",
@@ -837,6 +838,27 @@
       "gcc": "Negara Teluk (GCC)",
       "northAmerica": "Amerika Utara",
       "asia": "Asia"
+    }
+  },
+  "quotes": {
+    "title": "Tentang pernikahan",
+    "quran": "Al-Qur’an {{ref}}",
+    "hadith": "Hadis · {{ref}}",
+    "collections": {
+      "tirmidhi": "Tirmidzi",
+      "bukhari_muslim": "Bukhari dan Muslim"
+    },
+    "items": {
+      "q30_21": "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.",
+      "q2_187": "Mereka adalah pakaian bagimu, dan kamu adalah pakaian bagi mereka.",
+      "h_best_family": "Sebaik-baik kalian adalah yang paling baik kepada keluarganya, dan aku adalah yang paling baik di antara kalian kepada keluargaku.",
+      "q25_74": "Ya Tuhan kami, anugerahkanlah kepada kami pasangan kami dan keturunan kami sebagai penyenang hati, dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.",
+      "h_four": "Wanita dinikahi karena empat hal: hartanya, keturunannya, kecantikannya, dan agamanya. Pilihlah yang beragama, niscaya kamu beruntung.",
+      "q51_49": "Dan segala sesuatu Kami ciptakan berpasang-pasangan agar kamu mengingat kebesaran Allah.",
+      "h_character": "Orang mukmin yang paling sempurna imannya adalah yang paling baik akhlaknya, dan sebaik-baik kalian adalah yang paling baik kepada istri-istrinya.",
+      "q4_1": "Wahai manusia, bertakwalah kepada Tuhanmu yang telah menciptakan kamu dari diri yang satu, dan darinya Dia menciptakan pasangannya.",
+      "h_proposal": "Apabila datang kepada kalian seseorang yang kalian ridhai agama dan akhlaknya untuk melamar, maka nikahkanlah dia.",
+      "q24_32": "Dan nikahkanlah orang-orang yang masih membujang di antara kamu … Jika mereka miskin, Allah akan memberi kemampuan kepada mereka dengan karunia-Nya."
     }
   }
 }

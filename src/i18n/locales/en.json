@@ -814,7 +814,8 @@
     "home": "Go to Discover",
     "filters": "Search criteria",
     "ghostOn": "Ghost mode on – you are invisible in Discover.",
-    "ghostOff": "Ghost mode off – you are visible again."
+    "ghostOff": "Ghost mode off – you are visible again.",
+    "filterShort": "Filter"
   },
   "preview": {
     "title": "How others see you",
@@ -837,6 +838,27 @@
       "gcc": "GCC",
       "northAmerica": "North America",
       "asia": "Asia"
+    }
+  },
+  "quotes": {
+    "title": "A word on marriage",
+    "quran": "Quran {{ref}}",
+    "hadith": "Hadith · {{ref}}",
+    "collections": {
+      "tirmidhi": "al-Tirmidhi",
+      "bukhari_muslim": "Bukhari and Muslim"
+    },
+    "items": {
+      "q30_21": "And among His signs is that He created for you spouses from among yourselves, that you may find tranquility in them; and He placed between you affection and mercy.",
+      "q2_187": "They are a garment for you, and you are a garment for them.",
+      "h_best_family": "The best of you are those who are best to their families, and I am the best of you to my family.",
+      "q25_74": "Our Lord, grant us from our spouses and offspring the comfort of our eyes, and make us a model for the righteous.",
+      "h_four": "A woman is married for four things: her wealth, her lineage, her beauty and her religion. Choose the one with religion and you will prosper.",
+      "q51_49": "And of everything We created pairs, that you may reflect.",
+      "h_character": "The most complete of the believers in faith are those with the best character, and the best of you are those who are best to their wives.",
+      "q4_1": "O mankind, be mindful of your Lord, who created you from a single soul and created from it its mate.",
+      "h_proposal": "If someone whose religion and character you are pleased with proposes to you, then marry your daughter to him.",
+      "q24_32": "And marry the unmarried among you … If they are poor, Allah will enrich them from His bounty."
     }
   }
 }
