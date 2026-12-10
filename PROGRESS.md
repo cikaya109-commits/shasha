@@ -566,7 +566,7 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 
 ## Rechtliche Seiten – Entwurf (10.12.2026)
 - Deutsche Entwürfe: Datenschutzerklärung, Nutzungsbedingungen, Regeln von shayra., Impressum, Konto löschen (src/legal/de.ts). Anbieterin: UniCKat Aesthetics GmbH (Entscheid 10.12.2026).
-- Platzhalter an einer Stelle (src/legal/company.ts): [ADRESSE FOLGT], [E-MAIL FOLGT], [UID-NUMMER FOLGT]. Vor dem Start LEGAL_FINAL = true setzen (Test prüft dann, dass keine Platzhalter mehr da sind).
+- Platzhalter an einer Stelle (src/legal/company.ts): [ADRESSE FOLGT], [E-MAIL FOLGT] (UID CH-412.295.695 eingetragen). Vor dem Start LEGAL_FINAL = true setzen (Test prüft dann, dass keine Platzhalter mehr da sind).
 - Offen in den AGB: [ZU PRÜFEN] Art. 406a ff. OR für Gold (Fachperson).
 - Datenschutz nennt alle Dienstleister (Supabase Frankfurt, Sightengine, Veriff, Vonage, Expo, RevenueCat, Apple/Google), die 30-Tage-Löschung, den Fingerabdruck gesperrter Nummern und dass Veriff/RevenueCat eigene Fristen haben (Entscheid: so erwähnen).
 - App: Profil → Bereich «Rechtliches» (4 Seiten); Gold-Seite und Registrierung verlinken AGB/Datenschutz; Warnung «letzte Chance» verlinkt die Regeln. Andere Sprachen zeigen vorerst die deutsche Fassung mit Hinweis; Übersetzungen nach der Prüfung.
