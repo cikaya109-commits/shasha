@@ -176,7 +176,6 @@ export default function Discover() {
   const filtered = hasFilters(filters);
   const align = rtl ? 'right' : 'left';
   const quote = quoteFor(new Date());
-  const rose = gender === 'female';
 
   const summary = filterSummary(filters, {
     age: (min, max) => t('discover.summaryAge', { min, max }),
@@ -224,7 +223,7 @@ export default function Discover() {
       ) : (
         <>
           {/* Wort zur Ehe: wechselt alle 3 Tage */}
-          <View style={[styles.quote, { backgroundColor: app.surface, borderColor: app.border }]}>
+          <View style={[styles.quote, { backgroundColor: QUOTE_TINT[gender].bg, borderColor: QUOTE_TINT[gender].border }]}>
             <Text style={[styles.quoteTitle, { color: app.accent, textAlign: align }]}>{t('quotes.title')}</Text>
             <Text style={[styles.quoteText, { color: app.text, textAlign: align }]}>
               {i18n.language === 'ar' ? t(`quotes.items.${quote.id}`) : `«${t(`quotes.items.${quote.id}`)}»`}
@@ -315,29 +314,29 @@ export default function Discover() {
               <LinkButton label={t('discover.filters')} onPress={() => openFilters()} />
             </View>
           ) : !current && locked > 0 ? (
-            <View accessibilityRole="summary" style={[styles.lockedCard, rose && styles.lockedCardRose]}>
+            <View accessibilityRole="summary" style={styles.lockedCard}>
               <View style={styles.lockedFaces}>
                 {[0, 1, 2].map((i) => (
-                  <View key={i} style={[styles.lockedFace, rose && styles.lockedFaceRose, i === 1 && styles.lockedFaceMid, i === 1 && rose && styles.lockedFaceMidRose]}>
-                    <LockIcon color={rose ? ROSE.gold : brand.gold} size={i === 1 ? 26 : 20} />
+                  <View key={i} style={[styles.lockedFace, i === 1 && styles.lockedFaceMid]}>
+                    <LockIcon color={brand.gold} size={i === 1 ? 26 : 20} />
                   </View>
                 ))}
               </View>
-              <Text style={[styles.lockedTitle, rose && { color: ROSE.ink }]}>
+              <Text style={styles.lockedTitle}>
                 {locked === 1 ? t('discover.lockedTitleOne', { context: other }) : t('discover.lockedTitle', { context: other, n: locked })}
               </Text>
-              <Text style={[styles.lockedText, rose && { color: ROSE.inkSoft }]}>
+              <Text style={styles.lockedText}>
                 {t('discover.lockedText', { n: stack === 'filter' ? 25 : 10 })}
               </Text>
               <Pressable
                 accessibilityRole="button"
                 onPress={() => router.push('/gold')}
-                style={({ pressed }) => [styles.lockedBtn, rose && { backgroundColor: ROSE.button }, { opacity: pressed ? 0.8 : 1 }]}
+                style={({ pressed }) => [styles.lockedBtn, { opacity: pressed ? 0.8 : 1 }]}
               >
-                <AwardIcon color={rose ? '#FFFFFF' : brand.navy} size={18} />
-                <Text style={[styles.lockedBtnText, rose && { color: '#FFFFFF' }]}>{t('discover.lockedButton')}</Text>
+                <AwardIcon color={brand.navy} size={18} />
+                <Text style={styles.lockedBtnText}>{t('discover.lockedButton')}</Text>
               </Pressable>
-              <Text style={[styles.lockedFoot, rose && { color: ROSE.inkSoft }]}>{t('discover.doneText')}</Text>
+              <Text style={styles.lockedFoot}>{t('discover.doneText')}</Text>
             </View>
           ) : !current ? (
             <View style={styles.center}>
@@ -391,15 +390,10 @@ export default function Discover() {
   );
 }
 
-/** Gold-Karte für Frauen: Puderrosa und Roségold (Entwurf «Shayra – der neue Auftritt») */
-const ROSE = {
-  powder: '#F8EEEB',
-  line: '#EBD3CE',
-  gold: '#B76E79',
-  face: '#FFFBFA',
-  button: '#8E4A61', // dunkles Roségold: weisse Schrift gut lesbar
-  ink: '#3A2A2E',
-  inkSoft: '#5E4A4F',
+/** Zitat-Feld: zart in der Farbe der Seite (Frauen rosa, Männer blau) */
+const QUOTE_TINT = {
+  female: { bg: '#FBE8EE', border: '#F2C4D1' },
+  male: { bg: '#E8EEFB', border: '#C9D6EE' },
 } as const;
 
 const styles = StyleSheet.create({
@@ -407,9 +401,6 @@ const styles = StyleSheet.create({
   quoteTitle: { fontFamily: fonts.bodySemiBold, fontSize: 12, letterSpacing: 1.4, textTransform: 'uppercase' },
   quoteText: { fontFamily: fonts.heading, fontSize: 18, lineHeight: 26 },
   quoteSource: { fontFamily: fonts.bodyMedium, fontSize: 13 },
-  lockedCardRose: { backgroundColor: ROSE.powder, borderWidth: 1, borderColor: ROSE.line },
-  lockedFaceRose: { backgroundColor: ROSE.face, borderColor: ROSE.gold },
-  lockedFaceMidRose: { backgroundColor: '#FFFFFF' },
   report: { alignSelf: 'center', paddingVertical: 8, paddingHorizontal: 16 },
   reportText: { fontFamily: fonts.bodyMedium, fontSize: 13, textDecorationLine: 'underline' },
   stack: { gap: 12 },

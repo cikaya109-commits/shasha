@@ -532,5 +532,6 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Grösseres Logo (56 px) und grössere Wortmarke; darunter der Slogan «Ernsthaft kennenlernen. Mit Werten.» (nur auf Entdecken).
 - «Wort zur Ehe»: 10 Zitate (6 Koran, 4 Hadith), alle sehen am selben Tag dasselbe, Wechsel alle 3 Tage (Ortszeit), nach 30 Tagen von vorn (src/lib/quotes.ts, Texte in 7 Sprachen, Arabisch im Original). **Vor dem Start von einem Imam / kundiger Person prüfen lassen.**
 - Filter-Knopf oben grösser mit Wort «Filter» (alle Seiten); Filterleiste höher.
-- Gold-Karte mit Schloss: Männer dunkelblau wie bisher, Frauen puderrosa #F8EEEB mit Roségold (#B76E79, Knopf #8E4A61 für lesbare weisse Schrift).
+- Gold-Karte mit Schloss: für alle dunkelblau (Puderrosa-Versuch auf Wunsch zurückgenommen).
+- Zitat-Feld zart eingefärbt: Frauen rosa #FBE8EE, Männer blau #E8EEFB.
 - Jest 416/416. Bild: docs/design/vergleich/m2_startseite.png. Braucht neuen App-Bau.
