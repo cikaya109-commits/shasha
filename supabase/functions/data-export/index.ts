@@ -5,7 +5,9 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { strToU8, zipSync } from 'npm:fflate@0.8.2';
 
-import { exportPath, LINK_SECONDS, ownPhotos, pickKey, README, withoutStoragePaths } from './logic.ts';
+import {
+  exportPath, LINK_SECONDS, MAX_VOICE_BYTES, ownPhotos, ownVoice, pickKey, README, README_VOICE_LIMIT, withoutStoragePaths,
+} from './logic.ts';
 
 const url = Deno.env.get('SUPABASE_URL')!;
 const anonKey = pickKey(Deno.env.get('SUPABASE_PUBLISHABLE_KEYS'), Deno.env.get('SUPABASE_ANON_KEY'))!;
@@ -43,14 +45,28 @@ async function handle(req: Request): Promise<Response> {
 
   try {
     const exported = data as Record<string, unknown>;
-    const files: Record<string, Uint8Array> = {
-      'README.txt': strToU8(README),
-      'data.json': strToU8(JSON.stringify(withoutStoragePaths(exported), null, 2)),
-    };
+    const files: Record<string, Uint8Array> = {};
     for (const p of ownPhotos(userId, exported.photos)) {
       const { data: blob } = await service.storage.from('photos-full').download(p.path);
       if (blob) files[p.file] = new Uint8Array(await blob.arrayBuffer());
     }
+    // Eigene Sprachnachrichten, die neuesten zuerst, bis höchstens 40 MB
+    const voiceFiles = new Map<number, string>();
+    let voiceBytes = 0;
+    let voiceCut = false;
+    for (const v of ownVoice(userId, exported.messages_sent)) {
+      const { data: blob } = await service.storage.from('voice').download(v.path);
+      if (!blob) continue;
+      if (voiceBytes + blob.size > MAX_VOICE_BYTES) {
+        voiceCut = true;
+        break;
+      }
+      voiceBytes += blob.size;
+      files[v.file] = new Uint8Array(await blob.arrayBuffer());
+      voiceFiles.set(v.index, v.file);
+    }
+    files['README.txt'] = strToU8(README + (voiceCut ? README_VOICE_LIMIT : ''));
+    files['data.json'] = strToU8(JSON.stringify(withoutStoragePaths(exported, voiceFiles), null, 2));
     const zip = zipSync(files, { level: 6 });
 
     const path = exportPath(userId, randomId(), new Date());

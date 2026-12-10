@@ -77,7 +77,7 @@ const privacy: LegalDoc = {
       h: '7. Deine Rechte',
       p: [
         'Du kannst jederzeit Auskunft über deine Daten verlangen, falsche Daten berichtigen, Daten löschen lassen, eine Kopie deiner Daten erhalten und einer Bearbeitung widersprechen. Viele Angaben kannst du direkt in der App ändern; dein Konto löschst du unter Profil → «Konto löschen».',
-        'Eine Kopie deiner Daten kannst du direkt in der App herunterladen: Profil → Rechtliches → «Meine Daten herunterladen». Du erhältst eine ZIP-Datei mit deinen Angaben (data.json) und deinen eigenen Fotos. Nachrichten und Profile anderer Personen und die Angabe, wer dich gemeldet hat, sind zu deren Schutz nicht enthalten. Der Download-Link gilt 1 Stunde, die Datei wird nach 24 Stunden gelöscht; eine Anforderung ist einmal pro Tag möglich.',
+        'Eine Kopie deiner Daten kannst du direkt in der App herunterladen: Profil → Rechtliches → «Meine Daten herunterladen». Du erhältst eine ZIP-Datei mit deinen Angaben (data.json), deinen eigenen Fotos und deinen eigenen Sprachnachrichten (bis 40 MB, die neuesten zuerst; ältere senden wir dir auf Anfrage). Nachrichten und Profile anderer Personen und die Angabe, wer dich gemeldet hat, sind zu deren Schutz nicht enthalten. Der Download-Link gilt 1 Stunde, die Datei wird nach 24 Stunden gelöscht; eine Anforderung ist einmal pro Tag möglich.',
         'Eine Einwilligung (z. B. zu den Glaubensangaben) kannst du jederzeit widerrufen. Da die App ohne diese Angaben nicht funktioniert, bedeutet ein Widerruf, dass du dein Konto löschst.',
         `Schreib uns dazu an ${c.email}. Du kannst dich auch beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) oder bei der Datenschutzbehörde deines Landes beschweren.`,
       ],

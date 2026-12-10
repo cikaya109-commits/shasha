@@ -47,3 +47,25 @@ begin
   perform public.export_my_data();
   perform tests.as_admin();
 end $$;
+
+-- TEST: Daten herunterladen: eigene Sprachnachrichten mit Speicherort, fremde nicht
+do $$
+declare w   uuid := tests.complete_user('41791007011', 'female');
+        m   uuid := tests.complete_user('41791007012', 'male', date '1993-03-03');
+        mid uuid;
+        d   jsonb;
+begin
+  mid := tests.make_match(w, m);
+  perform tests.as_admin();
+  insert into public.messages (match_id, sender_id, type, audio_path, duration_s)
+  values (mid, w, 'voice', mid || '/' || w || '/' || gen_random_uuid() || '.m4a', 12),
+         (mid, m, 'voice', mid || '/' || m || '/' || gen_random_uuid() || '.m4a', 7);
+
+  perform tests.as_user(w);
+  d := public.export_my_data();
+  perform tests.expect_eq(jsonb_array_length(d->'messages_sent'), 1, 'nur die eigene Sprachnachricht');
+  perform tests.expect_eq(d->'messages_sent'->0->>'type', 'voice', 'Typ Sprachnachricht');
+  perform tests.expect_eq(split_part(d->'messages_sent'->0->>'audio_path', '/', 2), w::text, 'Speicherort im eigenen Ordner');
+  perform tests.expect_eq(d::text like '%' || m::text || '%', false, 'kein Pfad der anderen Person');
+  perform tests.as_admin();
+end $$;

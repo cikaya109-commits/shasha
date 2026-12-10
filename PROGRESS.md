@@ -613,3 +613,16 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - 5 Die Serverfunktion lässt jede Herkunft zu (die App hat keine), braucht aber immer ein gültiges Login. Risiko gering.
 - 10.12.2026: Build 11 war noch mit altem Code gebaut (Zeile fehlte). Fehler behoben: auf dem iPhone erschien auf Rechtliches/Tazkiya/Verifizierung die Meldung «Expo Head: Add the handoff origin …». Seitentitel jetzt nur noch im Web (src/components/WebHead.tsx). Jest 454/454.
 - 10.12.2026: Build 12 auf dem Handy getestet: «Meine Daten herunterladen» (ZIP, Tagessperre) und Datenschutz-Seite ohne Meldung funktionieren.
+
+## Daten herunterladen: Sprachnachrichten (10.12.2026)
+- ZIP enthält neu den Ordner **voice/** mit den eigenen Sprachnachrichten (Name: Datum_Zeit in UTC + «an-Vorname», z. B. voice/2026-12-08_14-30-05_an-Amina.m4a). data.json zeigt bei jeder Sprachnachricht den Dateinamen statt des Speicherorts.
+- Nur eigene: die Datenbank liefert nur Nachrichten, die man selbst geschickt hat; der Server nimmt nur Dateien im Ordner <match>/<eigene id>/ mit Ton-Endung (Tests).
+- Grenze 40 MB Sprachnachrichten (ca. 80–100), die neuesten zuerst; Rest in data.json als «nicht enthalten», Hinweis in README («Schreib uns»).
+- Migration 20261222100000_export_sprachnachrichten.sql (live), data-export v2. DB 164/164, Jest 457/457, Typprüfung ok. Arabische/türkische Vornamen im Dateinamen geprüft (UTF-8 in der ZIP).
+- App-Text «… auch Sprachnachrichten» (7 Sprachen) und Datenschutz Abschnitt 7 ergänzt; App-Text erst mit dem nächsten Build sichtbar, der Server-Teil gilt sofort.
+- Kein Live-Test möglich (auf dem Server gibt es gerade keine Sprachnachrichten); Test auf dem Handy mit Omar (Tagessperre freigegeben).
+
+### Sicherheits-Check Sprachnachrichten im Export
+- 1 Fremde Sprachnachrichten: doppelt ausgeschlossen (Datenbank: nur eigene; Server: nur eigener Ordner). Risiko gering.
+- 2 Ältere Sprachnachrichten über 40 MB fehlen in der ZIP. Vorschlag: auf Anfrage von Hand senden (steht in README und Datenschutz). Risiko gering.
+- 3 Der Vorname der anderen Person steht im Dateinamen (wie schon in data.json). Risiko gering.
