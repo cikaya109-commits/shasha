@@ -860,5 +860,18 @@
       "h_proposal": "Si quelqu’un dont vous agréez la religion et le caractère demande votre fille en mariage, mariez-la-lui.",
       "q24_32": "Mariez les célibataires d’entre vous … S’ils sont pauvres, Allah les rendra riches par Sa grâce."
     }
+  },
+  "pause": {
+    "title": "Mettre le profil en pause",
+    "hint": "Personne ne te voit et tu ne reçois plus de suggestions. Les chats continuent. (Ghost : seulement invisible, tu peux continuer à chercher.)",
+    "dialogTitle": "Mettre ton profil en pause ?",
+    "dialogText": "Pendant la pause, personne ne te voit et tu ne reçois plus de nouvelles suggestions. Tes matchs et chats restent. Tu peux arrêter la pause à tout moment.",
+    "confirm": "Mettre en pause",
+    "cancel": "Annuler",
+    "badge": "En pause",
+    "discoverTitle": "Ton profil est en pause",
+    "discoverText": "Personne ne te voit en ce moment et tu ne reçois pas de nouvelles suggestions. Tes chats continuent.",
+    "end": "Terminer la pause",
+    "error": "Cela n'a pas fonctionné. Réessaie, s'il te plaît."
   }
 }

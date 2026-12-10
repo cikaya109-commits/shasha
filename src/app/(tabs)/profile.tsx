@@ -15,6 +15,7 @@ import { refreshGhost, toggleGhost, useGhost } from '@/lib/ghost';
 import { setReadReceipts } from '@/lib/chat';
 import { openPushSettings, pushSupported, registerPush } from '@/lib/push';
 import { saveProfile } from '@/lib/profile';
+import { PauseDialog } from '@/components/PauseDialog';
 import { loadMyAnswers, QUESTIONS } from '@/lib/values';
 import { useTheme } from '@/theme/ThemeContext';
 import { brand, fonts } from '@/theme/tokens';
@@ -35,6 +36,28 @@ export default function Profile() {
     if (!ok) setUnblurred(!value);
     else await refreshProfile();
     setSavingUnblur(false);
+  };
+  // Profil pausieren: Einschalten mit Bestätigung, Ausschalten sofort
+  const [pausedState, setPausedState] = useState<boolean | null>(null);
+  const [pauseDialog, setPauseDialog] = useState(false);
+  const [savingPause, setSavingPause] = useState(false);
+  const [pauseError, setPauseError] = useState(false);
+  const paused = pausedState ?? profile?.is_paused ?? false;
+  const savePause = async (value: boolean): Promise<boolean> => {
+    if (!profile) return false;
+    setSavingPause(true);
+    setPauseError(false);
+    const ok = (await saveProfile(profile.id, profile.gender, { is_paused: value })) === 'ok';
+    if (ok) {
+      setPausedState(value);
+      await refreshProfile();
+    } else setPauseError(true);
+    setSavingPause(false);
+    return ok;
+  };
+  const onPause = (value: boolean) => {
+    if (value) setPauseDialog(true);
+    else savePause(false);
   };
   const [readReceipts, setReadReceiptsState] = useState<boolean | null>(null);
   const [savingRead, setSavingRead] = useState(false);
@@ -165,7 +188,12 @@ export default function Profile() {
             </View>
           )}
           <View style={{ flex: 1, gap: 2 }}>
-            <Text style={[styles.meName, { color: app.text }]}>{profile?.first_name ?? t('profile.title')}</Text>
+            <View style={styles.nameRow}>
+              <Text style={[styles.meName, { color: app.text }]}>{profile?.first_name ?? t('profile.title')}</Text>
+              {paused ? (
+                <Text style={[styles.pausedBadge, { color: app.text, borderColor: app.border }]}>{t('pause.badge')}</Text>
+              ) : null}
+            </View>
             <Text style={[styles.meStatus, { color: verified ? '#1F7A4D' : '#B42318' }]}>{verified ? `✓ ${t('verify.badge')}` : t('profile.notVerified')}</Text>
           </View>
           <EyeIcon color={app.accent} size={22} />
@@ -198,6 +226,7 @@ export default function Profile() {
           onChange={onGhost}
           disabled={savingGhost}
         />
+        <SwitchRow grouped title={t('pause.title')} hint={t('pause.hint')} value={paused} onChange={onPause} disabled={savingPause} />
         <SwitchRow grouped title={t('profile.protectTitle')} hint={t('profile.protectHint')} value={!showUnblurred} onChange={(v) => toggleUnblur(!v)} disabled={savingUnblur} />
         <SwitchRow grouped title={t('profile.readTitle')} hint={t('profile.readHint')} value={showRead} onChange={toggleRead} disabled={savingRead} />
         {pushSupported ? (
@@ -221,6 +250,16 @@ export default function Profile() {
           </>
         ) : null}
       </SwitchGroup>
+      {pauseError && !pauseDialog ? <ErrorText>{t('pause.error')}</ErrorText> : null}
+      <PauseDialog
+        visible={pauseDialog}
+        onClose={() => setPauseDialog(false)}
+        onConfirm={async () => {
+          const ok = await savePause(true);
+          if (ok) setPauseDialog(false);
+          return ok;
+        }}
+      />
       {ghostNote === 'needsGold' ? (
         <>
           <Text accessibilityRole="alert" style={[styles.rowHint, { color: app.text }]}>{t('ghost.needsGoldNote')}</Text>
@@ -287,6 +326,8 @@ const styles = StyleSheet.create({
   avatar: { width: 56, height: 56, borderRadius: 28 },
   avatarLetter: { fontFamily: fonts.heading, fontSize: 24, color: '#FFFFFF' },
   meName: { fontFamily: fonts.heading, fontSize: 22, lineHeight: 28 },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
+  pausedBadge: { fontFamily: fonts.bodySemiBold, fontSize: 12, borderWidth: 1, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, overflow: 'hidden', backgroundColor: '#F1F0F3' },
   meStatus: { fontFamily: fonts.bodySemiBold, fontSize: 13 },
   progressHead: { flexDirection: 'row', justifyContent: 'space-between' },
   progressLabel: { fontFamily: fonts.bodySemiBold, fontSize: 13 },

@@ -7,7 +7,8 @@ import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
 import { ProfileCard } from '@/components/ProfileCard';
 import { useEndorsements } from '@/lib/tazkiya';
 import { MatchCelebration, type CelebrationMatch } from '@/components/MatchCelebration';
-import { LinkButton } from '@/components/ui';
+import { LinkButton, PrimaryButton } from '@/components/ui';
+import { saveProfile } from '@/lib/profile';
 import { AwardIcon, ChevronIcon, HeartFilledIcon, HeartIcon, LockIcon, SearchIcon } from '@/components/icons';
 import { useAuth } from '@/lib/auth';
 import {
@@ -172,6 +173,19 @@ export default function Discover() {
   const total = (cards?.length ?? 0) + locked;
   const openFilters = () => router.push('/filters');
   const paused = !!profile?.review_paused_at;
+  const selfPaused = !paused && !!profile?.is_paused;
+  const [unpausing, setUnpausing] = useState(false);
+  const endPause = async () => {
+    if (!profile || unpausing) return;
+    setUnpausing(true);
+    const ok = (await saveProfile(profile.id, profile.gender, { is_paused: false })) === 'ok';
+    if (ok) {
+      await refreshProfile();
+      setCards(null);
+      load();
+    }
+    setUnpausing(false);
+  };
   const other = cardGender(gender);
   const filtered = hasFilters(filters);
   const align = rtl ? 'right' : 'left';
@@ -188,7 +202,7 @@ export default function Discover() {
   });
 
   const footer =
-    !paused && current ? (
+    !paused && !selfPaused && current ? (
       <>
         <Pressable
           accessibilityRole="button"
@@ -220,6 +234,11 @@ export default function Discover() {
     <AppScreen title={t('tabs.discover')} hideTitle bigBrand scrollRef={scrollRef} footer={footer}>
       {paused ? (
         <PlaceholderCard heading={t('review.title')} text={t('review.text')} />
+      ) : selfPaused ? (
+        <View style={styles.center}>
+          <PlaceholderCard heading={t('pause.discoverTitle')} text={t('pause.discoverText')} />
+          <PrimaryButton label={t('pause.end')} onPress={endPause} loading={unpausing} />
+        </View>
       ) : (
         <>
           {/* Wort zur Ehe: wechselt alle 3 Tage */}

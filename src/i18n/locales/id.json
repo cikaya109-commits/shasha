@@ -860,5 +860,18 @@
       "h_proposal": "Apabila datang kepada kalian seseorang yang kalian ridhai agama dan akhlaknya untuk melamar, maka nikahkanlah dia.",
       "q24_32": "Dan nikahkanlah orang-orang yang masih membujang di antara kamu … Jika mereka miskin, Allah akan memberi kemampuan kepada mereka dengan karunia-Nya."
     }
+  },
+  "pause": {
+    "title": "Jeda profil",
+    "hint": "Tidak ada yang melihatmu dan kamu tidak mendapat saran baru. Chat tetap berjalan. (Ghost: hanya tak terlihat, kamu tetap bisa mencari.)",
+    "dialogTitle": "Jeda profilmu?",
+    "dialogText": "Selama jeda, tidak ada yang melihatmu dan kamu tidak mendapat saran baru. Match dan chat tetap ada. Kamu bisa mengakhiri jeda kapan saja.",
+    "confirm": "Jeda",
+    "cancel": "Batal",
+    "badge": "Dijeda",
+    "discoverTitle": "Profilmu sedang dijeda",
+    "discoverText": "Saat ini tidak ada yang melihatmu dan kamu tidak mendapat saran baru. Chat-mu tetap berjalan.",
+    "end": "Akhiri jeda",
+    "error": "Itu tidak berhasil. Silakan coba lagi."
   }
 }

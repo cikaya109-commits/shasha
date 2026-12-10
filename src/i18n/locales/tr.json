@@ -860,5 +860,18 @@
       "h_proposal": "Dininden ve ahlakından razı olduğunuz biri kızınızı istemeye gelirse, onu evlendirin.",
       "q24_32": "İçinizdeki bekârları evlendirin … Eğer fakir iseler, Allah onları lütfuyla zenginleştirir."
     }
+  },
+  "pause": {
+    "title": "Profili duraklat",
+    "hint": "Kimse seni görmez ve yeni öneri almazsın. Sohbetler devam eder. (Ghost: sadece görünmez, aramaya devam edebilirsin.)",
+    "dialogTitle": "Profilin duraklatılsın mı?",
+    "dialogText": "Duraklatma sırasında kimse seni görmez ve yeni öneri almazsın. Eşleşmelerin ve sohbetlerin kalır. Duraklatmayı istediğin zaman bitirebilirsin.",
+    "confirm": "Duraklat",
+    "cancel": "Vazgeç",
+    "badge": "Duraklatıldı",
+    "discoverTitle": "Profilin duraklatıldı",
+    "discoverText": "Şu anda kimse seni görmüyor ve yeni öneri almıyorsun. Sohbetlerin devam ediyor.",
+    "end": "Duraklatmayı bitir",
+    "error": "Olmadı. Lütfen tekrar dene."
   }
 }

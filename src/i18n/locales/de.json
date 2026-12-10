@@ -860,5 +860,18 @@
       "h_proposal": "Wenn jemand um eure Tochter anhält, mit dessen Religion und Charakter ihr zufrieden seid, dann verheiratet sie mit ihm.",
       "q24_32": "Und verheiratet die Ledigen unter euch … Wenn sie arm sind, wird Allah sie aus Seiner Huld reich machen."
     }
+  },
+  "pause": {
+    "title": "Profil pausieren",
+    "hint": "Niemand sieht dich, und du siehst keine neuen Vorschläge. Chats laufen weiter. (Ghost: nur unsichtbar, du kannst weiter suchen.)",
+    "dialogTitle": "Profil pausieren?",
+    "dialogText": "Während der Pause sieht dich niemand, und du bekommst keine neuen Vorschläge. Deine Matches und Chats bleiben. Du kannst die Pause jederzeit beenden.",
+    "confirm": "Pausieren",
+    "cancel": "Abbrechen",
+    "badge": "Pausiert",
+    "discoverTitle": "Dein Profil ist pausiert",
+    "discoverText": "Niemand sieht dich gerade, und du bekommst keine neuen Vorschläge. Deine Chats laufen weiter.",
+    "end": "Pause beenden",
+    "error": "Das hat nicht geklappt. Bitte versuche es nochmal."
   }
 }

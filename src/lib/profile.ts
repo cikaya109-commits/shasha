@@ -38,6 +38,8 @@ export type Profile = {
   read_receipts: boolean;
   push_enabled: boolean;
   push_preview: boolean;
+  /** Selbst gewählte Pause: unsichtbar für alle, keine neuen Vorschläge, Chats bleiben */
+  is_paused: boolean;
   /** Gesetzt, wenn das Konto nach Meldungen pausiert ist, bis die Moderation prüft (nur Server) */
   review_paused_at: string | null;
   /** 1 = Ausweis + Selfie geprüft (setzt nur der Server) */
@@ -105,7 +107,7 @@ export function cleanForGender(patch: ProfilePatch, gender: Gender): ProfilePatc
 }
 
 const COLUMNS =
-  'id, gender, first_name, nationality, country, city, job, education, height_cm, weight_kg, marital_status, children, marriage_timing, relocate, languages, about, ideal_partner, cover, income_range, show_photos_unblurred, read_receipts, push_enabled, push_preview, review_paused_at, verified_level';
+  'id, gender, first_name, nationality, country, city, job, education, height_cm, weight_kg, marital_status, children, marriage_timing, relocate, languages, about, ideal_partner, cover, income_range, show_photos_unblurred, read_receipts, push_enabled, push_preview, is_paused, review_paused_at, verified_level';
 
 export async function loadMyProfile(userId: string): Promise<Profile | null> {
   if (!supabase) return null;

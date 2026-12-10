@@ -11,6 +11,7 @@ const empty: Omit<Profile, 'id' | 'gender'> = {
   read_receipts: true,
   push_enabled: true,
   push_preview: false,
+  is_paused: false,
   review_paused_at: null,
   photo_count: 0,
 };

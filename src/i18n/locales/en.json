@@ -860,5 +860,18 @@
       "h_proposal": "If someone whose religion and character you are pleased with proposes to you, then marry your daughter to him.",
       "q24_32": "And marry the unmarried among you … If they are poor, Allah will enrich them from His bounty."
     }
+  },
+  "pause": {
+    "title": "Pause profile",
+    "hint": "Nobody sees you and you get no new suggestions. Chats continue. (Ghost: only invisible, you can keep searching.)",
+    "dialogTitle": "Pause your profile?",
+    "dialogText": "While paused, nobody sees you and you get no new suggestions. Your matches and chats stay. You can end the pause at any time.",
+    "confirm": "Pause",
+    "cancel": "Cancel",
+    "badge": "Paused",
+    "discoverTitle": "Your profile is paused",
+    "discoverText": "Nobody sees you right now and you get no new suggestions. Your chats continue.",
+    "end": "End pause",
+    "error": "That didn't work. Please try again."
   }
 }

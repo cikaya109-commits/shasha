@@ -535,3 +535,15 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Gold-Karte mit Schloss: für alle dunkelblau (Puderrosa-Versuch auf Wunsch zurückgenommen).
 - Zitat-Feld zart eingefärbt: Frauen rosa #FBE8EE, Männer blau #E8EEFB.
 - Jest 416/416. Bild: docs/design/vergleich/m2_startseite.png. Braucht neuen App-Bau.
+
+## Profil pausieren (10.12.2026)
+- Profil → neuer Schalter «Profil pausieren» (mit kurzer Frage beim Einschalten, Ausschalten sofort). Hinweistext erklärt den Unterschied zu Ghost.
+- Während der Pause: niemand sieht dich (Entdecken, «Interesse an dir», Fotos); du selbst bekommst keine Vorschläge und kannst kein Interesse zeigen. Bestehende Matches und Chats laufen weiter.
+- Profilkarte zeigt Schild «Pausiert». Entdecken zeigt «Dein Profil ist pausiert» mit Knopf «Pause beenden».
+- Migration 20261218100000_profil_pausieren.sql (live): visible_pair prüft jetzt auch die eigene Pause. Texte in 7 Sprachen.
+- DB 158/158 (neu: Test 180), Jest 417/417, Typprüfung ok. Bild: docs/design/vergleich/p1_pausieren.png. Braucht neuen App-Bau.
+
+### Sicherheits-Check Profil pausieren
+- 1 Nur man selbst kann die eigene Pause ein- und ausschalten (Datenbank-Regel, Test). Risiko gering.
+- 2 Pausierte Person bleibt in bestehenden Chats sichtbar (gewollt: Pause stoppt nur Neues). Risiko gering; wer jemanden nicht mehr sehen will, nutzt «Blockieren».
+- 3 Keine neuen Daten, die andere lesen können. Risiko keins.
