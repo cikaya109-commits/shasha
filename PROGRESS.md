@@ -587,6 +587,7 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Supabase-Anmeldung: E-Mail eingeschaltet (nur für die Verwaltung), Passwort mind. 12 Zeichen, Rücksprung nur auf /admin.
 - Migration 20261220100000_verwaltung.sql (live). DB 162/162 (neu: Test 200), Jest 447/447. Bild: docs/design/vergleich/a1_verwaltung_login.png (Anmeldung; fremde Adresse abgelehnt). Webseite vom Mac neu veröffentlichen.
 - Admin-E-Mail eingetragen (die Adresse des Supabase-Kontos; steht nur in der Datenbank, nicht im Code).
+- 10.12.2026: Webseite veröffentlicht, Verwaltung eingerichtet (Konto, zweiter Schritt) und funktioniert.
 
 ### Sicherheits-Check Verwaltung
 - 1 E-Mail-Anmeldung ist für das ganze Projekt eingeschaltet, aber fremde Adressen werden von der Datenbank abgelehnt (Test, live geprüft: kein Konto entstanden). Risiko gering.
