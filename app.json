@@ -45,8 +45,7 @@
         "expo-image-picker",
         {
           "photosPermission": "shayra needs access to your photos so you can choose your profile pictures.",
-          "cameraPermission": false,
-          "microphonePermission": false
+          "cameraPermission": false
         }
       ],
       [

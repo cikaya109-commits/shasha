@@ -627,3 +627,4 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - 2 Ältere Sprachnachrichten über 40 MB fehlen in der ZIP. Vorschlag: auf Anfrage von Hand senden (steht in README und Datenschutz). Risiko gering.
 - 3 Der Vorname der anderen Person steht im Dateinamen (wie schon in data.json). Risiko gering.
 - 10.12.2026: Chat: bei abgelehntem Mikrofon steht unter der Meldung der Knopf «Einstellungen öffnen» (springt in die iPhone-Einstellungen von shayra; nur in der App, nicht im Web). 7 Sprachen. Jest 457/457.
+- 10.12.2026: Fehler gefunden: im iPhone-Build fehlte der Mikrofon-Text (expo-image-picker mit «microphonePermission: false» hat den Text von expo-audio überschrieben) → iPhone fragte nie, Sprachnachrichten gingen auf dem iPhone nicht. Zeile entfernt; geprüft mit «expo config --type introspect»: NSMicrophoneUsageDescription ist wieder drin. Neuer Build nötig.
