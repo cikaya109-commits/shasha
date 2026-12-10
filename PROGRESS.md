@@ -577,3 +577,21 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - 1 Nur Text, keine neuen Daten oder Rechte. Risiko keins.
 - 2 Texte sind Entwürfe ohne Rechtsprüfung. Risiko mittel (rechtlich); Vorschlag: vor dem Start von einer Fachperson prüfen lassen (SPEC).
 - 3 Lösch-Anfrage per E-Mail ohne App: Identität muss geprüft werden (z. B. SMS-Code an die Nummer), sonst könnte jemand fremde Konten löschen lassen. Vorschlag: im Admin-Bereich (Etappe 7) eine Löschung nur nach Code-Bestätigung. Risiko mittel.
+
+## Verwaltung (10.12.2026)
+- Webseite **/admin** (nur Browser, nicht für Suchmaschinen): Anmeldung mit E-Mail + Passwort (mind. 12 Zeichen) + Code aus einer Authenticator-App (zweiter Schritt, beim ersten Mal per QR-Code einrichten).
+- Nur Adressen in private.admin_emails dürfen ein E-Mail-Konto anlegen (Wächter auf auth.users; die Liste wird direkt in der Datenbank gepflegt, nie im Code). Jede Verwaltungs-Funktion prüft auf dem Server Admin + zweiten Schritt (aal2).
+- Bereiche: **Meldungen** (Minderjährig/Geld zuerst, dann am häufigsten gemeldet; Profil mit scharfen Fotos, gemeldeter Chat; Kein Verstoss / Pausieren / Sperren), **Fotos prüfen** (Grenzfälle freigeben/ablehnen), **Konto suchen** (Nummer oder Vorname; pausieren, Pause aufheben, sperren, entsperren, Löschung einleiten), **Protokoll** (jede Aktion, auch jedes Lesen eines Chats).
+- Sperren zählt für die Nummern-Regel; Entsperren zählt zurück. «Löschung einleiten» nutzt dieselbe Logik wie «Konto löschen» in der App (30 Tage, Person kann selbst «Konto behalten»).
+- Neue Serverfunktion **admin-photos** (scharfe Fotos, Links 5 Min., nur vom Browser der erlaubten Seite, Rechte prüft die Datenbank mit dem Login der Person).
+- Supabase-Anmeldung: E-Mail eingeschaltet (nur für die Verwaltung), Passwort mind. 12 Zeichen, Rücksprung nur auf /admin.
+- Migration 20261220100000_verwaltung.sql (live). DB 162/162 (neu: Test 200), Jest 447/447. Bild: docs/design/vergleich/a1_verwaltung_login.png (Anmeldung; fremde Adresse abgelehnt). Webseite vom Mac neu veröffentlichen.
+- Offen: Admin-E-Mail in private.admin_emails eintragen (sobald genannt).
+
+### Sicherheits-Check Verwaltung
+- 1 E-Mail-Anmeldung ist für das ganze Projekt eingeschaltet, aber fremde Adressen werden von der Datenbank abgelehnt (Test, live geprüft: kein Konto entstanden). Risiko gering.
+- 2 Zugang nur mit Passwort UND Code vom Handy; App-Konten haben nie Zugang (Tests). Risiko gering.
+- 3 Wer das Handy mit der Authenticator-App verliert, kommt nicht mehr hinein. Vorschlag: den Code auf einem zweiten Gerät einrichten oder den Schlüssel sicher aufbewahren; im Notfall setze ich den zweiten Schritt in der Datenbank zurück. Risiko mittel (Aussperren).
+- 4 Supabase verschickt Bestätigungs-E-Mails ohne eigenen Mail-Dienst nur an Mitglieder des Supabase-Teams und nur wenige pro Stunde. Vorschlag: als Admin-Adresse die E-Mail des Supabase-Kontos nehmen; später eigenen Mail-Dienst (z. B. für support@). Risiko gering.
+- 5 Die Verwaltung sieht Nummern, scharfe Fotos und gemeldete Chats. Jedes Lesen eines Chats steht im Protokoll; das Protokoll kann niemand ändern. Risiko gering.
+- 6 Beim Bildschirmfoto: ein Wegwerf-Admin-Konto anzulegen wurde von der Sicherheitsprüfung abgelehnt (richtig so). Darum gibt es nur Bilder der Anmeldeseite; die Bereiche dahinter sind durch Tests geprüft.
