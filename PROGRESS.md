@@ -611,3 +611,4 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - 3 Sprachnachrichten: in data.json steht nur, dass es eine Sprachnachricht war (Dauer), die Tondatei selbst ist nicht in der ZIP. Vorschlag: später eigene Sprachnachrichten mit in die ZIP nehmen. Risiko gering (rechtlich: vollständige Kopie).
 - 4 Missbrauch (viele Anfragen): höchstens 1 pro Tag und Person, Dateien höchstens 50 MB. Risiko gering.
 - 5 Die Serverfunktion lässt jede Herkunft zu (die App hat keine), braucht aber immer ein gültiges Login. Risiko gering.
+- 10.12.2026: Build 11 war noch mit altem Code gebaut (Zeile fehlte). Fehler behoben: auf dem iPhone erschien auf Rechtliches/Tazkiya/Verifizierung die Meldung «Expo Head: Add the handoff origin …». Seitentitel jetzt nur noch im Web (src/components/WebHead.tsx). Jest 454/454.

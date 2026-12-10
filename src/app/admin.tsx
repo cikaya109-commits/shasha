@@ -2,7 +2,7 @@
  * Verwaltung (nur im Browser): Anmeldung mit E-Mail + Passwort + Code aus der Authenticator-App.
  * Alle Rechte prüft der Server. Diese Seite zeigt nur an, was der Server erlaubt.
  */
-import Head from 'expo-router/head';
+import { WebHead } from '@/components/WebHead';
 import { Redirect } from 'expo-router';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Image, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -61,11 +61,11 @@ function AdminWeb() {
 
   return (
     <View style={styles.page}>
-      <Head>
+      <WebHead>
         <title>Verwaltung – shayra.</title>
         <meta name="robots" content="noindex, nofollow" />
         <meta name="referrer" content="no-referrer" />
-      </Head>
+      </WebHead>
       <View style={styles.top}>
         <Text style={styles.brand}>shayra. Verwaltung</Text>
         {stage !== 'login' && stage !== 'loading' ? <SmallButton label="Abmelden" onPress={signOut} /> : null}

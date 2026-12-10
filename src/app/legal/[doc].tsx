@@ -1,4 +1,4 @@
-import Head from 'expo-router/head';
+import { WebHead } from '@/components/WebHead';
 import { useLocalSearchParams } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -20,9 +20,9 @@ export default function LegalPage() {
   const align = rtl ? 'right' : 'left';
   return (
     <PlainPage title={content.title} back>
-      <Head>
+      <WebHead>
         <title>{`${content.title} – shayra.`}</title>
-      </Head>
+      </WebHead>
       {!LEGAL_FINAL ? (
         <View style={[styles.note, { borderColor: app.border }]}>
           <Text style={[styles.noteText, { color: app.textMuted }]}>{t('legal.draft')}</Text>

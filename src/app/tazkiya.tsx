@@ -3,7 +3,7 @@
  * Ohne Anmeldung: Angaben → Telefon → SMS-Code → gespeichert.
  */
 import { router, useLocalSearchParams } from 'expo-router';
-import Head from 'expo-router/head';
+import { WebHead } from '@/components/WebHead';
 import { useEffect, useState } from 'react';
 import { FlatList, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -155,11 +155,11 @@ export default function TazkiyaPage() {
 
   const err = error ? <ErrorText>{t(`tazkiya.web.errors.${error}`)}</ErrorText> : null;
   const head = (
-    <Head>
+    <WebHead>
       <title>{t('tazkiya.web.pageTitle')}</title>
       <meta name="robots" content="noindex" />
       <meta name="referrer" content="no-referrer" />
-    </Head>
+    </WebHead>
   );
 
   if (step === 'loading') {

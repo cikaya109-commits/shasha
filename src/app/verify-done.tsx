@@ -6,7 +6,7 @@
  * In der App selbst (falls das Betriebssystem den Link hierher öffnet) geht es direkt zur Prüfseite.
  */
 import { Redirect } from 'expo-router';
-import Head from 'expo-router/head';
+import { WebHead } from '@/components/WebHead';
 import { useEffect } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -28,11 +28,11 @@ export default function VerifyDone() {
 
   return (
     <View style={[styles.page, { backgroundColor: theme.app.background[0] }]}>
-      <Head>
+      <WebHead>
         <title>shayra.</title>
         <meta name="robots" content="noindex" />
         <meta name="referrer" content="no-referrer" />
-      </Head>
+      </WebHead>
       <View style={styles.box}>
         <Body>{t('verify.doneText')}</Body>
         <PrimaryButton label={t('verify.backToApp')} onPress={() => window.location.replace(APP_RETURN_URL)} />
