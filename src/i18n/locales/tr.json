@@ -10,7 +10,9 @@
     "iAmMan": "Ben bir erkeğim",
     "getStarted": "Başla",
     "footer": "18 yaş ve üzeri · Dünya çapında · DSG, GDPR ve yerel yasalara göre veri koruma",
-    "chooseLanguage": "Dil seçin"
+    "chooseLanguage": "Dil seçin",
+    "continueAs": "{{name}} olarak devam et",
+    "switchAccount": "Çıkış yap / başka hesap"
   },
   "connection": {
     "checking": "Bağlantı kontrol ediliyor …",

@@ -10,7 +10,9 @@
     "iAmMan": "Ich bin ein Mann",
     "getStarted": "Loslegen",
     "footer": "Ab 18 Jahren · Weltweit · Datenschutz nach DSG, DSGVO und lokalem Recht",
-    "chooseLanguage": "Sprache wählen"
+    "chooseLanguage": "Sprache wählen",
+    "continueAs": "Weiter als {{name}}",
+    "switchAccount": "Abmelden / anderes Konto"
   },
   "connection": {
     "checking": "Verbindung wird geprüft …",

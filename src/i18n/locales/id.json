@@ -10,7 +10,9 @@
     "iAmMan": "Saya seorang laki-laki",
     "getStarted": "Mulai",
     "footer": "18+ · Seluruh dunia · Perlindungan data sesuai hukum Swiss, GDPR, dan hukum setempat",
-    "chooseLanguage": "Pilih bahasa"
+    "chooseLanguage": "Pilih bahasa",
+    "continueAs": "Lanjut sebagai {{name}}",
+    "switchAccount": "Keluar / akun lain"
   },
   "connection": {
     "checking": "Memeriksa koneksi …",

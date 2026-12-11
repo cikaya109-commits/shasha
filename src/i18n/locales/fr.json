@@ -10,7 +10,9 @@
     "iAmMan": "Je suis un homme",
     "getStarted": "Commencer",
     "footer": "Dès 18 ans · Dans le monde entier · Protection des données selon la LPD, le RGPD et le droit local",
-    "chooseLanguage": "Choisir la langue"
+    "chooseLanguage": "Choisir la langue",
+    "continueAs": "Continuer en tant que {{name}}",
+    "switchAccount": "Se déconnecter / autre compte"
   },
   "connection": {
     "checking": "Vérification de la connexion …",

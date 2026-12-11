@@ -10,7 +10,9 @@
     "iAmMan": "I am a man",
     "getStarted": "Get started",
     "footer": "18+ · Worldwide · Data protection under Swiss FADP, GDPR and local law",
-    "chooseLanguage": "Choose language"
+    "chooseLanguage": "Choose language",
+    "continueAs": "Continue as {{name}}",
+    "switchAccount": "Sign out / other account"
   },
   "connection": {
     "checking": "Checking connection …",

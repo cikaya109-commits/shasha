@@ -666,5 +666,9 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - 1 **Problem:** Die Link-Prüfung war zuerst ohne Anmeldung erlaubt. **Risiko:** Projektregel verletzt (Test 090 schlug an); Erraten unmöglich (43 Zeichen Zufall). **Gemacht:** Prüfung nur noch mit Anmeldung; der Wali meldet sich zuerst an, sieht dann, wer einlädt, und bestätigt.
 - 2 **Problem:** Der Schlüssel steht im Link hinter «#». **Risiko:** gering – wird nicht an Server geschickt, nur gehasht gespeichert, einmal gültig, 7 Tage. Wer den Link weiterleitet, gibt ihn weiter. **Vorschlag:** Frau schickt ihn nur direkt an den Wali (steht im Text).
 - 3 **Problem:** Wali-Konten ohne Profil werden nie automatisch gelöscht. **Risiko:** gering (nur Nummer gespeichert). **Vorschlag:** später: Wali-Konto ohne aktive Verbindung nach 12 Monaten löschen.
-- 4 **Problem:** Ein Wali könnte sich später selbst ein Heiratsprofil anlegen und bliebe Wali. **Risiko:** gering bis mittel (sieht weiter die Chats der Frau). **Vorschlag:** beim Anlegen eines Profils Wali-Verbindungen beenden – auf dein OK.
+- 4 **Problem:** Ein Wali könnte sich später selbst ein Heiratsprofil anlegen und bliebe Wali. **Risiko:** gering bis mittel (sieht weiter die Chats der Frau). **Gemacht (OK 11.12.):** beim Anlegen eines Profils enden seine Wali-Verbindungen sofort (Migration 20261225100000, Test 230).
 - 5 **Problem:** Das Gegenüber erfährt nicht, *wer* mitliest, nur *dass* ein Wali mitliest. **Risiko:** keins – so gewollt (Privatsphäre der Familie).
+
+## Startseite, wenn schon angemeldet (11.12.2026)
+- Problem: Angemeldet als Omar führte «Ich bin eine Frau» in Omars Konto. Jetzt: **«Weiter als Omar»** + **«Abmelden / anderes Konto»** statt Frau/Mann. Texte in 7 Sprachen. Kommt als schnelles Update (kein Build). Bild: docs/design/vergleich/startseite-angemeldet.png.
+- DB 168/168, Jest 469/469, Typprüfung ok.

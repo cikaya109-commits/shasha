@@ -28,7 +28,7 @@ const neutral = {
 export default function Welcome() {
   const { t, i18n } = useTranslation();
   const { setGender } = useTheme();
-  const { session, registered, complete } = useAuth();
+  const { session, registered, complete, profile, signOut } = useAuth();
 
   // Loslegen: angemeldet → App (oder Profil-Assistent, falls unvollständig); Code bestätigt, aber noch nicht fertig → letzter Schritt; sonst → Telefonnummer
   const start = () => router.push(registered ? (complete ? '/discover' : '/setup') : session ? '/register/details' : '/register/phone');
@@ -113,7 +113,27 @@ export default function Welcome() {
 
           {/* Frau / Mann, Loslegen */}
           <View style={styles.footer}>
-            {genders.map(({ value, label }) => (
+            {/* Schon angemeldet: weiter im eigenen Konto oder abmelden – statt Frau/Mann, die sonst ins alte Konto führen */}
+            {registered && profile ? (
+              <>
+                <Pressable
+                  onPress={start}
+                  accessibilityRole="button"
+                  style={({ pressed }) => [
+                    styles.genderButton,
+                    { backgroundColor: profile.gender === 'female' ? brand.roseAccentText : brand.heartBlue, opacity: pressed ? 0.85 : 1 },
+                  ]}
+                >
+                  <Text style={[styles.genderText, { color: profile.gender === 'female' ? '#FFFFFF' : brand.navy }]}>
+                    {t('welcome.continueAs', { name: profile.first_name ?? '' })}
+                  </Text>
+                </Pressable>
+                <Pressable accessibilityRole="button" hitSlop={8} onPress={() => signOut()}>
+                  <Text style={[styles.switchText, { color: neutral.text }]}>{t('welcome.switchAccount')}</Text>
+                </Pressable>
+              </>
+            ) : null}
+            {registered && profile ? null : genders.map(({ value, label }) => (
               <Pressable
                 key={value}
                 onPress={() => choose(value)}
@@ -158,6 +178,7 @@ const styles = StyleSheet.create({
   pointText: { flex: 1, fontFamily: fonts.body, fontSize: 14, lineHeight: 21 },
   footer: { gap: 16 },
   genderButton: { height: 56, borderRadius: 999, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
+  switchText: { fontFamily: fonts.bodySemiBold, fontSize: 16, lineHeight: 22, textAlign: 'center', textDecorationLine: 'underline', paddingVertical: 6 },
   genderText: { fontFamily: fonts.bodySemiBold, fontSize: 19, lineHeight: 24 },
   small: { fontFamily: fonts.bodyMedium, fontSize: 12, lineHeight: 16, letterSpacing: 0.2, textAlign: 'center' },
 });

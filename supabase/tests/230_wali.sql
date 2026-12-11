@@ -123,3 +123,21 @@ begin
   perform tests.expect_eq(jsonb_array_length(public.export_my_data()->'guardians'), 1, 'im Daten-Export');
   perform tests.as_admin();
 end $$;
+
+-- TEST: Wali: wer sich selbst ein Heiratsprofil anlegt, ist nicht mehr Wali
+do $$
+declare w   uuid := tests.complete_user('41791009201', 'female');
+        g   uuid := tests.new_user('41791009202');
+        tok text;
+begin
+  perform tests.as_user(w);
+  select i.token into tok from public.guardian_invite('brother') i;
+  perform tests.as_user(g);
+  perform public.accept_guardian_invite(tok);
+  perform tests.expect_eq(jsonb_array_length(public.guardian_overview()), 1, 'ist Wali');
+  perform public.complete_registration('male', date '1990-01-01', array['terms', 'privacy', 'faith_data']::public.consent_kind[]);
+  perform tests.expect_eq(public.guardian_overview(), '[]'::jsonb, 'mit eigenem Profil: kein Wali mehr');
+  perform tests.as_user(w);
+  perform tests.expect_eq((select count(*) from jsonb_array_elements(public.my_guardians()) x where x->>'status' = 'active'), 0::bigint, 'Frau sieht: kein aktiver Wali');
+  perform tests.as_admin();
+end $$;
