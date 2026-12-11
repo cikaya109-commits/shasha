@@ -660,7 +660,7 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Migrationen 20261224100000_wali.sql + 20261224110000_wali_info_nur_angemeldet.sql (live). DB 167/167 (neu: Test 230), Jest 469/469 (neu: __tests__/wali.test.ts), Typprüfung ok.
 - Live im Browser geprüft: Hana lädt ein → Testnummer 79 000 00 04 wird Wali → Hana schreibt Omar → Wali sieht genau diese Nachricht (die ältere Sprachnachricht nicht). Testdaten danach gelöscht. Bilder: docs/design/vergleich/wali-frau.png, wali-ansicht.png.
 - Entscheidungen (änderbar): Nachrichten erst ab Beitritt; höchstens 2 Walis.
-- Später: Wali kann Profile vorschlagen (eigener Schritt).
+- Wali schlägt Profile vor: auf Wunsch der Gründerin vorerst NICHT (11.12.2026), vielleicht später.
 
 ### Sicherheits-Check Wali
 - 1 **Problem:** Die Link-Prüfung war zuerst ohne Anmeldung erlaubt. **Risiko:** Projektregel verletzt (Test 090 schlug an); Erraten unmöglich (43 Zeichen Zufall). **Gemacht:** Prüfung nur noch mit Anmeldung; der Wali meldet sich zuerst an, sieht dann, wer einlädt, und bestätigt.
