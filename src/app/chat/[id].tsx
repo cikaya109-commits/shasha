@@ -55,6 +55,7 @@ import { getActiveChat, setActiveChat } from '@/lib/inbox';
 import { flagNotice, markSafetyTipsSeen, safetyTipsSeen } from '@/lib/safety';
 import { endedKind, findMatch, loadMatches, readableUntil, silenceDaysLeft, type Match } from '@/lib/matches';
 import { loadPhotoLinks } from '@/lib/photos';
+import { chatWaliActive } from '@/lib/wali';
 import { formatDuration, sendVoice, toSeconds, VOICE_LINK_REFRESH_MS, VOICE_MAX_S, VOICE_RECORDING, voiceUrl } from '@/lib/voice';
 import { useTheme } from '@/theme/ThemeContext';
 import { brand, fonts } from '@/theme/tokens';
@@ -67,6 +68,11 @@ type Row = { kind: 'day'; key: string; label: string } | { kind: 'msg'; key: str
 export default function Chat() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const matchId = String(id ?? '');
+  // Liest ein Wali (Familie der Frau) mit? Dann sehen beide einen Hinweis im Kopf.
+  const [waliActive, setWaliActive] = useState(false);
+  useEffect(() => {
+    if (matchId) chatWaliActive(matchId).then(setWaliActive);
+  }, [matchId]);
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const rtl = isRTL(lang as Language);
@@ -407,7 +413,14 @@ export default function Chat() {
           </Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel={t('chat.viewProfile')} onPress={openProfile} style={styles.person} disabled={!match}>
             <View style={[styles.avatar, { backgroundColor: app.border }]}>{cover ? <Image source={{ uri: cover }} style={styles.avatarImg} /> : null}</View>
-            <Text numberOfLines={1} style={[styles.name, { color: app.text }]}>{match?.first_name ?? ''}</Text>
+            <View style={{ flex: 1 }}>
+              <Text numberOfLines={1} style={[styles.name, { color: app.text }]}>{match?.first_name ?? ''}</Text>
+              {waliActive ? (
+                <Text numberOfLines={1} accessibilityHint={t('wali.badgeHint')} style={[styles.waliBadge, { color: app.textMuted }]}>
+                  {t('wali.badge')}
+                </Text>
+              ) : null}
+            </View>
           </Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel={t('chat.menu')} hitSlop={10} onPress={() => setMenu(true)} style={styles.iconBtn} disabled={!match}>
             <Svg width={22} height={22} viewBox="0 0 24 24" fill={app.text}>
@@ -679,6 +692,7 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 6, paddingVertical: 6, borderBottomWidth: 1, gap: 4 },
   iconBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   person: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  waliBadge: { fontFamily: fonts.body, fontSize: 12, lineHeight: 15 },
   avatar: { width: 38, height: 38, borderRadius: 999, overflow: 'hidden' },
   avatarImg: { width: '100%', height: '100%' },
   name: { fontFamily: fonts.heading, fontSize: 20, lineHeight: 26, flexShrink: 1 },

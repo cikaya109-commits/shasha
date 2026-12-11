@@ -651,3 +651,20 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - 3 Der Satz wird als reiner Text gezeigt (keine Links/Formatierung). Risiko gering.
 - 4 Ohne Internet kann man die Seite einmal umgehen; beim nächsten Öffnen kommt sie wieder. Risiko gering.
 - 11.12.2026: «Verwarnung senden» ging bei der Gründerin nicht (nichts kam beim Server an; vermutlich kein Grund gewählt → Knopf still gesperrt, oder Safari-Rückfrage). Umgebaut: Knopf immer antippbar und dunkel, fehlender Grund/Satz als rote Meldung, Rückfrage «Ja, verwarnen / Zurück» direkt in der Seite statt Browser-Fenster. Mit Testdaten im Browser geprüft. Bild: docs/design/vergleich/verwarnen-verwaltung.png.
+
+## Wali-Modus (11.12.2026)
+- **Nur für Frauen.** Profil → «Wali (Familie)» (Seite /guardians): Regeln, Liste «Deine Walis (x von 2)», Beziehung wählen (Vater / Bruder / Onkel / Sohn / anderer Verwandter) → **Einladungs-Link** (7 Tage gültig, nur einmal) → Teilen. Entfernen bzw. Link löschen jederzeit, wirkt sofort.
+- **Wali** öffnet den Link (Web oder App, Seite /wali): meldet sich mit **eigener Nummer** an (SMS-Code, **kein Heiratsprofil** – Nummern mit Profil werden abgelehnt), sieht dann «Hana lädt dich als Wali ein (Vater)» und bestätigt. Danach: Liste ihrer Chats → **nur lesen**, **nur Nachrichten ab Beitritt**, ausgeblendete Inhalte bleiben ausgeblendet, Sprachnachrichten abspielbar. «Nicht mehr Wali sein» und Abmelden. Startseite hat unten den Link «Ich bin Wali».
+- **Chat:** Wenn eine Frau einen aktiven Wali hat, steht unter dem Namen im Chat-Kopf **«Wali liest mit»** – bei ihr und beim Gegenüber.
+- Wali sieht keine Fotos und kein Profil, nur Vorname/Alter/Ort des Gegenübers und die Nachrichten. Höchstens 2 Walis (app_config max_guardians), Link-Dauer guardian_invite_days = 7. Daten-Export enthält «guardians».
+- Migrationen 20261224100000_wali.sql + 20261224110000_wali_info_nur_angemeldet.sql (live). DB 167/167 (neu: Test 230), Jest 469/469 (neu: __tests__/wali.test.ts), Typprüfung ok.
+- Live im Browser geprüft: Hana lädt ein → Testnummer 79 000 00 04 wird Wali → Hana schreibt Omar → Wali sieht genau diese Nachricht (die ältere Sprachnachricht nicht). Testdaten danach gelöscht. Bilder: docs/design/vergleich/wali-frau.png, wali-ansicht.png.
+- Entscheidungen (änderbar): Nachrichten erst ab Beitritt; höchstens 2 Walis.
+- Später: Wali kann Profile vorschlagen (eigener Schritt).
+
+### Sicherheits-Check Wali
+- 1 **Problem:** Die Link-Prüfung war zuerst ohne Anmeldung erlaubt. **Risiko:** Projektregel verletzt (Test 090 schlug an); Erraten unmöglich (43 Zeichen Zufall). **Gemacht:** Prüfung nur noch mit Anmeldung; der Wali meldet sich zuerst an, sieht dann, wer einlädt, und bestätigt.
+- 2 **Problem:** Der Schlüssel steht im Link hinter «#». **Risiko:** gering – wird nicht an Server geschickt, nur gehasht gespeichert, einmal gültig, 7 Tage. Wer den Link weiterleitet, gibt ihn weiter. **Vorschlag:** Frau schickt ihn nur direkt an den Wali (steht im Text).
+- 3 **Problem:** Wali-Konten ohne Profil werden nie automatisch gelöscht. **Risiko:** gering (nur Nummer gespeichert). **Vorschlag:** später: Wali-Konto ohne aktive Verbindung nach 12 Monaten löschen.
+- 4 **Problem:** Ein Wali könnte sich später selbst ein Heiratsprofil anlegen und bliebe Wali. **Risiko:** gering bis mittel (sieht weiter die Chats der Frau). **Vorschlag:** beim Anlegen eines Profils Wali-Verbindungen beenden – auf dein OK.
+- 5 **Problem:** Das Gegenüber erfährt nicht, *wer* mitliest, nur *dass* ein Wali mitliest. **Risiko:** keins – so gewollt (Privatsphäre der Familie).

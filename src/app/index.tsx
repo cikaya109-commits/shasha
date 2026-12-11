@@ -129,6 +129,10 @@ export default function Welcome() {
 
             <Text style={[styles.small, { color: neutral.textMuted }]}>{t('welcome.footer')}</Text>
 
+            <Pressable accessibilityRole="link" hitSlop={8} onPress={() => router.push('/wali')}>
+              <Text style={[styles.small, { color: neutral.textMuted, textDecorationLine: 'underline' }]}>{t('wali.welcomeLink')}</Text>
+            </Pressable>
+
             <ConnectionBadge textColor={neutral.textMuted} />
           </View>
         </ScrollView>

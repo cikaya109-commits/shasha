@@ -305,6 +305,12 @@ export default function Profile() {
             <Text style={[styles.legalText, { color: app.textMuted }]}>›</Text>
           </Pressable>
         ))}
+        {profile?.gender === 'female' ? (
+          <Pressable accessibilityRole="link" onPress={() => router.push('/guardians')} style={({ pressed }) => [styles.legalRow, { borderTopColor: app.border, opacity: pressed ? 0.6 : 1 }]}>
+            <Text style={[styles.legalText, { color: app.text }]}>{t('wali.profileRow')}</Text>
+            <Text style={[styles.legalText, { color: app.textMuted }]}>›</Text>
+          </Pressable>
+        ) : null}
         <Pressable accessibilityRole="link" onPress={() => router.push('/my-data')} style={({ pressed }) => [styles.legalRow, { borderTopColor: app.border, opacity: pressed ? 0.6 : 1 }]}>
           <Text style={[styles.legalText, { color: app.text }]}>{t('myData.title')}</Text>
           <Text style={[styles.legalText, { color: app.textMuted }]}>›</Text>
