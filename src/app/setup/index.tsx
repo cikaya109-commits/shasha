@@ -13,7 +13,7 @@ import { useAuth } from '@/lib/auth';
 import { useFaithConsent } from '@/lib/faithConsent';
 import { countryName, flagOf, LANGUAGE_OPTIONS } from '@/lib/places';
 import { loadMyAnswers } from '@/lib/values';
-import { setupBack } from '@/lib/setupNav';
+import { canCancelSetup, setupBack } from '@/lib/setupNav';
 import { useTheme } from '@/theme/ThemeContext';
 import { fonts } from '@/theme/tokens';
 import {
@@ -294,7 +294,7 @@ function Wizard({ profile }: { profile: Profile }) {
       <View style={styles.footer}>
         <PrimaryButton label={step < STEPS ? t('setup.next') : t('setup.finish')} onPress={next} loading={busy} disabled={!valid[step]} />
       </View>
-      {setupBack(step, complete) === 'cancel' ? (
+      {canCancelSetup(complete) ? (
         cancelAsk ? (
           <View style={styles.askBox}>
             <Text style={[styles.askText, { color: theme.app.text }]}>{t('setup.cancelAsk')}</Text>

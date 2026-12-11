@@ -717,7 +717,7 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Sicherheits-Check: nur Anzeige geändert, Datenbank-Regeln unverändert (mind. 1 Häkchen wird weiter auch vom Server geprüft) – nichts zu tun.
 
 ## Profil-Assistent: Anmeldung abbrechen (11.12.2026)
-- Schritt 1 bei neuer Anmeldung: Zurück-Pfeil und Link «Anmeldung abbrechen» → Rückfrage → abmelden, zurück zur Startseite. Eingaben bleiben gespeichert; mit derselben Nummer geht es weiter. Beim Bearbeiten eines fertigen Profils führt der Pfeil wie bisher zum Profil. 7 Sprachen.
+- Neue Anmeldung: Zurück-Pfeil auf allen Schritten (Schritt 1 → Rückfrage abbrechen), Link «Anmeldung abbrechen» auf allen 6 Schritten → Rückfrage → abmelden, zurück zur Startseite. Eingaben bleiben gespeichert; mit derselben Nummer geht es weiter. Beim Bearbeiten eines fertigen Profils führt der Pfeil wie bisher zum Profil. 7 Sprachen.
 - Jest 483/483 (`setup-nav.test.ts`). Bild: docs/design/vergleich/anmeldung-abbrechen.png
 - Test-Nummer 41790000003 hat jetzt ein angefangenes Frauen-Profil (vor dem Start mit den anderen Testdaten löschen).
 - Sicherheits-Check: nur Abmelden, keine neuen Datenzugriffe – nichts zu tun.

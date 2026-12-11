@@ -1,4 +1,4 @@
-import { setupBack } from '@/lib/setupNav';
+import { canCancelSetup, setupBack } from '@/lib/setupNav';
 
 describe('Profil-Assistent: Zurück', () => {
   it('ab Schritt 2 einen Schritt zurück', () => {
@@ -10,5 +10,9 @@ describe('Profil-Assistent: Zurück', () => {
   });
   it('Schritt 1 bei neuer Anmeldung → Anmeldung abbrechen (mit Rückfrage)', () => {
     expect(setupBack(1, false)).toBe('cancel');
+  });
+  it('Abbrechen auf allen Schritten bei neuer Anmeldung, nicht beim Bearbeiten', () => {
+    expect(canCancelSetup(false)).toBe(true);
+    expect(canCancelSetup(true)).toBe(false);
   });
 });
