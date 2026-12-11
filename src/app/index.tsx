@@ -147,6 +147,12 @@ export default function Welcome() {
               </Pressable>
             ))}
 
+            {session && !(registered && profile) ? (
+              <Pressable accessibilityRole="button" hitSlop={8} onPress={() => signOut()}>
+                <Text style={[styles.switchText, { color: neutral.text }]}>{t('welcome.switchAccount')}</Text>
+              </Pressable>
+            ) : null}
+
             <Text style={[styles.small, { color: neutral.textMuted }]}>{t('welcome.footer')}</Text>
 
             <Pressable accessibilityRole="link" hitSlop={8} onPress={() => router.push('/wali')}>

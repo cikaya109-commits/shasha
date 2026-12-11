@@ -298,7 +298,8 @@
       "invalidBirthdate": "Saisis une date valide.",
       "phoneBlocked": "Ce numéro est bloqué sur shayra.",
       "smsCountry": "Nous ne pouvons pas encore envoyer de SMS dans ce pays. Utilise un autre numéro."
-    }
+    },
+    "otherNumber": "Utiliser un autre numéro"
   },
   "legal": {
     "termsTitle": "Conditions d'utilisation",

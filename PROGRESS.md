@@ -686,3 +686,8 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - 3 **Problem:** Der Code steht kurz in der Funktion. **Risiko:** gering – wird nicht gespeichert und nicht geloggt.
 - 4 **Problem:** Erreicht jemand die Tagesgrenze absichtlich, können sich echte Leute an dem Tag nicht anmelden. **Risiko:** mittel (erst bei vielen Nutzerinnen). **Vorschlag:** später Captcha vor dem SMS-Versand und Grenze je nach Wachstum anpassen.
 - 5 **Problem:** Indien (+91) verlangt für SMS eine Anmeldung des Absenders (DLT); USA/Kanada brauchen eine eigene Nummer. **Risiko:** SMS kommen dort evtl. nicht an. **Vorschlag:** vor einem Start in diesen Ländern bei Vonage einrichten.
+
+## «Andere Nummer verwenden» (11.12.2026)
+- Echte SMS mit der Nummer der Gründerin erfolgreich getestet (Webseite).
+- Wer die Nummer bestätigt, aber noch kein Profil hat (z. B. Wali-Nummer, Abbruch bei Schritt 3), hing bei «Schritt 3 von 3» fest. Jetzt: Link **«Andere Nummer verwenden»** auf Schritt 3 (meldet ab → Handynummer) und **«Abmelden / anderes Konto»** auf der Startseite auch in diesem Fall. 7 Sprachen. Schnelles Update. Bild: docs/design/vergleich/andere-nummer.png.
+- Jest 474/474, Typprüfung ok.

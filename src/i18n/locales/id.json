@@ -298,7 +298,8 @@
       "invalidBirthdate": "Masukkan tanggal yang valid.",
       "phoneBlocked": "Nomor ini diblokir untuk shayra.",
       "smsCountry": "Kami belum bisa mengirim SMS ke negara ini. Silakan gunakan nomor lain."
-    }
+    },
+    "otherNumber": "Gunakan nomor lain"
   },
   "legal": {
     "termsTitle": "Ketentuan penggunaan",

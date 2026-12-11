@@ -16,7 +16,7 @@ type Err = RegistrationError | 'invalidBirthdate';
 export default function DetailsStep() {
   const { t, i18n } = useTranslation();
   const { theme, gender, setGender } = useTheme();
-  const { refreshProfile } = useAuth();
+  const { refreshProfile, signOut } = useAuth();
   const [day, setDay] = useState('');
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
@@ -108,6 +108,14 @@ export default function DetailsStep() {
 
       <ErrorText>{error ? t(`register.errors.${error}`) : null}</ErrorText>
       <PrimaryButton label={t('register.finish')} onPress={submit} loading={busy} disabled={!dateComplete || !allConsents} />
+      {/* Falsche Nummer bestätigt (oder Wali-Nummer): abmelden und neu beginnen */}
+      <LinkButton
+        label={t('register.otherNumber')}
+        onPress={async () => {
+          await signOut();
+          router.replace('/register/phone');
+        }}
+      />
     </RegisterFrame>
   );
 }
