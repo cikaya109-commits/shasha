@@ -628,3 +628,12 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - 3 Der Vorname der anderen Person steht im Dateinamen (wie schon in data.json). Risiko gering.
 - 10.12.2026: Chat: bei abgelehntem Mikrofon steht unter der Meldung der Knopf «Einstellungen öffnen» (springt in die iPhone-Einstellungen von shayra; nur in der App, nicht im Web). 7 Sprachen. Jest 457/457.
 - 10.12.2026: Fehler gefunden: im iPhone-Build fehlte der Mikrofon-Text (expo-image-picker mit «microphonePermission: false» hat den Text von expo-audio überschrieben) → iPhone fragte nie, Sprachnachrichten gingen auf dem iPhone nicht. Zeile entfernt; geprüft mit «expo config --type introspect»: NSMicrophoneUsageDescription ist wieder drin. Neuer Build nötig.
+
+## Schnelle Updates (11.12.2026)
+- expo-updates eingebaut (Entscheid der Gründerin: wegen Build-Limit 15/Monat im Gratis-Angebot). app.json: updates.url (u.expo.dev/<projectId>), Prüfung beim Start, runtimeVersion «fingerprint» (ändert sich automatisch, wenn sich der native Teil ändert → ein Update landet nie auf einem unpassenden Build). eas.json: Kanal «production».
+- Wirkt erst ab dem nächsten Build. Danach: Änderungen ohne Build mit `eas update --channel production --environment production`; App 2x schliessen und öffnen.
+- Hinweis expo-doctor: react-native 0.88.1 statt 0.88.2 (schon vorher so; beim nächsten Build mitnehmen).
+
+### Sicherheits-Check schnelle Updates
+- 1 Wer das Expo-Konto übernimmt, könnte fremden Code auf alle Handys schicken. Vorschlag: Expo-Konto mit Zwei-Faktor-Anmeldung schützen; später Code-Signierung der Updates. Risiko mittel.
+- 2 Updates gehen nur an Builds mit gleichem Fingerabdruck des nativen Teils. Risiko gering.
