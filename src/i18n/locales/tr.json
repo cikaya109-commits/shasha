@@ -439,8 +439,9 @@
       "communication": "İletişim"
     },
     "myAnswer": "Benim cevabım",
-    "accepted": "Karşı tarafta bana uyan",
-    "acceptedHint": "Sana uymayanların işaretini kaldır.",
+    "acceptedMale": "Eşimde görmek istediklerim",
+    "acceptedFemale": "Eşimde görmek istediklerim",
+    "acceptedHint": "Sana uyan her şeyi işaretle.",
     "importance": "Bu senin için ne kadar önemli?",
     "imp": {
       "low": "Biraz",

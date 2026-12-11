@@ -439,8 +439,9 @@
       "communication": "Communication"
     },
     "myAnswer": "My answer",
-    "accepted": "What works for me in a partner",
-    "acceptedHint": "Untick what does not work for you.",
+    "acceptedMale": "What I wish for in my wife-to-be",
+    "acceptedFemale": "What I wish for in my husband-to-be",
+    "acceptedHint": "Tick everything that works for you.",
     "importance": "How important is this to you?",
     "imp": {
       "low": "A little",

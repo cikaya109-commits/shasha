@@ -710,3 +710,8 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 | Bereits berechnete % in offenen Listen/Chats | Gering: werden beim nächsten Laden ohne Antworten neu berechnet (keine %) | So lassen |
 | Kopftuch-Angabe war von Männern als Filter nutzbar | Jetzt auf der Seite offen erklärt; nach Widerruf sofort weg | So lassen |
 
+
+## Fragebogen: Häkchen selbst setzen (11.12.2026)
+- Bei «Ich wünsche mir bei meiner Partnerin» (Männer) / «… bei meinem Partner» (Frauen) ist am Anfang nichts angekreuzt; «Weiter» erst ab einem Häkchen. Hinweis «Wähle alles, was für dich passt.» 7 Sprachen. Gespeicherte Antworten bleiben.
+- Jest 479/479. Bild: docs/design/vergleich/fragebogen-haekchen.png
+- Sicherheits-Check: nur Anzeige geändert, Datenbank-Regeln unverändert (mind. 1 Häkchen wird weiter auch vom Server geprüft) – nichts zu tun.

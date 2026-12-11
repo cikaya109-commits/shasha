@@ -439,8 +439,9 @@
       "communication": "التواصل"
     },
     "myAnswer": "إجابتي",
-    "accepted": "ما يناسبني لدى الطرف الآخر",
-    "acceptedHint": "ألغِ تحديد ما لا يناسبك.",
+    "acceptedMale": "ما أتمناه في شريكتي",
+    "acceptedFemale": "ما أتمناه في شريكي",
+    "acceptedHint": "حدّد كل ما يناسبك.",
     "importance": "ما مدى أهمية ذلك بالنسبة لك؟",
     "imp": {
       "low": "قليلاً",

@@ -439,8 +439,9 @@
       "communication": "Communication"
     },
     "myAnswer": "Ma réponse",
-    "accepted": "Ce qui me convient chez l’autre",
-    "acceptedHint": "Décoche ce qui ne te convient pas.",
+    "acceptedMale": "Ce que je souhaite chez ma partenaire",
+    "acceptedFemale": "Ce que je souhaite chez mon partenaire",
+    "acceptedHint": "Coche tout ce qui te convient.",
     "importance": "À quel point est-ce important pour toi ?",
     "imp": {
       "low": "Un peu",

@@ -32,7 +32,7 @@ export type ValueAnswer = { question_id: number; answer: number; accepted: numbe
 
 /** Neue Antwort: alle Antworten akzeptiert, Wichtigkeit «wichtig» – man wählt bewusst ab. */
 export function defaultDraft(q: Question): { answer: number | null; accepted: number[]; importance: Importance } {
-  return { answer: null, accepted: Array.from({ length: q.options }, (_, i) => i), importance: 'important' };
+  return { answer: null, accepted: [], importance: 'important' };
 }
 
 /** Akzeptierte Antwort an-/abwählen; mindestens eine bleibt immer ausgewählt. */
@@ -53,7 +53,9 @@ export function isValidAnswer(q: Question, a: { answer: number | null; accepted:
 }
 
 /** Hinweis, wenn die eigene Antwort nicht akzeptiert wird (meist ein Versehen). */
-export const acceptsOwn = (a: { answer: number | null; accepted: number[] }) => a.answer === null || a.accepted.includes(a.answer);
+// Hinweis erst zeigen, wenn schon etwas angekreuzt ist (am Anfang ist nichts angekreuzt)
+export const acceptsOwn = (a: { answer: number | null; accepted: number[] }) =>
+  a.answer === null || a.accepted.length === 0 || a.accepted.includes(a.answer);
 
 export async function loadMyAnswers(): Promise<ValueAnswer[]> {
   if (!supabase) return [];

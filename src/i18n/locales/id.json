@@ -439,8 +439,9 @@
       "communication": "Komunikasi"
     },
     "myAnswer": "Jawabanku",
-    "accepted": "Yang cocok bagiku pada pasangan",
-    "acceptedHint": "Hapus centang pada yang tidak cocok bagimu.",
+    "acceptedMale": "Yang kuharapkan dari calon istriku",
+    "acceptedFemale": "Yang kuharapkan dari calon suamiku",
+    "acceptedHint": "Centang semua yang cocok bagimu.",
     "importance": "Seberapa penting ini bagimu?",
     "imp": {
       "low": "Sedikit",

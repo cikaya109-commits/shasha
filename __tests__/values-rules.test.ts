@@ -41,7 +41,7 @@ describe('Werte-Fragebogen: Aufbau', () => {
 
 describe('Werte-Fragebogen: Antworten', () => {
   it('neu: alles akzeptiert, Wichtigkeit «wichtig», noch keine eigene Antwort', () => {
-    expect(defaultDraft(q1)).toEqual({ answer: null, accepted: [0, 1, 2, 3], importance: 'important' });
+    expect(defaultDraft(q1)).toEqual({ answer: null, accepted: [], importance: 'important' });
   });
 
   it('mindestens eine akzeptierte Antwort bleibt immer', () => {
@@ -62,5 +62,12 @@ describe('Werte-Fragebogen: Antworten', () => {
   it('Hinweis, wenn die eigene Antwort nicht akzeptiert ist', () => {
     expect(acceptsOwn({ answer: 1, accepted: [0, 2] })).toBe(false);
     expect(acceptsOwn({ answer: 1, accepted: [1] })).toBe(true);
+  });
+
+  it('Am Anfang nichts angekreuzt: kein Hinweis, aber Weiter erst mit mindestens einem Häkchen', () => {
+    const q1 = QUESTIONS[0];
+    expect(acceptsOwn({ answer: 1, accepted: [] })).toBe(true);
+    expect(isValidAnswer(q1, { answer: 1, accepted: [] })).toBe(false);
+    expect(isValidAnswer(q1, { answer: 1, accepted: [toggleAccepted([], 2)[0]] })).toBe(true);
   });
 });

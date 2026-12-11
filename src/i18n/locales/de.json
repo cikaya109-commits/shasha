@@ -439,8 +439,9 @@
       "communication": "Kommunikation"
     },
     "myAnswer": "Meine Antwort",
-    "accepted": "Das passt für mich beim Gegenüber",
-    "acceptedHint": "Wähle ab, was für dich nicht passt.",
+    "acceptedMale": "Ich wünsche mir bei meiner Partnerin",
+    "acceptedFemale": "Ich wünsche mir bei meinem Partner",
+    "acceptedHint": "Wähle alles, was für dich passt.",
     "importance": "Wie wichtig ist dir das?",
     "imp": {
       "low": "Wenig",

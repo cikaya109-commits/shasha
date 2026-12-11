@@ -29,7 +29,7 @@ export default function ValuesScreen() {
   if (!profile) return <Redirect href="/" />;
   // Zustimmung zu Glaubensangaben widerrufen → kein Fragebogen, Hinweis mit Weg zurück
   if (consent && !consent.active) return <NoConsent />;
-  return <Questionnaire userId={profile.id} />;
+  return <Questionnaire userId={profile.id} male={profile.gender === 'male'} />;
 }
 
 function NoConsent() {
@@ -43,7 +43,7 @@ function NoConsent() {
   );
 }
 
-function Questionnaire({ userId }: { userId: string }) {
+function Questionnaire({ userId, male }: { userId: string; male: boolean }) {
   const { t } = useTranslation();
   const tKey = t as unknown as (key: string, opts?: object) => string;
   const { from } = useLocalSearchParams<{ from?: string }>();
@@ -116,7 +116,7 @@ function Questionnaire({ userId }: { userId: string }) {
         </View>
       </Field>
 
-      <Field label={t('values.accepted')}>
+      <Field label={t(male ? 'values.acceptedMale' : 'values.acceptedFemale')}>
         <Body muted style={styles.hint}>{t('values.acceptedHint')}</Body>
         <View style={styles.list}>
           {Array.from({ length: q.options }, (_, i) => (
@@ -138,7 +138,7 @@ function Questionnaire({ userId }: { userId: string }) {
       </Field>
 
       {error ? <ErrorText>{t('values.saveError')}</ErrorText> : null}
-      <PrimaryButton label={last ? t('values.finish') : t('values.next')} onPress={next} loading={busy} disabled={draft.answer === null} />
+      <PrimaryButton label={last ? t('values.finish') : t('values.next')} onPress={next} loading={busy} disabled={draft.answer === null || !isValidAnswer(q, draft)} />
       <LinkButton label={t('values.skip')} onPress={go} />
     </RegisterFrame>
   );
