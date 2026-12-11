@@ -1017,5 +1017,31 @@
     "profileRow": "Wali (Familie)",
     "welcomeLink": "Ich bin Wali",
     "invitedGeneric": "Du wurdest als Wali eingeladen"
+  },
+  "faith": {
+    "title": "Glaubensangaben",
+    "intro": "Angaben zu deinem Glauben sind besonders geschützte Daten. Wir speichern sie nur mit deiner ausdrücklichen Zustimmung.",
+    "whatTitle": "Was dazu gehört",
+    "item1": "Deine Antworten im Werte-Fragebogen",
+    "item2": "Deine Angabe zu Kopftuch/Niqab",
+    "why": "Wir nutzen sie nur, um dir passende Profile vorzuschlagen. Andere sehen nie deine Antworten, nur die Übereinstimmung in %.",
+    "statusActive": "Zustimmung erteilt am {{date}}",
+    "statusWithdrawn": "Zustimmung widerrufen am {{date}}",
+    "effect": "Wenn du widerrufst, löschen wir diese Angaben sofort. Dein Konto, deine Matches und Chats bleiben. Ohne Antworten gibt es aber keine Übereinstimmung in %.",
+    "withdraw": "Zustimmung widerrufen",
+    "confirm": "Wirklich widerrufen? Deine Antworten im Werte-Fragebogen und deine Angabe zu Kopftuch/Niqab werden sofort gelöscht.",
+    "confirmYes": "Ja, widerrufen und löschen",
+    "confirmNo": "Abbrechen",
+    "doneWithdrawn": "Erledigt. Deine Glaubensangaben sind gelöscht.",
+    "giveHint": "Du kannst jederzeit wieder zustimmen. Danach kannst du den Werte-Fragebogen neu ausfüllen.",
+    "give": "Wieder zustimmen",
+    "doneGiven": "Danke. Du kannst den Werte-Fragebogen jetzt wieder ausfüllen.",
+    "toValues": "Zum Werte-Fragebogen",
+    "error": "Das hat nicht geklappt. Bitte versuch es nochmal.",
+    "privacy": "Datenschutzerklärung lesen",
+    "valuesBlockedTitle": "Werte-Fragebogen",
+    "valuesBlocked": "Du hast deine Zustimmung zu Glaubensangaben widerrufen. Um den Fragebogen auszufüllen, musst du zuerst wieder zustimmen.",
+    "openSettings": "Zu den Glaubensangaben",
+    "whyCover": "Deine Angabe zu Kopftuch/Niqab steht in deinem Profil und kann von Männern als Filter genutzt werden."
   }
 }

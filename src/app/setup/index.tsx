@@ -10,6 +10,7 @@ import { Body, Chips, ContactWarning, ErrorText, Field, Input, PrimaryButton, Se
 import { hasContact } from '@/lib/contact';
 import { aboutMe } from '@/i18n/gender';
 import { useAuth } from '@/lib/auth';
+import { useFaithConsent } from '@/lib/faithConsent';
 import { countryName, flagOf, LANGUAGE_OPTIONS } from '@/lib/places';
 import { loadMyAnswers } from '@/lib/values';
 import {
@@ -48,6 +49,9 @@ export default function ProfileSetup() {
 function Wizard({ profile }: { profile: Profile }) {
   const { t, i18n } = useTranslation();
   const { refreshProfile, complete } = useAuth();
+  // Kopftuch/Niqab ist eine Glaubensangabe: nur mit aktiver Zustimmung (null = lädt / offline → zeigen)
+  const { consent } = useFaithConsent();
+  const faithOk = consent?.active !== false;
   const g = profile.gender;
   const ctx = aboutMe(g);
   const lang = i18n.language;
@@ -106,7 +110,7 @@ function Wizard({ profile }: { profile: Profile }) {
       case 3:
         return { marital_status: marital, children, marriage_timing: timing, relocate };
       case 4:
-        return g === 'female' ? { languages, cover } : { languages, income_range: income };
+        return g === 'female' ? (faithOk ? { languages, cover } : { languages }) : { languages, income_range: income };
       case 5:
         return { about: about.trim(), ideal_partner: ideal.trim() === '' ? null : ideal.trim() };
       default:
@@ -239,10 +243,12 @@ function Wizard({ profile }: { profile: Profile }) {
           </Field>
           {g === 'female' ? (
             <>
-              <Field label={`${t('setup.cover')} · ${t('setup.optional')}`}>
-                <Body muted style={styles.hint}>{t('setup.coverHint')}</Body>
-                <Chips options={options(COVER, 'coverOpt')} value={cover} onSelect={(v) => setCover(v === cover ? null : v)} />
-              </Field>
+              {faithOk ? (
+                <Field label={`${t('setup.cover')} · ${t('setup.optional')}`}>
+                  <Body muted style={styles.hint}>{t('setup.coverHint')}</Body>
+                  <Chips options={options(COVER, 'coverOpt')} value={cover} onSelect={(v) => setCover(v === cover ? null : v)} />
+                </Field>
+              ) : null}
               <Field label={`${t('setup.mahr')} · ${t('setup.optional')}`}>
                 <Body muted style={styles.hint}>{t('setup.mahrHint')}</Body>
                 <TextArea value={mahr} onChangeText={setMahr} max={TEXT_MAX} label={t('setup.mahr')} />

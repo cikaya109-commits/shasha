@@ -1017,5 +1017,31 @@
     "profileRow": "Wali (famille)",
     "welcomeLink": "Je suis wali",
     "invitedGeneric": "Tu as été invité comme wali"
+  },
+  "faith": {
+    "title": "Données sur la foi",
+    "intro": "Les informations sur ta foi sont des données particulièrement protégées. Nous ne les enregistrons qu’avec ton consentement explicite.",
+    "whatTitle": "Ce que cela comprend",
+    "item1": "Tes réponses au questionnaire des valeurs",
+    "item2": "Ton indication sur le foulard/niqab",
+    "why": "Nous les utilisons uniquement pour te proposer des profils adaptés. Les autres ne voient jamais tes réponses, seulement la compatibilité en %.",
+    "statusActive": "Consentement donné le {{date}}",
+    "statusWithdrawn": "Consentement retiré le {{date}}",
+    "effect": "Si tu retires ton consentement, nous supprimons ces données immédiatement. Ton compte, tes matchs et tes discussions restent. Sans réponses, il n’y a plus de compatibilité en %.",
+    "withdraw": "Retirer le consentement",
+    "confirm": "Vraiment retirer ? Tes réponses au questionnaire des valeurs et ton indication sur le foulard/niqab seront supprimées immédiatement.",
+    "confirmYes": "Oui, retirer et supprimer",
+    "confirmNo": "Annuler",
+    "doneWithdrawn": "C’est fait. Tes données sur la foi sont supprimées.",
+    "giveHint": "Tu peux redonner ton consentement à tout moment. Ensuite, tu pourras remplir à nouveau le questionnaire.",
+    "give": "Redonner mon consentement",
+    "doneGiven": "Merci. Tu peux maintenant remplir à nouveau le questionnaire des valeurs.",
+    "toValues": "Vers le questionnaire des valeurs",
+    "error": "Cela n’a pas marché. Réessaie, s’il te plaît.",
+    "privacy": "Lire la politique de confidentialité",
+    "valuesBlockedTitle": "Questionnaire des valeurs",
+    "valuesBlocked": "Tu as retiré ton consentement aux données sur la foi. Pour remplir le questionnaire, tu dois d’abord le redonner.",
+    "openSettings": "Vers les données sur la foi",
+    "whyCover": "Ton indication sur le foulard/niqab figure dans ton profil et les hommes peuvent l’utiliser comme filtre."
   }
 }

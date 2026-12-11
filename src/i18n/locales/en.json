@@ -1017,5 +1017,31 @@
     "profileRow": "Wali (family)",
     "welcomeLink": "I am a wali",
     "invitedGeneric": "You were invited as a wali"
+  },
+  "faith": {
+    "title": "Faith data",
+    "intro": "Information about your faith is specially protected data. We only store it with your explicit consent.",
+    "whatTitle": "What this includes",
+    "item1": "Your answers in the values questionnaire",
+    "item2": "Your headscarf/niqab information",
+    "why": "We only use it to suggest suitable profiles. Others never see your answers, only the match in %.",
+    "statusActive": "Consent given on {{date}}",
+    "statusWithdrawn": "Consent withdrawn on {{date}}",
+    "effect": "If you withdraw, we delete this information immediately. Your account, matches and chats stay. Without answers there is no match in %.",
+    "withdraw": "Withdraw consent",
+    "confirm": "Really withdraw? Your answers in the values questionnaire and your headscarf/niqab information will be deleted immediately.",
+    "confirmYes": "Yes, withdraw and delete",
+    "confirmNo": "Cancel",
+    "doneWithdrawn": "Done. Your faith data has been deleted.",
+    "giveHint": "You can consent again at any time. Then you can fill in the values questionnaire again.",
+    "give": "Consent again",
+    "doneGiven": "Thank you. You can now fill in the values questionnaire again.",
+    "toValues": "Go to the values questionnaire",
+    "error": "That did not work. Please try again.",
+    "privacy": "Read the privacy policy",
+    "valuesBlockedTitle": "Values questionnaire",
+    "valuesBlocked": "You have withdrawn your consent to faith data. To fill in the questionnaire, you first need to consent again.",
+    "openSettings": "Go to faith data",
+    "whyCover": "Your headscarf/niqab information is shown in your profile and men can use it as a filter."
   }
 }

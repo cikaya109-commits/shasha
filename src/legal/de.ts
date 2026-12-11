@@ -25,7 +25,7 @@ const privacy: LegalDoc = {
       p: [
         'Anmeldung: deine Handynummer (für den SMS-Code und die Anmeldung).',
         'Profil: Vorname, Geschlecht, Geburtsdatum (andere sehen nur dein Alter), Land, Stadt, Nationalität, Beruf, Ausbildung, Grösse, Gewicht (freiwillig), Familienstand, Kinder, Sprachen, gewünschter Zeitpunkt der Heirat, Umzugsbereitschaft, Einkommensbereich (freiwillig), deine Texte («Über mich», «Idealer Partner») und deine Fotos.',
-        'Glaube und Werte: deine Antworten im Werte-Fragebogen (z. B. zu Gebet, Kopftuch, Familie). Das sind besonders schützenswerte Personendaten (Art. 5 DSG) bzw. besondere Kategorien von Daten (Art. 9 DSGVO). Wir bearbeiten sie nur mit deiner ausdrücklichen Einwilligung, die du bei der Registrierung separat gibst.',
+        'Glaube und Werte: deine Antworten im Werte-Fragebogen (z. B. zu Gebet, Kopftuch, Familie) und – bei Frauen – deine Angabe zu Kopftuch/Niqab im Profil. Das sind besonders schützenswerte Personendaten (Art. 5 DSG) bzw. besondere Kategorien von Daten (Art. 9 DSGVO). Wir bearbeiten sie nur mit deiner ausdrücklichen Einwilligung, die du bei der Registrierung separat gibst.',
         'Nutzung: wem du Interesse zeigst oder wen du überspringst, deine Matches, Nachrichten und Sprachnachrichten, Lesebestätigungen, Meldungen und Blockierungen, Einstellungen (z. B. Pause, Ghost, Benachrichtigungen).',
         'Empfehlungen (Tazkiya): Name, Beziehung und Text der Person, die dich empfiehlt. Ihre Handynummer speichern wir nur als unlesbaren Fingerabdruck, damit niemand mehrfach empfehlen kann.',
         'Verifizierung (freiwillig): Das Ergebnis der Ausweis- und Gesichtsprüfung (verifiziert ja/nein). Ausweisbilder und Selfie bearbeitet nur unser Dienstleister Veriff; wir erhalten sie nicht.',
@@ -38,7 +38,7 @@ const privacy: LegalDoc = {
       p: [
         'Um dir passende Vorschläge zu zeigen, Matches und Chats zu ermöglichen und die App zu betreiben (Vertrag).',
         'Für deine Sicherheit und die der anderen: Fotoprüfung, Erkennen von Kontaktdaten und Links in Texten, Bearbeiten von Meldungen, Sperren bei Verstössen (berechtigtes Interesse).',
-        'Glaubens- und Werteangaben verwenden wir nur, um die Übereinstimmung zu berechnen und anderen deine Antworten zu zeigen (Einwilligung).',
+        'Glaubens- und Werteangaben verwenden wir nur, um passende Profile vorzuschlagen und die Übereinstimmung zu berechnen. Andere sehen deine Antworten im Fragebogen nie, nur das Ergebnis in %; die Angabe zu Kopftuch/Niqab steht in deinem Profil (Einwilligung).',
         'Wir verkaufen keine Daten, zeigen keine Werbung und erstellen keine Werbeprofile.',
       ],
     },
@@ -78,7 +78,7 @@ const privacy: LegalDoc = {
       p: [
         'Du kannst jederzeit Auskunft über deine Daten verlangen, falsche Daten berichtigen, Daten löschen lassen, eine Kopie deiner Daten erhalten und einer Bearbeitung widersprechen. Viele Angaben kannst du direkt in der App ändern; dein Konto löschst du unter Profil → «Konto löschen».',
         'Eine Kopie deiner Daten kannst du direkt in der App herunterladen: Profil → Rechtliches → «Meine Daten herunterladen». Du erhältst eine ZIP-Datei mit deinen Angaben (data.json), deinen eigenen Fotos und deinen eigenen Sprachnachrichten (bis 40 MB, die neuesten zuerst; ältere senden wir dir auf Anfrage). Nachrichten und Profile anderer Personen und die Angabe, wer dich gemeldet hat, sind zu deren Schutz nicht enthalten. Der Download-Link gilt 1 Stunde, die Datei wird nach 24 Stunden gelöscht; eine Anforderung ist einmal pro Tag möglich.',
-        'Eine Einwilligung (z. B. zu den Glaubensangaben) kannst du jederzeit widerrufen. Da die App ohne diese Angaben nicht funktioniert, bedeutet ein Widerruf, dass du dein Konto löschst.',
+        'Deine Einwilligung zu den Glaubensangaben kannst du jederzeit in der App widerrufen (Profil → Glaubensangaben). Wir löschen dann sofort deine Antworten im Werte-Fragebogen und deine Angabe zu Kopftuch/Niqab. Dein Konto bleibt bestehen; ohne diese Angaben gibt es aber keine Übereinstimmung in %. Du kannst später wieder einwilligen.',
         `Schreib uns dazu an ${c.email}. Du kannst dich auch beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) oder bei der Datenschutzbehörde deines Landes beschweren.`,
       ],
     },

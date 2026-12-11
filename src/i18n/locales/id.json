@@ -1017,5 +1017,31 @@
     "profileRow": "Wali (keluarga)",
     "welcomeLink": "Saya wali",
     "invitedGeneric": "Kamu diundang sebagai wali"
+  },
+  "faith": {
+    "title": "Data keyakinan",
+    "intro": "Informasi tentang keyakinanmu adalah data yang dilindungi khusus. Kami hanya menyimpannya dengan persetujuan tegasmu.",
+    "whatTitle": "Yang termasuk",
+    "item1": "Jawabanmu di kuesioner nilai",
+    "item2": "Keteranganmu tentang jilbab/niqab",
+    "why": "Kami hanya memakainya untuk menyarankan profil yang cocok. Orang lain tidak pernah melihat jawabanmu, hanya kecocokan dalam %.",
+    "statusActive": "Persetujuan diberikan pada {{date}}",
+    "statusWithdrawn": "Persetujuan ditarik pada {{date}}",
+    "effect": "Jika kamu menarik persetujuan, kami langsung menghapus data ini. Akun, kecocokan, dan obrolanmu tetap ada. Tanpa jawaban, tidak ada kecocokan dalam %.",
+    "withdraw": "Tarik persetujuan",
+    "confirm": "Yakin menarik? Jawabanmu di kuesioner nilai dan keteranganmu tentang jilbab/niqab akan langsung dihapus.",
+    "confirmYes": "Ya, tarik dan hapus",
+    "confirmNo": "Batal",
+    "doneWithdrawn": "Selesai. Data keyakinanmu sudah dihapus.",
+    "giveHint": "Kamu bisa memberi persetujuan lagi kapan saja. Setelah itu kamu bisa mengisi kuesioner nilai lagi.",
+    "give": "Beri persetujuan lagi",
+    "doneGiven": "Terima kasih. Kamu sekarang bisa mengisi kuesioner nilai lagi.",
+    "toValues": "Ke kuesioner nilai",
+    "error": "Tidak berhasil. Silakan coba lagi.",
+    "privacy": "Baca kebijakan privasi",
+    "valuesBlockedTitle": "Kuesioner nilai",
+    "valuesBlocked": "Kamu telah menarik persetujuan untuk data keyakinan. Untuk mengisi kuesioner, berikan persetujuan lagi terlebih dahulu.",
+    "openSettings": "Ke data keyakinan",
+    "whyCover": "Keteranganmu tentang jilbab/niqab tampil di profilmu dan pria bisa memakainya sebagai filter."
   }
 }

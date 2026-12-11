@@ -1017,5 +1017,31 @@
     "profileRow": "Veli (aile)",
     "welcomeLink": "Ben veliyim",
     "invitedGeneric": "Veli olarak davet edildin"
+  },
+  "faith": {
+    "title": "İnanç bilgileri",
+    "intro": "İnancınla ilgili bilgiler özel olarak korunan verilerdir. Bunları yalnızca açık onayınla saklarız.",
+    "whatTitle": "Bunlara neler dahil",
+    "item1": "Değerler anketindeki cevapların",
+    "item2": "Başörtüsü/peçe bilgin",
+    "why": "Bunları yalnızca sana uygun profiller önermek için kullanırız. Başkaları cevaplarını asla görmez, sadece % uyumu görür.",
+    "statusActive": "Onay verildi: {{date}}",
+    "statusWithdrawn": "Onay geri alındı: {{date}}",
+    "effect": "Onayını geri alırsan bu bilgileri hemen sileriz. Hesabın, eşleşmelerin ve sohbetlerin kalır. Cevaplar olmadan % uyum gösterilmez.",
+    "withdraw": "Onayı geri al",
+    "confirm": "Gerçekten geri almak istiyor musun? Değerler anketindeki cevapların ve başörtüsü/peçe bilgin hemen silinecek.",
+    "confirmYes": "Evet, geri al ve sil",
+    "confirmNo": "Vazgeç",
+    "doneWithdrawn": "Tamam. İnanç bilgilerin silindi.",
+    "giveHint": "İstediğin zaman tekrar onay verebilirsin. Sonra değerler anketini yeniden doldurabilirsin.",
+    "give": "Tekrar onay ver",
+    "doneGiven": "Teşekkürler. Değerler anketini artık yeniden doldurabilirsin.",
+    "toValues": "Değerler anketine git",
+    "error": "Olmadı. Lütfen tekrar dene.",
+    "privacy": "Gizlilik politikasını oku",
+    "valuesBlockedTitle": "Değerler anketi",
+    "valuesBlocked": "İnanç bilgileri için onayını geri aldın. Anketi doldurmak için önce tekrar onay vermelisin.",
+    "openSettings": "İnanç bilgilerine git",
+    "whyCover": "Başörtüsü/peçe bilgin profilinde görünür ve erkekler bunu filtre olarak kullanabilir."
   }
 }

@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { RegisterFrame } from '@/components/RegisterFrame';
 import { Body, Checkbox, Chips, ErrorText, Field, LinkButton, PrimaryButton, RadioRow } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
+import { useFaithConsent } from '@/lib/faithConsent';
 import {
   acceptsOwn,
   defaultDraft,
@@ -23,9 +24,23 @@ type Draft = { answer: number | null; accepted: number[]; importance: Importance
 /** Werte-Fragebogen: Einführung, dann 10 Fragen; jede Antwort wird sofort gespeichert. */
 export default function ValuesScreen() {
   const { loading, profile } = useAuth();
+  const { consent } = useFaithConsent(!!profile);
   if (loading) return null;
   if (!profile) return <Redirect href="/" />;
+  // Zustimmung zu Glaubensangaben widerrufen → kein Fragebogen, Hinweis mit Weg zurück
+  if (consent && !consent.active) return <NoConsent />;
   return <Questionnaire userId={profile.id} />;
+}
+
+function NoConsent() {
+  const { t } = useTranslation();
+  const { from } = useLocalSearchParams<{ from?: string }>();
+  return (
+    <RegisterFrame title={t('faith.valuesBlockedTitle')} onBack={() => router.replace(from === 'profile' ? '/profile' : '/discover')}>
+      <Body>{t('faith.valuesBlocked')}</Body>
+      <PrimaryButton label={t('faith.openSettings')} onPress={() => router.push('/faith-consent')} />
+    </RegisterFrame>
+  );
 }
 
 function Questionnaire({ userId }: { userId: string }) {

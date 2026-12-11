@@ -138,7 +138,7 @@ Stand: 6. Dezember 2026 (Abend)
 - [x] Etappe 3: Foto-Links nur über eine Serverfunktion mit fester kurzer Dauer (Punkt 3) – erledigt in 3.2
 - [ ] Etappe 3: einfacher Filter gegen Telefonnummern, E-Mails und Links in Freitexten (Punkt 7)
 - [ ] Etappe 7: Konto löschen inkl. Fotodateien, Suche nach verwaisten Dateien (Punkt 4)
-- [ ] Etappe 7: Zustimmung für Glaubensangaben widerrufen → Angaben löschen (Punkt 5)
+- [x] Etappe 7: Zustimmung für Glaubensangaben widerrufen → Angaben löschen (Punkt 5) – erledigt 11.12.2026
 - [ ] Vor dem Start: Test-Telefonnummern entfernen, nur Demo-Konto für Apple behalten (Punkt 2)
 - [ ] Vor dem Start: Testprofile löschen (`npm run demo:remove`) und `tester_phones` in app_config leeren
 - [ ] Vor dem Start: SMS-Betrugsschutz bei Twilio (Länder-Beschränkung, Verify), evtl. Captcha (Punkt 6)
@@ -694,3 +694,19 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 
 ## Firmen-E-Mail (11.12.2026)
 - Kontakt in Datenschutz, Impressum und Löschweg: **support@unickataesthetics.ch** (src/legal/company.ts). Offen: Firmenadresse ([ADRESSE FOLGT]). Stand-Datum der Texte nicht geändert (nur Platzhalter gefüllt, keine neue Zustimmung nötig).
+
+## Glaubensangaben widerrufen (11.12.2026)
+- Profil → Rechtliches → «Glaubensangaben»: zeigt, was dazugehört (Fragebogen; bei Frauen Kopftuch/Niqab), ob die Zustimmung gilt (mit Datum), Knopf «Zustimmung widerrufen» mit Bestätigung, danach «Wieder zustimmen».
+- Widerruf: Datum wird gespeichert (`consents.withdrawn_at`), Antworten im Fragebogen und Kopftuch-Angabe werden sofort gelöscht. Konto, Matches und Chats bleiben; ohne Antworten keine % Übereinstimmung.
+- Ohne Zustimmung sperrt die Datenbank selbst neue Antworten und die Kopftuch-Angabe (Trigger, Fehler `faith_consent_missing`); der Fragebogen zeigt einen Hinweis mit Link, der Profil-Assistent blendet Kopftuch aus.
+- Datenschutzerklärung angepasst (Widerruf heisst nicht mehr «Konto löschen»; klar gesagt: andere sehen nur das Ergebnis in %). Datenexport enthält das Widerrufsdatum. 7 Sprachen.
+- Tests: DB 250_glauben_widerruf (170/170), Jest `faith-consent.test.ts` (478/478). Bild: docs/design/vergleich/glauben-widerruf.png
+
+### Sicherheits-Check Glaubensangaben
+| Problem | Risiko | Vorschlag |
+|---|---|---|
+| Alte App-Versionen (ohne Update) kennen die Sperre nicht | Gering: die Datenbank lehnt Speichern trotzdem ab, die App zeigt nur einen Fehler | OTA-Update verteilen, nichts weiter nötig |
+| Widerruf löscht sofort, kein Rückgängig | Gering: Bestätigungsschritt davor; Antworten lassen sich neu ausfüllen | So lassen |
+| Bereits berechnete % in offenen Listen/Chats | Gering: werden beim nächsten Laden ohne Antworten neu berechnet (keine %) | So lassen |
+| Kopftuch-Angabe war von Männern als Filter nutzbar | Jetzt auf der Seite offen erklärt; nach Widerruf sofort weg | So lassen |
+
