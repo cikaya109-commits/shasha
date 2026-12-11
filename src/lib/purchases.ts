@@ -7,7 +7,8 @@ import { Platform } from 'react-native';
 import Purchases, { PURCHASES_ERROR_CODE, type PurchasesPackage } from 'react-native-purchases';
 
 const API_KEY = Platform.select({
-  ios: process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY,
+  // Öffentlicher App-Schlüssel von RevenueCat (App Store) – kein Geheimnis, steckt in jeder App
+  ios: process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY || 'appl_ATWQzmxWrFgeqwZHOMjdqgYipwM',
   android: process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY,
 });
 
