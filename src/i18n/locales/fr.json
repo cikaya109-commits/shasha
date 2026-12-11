@@ -389,7 +389,11 @@
       "email": "Pas d’adresse e-mail – le contact n’est possible qu’après un intérêt mutuel.",
       "link": "Pas de liens ni de pseudos (ex. @nom) – le contact n’est possible qu’après un intérêt mutuel."
     },
-    "textError": "Merci de rester courtois·e, sans demande d’argent ni coordonnées bancaires."
+    "textError": "Merci de rester courtois·e, sans demande d’argent ni coordonnées bancaires.",
+    "cancel": "Annuler l’inscription",
+    "cancelAsk": "Annuler l’inscription ? Tu pourras continuer plus tard avec le même numéro. Ce que tu as déjà saisi reste enregistré.",
+    "cancelYes": "Oui, annuler",
+    "cancelNo": "Continuer à remplir"
   },
   "photos": {
     "hint": "Jusqu’à 6 photos. La première est ta photo principale. Les autres voient tes photos floues jusqu’à ce que vous ayez tous les deux montré de l’intérêt.",

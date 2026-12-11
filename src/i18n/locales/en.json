@@ -389,7 +389,11 @@
       "email": "Please no email address – contact is only possible after mutual interest.",
       "link": "Please no links or usernames (e.g. @name) – contact is only possible after mutual interest."
     },
-    "textError": "Please keep the text friendly and without money requests or bank details."
+    "textError": "Please keep the text friendly and without money requests or bank details.",
+    "cancel": "Cancel sign-up",
+    "cancelAsk": "Cancel sign-up? You can continue later with the same number. What you have entered so far stays saved.",
+    "cancelYes": "Yes, cancel",
+    "cancelNo": "Keep filling in"
   },
   "photos": {
     "hint": "Up to 6 photos. The first one is your main photo. Others see your photos blurred until you have both shown interest.",

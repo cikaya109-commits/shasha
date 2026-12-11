@@ -389,7 +389,11 @@
       "email": "Lütfen e-posta adresi yazma – iletişim ancak karşılıklı ilgiden sonra mümkün.",
       "link": "Lütfen bağlantı veya kullanıcı adı (ör. @isim) yazma – iletişim ancak karşılıklı ilgiden sonra mümkün."
     },
-    "textError": "Lütfen metni nazik tut; para talebi veya banka bilgisi olmasın."
+    "textError": "Lütfen metni nazik tut; para talebi veya banka bilgisi olmasın.",
+    "cancel": "Kaydı iptal et",
+    "cancelAsk": "Kayıt iptal edilsin mi? Daha sonra aynı numarayla devam edebilirsin. Şimdiye kadar girdiklerin kayıtlı kalır.",
+    "cancelYes": "Evet, iptal et",
+    "cancelNo": "Doldurmaya devam et"
   },
   "photos": {
     "hint": "En fazla 6 fotoğraf. İlki ana fotoğrafındır. İkiniz de ilgi gösterene kadar diğerleri fotoğraflarını bulanık görür.",

@@ -1,18 +1,21 @@
 import { Redirect, router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { CountryPicker } from '@/components/CountryPicker';
 import { PhotoGrid } from '@/components/PhotoGrid';
 import { RegisterFrame } from '@/components/RegisterFrame';
-import { Body, Chips, ContactWarning, ErrorText, Field, Input, PrimaryButton, SelectButton, Stepper, TextArea } from '@/components/ui';
+import { Body, Chips, ContactWarning, ErrorText, Field, Input, LinkButton, PrimaryButton, SelectButton, Stepper, TextArea } from '@/components/ui';
 import { hasContact } from '@/lib/contact';
 import { aboutMe } from '@/i18n/gender';
 import { useAuth } from '@/lib/auth';
 import { useFaithConsent } from '@/lib/faithConsent';
 import { countryName, flagOf, LANGUAGE_OPTIONS } from '@/lib/places';
 import { loadMyAnswers } from '@/lib/values';
+import { setupBack } from '@/lib/setupNav';
+import { useTheme } from '@/theme/ThemeContext';
+import { fonts } from '@/theme/tokens';
 import {
   ABOUT_MIN,
   CHILDREN_MAX,
@@ -48,7 +51,9 @@ export default function ProfileSetup() {
 
 function Wizard({ profile }: { profile: Profile }) {
   const { t, i18n } = useTranslation();
-  const { refreshProfile, complete } = useAuth();
+  const { refreshProfile, complete, signOut } = useAuth();
+  const { theme } = useTheme();
+  const [cancelAsk, setCancelAsk] = useState(false);
   // Kopftuch/Niqab ist eine Glaubensangabe: nur mit aktiver Zustimmung (null = lädt / offline → zeigen)
   const { consent } = useFaithConsent();
   const faithOk = consent?.active !== false;
@@ -147,7 +152,12 @@ function Wizard({ profile }: { profile: Profile }) {
     list.map((v) => ({ value: v, label: tKey(`setup.${prefix}.${v}`, withCtx ? ctx : undefined) }));
 
   return (
-    <RegisterFrame step={step} total={STEPS} title={title} onBack={step > 1 ? () => setStep(step - 1) : complete ? () => router.replace('/profile') : null}>
+    <RegisterFrame step={step} total={STEPS} title={title} onBack={() => {
+        const b = setupBack(step, complete);
+        if (b === 'previous') setStep(step - 1);
+        else if (b === 'profile') router.replace('/profile');
+        else setCancelAsk(true);
+      }}>
       {step === 1 && (
         <>
           <Field label={t('setup.firstName')}>
@@ -284,6 +294,23 @@ function Wizard({ profile }: { profile: Profile }) {
       <View style={styles.footer}>
         <PrimaryButton label={step < STEPS ? t('setup.next') : t('setup.finish')} onPress={next} loading={busy} disabled={!valid[step]} />
       </View>
+      {setupBack(step, complete) === 'cancel' ? (
+        cancelAsk ? (
+          <View style={styles.askBox}>
+            <Text style={[styles.askText, { color: theme.app.text }]}>{t('setup.cancelAsk')}</Text>
+            <PrimaryButton
+              label={t('setup.cancelYes')}
+              onPress={async () => {
+                await signOut();
+                router.replace('/');
+              }}
+            />
+            <LinkButton label={t('setup.cancelNo')} onPress={() => setCancelAsk(false)} />
+          </View>
+        ) : (
+          <LinkButton label={t('setup.cancel')} onPress={() => setCancelAsk(true)} />
+        )
+      ) : null}
     </RegisterFrame>
   );
 }
@@ -292,4 +319,6 @@ const styles = StyleSheet.create({
   hint: { fontSize: 13 },
   short: { width: 120 },
   footer: { marginTop: 4 },
+  askBox: { borderRadius: 18, borderWidth: 1, padding: 16, gap: 10, backgroundColor: '#FFF4E5', borderColor: '#F0D3A8' },
+  askText: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22 },
 });

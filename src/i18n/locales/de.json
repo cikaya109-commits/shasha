@@ -389,7 +389,11 @@
       "email": "Bitte keine E-Mail-Adresse – Kontakt gibt es erst nach gegenseitigem Interesse.",
       "link": "Bitte keine Links oder Profilnamen (z. B. @name) – Kontakt gibt es erst nach gegenseitigem Interesse."
     },
-    "textError": "Bitte formuliere den Text freundlich und ohne Geldforderungen oder Bankangaben."
+    "textError": "Bitte formuliere den Text freundlich und ohne Geldforderungen oder Bankangaben.",
+    "cancel": "Anmeldung abbrechen",
+    "cancelAsk": "Anmeldung abbrechen? Du kannst später mit derselben Nummer weitermachen. Was du schon eingegeben hast, bleibt gespeichert.",
+    "cancelYes": "Ja, abbrechen",
+    "cancelNo": "Weiter ausfüllen"
   },
   "photos": {
     "hint": "Bis zu 6 Fotos. Das erste ist dein Hauptfoto. Andere sehen deine Fotos unscharf, bis ihr beide Interesse gezeigt habt.",

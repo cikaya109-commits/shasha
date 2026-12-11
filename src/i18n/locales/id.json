@@ -389,7 +389,11 @@
       "email": "Jangan tulis alamat email – kontak hanya bisa setelah saling tertarik.",
       "link": "Jangan tulis tautan atau nama pengguna (mis. @nama) – kontak hanya bisa setelah saling tertarik."
     },
-    "textError": "Tolong tulis dengan sopan, tanpa meminta uang atau data bank."
+    "textError": "Tolong tulis dengan sopan, tanpa meminta uang atau data bank.",
+    "cancel": "Batalkan pendaftaran",
+    "cancelAsk": "Batalkan pendaftaran? Kamu bisa melanjutkan nanti dengan nomor yang sama. Yang sudah kamu isi tetap tersimpan.",
+    "cancelYes": "Ya, batalkan",
+    "cancelNo": "Lanjut mengisi"
   },
   "photos": {
     "hint": "Hingga 6 foto. Foto pertama adalah foto utamamu. Orang lain melihat fotomu buram sampai kalian berdua saling tertarik.",
