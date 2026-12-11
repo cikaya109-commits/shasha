@@ -13,6 +13,11 @@ import {
   adminApi,
   adminError,
   BUTTON_LABELS,
+  WARN_NOTE_MAX,
+  WARN_REASON_LABELS,
+  WARN_REASONS,
+  warnReady,
+  type WarnReason,
   formatPhone,
   REASON_LABELS,
   STATUS_LABELS,
@@ -247,6 +252,7 @@ function Dashboard({ setError }: { setError: (e: string | null) => void }) {
 
 function Reports({ setError, onChange }: { setError: (e: string | null) => void; onChange: () => void }) {
   const [list, setList] = useState<Report[] | null>(null);
+  const [warning, setWarning] = useState<string | null>(null);
   const load = useCallback(() => {
     adminApi.reports().then(setList).catch((e) => setError(adminError(e)));
   }, [setError]);
@@ -280,9 +286,22 @@ function Reports({ setError, onChange }: { setError: (e: string | null) => void;
           <PersonCard person={r.reported} reportId={r.match_id ? r.id : undefined} />
           <View style={styles.buttons}>
             <SmallButton label="Kein Verstoss" onPress={() => resolve(r, 'dismiss')} />
+            <SmallButton label="Verwarnen" onPress={() => setWarning(warning === r.id ? null : r.id)} />
             <SmallButton label="Pausieren" onPress={() => resolve(r, 'pause')} />
             <SmallButton label="Sperren" danger onPress={() => resolve(r, 'ban')} />
           </View>
+          {warning === r.id ? (
+            <WarnForm
+              person={r.reported}
+              reportId={r.id}
+              onCancel={() => setWarning(null)}
+              onDone={() => {
+                setWarning(null);
+                load();
+                onChange();
+              }}
+            />
+          ) : null}
         </Box>
       ))}
     </View>
@@ -296,6 +315,7 @@ function PersonCard({ person, reportId, actions, onAction }: { person: Person; r
   const [urls, setUrls] = useState<Record<string, string>>({});
   const [chat, setChat] = useState<Awaited<ReturnType<typeof adminApi.chat>> | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [warnOpen, setWarnOpen] = useState(false);
 
   const toggle = async () => {
     setOpen(!open);
@@ -335,6 +355,7 @@ function PersonCard({ person, reportId, actions, onAction }: { person: Person; r
   };
 
   const photos = (detail?.photos as { id: string; position: number; status: string; reason: string | null }[]) ?? [];
+  const warns = (detail?.warning_list as { reason: string; note: string | null; created_at: string; seen_at: string | null }[]) ?? [];
   const prev = (detail?.reports as { id: string; reason: string; status: string; created_at: string }[]) ?? [];
   return (
     <View style={styles.person}>
@@ -346,14 +367,28 @@ function PersonCard({ person, reportId, actions, onAction }: { person: Person; r
       </View>
       <Text style={styles.muted}>
         Tel. {formatPhone(person.phone)} · seit {new Date(person.created_at).toLocaleDateString('de-CH')} · Meldungen offen {person.reports_open} / gesamt {person.reports_total} · Sperren {person.strikes}
+        {person.warnings ? ` · Verwarnungen ${person.warnings}${person.warnings_unseen ? ` (${person.warnings_unseen} noch nicht gelesen)` : ' (alle gelesen)'}` : ''}
         {person.verified_level > 0 ? ' · verifiziert' : ''}
       </Text>
       <View style={styles.buttons}>
         <SmallButton label={open ? 'Profil zuklappen' : 'Profil ansehen'} onPress={toggle} />
         {reportId ? <SmallButton label="Gemeldeten Chat ansehen" onPress={showChat} /> : null}
+        {actions && person.status !== 'deleting' ? <SmallButton label="Verwarnen" onPress={() => setWarnOpen(!warnOpen)} /> : null}
         {actions ? actionsFor(person.status).map((a) => <SmallButton key={a} label={BUTTON_LABELS[a]} danger={a === 'ban' || a === 'delete'} onPress={() => act(a)} />) : null}
       </View>
       {err ? <Text style={styles.error}>{err}</Text> : null}
+      {warnOpen ? (
+        <WarnForm
+          person={person}
+          onCancel={() => setWarnOpen(false)}
+          onDone={(p) => {
+            setWarnOpen(false);
+            setDetail(null);
+            setOpen(false);
+            onAction?.(p);
+          }}
+        />
+      ) : null}
       {open && detail ? (
         <View style={{ gap: 8 }}>
           <View style={styles.photos}>
@@ -369,6 +404,11 @@ function PersonCard({ person, reportId, actions, onAction }: { person: Person; r
           ))}
           <Text style={styles.p}>Über mich: {String(detail.about ?? '–')}</Text>
           <Text style={styles.p}>Idealer Partner: {String(detail.ideal_partner ?? '–')}</Text>
+          {warns.length ? (
+            <Text style={styles.p}>
+              Verwarnungen: {warns.map((w) => `${WARN_REASON_LABELS[w.reason as WarnReason] ?? w.reason}${w.note ? ` «${w.note}»` : ''} (${new Date(w.created_at).toLocaleDateString('de-CH')}, ${w.seen_at ? 'gelesen' : 'noch nicht gelesen'})`).join(' · ')}
+            </Text>
+          ) : null}
           {prev.length ? <Text style={styles.p}>Frühere Meldungen: {prev.map((r) => `${REASON_LABELS[r.reason] ?? r.reason} (${r.status}, ${new Date(r.created_at).toLocaleDateString('de-CH')})`).join(' · ')}</Text> : null}
         </View>
       ) : null}
@@ -384,6 +424,46 @@ function PersonCard({ person, reportId, actions, onAction }: { person: Person; r
           ))}
         </View>
       ) : null}
+    </View>
+  );
+}
+
+/** Verwarnung schreiben: Grund wählen, kurzer Satz (bei «Sonstiges» Pflicht). Die Person sieht sie beim nächsten Öffnen der App. */
+function WarnForm({ person, reportId, onCancel, onDone }: { person: Person; reportId?: string; onCancel: () => void; onDone: (p: Person) => void }) {
+  const [reason, setReason] = useState<WarnReason | null>(null);
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const send = async () => {
+    if (!reason || !warnReady(reason, note)) return;
+    if (!window.confirm(`${person.first_name} verwarnen? Die Person sieht die Verwarnung beim nächsten Öffnen der App (ohne zu erfahren, wer gemeldet hat).`)) return;
+    setBusy(true);
+    setErr(null);
+    try {
+      onDone(await adminApi.warn(person.id, reason, note, reportId));
+    } catch (e) {
+      setErr(adminError(e));
+    }
+    setBusy(false);
+  };
+  return (
+    <View style={styles.warnBox}>
+      <Text style={styles.label}>Verwarnung an {person.first_name ?? '–'}: Grund</Text>
+      <View style={styles.buttons}>
+        {WARN_REASONS.map((r) => (
+          <Pressable key={r} accessibilityRole="radio" accessibilityState={{ selected: reason === r }} onPress={() => setReason(r)} style={[styles.tab, reason === r && styles.tabOn]}>
+            <Text style={[styles.tabText, reason === r && { color: '#FFFFFF' }]}>{WARN_REASON_LABELS[r]}</Text>
+          </Pressable>
+        ))}
+      </View>
+      <Text style={styles.label}>Kurzer Satz an die Person {reason === 'other' ? '(nötig)' : '(freiwillig)'} – sie sieht ihn so, wie du ihn schreibst</Text>
+      <TextInput value={note} onChangeText={setNote} multiline maxLength={WARN_NOTE_MAX} style={[styles.input, { minHeight: 70, maxWidth: 640 }]} placeholder="z. B. Bitte schreibe respektvoll." />
+      <Text style={styles.muted}>{note.trim().length} / {WARN_NOTE_MAX}</Text>
+      {err ? <Text style={styles.error}>{err}</Text> : null}
+      <View style={styles.buttons}>
+        <SmallButton label={busy ? '…' : 'Verwarnung senden'} disabled={busy || !warnReady(reason, note)} onPress={send} />
+        <SmallButton label="Abbrechen" onPress={onCancel} />
+      </View>
     </View>
   );
 }
@@ -534,6 +614,7 @@ const styles = StyleSheet.create({
   tab: { borderRadius: 999, paddingHorizontal: 16, paddingVertical: 10, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: C.border },
   tabOn: { backgroundColor: C.navy, borderColor: C.navy },
   tabText: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: C.text },
+  warnBox: { backgroundColor: '#FFF6DB', borderColor: '#F0D98C', borderWidth: 1, borderRadius: 12, padding: 12, gap: 8 },
   person: { borderTopWidth: 1, borderTopColor: C.border, paddingTop: 10, gap: 8 },
   personName: { fontFamily: fonts.bodySemiBold, fontSize: 16, color: C.text },
   badge: { fontFamily: fonts.bodySemiBold, fontSize: 13, color: C.muted },

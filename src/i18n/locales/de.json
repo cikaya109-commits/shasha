@@ -922,5 +922,20 @@
     "download": "Herunterladen",
     "errorLimit": "Du hast heute schon angefordert. Bitte versuche es morgen wieder.",
     "errorFailed": "Das hat nicht geklappt. Bitte versuche es später noch einmal."
+  },
+  "warning": {
+    "title": "Verwarnung",
+    "heading": "Verwarnung von shayra.",
+    "reasonLabel": "Grund",
+    "noteLabel": "Nachricht vom shayra.-Team",
+    "reasons": {
+      "messages": "Unpassende Nachrichten",
+      "photos": "Unpassende Fotos",
+      "rude": "Unhöfliches oder respektloses Verhalten",
+      "money": "Geld oder Kontaktdaten verlangt",
+      "other": "Verstoss gegen die Regeln"
+    },
+    "text": "Bitte halte dich an die Regeln von shayra. Bei weiteren Verstössen kann dein Konto gesperrt werden.",
+    "ok": "Verstanden"
   }
 }

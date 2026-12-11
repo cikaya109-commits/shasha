@@ -922,5 +922,20 @@
     "download": "Unduh",
     "errorLimit": "Kamu sudah meminta hari ini. Silakan coba lagi besok.",
     "errorFailed": "Itu tidak berhasil. Silakan coba lagi nanti."
+  },
+  "warning": {
+    "title": "Peringatan",
+    "heading": "Peringatan dari shayra.",
+    "reasonLabel": "Alasan",
+    "noteLabel": "Pesan dari tim shayra.",
+    "reasons": {
+      "messages": "Pesan yang tidak pantas",
+      "photos": "Foto yang tidak pantas",
+      "rude": "Perilaku kasar atau tidak sopan",
+      "money": "Meminta uang atau data kontak",
+      "other": "Melanggar aturan"
+    },
+    "text": "Harap patuhi aturan shayra. Jika melanggar lagi, akunmu bisa diblokir.",
+    "ok": "Mengerti"
   }
 }

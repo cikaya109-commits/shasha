@@ -7,6 +7,7 @@ import { PushPrompt } from '@/components/PushPrompt';
 import { useAuth } from '@/lib/auth';
 import { badgeLabel } from '@/lib/inbox';
 import { useNotifications } from '@/lib/notifications';
+import { useOpenWarning } from '@/lib/warnings';
 import { useTheme } from '@/theme/ThemeContext';
 import { brand, fonts } from '@/theme/tokens';
 
@@ -17,6 +18,7 @@ export default function TabsLayout() {
   const app = theme.app;
   const { loading, registered, complete, profile } = useAuth();
   const { count } = useNotifications();
+  const warning = useOpenWarning(!loading && registered && !profile?.deletion_requested_at);
 
   // Die App-Seiten gibt es nur nach abgeschlossener Registrierung
   if (loading) return null;
@@ -24,6 +26,7 @@ export default function TabsLayout() {
   if (profile?.deletion_requested_at) return <Redirect href="/account-deleting" />;
   if (profile?.last_chance && !profile.last_chance_seen_at) return <Redirect href="/last-chance" />;
   if (!complete) return <Redirect href="/setup" />;
+  if (warning) return <Redirect href="/warning" />;
 
   return (
     <>

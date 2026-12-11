@@ -922,5 +922,20 @@
     "download": "Download",
     "errorLimit": "You already made a request today. Please try again tomorrow.",
     "errorFailed": "That didn't work. Please try again later."
+  },
+  "warning": {
+    "title": "Warning",
+    "heading": "Warning from shayra.",
+    "reasonLabel": "Reason",
+    "noteLabel": "Message from the shayra. team",
+    "reasons": {
+      "messages": "Inappropriate messages",
+      "photos": "Inappropriate photos",
+      "rude": "Rude or disrespectful behaviour",
+      "money": "Asked for money or contact details",
+      "other": "Breaking the rules"
+    },
+    "text": "Please follow the rules of shayra. If you break them again, your account may be banned.",
+    "ok": "Understood"
   }
 }

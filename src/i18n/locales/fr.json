@@ -922,5 +922,20 @@
     "download": "Télécharger",
     "errorLimit": "Tu as déjà fait une demande aujourd'hui. Réessaie demain.",
     "errorFailed": "Cela n'a pas fonctionné. Réessaie plus tard."
+  },
+  "warning": {
+    "title": "Avertissement",
+    "heading": "Avertissement de shayra.",
+    "reasonLabel": "Motif",
+    "noteLabel": "Message de l'équipe shayra.",
+    "reasons": {
+      "messages": "Messages inappropriés",
+      "photos": "Photos inappropriées",
+      "rude": "Comportement impoli ou irrespectueux",
+      "money": "Demande d'argent ou de coordonnées",
+      "other": "Non-respect des règles"
+    },
+    "text": "Merci de respecter les règles de shayra. En cas de nouvelle infraction, ton compte peut être bloqué.",
+    "ok": "Compris"
   }
 }

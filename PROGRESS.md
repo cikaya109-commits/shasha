@@ -637,3 +637,16 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 ### Sicherheits-Check schnelle Updates
 - 1 Wer das Expo-Konto übernimmt, könnte fremden Code auf alle Handys schicken. Vorschlag: Expo-Konto mit Zwei-Faktor-Anmeldung schützen; später Code-Signierung der Updates. Risiko mittel.
 - 2 Updates gehen nur an Builds mit gleichem Fingerabdruck des nativen Teils. Risiko gering.
+
+## Verwarnen (11.12.2026)
+- Verwaltung (/admin): Knopf **«Verwarnen»** bei Meldungen (die Meldung gilt dann als geprüft) und bei «Konto suchen». Grund wählen (Unpassende Nachrichten / Fotos / Unhöflich / Geld oder Kontaktdaten / Sonstiges) + kurzer Satz (bei «Sonstiges» Pflicht, max. 300 Zeichen). Anzeige beim Konto: «Verwarnungen 2 (1 noch nicht gelesen)», Liste im aufgeklappten Profil, Eintrag im Protokoll.
+- App: neue Seite **/warning** «Verwarnung von shayra.» (Grund in der eigenen Sprache, Satz der Verwaltung wie geschrieben, Datum, Hinweis «bei weiteren Verstössen kann dein Konto gesperrt werden», Link zu den Regeln). Erscheint beim Öffnen und beim Zurückkehren in die App, bis «Verstanden» getippt ist; mehrere nacheinander. Ohne Verbindung blockiert die App nicht (nächstes Mal wieder).
+- Zählt NICHT für die Nummern-Sperre. Person erfährt nicht, wer gemeldet oder verwarnt hat. Erhaltene Verwarnungen sind im Daten-Export (warnings_received).
+- Migration 20261223100000_verwarnen.sql (live). DB 165/165 (neu: Test 220), Jest 461/461, Typprüfung ok. Live geprüft im Browser mit Omar (Test-Verwarnung direkt in der Datenbank angelegt, bestätigt, danach wieder gelöscht). Bild: docs/design/vergleich/verwarnen.png. Verwaltung selbst nicht fotografierbar (Anmeldung).
+- Für dich: App-Teil kommt mit dem nächsten Build/Update; Verwaltung braucht eine neue Veröffentlichung der Webseite.
+
+### Sicherheits-Check Verwarnen
+- 1 Nur Verwaltung mit zweitem Schritt kann verwarnen; App-Konten und Besucher nicht (Tests). Risiko gering.
+- 2 Der Satz der Verwaltung wird nicht übersetzt; die Person sieht ihn so, wie er geschrieben wurde. Vorschlag: kurz und einfach schreiben (Deutsch oder Englisch); der Grund selbst ist in ihrer Sprache. Risiko gering.
+- 3 Der Satz wird als reiner Text gezeigt (keine Links/Formatierung). Risiko gering.
+- 4 Ohne Internet kann man die Seite einmal umgehen; beim nächsten Öffnen kommt sie wieder. Risiko gering.

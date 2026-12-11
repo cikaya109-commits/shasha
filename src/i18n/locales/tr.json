@@ -922,5 +922,20 @@
     "download": "İndir",
     "errorLimit": "Bugün zaten istekte bulundun. Lütfen yarın tekrar dene.",
     "errorFailed": "Olmadı. Lütfen daha sonra tekrar dene."
+  },
+  "warning": {
+    "title": "Uyarı",
+    "heading": "shayra.'dan uyarı",
+    "reasonLabel": "Sebep",
+    "noteLabel": "shayra. ekibinden mesaj",
+    "reasons": {
+      "messages": "Uygunsuz mesajlar",
+      "photos": "Uygunsuz fotoğraflar",
+      "rude": "Kaba veya saygısız davranış",
+      "money": "Para veya iletişim bilgisi istendi",
+      "other": "Kurallara aykırı davranış"
+    },
+    "text": "Lütfen shayra. kurallarına uy. Kuralları tekrar ihlal edersen hesabın engellenebilir.",
+    "ok": "Anladım"
   }
 }

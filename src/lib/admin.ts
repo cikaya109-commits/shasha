@@ -20,6 +20,8 @@ export type Person = {
   reports_open: number;
   reports_total: number;
   strikes: number;
+  warnings?: number;
+  warnings_unseen?: number;
 };
 export type Report = {
   id: string;
@@ -63,7 +65,28 @@ export const ACTION_LABELS: Record<string, string> = {
   photo_approve: 'Foto freigegeben',
   photo_reject: 'Foto abgelehnt',
   read_chat: 'Chat einer Meldung gelesen',
+  warn: 'Verwarnt',
 };
+
+/** Gründe für eine Verwarnung (die Person sieht den Grund in ihrer Sprache). */
+export type WarnReason = 'messages' | 'photos' | 'rude' | 'money' | 'other';
+export const WARN_REASONS: WarnReason[] = ['messages', 'photos', 'rude', 'money', 'other'];
+export const WARN_REASON_LABELS: Record<WarnReason, string> = {
+  messages: 'Unpassende Nachrichten',
+  photos: 'Unpassende Fotos',
+  rude: 'Unhöflich / respektlos',
+  money: 'Geld oder Kontaktdaten verlangt',
+  other: 'Sonstiges (Satz nötig)',
+};
+export const WARN_NOTE_MAX = 300;
+
+/** Kann die Verwarnung so geschickt werden? «Sonstiges» braucht einen Satz; höchstens 300 Zeichen. */
+export function warnReady(reason: WarnReason | null, note: string): boolean {
+  if (!reason) return false;
+  const n = note.trim();
+  if (n.length > WARN_NOTE_MAX) return false;
+  return reason !== 'other' || n.length > 0;
+}
 
 /** Welche Knöpfe zu einem Konto passen. */
 export function actionsFor(status: PersonStatus): AdminAction[] {
@@ -104,6 +127,8 @@ export function adminError(e: unknown): string {
   if (msg.toLowerCase().includes('invalid login credentials')) return 'E-Mail oder Passwort stimmt nicht.';
   if (msg.toLowerCase().includes('email not confirmed')) return 'Bitte zuerst die E-Mail-Adresse bestätigen (Link in der E-Mail).';
   if (msg.toLowerCase().includes('invalid totp') || msg.toLowerCase().includes('invalid code')) return 'Der Code stimmt nicht. Bitte den aktuellen Code eingeben.';
+  if (msg.includes('note_required')) return 'Bei «Sonstiges» bitte einen kurzen Satz schreiben.';
+  if (msg.includes('note_too_long')) return 'Der Satz ist zu lang (höchstens 300 Zeichen).';
   if (msg.toLowerCase().includes('password')) return 'Das Passwort muss mindestens 12 Zeichen haben.';
   return 'Das hat nicht geklappt. Bitte nochmal versuchen.';
 }
@@ -125,6 +150,8 @@ export const adminApi = {
   decidePhoto: (id: string, approve: boolean) => rpc<void>('admin_photo_decide', { p_photo: id, p_approve: approve }),
   setStatus: (id: string, action: AdminAction, note?: string) => rpc<Person>('admin_set_status', { p_user: id, p_action: action, p_note: note ?? null }),
   resolve: (reportId: string, action: 'dismiss' | 'pause' | 'ban', note?: string) => rpc<void>('admin_resolve_report', { p_report: reportId, p_action: action, p_note: note ?? null }),
+  warn: (id: string, reason: WarnReason, note?: string, reportId?: string) =>
+    rpc<Person>('admin_warn', { p_user: id, p_reason: reason, p_note: note?.trim() || null, p_report: reportId ?? null }),
   log: () => rpc<{ action: string; created_at: string; note: string | null; target: string | null; target_name: string | null }[]>('admin_actions_log', { p_limit: 200 }),
   async photoUrls(ids: string[]): Promise<Record<string, string>> {
     if (!supabase || !ids.length) return {};
