@@ -691,3 +691,6 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Echte SMS mit der Nummer der Gründerin erfolgreich getestet (Webseite).
 - Wer die Nummer bestätigt, aber noch kein Profil hat (z. B. Wali-Nummer, Abbruch bei Schritt 3), hing bei «Schritt 3 von 3» fest. Jetzt: Link **«Andere Nummer verwenden»** auf Schritt 3 (meldet ab → Handynummer) und **«Abmelden / anderes Konto»** auf der Startseite auch in diesem Fall. 7 Sprachen. Schnelles Update. Bild: docs/design/vergleich/andere-nummer.png.
 - Jest 474/474, Typprüfung ok.
+
+## Firmen-E-Mail (11.12.2026)
+- Kontakt in Datenschutz, Impressum und Löschweg: **support@unickataesthetics.ch** (src/legal/company.ts). Offen: Firmenadresse ([ADRESSE FOLGT]). Stand-Datum der Texte nicht geändert (nur Platzhalter gefüllt, keine neue Zustimmung nötig).

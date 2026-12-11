@@ -5,7 +5,7 @@
 export const COMPANY = {
   name: 'UniCKat Aesthetics GmbH',
   address: '[ADRESSE FOLGT]',
-  email: '[E-MAIL FOLGT]',
+  email: 'support@unickataesthetics.ch',
   uid: 'CH-412.295.695',
   web: 'https://shasha.expo.app',
 } as const;
