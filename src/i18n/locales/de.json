@@ -296,7 +296,8 @@
       "network": "Keine Verbindung. Bitte prüfe dein Internet.",
       "unknown": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
       "invalidBirthdate": "Bitte gib ein gültiges Datum ein.",
-      "phoneBlocked": "Diese Nummer ist für shayra gesperrt."
+      "phoneBlocked": "Diese Nummer ist für shayra gesperrt.",
+      "smsCountry": "SMS in dieses Land sind noch nicht möglich. Bitte nutze eine andere Nummer."
     }
   },
   "legal": {

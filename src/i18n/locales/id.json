@@ -296,7 +296,8 @@
       "network": "Tidak ada koneksi. Periksa internetmu.",
       "unknown": "Terjadi kesalahan. Silakan coba lagi.",
       "invalidBirthdate": "Masukkan tanggal yang valid.",
-      "phoneBlocked": "Nomor ini diblokir untuk shayra."
+      "phoneBlocked": "Nomor ini diblokir untuk shayra.",
+      "smsCountry": "Kami belum bisa mengirim SMS ke negara ini. Silakan gunakan nomor lain."
     }
   },
   "legal": {

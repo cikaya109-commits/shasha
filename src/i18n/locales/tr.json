@@ -296,7 +296,8 @@
       "network": "Bağlantı yok. Lütfen internetini kontrol et.",
       "unknown": "Bir şeyler ters gitti. Lütfen tekrar dene.",
       "invalidBirthdate": "Lütfen geçerli bir tarih gir.",
-      "phoneBlocked": "Bu numara shayra için engellendi."
+      "phoneBlocked": "Bu numara shayra için engellendi.",
+      "smsCountry": "Bu ülkeye henüz SMS gönderemiyoruz. Lütfen başka bir numara kullan."
     }
   },
   "legal": {

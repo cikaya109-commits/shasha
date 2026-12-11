@@ -7,6 +7,7 @@ export type RegistrationError =
   | 'notConfigured'
   | 'invalidPhone'
   | 'tooManyRequests'
+  | 'smsCountry'
   | 'codeInvalid'
   | 'under18'
   | 'phoneNotConfirmed'
@@ -28,6 +29,7 @@ export function mapError(error: unknown): RegistrationError {
   if (code === 'otp_expired' || msg.includes('expired or is invalid') || msg.includes('invalid otp')) return 'codeInvalid';
   if (code === 'over_sms_send_rate_limit' || code === 'over_request_rate_limit' || msg.includes('rate limit') || msg.includes('for security purposes'))
     return 'tooManyRequests';
+  if (msg.includes('sms_country_not_supported')) return 'smsCountry';
   if (msg.includes('invalid phone') || code === 'validation_failed' || msg.includes('unable to get sms provider') || msg.includes('sms'))
     return 'invalidPhone';
   if (msg.includes('network') || msg.includes('fetch')) return 'network';

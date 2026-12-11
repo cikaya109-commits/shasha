@@ -47,7 +47,7 @@ Stand: 6. Dezember 2026 (Abend)
 - App-Seiten nur nach abgeschlossener Registrierung erreichbar
 - Alle Texte in 7 Sprachen; AGB/Datenschutz vorerst als Platzhalter-Seite «Entwurf»
 - Test-Nummern ohne SMS-Kosten: +41 79 000 00 01 bis 04, Code immer 123456 (gültig bis 30.06.2027)
-- Echter SMS-Versand (z. B. Twilio) fehlt noch – nötig vor dem Start
+- Echter SMS-Versand: seit 11.12.2026 über Vonage (siehe «Echte Anmelde-SMS»)
 
 ### ✅ 2.3 Profil-Assistent
 - 5 Schritte, jeder wird sofort gespeichert: Das bist du · Beruf und Ausbildung · Ehrlich auf einen Blick · Sprachen und mehr · In deinen Worten
@@ -156,7 +156,7 @@ Stand: 6. Dezember 2026 (Abend)
 - [ ] Schrift für Arabisch und Urdu wählen (Afacad Flux/Instrument Sans haben keine arabischen Buchstaben; im Moment springt die Handy-Schrift ein)
 - [ ] Code-Prüfung (Lint) einrichten – das Werkzeug liess sich in der Cloud-Umgebung nicht nachladen
 - [ ] Statuszeile «Supabase: …» wieder entfernen, sobald die Registrierung steht
-- [ ] SMS-Anbieter Vonage einrichten (Konto, Geld aufladen, Supabase Auth umstellen) – vor dem Start
+- [x] SMS-Anbieter Vonage für die Anmeldung eingerichtet (11.12.2026) – vor dem Start: Guthaben aufladen
 - [ ] AGB und Datenschutzerklärung schreiben und prüfen lassen
 - [ ] Datenschutzerklärung: Bürgende (Name, Text, Telefon-Fingerabdruck), Vonage, Kontaktadresse und Löschweg für Bürgende (5b.6)
 - [ ] Support-Adresse in App und Webseite (Verifizierung verweist bei Abweichungen an den Support) (5.5.3)
@@ -672,3 +672,17 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 ## Startseite, wenn schon angemeldet (11.12.2026)
 - Problem: Angemeldet als Omar führte «Ich bin eine Frau» in Omars Konto. Jetzt: **«Weiter als Omar»** + **«Abmelden / anderes Konto»** statt Frau/Mann. Texte in 7 Sprachen. Kommt als schnelles Update (kein Build). Bild: docs/design/vergleich/startseite-angemeldet.png.
 - DB 168/168, Jest 469/469, Typprüfung ok.
+
+## Echte Anmelde-SMS (11.12.2026)
+- Supabase Auth schickt keine SMS mehr selbst, sondern ruft die Serverfunktion **sms-hook** auf («Send SMS Hook», mit Unterschrift geprüft). Die Funktion fragt zuerst die Datenbank (sms_login_check), dann geht die SMS über **Vonage** (Absender «shayra»). Schlüssel: VONAGE_API_KEY/SECRET (schon da), SEND_SMS_HOOK_SECRET (neu, nur bei Supabase gespeichert, nie angezeigt).
+- Regeln vor jeder SMS: nur Länder aus `sms_login_prefixes` (wie Tazkiya, **ohne +1 USA/Kanada** – dort geht der Absender «shayra» nicht, bräuchte eine Vonage-Nummer); dauerhaft gesperrte Nummern (2 Sperren) bekommen keine SMS; höchstens **5 SMS pro Nummer und Stunde**; Notbremse **300 SMS pro Tag** für alle (`sms_login_daily_cap`). Gespeichert wird nur ein Fingerabdruck der Nummer, 2 Tage. Misslungener Versand zählt nicht.
+- SMS-Sprache nach Vorwahl: DE/AT/CH Deutsch, FR/BE Französisch, TR Türkisch, Golfstaaten/Ägypten/Maghreb Arabisch, PK Urdu, ID Indonesisch, sonst Englisch. Text: «shayra: Dein Code ist 123456. Gib ihn niemandem weiter.»
+- Testnummern gehen weiter ohne SMS (geprüft). Neue App-Meldung «SMS in dieses Land sind noch nicht möglich» (kommt mit dem nächsten schnellen Update; bis dahin zeigt die App «Bitte prüfe deine Handynummer»).
+- Migration 20261226100000_sms_anmeldung.sql (live), Test 240. DB 169/169, Jest 474/474 (neu: __tests__/sms-hook.test.ts), Typprüfung ok.
+
+### Sicherheits-Check Echte Anmelde-SMS
+- 1 **Problem:** SMS kosten Geld; Betrüger lösen massenhaft SMS in teure Länder aus («SMS-Pumping»). **Risiko:** hoch ohne Schutz. **Gemacht:** Länderliste, 5/Stunde je Nummer, 60 s Abstand (Supabase), Tagesgrenze 300 (höchstens ca. 35 Fr./Tag).
+- 2 **Problem:** Jemand ruft die Funktion direkt auf und schickt SMS mit eigenem Text. **Risiko:** keins – ohne gültige Unterschrift von Supabase lehnt sie ab (getestet), der Text ist fest.
+- 3 **Problem:** Der Code steht kurz in der Funktion. **Risiko:** gering – wird nicht gespeichert und nicht geloggt.
+- 4 **Problem:** Erreicht jemand die Tagesgrenze absichtlich, können sich echte Leute an dem Tag nicht anmelden. **Risiko:** mittel (erst bei vielen Nutzerinnen). **Vorschlag:** später Captcha vor dem SMS-Versand und Grenze je nach Wachstum anpassen.
+- 5 **Problem:** Indien (+91) verlangt für SMS eine Anmeldung des Absenders (DLT); USA/Kanada brauchen eine eigene Nummer. **Risiko:** SMS kommen dort evtl. nicht an. **Vorschlag:** vor einem Start in diesen Ländern bei Vonage einrichten.

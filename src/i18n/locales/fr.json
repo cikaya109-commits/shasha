@@ -296,7 +296,8 @@
       "network": "Pas de connexion. Vérifie ton accès internet.",
       "unknown": "Une erreur est survenue. Réessaie.",
       "invalidBirthdate": "Saisis une date valide.",
-      "phoneBlocked": "Ce numéro est bloqué sur shayra."
+      "phoneBlocked": "Ce numéro est bloqué sur shayra.",
+      "smsCountry": "Nous ne pouvons pas encore envoyer de SMS dans ce pays. Utilise un autre numéro."
     }
   },
   "legal": {
