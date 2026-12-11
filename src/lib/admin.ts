@@ -80,12 +80,17 @@ export const WARN_REASON_LABELS: Record<WarnReason, string> = {
 };
 export const WARN_NOTE_MAX = 300;
 
-/** Kann die Verwarnung so geschickt werden? «Sonstiges» braucht einen Satz; höchstens 300 Zeichen. */
-export function warnReady(reason: WarnReason | null, note: string): boolean {
-  if (!reason) return false;
+/** Was fehlt noch? null = kann geschickt werden. «Sonstiges» braucht einen Satz; höchstens 300 Zeichen. */
+export function warnProblem(reason: WarnReason | null, note: string): string | null {
+  if (!reason) return 'Bitte zuerst oben einen Grund wählen.';
   const n = note.trim();
-  if (n.length > WARN_NOTE_MAX) return false;
-  return reason !== 'other' || n.length > 0;
+  if (n.length > WARN_NOTE_MAX) return 'Der Satz ist zu lang (höchstens 300 Zeichen).';
+  if (reason === 'other' && !n) return 'Bei «Sonstiges» bitte einen kurzen Satz schreiben.';
+  return null;
+}
+
+export function warnReady(reason: WarnReason | null, note: string): boolean {
+  return warnProblem(reason, note) === null;
 }
 
 /** Welche Knöpfe zu einem Konto passen. */

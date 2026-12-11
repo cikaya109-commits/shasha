@@ -650,3 +650,4 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - 2 Der Satz der Verwaltung wird nicht übersetzt; die Person sieht ihn so, wie er geschrieben wurde. Vorschlag: kurz und einfach schreiben (Deutsch oder Englisch); der Grund selbst ist in ihrer Sprache. Risiko gering.
 - 3 Der Satz wird als reiner Text gezeigt (keine Links/Formatierung). Risiko gering.
 - 4 Ohne Internet kann man die Seite einmal umgehen; beim nächsten Öffnen kommt sie wieder. Risiko gering.
+- 11.12.2026: «Verwarnung senden» ging bei der Gründerin nicht (nichts kam beim Server an; vermutlich kein Grund gewählt → Knopf still gesperrt, oder Safari-Rückfrage). Umgebaut: Knopf immer antippbar und dunkel, fehlender Grund/Satz als rote Meldung, Rückfrage «Ja, verwarnen / Zurück» direkt in der Seite statt Browser-Fenster. Mit Testdaten im Browser geprüft. Bild: docs/design/vergleich/verwarnen-verwaltung.png.

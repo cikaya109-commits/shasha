@@ -16,7 +16,7 @@ import {
   WARN_NOTE_MAX,
   WARN_REASON_LABELS,
   WARN_REASONS,
-  warnReady,
+  warnProblem,
   type WarnReason,
   formatPhone,
   REASON_LABELS,
@@ -428,42 +428,83 @@ function PersonCard({ person, reportId, actions, onAction }: { person: Person; r
   );
 }
 
-/** Verwarnung schreiben: Grund wählen, kurzer Satz (bei «Sonstiges» Pflicht). Die Person sieht sie beim nächsten Öffnen der App. */
+/** Verwarnung schreiben: Grund wählen, kurzer Satz (bei «Sonstiges» Pflicht). Die Person sieht sie beim nächsten Öffnen der App.
+ *  Bestätigung direkt in der Seite (keine Browser-Fenster, die Safari blockieren kann). */
 function WarnForm({ person, reportId, onCancel, onDone }: { person: Person; reportId?: string; onCancel: () => void; onDone: (p: Person) => void }) {
   const [reason, setReason] = useState<WarnReason | null>(null);
   const [note, setNote] = useState('');
+  const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const check = () => {
+    setErr(null);
+    const problem = warnProblem(reason, note);
+    if (problem) return setErr(problem);
+    setConfirming(true);
+  };
   const send = async () => {
-    if (!reason || !warnReady(reason, note)) return;
-    if (!window.confirm(`${person.first_name} verwarnen? Die Person sieht die Verwarnung beim nächsten Öffnen der App (ohne zu erfahren, wer gemeldet hat).`)) return;
+    if (!reason || warnProblem(reason, note)) return;
     setBusy(true);
     setErr(null);
     try {
       onDone(await adminApi.warn(person.id, reason, note, reportId));
     } catch (e) {
       setErr(adminError(e));
+      setConfirming(false);
     }
     setBusy(false);
   };
   return (
     <View style={styles.warnBox}>
-      <Text style={styles.label}>Verwarnung an {person.first_name ?? '–'}: Grund</Text>
+      <Text style={styles.label}>1. Grund wählen</Text>
       <View style={styles.buttons}>
         {WARN_REASONS.map((r) => (
-          <Pressable key={r} accessibilityRole="radio" accessibilityState={{ selected: reason === r }} onPress={() => setReason(r)} style={[styles.tab, reason === r && styles.tabOn]}>
-            <Text style={[styles.tabText, reason === r && { color: '#FFFFFF' }]}>{WARN_REASON_LABELS[r]}</Text>
+          <Pressable
+            key={r}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: reason === r }}
+            onPress={() => {
+              setReason(r);
+              setErr(null);
+              setConfirming(false);
+            }}
+            style={[styles.tab, reason === r && styles.tabOn]}
+          >
+            <Text style={[styles.tabText, reason === r && { color: '#FFFFFF' }]}>{reason === r ? '✓ ' : ''}{WARN_REASON_LABELS[r]}</Text>
           </Pressable>
         ))}
       </View>
-      <Text style={styles.label}>Kurzer Satz an die Person {reason === 'other' ? '(nötig)' : '(freiwillig)'} – sie sieht ihn so, wie du ihn schreibst</Text>
-      <TextInput value={note} onChangeText={setNote} multiline maxLength={WARN_NOTE_MAX} style={[styles.input, { minHeight: 70, maxWidth: 640 }]} placeholder="z. B. Bitte schreibe respektvoll." />
+      <Text style={styles.label}>2. Kurzer Satz an die Person {reason === 'other' ? '(nötig)' : '(freiwillig)'} – sie sieht ihn so, wie du ihn schreibst</Text>
+      <TextInput
+        value={note}
+        onChangeText={(v) => {
+          setNote(v);
+          setConfirming(false);
+        }}
+        multiline
+        maxLength={WARN_NOTE_MAX}
+        style={[styles.input, { minHeight: 70, maxWidth: 640 }]}
+        placeholder="z. B. Bitte schreibe respektvoll."
+      />
       <Text style={styles.muted}>{note.trim().length} / {WARN_NOTE_MAX}</Text>
       {err ? <Text style={styles.error}>{err}</Text> : null}
-      <View style={styles.buttons}>
-        <SmallButton label={busy ? '…' : 'Verwarnung senden'} disabled={busy || !warnReady(reason, note)} onPress={send} />
-        <SmallButton label="Abbrechen" onPress={onCancel} />
-      </View>
+      {confirming && reason ? (
+        <View style={styles.confirmBox}>
+          <Text style={styles.p}>
+            <Text style={{ fontFamily: fonts.bodySemiBold }}>{person.first_name ?? '–'} verwarnen</Text> wegen «{WARN_REASON_LABELS[reason].replace(' (Satz nötig)', '')}»?
+            Die Person sieht die Verwarnung beim nächsten Öffnen der App – ohne zu erfahren, wer gemeldet hat.
+          </Text>
+          <View style={styles.buttons}>
+            <BigButton label="Ja, verwarnen" onPress={send} busy={busy} />
+            <SmallButton label="Zurück" onPress={() => setConfirming(false)} disabled={busy} />
+          </View>
+        </View>
+      ) : (
+        <View style={styles.buttons}>
+          <BigButton label="Verwarnung senden" onPress={check} />
+          <SmallButton label="Abbrechen" onPress={onCancel} />
+        </View>
+      )}
     </View>
   );
 }
@@ -604,7 +645,7 @@ const styles = StyleSheet.create({
   quote: { fontFamily: fonts.body, fontSize: 15, fontStyle: 'italic', color: C.text },
   label: { fontFamily: fonts.bodySemiBold, fontSize: 13, color: C.muted },
   input: { borderWidth: 1, borderColor: C.border, borderRadius: 10, padding: 12, fontSize: 16, fontFamily: fonts.body, backgroundColor: '#FFFFFF', maxWidth: 420 },
-  big: { backgroundColor: C.navy, borderRadius: 999, height: 46, alignItems: 'center', justifyContent: 'center', maxWidth: 420 },
+  big: { backgroundColor: C.navy, borderRadius: 999, height: 46, alignItems: 'center', justifyContent: 'center', maxWidth: 420, paddingHorizontal: 24 },
   bigText: { color: '#FFFFFF', fontFamily: fonts.bodySemiBold, fontSize: 15 },
   small: { alignSelf: 'flex-start', borderWidth: 1, borderColor: C.border, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: '#FFFFFF' },
   smallText: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: C.text },
@@ -614,6 +655,7 @@ const styles = StyleSheet.create({
   tab: { borderRadius: 999, paddingHorizontal: 16, paddingVertical: 10, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: C.border },
   tabOn: { backgroundColor: C.navy, borderColor: C.navy },
   tabText: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: C.text },
+  confirmBox: { backgroundColor: '#FFFFFF', borderColor: C.navy, borderWidth: 1, borderRadius: 12, padding: 12, gap: 10 },
   warnBox: { backgroundColor: '#FFF6DB', borderColor: '#F0D98C', borderWidth: 1, borderRadius: 12, padding: 12, gap: 8 },
   person: { borderTopWidth: 1, borderTopColor: C.border, paddingTop: 10, gap: 8 },
   personName: { fontFamily: fonts.bodySemiBold, fontSize: 16, color: C.text },
