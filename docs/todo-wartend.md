@@ -1,0 +1,15 @@
+# To-do: wartet auf etwas
+
+Dinge, die erst weitergehen, wenn etwas von aussen da ist. Bank-, Steuer- und Ausweisdaten
+gehören **nicht** in diese Datei – nur der Stand.
+
+| # | Was | Wartet auf | Danach |
+|---|---|---|---|
+| 1 | **Geschäftskonto für Apple** – die aktuelle Bank ist bei Apple nicht gelistet, darum braucht es ein neues Geschäftskonto | Kontoeröffnung bei einer Bank, die Apple akzeptiert | Bankdaten in App Store Connect → Geschäftliches selbst eintragen → Vertrag «Kostenpflichtige Apps» aktiv → Gold-Abos zeigen echte Preise, Kauf freischalten |
+| 2 | **E-Mail-Server von support@unickataesthetics.ch** – für die E-Mail bei neuen Meldungen | Angaben vom E-Mail-Anbieter der Domain (wo die Adresse liegt) | E-Mail-Benachrichtigung bei neuen Meldungen einbauen; Schlüssel/Passwort trägt Cigdem selbst in Supabase ein, nie im Chat. DNS/MX nicht ändern |
+| 3 | **Handelsregisterauszug** | Bestellung ist unterwegs | Google Play Console fertig verifizieren (Identität, Händlerkonto, Website über Search Console) → Android |
+| 4 | **Fachperson prüft AGB und Datenschutzerklärung** | Anwalt oder Treuhänder | Danach die Texte in die anderen 6 Sprachen übersetzen |
+| 5 | **Arabische Store-Texte** | Durchsicht durch eine Person mit Arabisch als Muttersprache | Korrekturen übernehmen |
+| 6 | **Testnummern (Code 123456) laufen am 31.01.2027 ab** | Datum | Vor Ablauf verlängern, solange die Apple-Prüfung oder Tests laufen |
+
+Erledigt wird hier abgehakt und mit Datum in PROGRESS.md festgehalten.
