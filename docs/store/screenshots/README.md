@@ -12,6 +12,6 @@ Je 6 Bilder auf Deutsch (`de/`), Englisch (`en/`) und Arabisch (`ar/`), Übersic
 | 5 | Matches (Mann, Navy) | Erst Match, dann Chat. / Fotos werden erst bei gegenseitigem Interesse scharf. | Match first, then chat. / Photos turn clear only when the interest is mutual. | التوافق أولاً، ثم المحادثة. / تظهر الصور بوضوح فقط عند الاهتمام المتبادل. |
 | 6 | Profil-Einstellungen | Du entscheidest, wer dich sieht. / Ghost-Modus, Pause und Fotoschutz. | You decide who sees you. / Ghost mode, pause and photo protection. | القرار لك: من يراك. / وضع التخفي، الإيقاف المؤقت وحماية الصور. |
 
-Herkunft: Web-Vorschau der App mit Testkonten (Elif …09, Omar …12). Profilfotos sind KI-generiert (keine echten Personen), deshalb steht auf jedem Bild «Beispielprofile». Schild «Testprofil» und eine Test-Nachricht ausgeblendet.
+Herkunft: Web-Vorschau der App mit Testkonten (Elif …09, Yusuf …11; Match Elif–Yusuf a632691a-…, Fatima–Yusuf 963d24cc-…). Profilfotos sind KI-generiert (keine echten Personen), deshalb steht auf jedem Bild «Beispielprofile». Schild «Testprofil» und eine Test-Nachricht ausgeblendet.
 Arabische Texte vor dem Hochladen von einer Muttersprachlerin prüfen lassen.
 Andere Sprachen (fr, tr, ur, id) nutzen im Store die englischen Bilder, bis eigene Bilder gemacht sind.

@@ -780,3 +780,4 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Gefunden: «1 Männer aktiv» – Einzahl fehlt bei der Zählzeile (klein, noch nicht behoben).
 - Schalter (Switch) auf Arabisch: nur in der Web-Vorschau verschoben, auf dem iPhone richtig (geprüft von Cigdem). Später für Web beheben (niedrige Priorität).
 - Store-Bilder neu mit KI-Fotos (von Cigdem erstellt, alle KI) bei Omar, Fatima, Yusuf, Elif, Amina, Karim (…04); Hinweis «Beispielprofile» auf jedem Bild. Überschriften von Cigdem freigegeben.
+- Store-Bilder: Yusuf statt Omar (Wunsch Cigdem). Yusuf: Geburtsdatum 1996, Nationalität BA, Heirat in 6 Monaten (Testdaten). Neue Test-Matches Elif–Yusuf, Fatima–Yusuf.
