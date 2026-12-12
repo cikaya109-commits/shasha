@@ -721,3 +721,10 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Jest 483/483 (`setup-nav.test.ts`). Bild: docs/design/vergleich/anmeldung-abbrechen.png
 - Test-Nummer 41790000003 hat jetzt ein angefangenes Frauen-Profil (vor dem Start mit den anderen Testdaten löschen).
 - Sicherheits-Check: nur Abmelden, keine neuen Datenzugriffe – nichts zu tun.
+
+## RevenueCat / Abos eingerichtet (12.12.2026)
+- App Store Connect (UniCKat Aesthetics GmbH): Abo-Gruppe «shayra. Gold» (ID 22694361), alle auf Stufe 1, keine Testphase, Mehrplatzlizenzen aus, Kundenbindungs-Nachricht «Mit Gold näher an deinem Glück».
+  - ch.unickat.shayra.gold.1m (CHF 19.90), .3m (CHF 44.90), .12m (CHF 119); andere Länder vorerst Apple-Umrechnung.
+- RevenueCat: App «shayra. (App Store)» mit In-App-Kauf-Schlüssel; Produkte an «gold»; Offering «default» mit $rc_monthly / $rc_three_month / $rc_annual.
+- Öffentlicher App-Schlüssel (appl_…) in src/lib/purchases.ts.
+- Offen: Vertrag für bezahlte Apps (Geschäftliches) aktiv? · Screenshot der Gold-Seite je Abo für die Prüfung · Preise je Markt (SPEC) in App Store Connect setzen · Abos mit der nächsten App-Version zur Prüfung schicken.
