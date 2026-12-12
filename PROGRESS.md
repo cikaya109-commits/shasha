@@ -808,3 +808,8 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
   Neuer Build nötig: `eas build -p ios --profile production`, dann `eas submit`.
 - Sicherheits-Check: keine neuen Geheimnisse; neue Tabelle ohne direkten Zugriff, nur über geprüfte Funktionen.
   Grenze: Ein Foto mit einem zweiten Handy kann keine App verhindern.
+
+## Absturz: Profil → «Nachricht schreiben» (13.12.2026)
+- Weg: Chat → Kopfzeile (Profil) → «Nachricht schreiben» öffnete einen **zweiten** Chat derselben Person
+  übereinander → zwei Sprachaufnahme-Bausteine gleichzeitig → Absturz auf dem iPhone (im Web kein Fehler).
+- Behoben: Kommt man aus dem Chat (`from=chat`), führt der Knopf zurück in denselben Chat. Per Update (OTA).

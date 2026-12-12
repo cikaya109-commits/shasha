@@ -359,7 +359,7 @@ export default function Chat() {
   if (!complete) return <Redirect href="/setup" />;
 
   const back = () => (router.canGoBack() ? router.back() : router.replace('/matches'));
-  const openProfile = () => match && router.push({ pathname: '/match/[id]', params: { id: match.match_id } });
+  const openProfile = () => match && router.push({ pathname: '/match/[id]', params: { id: match.match_id, from: 'chat' } });
   const time = (iso: string) => new Date(iso).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' });
   const ctx = aboutOther(gender);
 

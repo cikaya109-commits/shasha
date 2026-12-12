@@ -32,7 +32,7 @@ import type { PhotoLink } from '../../../supabase/functions/photo-links/logic';
 
 /** Ganzes Profil eines Matches mit scharfen Fotos. */
 export default function MatchProfile() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, from } = useLocalSearchParams<{ id: string; from?: string }>();
   const { t, i18n } = useTranslation();
   const { theme, gender } = useTheme();
   const app = theme.app;
@@ -51,6 +51,10 @@ export default function MatchProfile() {
   useCaptureBlock('profile', features.block_capture);
 
   const back = () => (router.canGoBack() ? router.back() : router.replace('/matches'));
+  // Aus dem Chat gekommen: zurück in denselben Chat statt einen zweiten zu öffnen
+  // (zwei Chats übereinander = zwei Sprachaufnahmen gleichzeitig → Absturz auf dem iPhone)
+  const openChat = (matchId: string) =>
+    from === 'chat' && router.canGoBack() ? router.back() : router.push({ pathname: '/chat/[id]', params: { id: matchId } });
 
   const load = async () => {
     setError(false);
@@ -113,7 +117,7 @@ export default function MatchProfile() {
             {features.common_ground && profile && match.status !== 'ended' ? <CommonGroundCard items={commonGround(profile, match)} /> : null}
             <ProfileCard card={{ ...match, rank: 0, my_action: 'interest' }} gender={cardGender(gender)} photos={photos ?? []} photosLoading={photos === null} endorsements={endorsements} compactPhoto />
             {match.status === 'active' ? (
-              <PrimaryButton label={t('match.write')} onPress={() => router.push({ pathname: '/chat/[id]', params: { id: match.match_id } })} />
+              <PrimaryButton label={t('match.write')} onPress={() => openChat(match.match_id)} />
             ) : null}
             {features.nikah_guide && match.status !== 'waiting' ? <NikahLink matchId={match.match_id} done={nikahDone} /> : null}
             {match.status === 'waiting' ? <LinkButton label={t('focus.endButton')} onPress={() => setEndOpen(true)} /> : null}
