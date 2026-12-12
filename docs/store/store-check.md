@@ -9,7 +9,7 @@ Vor dem Einreichen die aktuelle Fassung der App Store Review Guidelines noch ein
 | --- | --- | --- |
 | 1.2 Inhalte von Nutzenden: Filter, Melden, Blockieren, Kontakt | ✅ Bild- und Textprüfung, Melden, Blockieren, Verwaltung mit Protokoll. **Neu:** «Hilfe & Kontakt» auf der Startseite (E-Mail) | Klären, wer Meldungen innert 24 h bearbeitet (auch am Wochenende) |
 | 1.2 Moderation | ✅ Auto-Pause nach 3 Meldungen, Verwarnen/Sperren | – |
-| 2.1 Vollständig und testbar | ⚠️ Testanzeige «Supabase: Verbindung OK» **jetzt ausgeblendet** | Demo-Konto Mann fehlt (nur Amina, Frau). Testnummern-Codes laufen am 31.01.2027 ab → vor dem Einreichen verlängern |
+| 2.1 Vollständig und testbar | ✅ Testanzeige ausgeblendet; Demo-Konten Amina (Frau, …02) und Karim (Mann, …04), miteinander gematcht | Testnummern-Codes laufen am 31.01.2027 ab → vor dem Einreichen verlängern |
 | 2.3 Richtige Angaben | ⚠️ `supportsTablet: true` → Apple verlangt dann iPad-Screenshots und prüft auf dem iPad | Beim nächsten Build auf `false` stellen (App läuft auf dem iPad trotzdem, im iPhone-Format) |
 | 3.1.1 / 3.1.2 Abos | ✅ Nur über Apple, Preis + Laufzeit + automatische Verlängerung, Links zu AGB und Datenschutz, «Käufe wiederherstellen», Abo verwalten | Bankkonto bei Apple; in App Store Connect den Link zu den Nutzungsbedingungen (EULA) in der App-Beschreibung oder im EULA-Feld |
 | 4.3 Spam (Dating-Kategorie) | ✅ Eigenständig: Heirat, Wali-Modus, Fotoschutz, Werte-%, Tazkiya, Fokus-Regel, Fragen vor der Nikah | In der Review-Notiz erklären (Entwurf unten) |
@@ -58,9 +58,10 @@ Alle Angaben: mit der Person verknüpft, für «App-Funktionalität».
 > conversations) and a "Questions before Nikah" guide.
 >
 > Demo accounts (fixed SMS code 123456, no real SMS is sent):
-> – Woman: +41 79 000 00 02
-> – Man: +41 79 000 00 04
-> Demo accounts only see labelled test profiles.
+> – Woman (Amina): +41 79 000 00 02
+> – Man (Karim): +41 79 000 00 04
+> Amina and Karim are already matched, so you can test the chat, voice messages and the
+> "Questions before Nikah" guide between the two accounts. Demo accounts only see labelled test profiles.
 >
 > Safety: every photo is checked automatically (Sightengine); texts are filtered (phone numbers, links,
 > insults); users can report and block from every profile and chat; 3 reports pause an account until a

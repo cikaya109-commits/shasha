@@ -765,3 +765,5 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Sofort behoben (per Update): Anzeige «Supabase: Verbindung OK» nur noch in der Entwicklung; «Hilfe & Kontakt» (E-Mail) auf der Startseite.
 - Offen: Demo-Konto Mann (+41 79 000 00 04), Testnummern verlängern, Moderation 24 h klären, App Privacy ausfüllen, EULA-Link, beim nächsten Build supportsTablet false + Berechtigungstexte in 7 Sprachen + Bewertungs-Bitte.
 - Sicherheitscheck: keine neuen Daten, keine neuen Rechte. Kontakt-E-Mail ist öffentlich (freigegeben).
+- Demo-Konto Mann für Apple: Karim, +41 79 000 00 04 (Code 123456), vollständig, 2 gezeichnete Fotos (freigegeben), 10 Antworten; Match mit Amina (…02) zum Testen von Chat und «Fragen vor der Nikah». Vor dem Start löschen (wie alle Testdaten).
+- Store-Texte in 7 Sprachen: docs/store/store-texte.md (Name, Untertitel, Werbetext, Stichwörter, Kurzbeschreibung Google, Beschreibung mit Abo-Hinweis und Links zu AGB/Datenschutz; alle Längen geprüft).
