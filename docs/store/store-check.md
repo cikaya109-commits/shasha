@@ -51,7 +51,7 @@ Alle Angaben: mit der Person verknüpft, für «App-Funktionalität».
 | Käufe → Kaufverlauf | Gold-Abo |
 | Sonstige Daten | Geburtsdatum, Wohnort (selbst eingegeben), Grösse/Gewicht, Ausweis-/Selfie-Prüfung über Veriff (freiwillig) |
 
-## Review-Notiz an Apple – Entwurf (Englisch)
+## Review-Notiz an Apple (Englisch) – in App Store Connect → Version 1.0 → «Informationen zur App-Prüfung» → Notizen
 > shayra. is a marriage-focused app for Muslims, not a casual dating app. Unique features: optional Wali
 > (family guardian) mode, photos blurred until mutual interest, a values questionnaire with a match
 > percentage, Tazkiya (endorsements from people who know the user), a focus rule (max. 3 active
@@ -66,6 +66,7 @@ Alle Angaben: mit der Person verknüpft, für «App-Funktionalität».
 > Safety: every photo is checked automatically (Sightengine); texts are filtered (phone numbers, links,
 > insults); users can report and block from every profile and chat; 3 reports pause an account until a
 > moderator reviews it; our team reviews reports within 24 hours via an internal admin page.
+> If someone takes a screenshot in a chat or on a match's profile, both people see a notice in the chat.
 > Account deletion: Start screen → "Delete account" (also linked from Profile).
 > Subscriptions: shayra. Gold (1/3/12 months) via In-App Purchase; restore and manage on the Gold screen.
 > Contact: support@unickataesthetics.ch
