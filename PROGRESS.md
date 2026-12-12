@@ -693,7 +693,7 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Jest 474/474, Typprüfung ok.
 
 ## Firmen-E-Mail (11.12.2026)
-- Kontakt in Datenschutz, Impressum und Löschweg: **support@unickataesthetics.ch** (src/legal/company.ts). Offen: Firmenadresse ([ADRESSE FOLGT]). Stand-Datum der Texte nicht geändert (nur Platzhalter gefüllt, keine neue Zustimmung nötig).
+- Kontakt in Datenschutz, Impressum und Löschweg: **support@unickataesthetics.ch** (src/legal/company.ts). Firmenadresse Seestrasse 7, 6354 Vitznau (eingetragen 12.12.2026). Stand-Datum der Texte nicht geändert (nur Platzhalter gefüllt, keine neue Zustimmung nötig).
 
 ## Glaubensangaben widerrufen (11.12.2026)
 - Profil → Rechtliches → «Glaubensangaben»: zeigt, was dazugehört (Fragebogen; bei Frauen Kopftuch/Niqab), ob die Zustimmung gilt (mit Datum), Knopf «Zustimmung widerrufen» mit Bestätigung, danach «Wieder zustimmen».

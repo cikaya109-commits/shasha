@@ -4,7 +4,7 @@
  */
 export const COMPANY = {
   name: 'UniCKat Aesthetics GmbH',
-  address: '[ADRESSE FOLGT]',
+  address: 'Seestrasse 7, 6354 Vitznau, Schweiz',
   email: 'support@unickataesthetics.ch',
   uid: 'CH-412.295.695',
   web: 'https://shasha.expo.app',

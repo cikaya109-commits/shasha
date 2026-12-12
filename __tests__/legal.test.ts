@@ -31,7 +31,9 @@ describe('Rechtliche Seiten', () => {
   });
 
   it('vor der Endfassung dürfen Platzhalter stehen, danach nicht mehr', () => {
+    // Vor der Endfassung sind Platzhalter erlaubt (nicht Pflicht); danach keine mehr
     if (LEGAL_FINAL) expect(hasPlaceholders(allText())).toBe(false);
-    else expect(hasPlaceholders(allText())).toBe(true);
+    // Prüft, dass die Erkennung selbst funktioniert
+    expect(hasPlaceholders('Adresse: [ADRESSE FOLGT]')).toBe(true);
   });
 });
