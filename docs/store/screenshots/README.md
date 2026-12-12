@@ -1,16 +1,17 @@
 # App-Store-Bilder (Entwurf 12.12.2026)
 
 Grösse 1320 × 2868 (iPhone 6.9″). Apple verkleinert sie selbst für kleinere iPhones.
-Je 6 Bilder auf Deutsch (`de/`), Englisch (`en/`) und Arabisch (`ar/`), Übersicht in `uebersicht-*.png`.
+Je 7 Bilder auf Deutsch (`de/`), Englisch (`en/`) und Arabisch (`ar/`), Übersicht in `uebersicht-*.png`.
 
 | Nr. | Bildschirm | Deutsch | English | العربية |
 |---|---|---|---|---|
 | 1 | Entdecken (Frau) | Ernsthaft kennenlernen. / Mit Werten – mit dem Ziel Ehe. | Get to know each other seriously. / With values – with marriage in mind. | تعارفٌ بجدية. / بقيم – وبهدف الزواج. |
 | 2 | Match mit Gemeinsamkeiten | Seht, was euch verbindet. / Gemeinsamkeiten auf einen Blick. | See what you share. / Common ground at a glance. | اكتشفا ما يجمعكما. / القواسم المشتركة في لمحة. |
-| 3 | Chat mit Gesprächsideen | Leicht ins Gespräch kommen. / Ideen für die erste Nachricht. | Start talking with ease. / Ideas for your first message. | بداية حديث سهلة. / أفكار لرسالتك الأولى. |
-| 4 | Fragen vor der Nikah | 12 Fragen vor der Nikah. / Besprecht in Ruhe, was wirklich zählt. | 12 questions before Nikah. / Talk calmly about what really matters. | 12 سؤالاً قبل النكاح. / تحدّثا بهدوء عمّا يهمّ حقاً. |
-| 5 | Matches (Mann, Navy) | Erst Match, dann Chat. / Fotos werden erst bei gegenseitigem Interesse scharf. | Match first, then chat. / Photos turn clear only when the interest is mutual. | التوافق أولاً، ثم المحادثة. / تظهر الصور بوضوح فقط عند الاهتمام المتبادل. |
-| 6 | Profil-Einstellungen | Du entscheidest, wer dich sieht. / Ghost-Modus, Pause und Fotoschutz. | You decide who sees you. / Ghost mode, pause and photo protection. | القرار لك: من يراك. / وضع التخفي، الإيقاف المؤقت وحماية الصور. |
+| 3 | Match aus Männer-Sicht (Yusuf sieht Leyla, Navy) | Finde eine Frau mit deinen Werten. / Ernsthafte Frauen, die heiraten möchten. | Find a wife who shares your values. / Serious women who want to marry. | ابحث عن زوجة تشاركك قيمك. / نساء جادّات يرغبن في الزواج. |
+| 4 | Chat mit Gesprächsideen | Leicht ins Gespräch kommen. / Ideen für die erste Nachricht. | Start talking with ease. / Ideas for your first message. | بداية حديث سهلة. / أفكار لرسالتك الأولى. |
+| 5 | Fragen vor der Nikah | 12 Fragen vor der Nikah. / Besprecht in Ruhe, was wirklich zählt. | 12 questions before Nikah. / Talk calmly about what really matters. | 12 سؤالاً قبل النكاح. / تحدّثا بهدوء عمّا يهمّ حقاً. |
+| 6 | Matches (Mann, Navy) | Erst Match, dann Chat. / Fotos werden erst bei gegenseitigem Interesse scharf. | Match first, then chat. / Photos turn clear only when the interest is mutual. | التوافق أولاً، ثم المحادثة. / تظهر الصور بوضوح فقط عند الاهتمام المتبادل. |
+| 7 | Profil-Einstellungen | Du entscheidest, wer dich sieht. / Ghost-Modus, Pause und Fotoschutz. | You decide who sees you. / Ghost mode, pause and photo protection. | القرار لك: من يراك. / وضع التخفي، الإيقاف المؤقت وحماية الصور. |
 
 Herkunft: Web-Vorschau der App mit Testkonten (Elif …09, Yusuf …11; Match Elif–Yusuf a632691a-…, Fatima–Yusuf 963d24cc-…). Profilfotos sind KI-generiert (keine echten Personen), deshalb steht auf jedem Bild «Beispielprofile». Schild «Testprofil» und eine Test-Nachricht ausgeblendet.
 Arabische Texte vor dem Hochladen von einer Muttersprachlerin prüfen lassen.

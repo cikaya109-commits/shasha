@@ -782,3 +782,4 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Store-Bilder neu mit KI-Fotos (von Cigdem erstellt, alle KI) bei Omar, Fatima, Yusuf, Elif, Amina, Karim (…04); Hinweis «Beispielprofile» auf jedem Bild. Überschriften von Cigdem freigegeben.
 - Store-Bilder: Yusuf statt Omar (Wunsch Cigdem). Yusuf: Geburtsdatum 1996, Nationalität BA, Heirat in 6 Monaten (Testdaten). Neue Test-Matches Elif–Yusuf, Fatima–Yusuf.
 - Yusufs Test-Antworten im Werte-Fragebogen an Elif angepasst → 94 % Übereinstimmung auf den Store-Bildern.
+- Zusätzliches Store-Bild für Männer: Yusuf sieht Leyla (…02, KI-Foto, 27 J., Match f08b57ea-…, 85 %). Jetzt 7 Bilder pro Sprache.
