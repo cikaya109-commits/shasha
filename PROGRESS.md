@@ -777,9 +777,10 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 ## App-Store-Bilder (12.12.2026)
 - Je 6 Bilder 1320×2868 in de/en/ar unter `docs/store/screenshots/` (Entwurf, wartet auf Freigabe).
 - Demo-Konto Amina (…02): Löschung von Cigdem getestet, «Konto behalten» → aktiv. Match Amina–Karim neu angelegt (3b4d0e25-…), weil Löschen Matches entfernt. Vor der Apple-Prüfung Amina NICHT mehr löschen.
-- Gefunden: «1 Männer aktiv» – Einzahl fehlt bei der Zählzeile (klein, noch nicht behoben).
+- Behoben: Zählzeile in Entdecken mit Einzahl («1 Mann aktiv · 1 passt zu deinem Filter») in 7 Sprachen, Arabisch/Urdu mit Geschlecht. Test __tests__/counts-line.test.ts. Per OTA-Update.
 - Schalter (Switch) auf Arabisch: nur in der Web-Vorschau verschoben, auf dem iPhone richtig (geprüft von Cigdem). Später für Web beheben (niedrige Priorität).
 - Store-Bilder neu mit KI-Fotos (von Cigdem erstellt, alle KI) bei Omar, Fatima, Yusuf, Elif, Amina, Karim (…04); Hinweis «Beispielprofile» auf jedem Bild. Überschriften von Cigdem freigegeben.
 - Store-Bilder: Yusuf statt Omar (Wunsch Cigdem). Yusuf: Geburtsdatum 1996, Nationalität BA, Heirat in 6 Monaten (Testdaten). Neue Test-Matches Elif–Yusuf, Fatima–Yusuf.
 - Yusufs Test-Antworten im Werte-Fragebogen an Elif angepasst → 94 % Übereinstimmung auf den Store-Bildern.
 - Zusätzliches Store-Bild für Männer: Yusuf sieht Leyla (…02, KI-Foto, 27 J., Match f08b57ea-…, 85 %). Jetzt 7 Bilder pro Sprache.
+- Später: Foto-Ausschnitt so wählen, dass Gesichter nie abgeschnitten werden (Leyla-Problem bei hohen Fotos).

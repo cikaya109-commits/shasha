@@ -29,6 +29,7 @@ import {
   type Stack,
 } from '@/lib/discover';
 import { countryName } from '@/lib/places';
+import { countsLine } from '@/lib/countsLine';
 import { quoteFor } from '@/lib/quotes';
 import { loadMyAnswers, QUESTIONS } from '@/lib/values';
 import { brand } from '@/theme/tokens';
@@ -272,7 +273,7 @@ export default function Discover() {
           {/* A: wie viele sind aktiv, wie viele passen */}
           {counts ? (
             <Text style={[styles.counts, { color: app.textMuted, textAlign: align }]}>
-              {t('discover.countsLine', { context: other, active: counts.active, inFilter: counts.in_filter })}
+              {countsLine(t, other, counts.active, counts.in_filter)}
             </Text>
           ) : null}
 
