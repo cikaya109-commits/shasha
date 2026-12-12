@@ -13,6 +13,8 @@ import Svg, { Path } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 
 import { Background } from '@/components/Background';
+import { useFeatures } from '@/lib/features';
+import { maybeAskForReview } from '@/lib/review';
 import { MatchCelebration, type CelebrationMatch } from '@/components/MatchCelebration';
 import { ProfileCard } from '@/components/ProfileCard';
 import { ErrorText, LinkButton, PrimaryButton } from '@/components/ui';
@@ -42,6 +44,7 @@ export default function Admirers() {
   const [busy, setBusy] = useState<'interest' | 'skip' | null>(null);
   const [photos, setPhotos] = useState<Record<string, PhotoLink[]>>({});
   const [celebration, setCelebration] = useState<CelebrationMatch | null>(null);
+  const features = useFeatures();
 
   const load = useCallback(async () => {
     setError(false);
@@ -189,7 +192,10 @@ export default function Admirers() {
 
       <MatchCelebration
         match={celebration}
-        onLater={() => setCelebration(null)}
+        onLater={() => {
+          setCelebration(null);
+          maybeAskForReview(features.review_prompt);
+        }}
         onWrite={() => {
           const id = celebration?.matchId;
           setCelebration(null);

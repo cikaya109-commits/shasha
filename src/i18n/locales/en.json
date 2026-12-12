@@ -242,7 +242,15 @@
       "ramadan_male": "What do you love most about Ramadan?",
       "languages_female": "Which language do you speak most at home?",
       "languages_male": "Which language do you speak most at home?"
-    }
+    },
+    "shotMine_male": "You took a screenshot",
+    "shotMine_female": "You took a screenshot",
+    "shotOther_male": "{{name}} took a screenshot",
+    "shotOther_female": "{{name}} took a screenshot",
+    "shotMineProfile_male": "You took a screenshot of {{name}}'s profile",
+    "shotMineProfile_female": "You took a screenshot of {{name}}'s profile",
+    "shotOtherProfile_male": "{{name}} took a screenshot of your profile",
+    "shotOtherProfile_female": "{{name}} took a screenshot of your profile"
   },
   "profile": {
     "title": "My profile",

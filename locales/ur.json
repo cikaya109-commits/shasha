@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "shayra.",
+    "NSPhotoLibraryUsageDescription": "shayra. کو آپ کی تصاویر تک رسائی درکار ہے تاکہ آپ اپنی پروفائل تصاویر منتخب کر سکیں۔",
+    "NSMicrophoneUsageDescription": "shayra. مائیکروفون صرف اس وقت استعمال کرتا ہے جب آپ چیٹ میں صوتی پیغام ریکارڈ کرتے ہیں۔"
+  }
+}

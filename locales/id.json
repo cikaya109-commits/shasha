@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "shayra.",
+    "NSPhotoLibraryUsageDescription": "shayra. memerlukan akses ke foto kamu agar kamu bisa memilih foto profil.",
+    "NSMicrophoneUsageDescription": "shayra. menggunakan mikrofon hanya saat kamu merekam pesan suara di chat."
+  }
+}

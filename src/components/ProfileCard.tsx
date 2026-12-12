@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, Easing, Image, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, Animated, Easing, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/AppText';
 import Svg, { Path } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
@@ -9,6 +9,7 @@ import type { Card } from '@/lib/discover';
 import { countryName, flagOf, LANGUAGE_OPTIONS } from '@/lib/places';
 import type { ShownEndorsement } from '@/lib/tazkiya';
 import { compactPhotoHeight } from '@/lib/layout';
+import { FocusImage } from '@/components/FocusImage';
 import { useTheme } from '@/theme/ThemeContext';
 import { brand, fonts, type Gender } from '@/theme/tokens';
 
@@ -72,7 +73,7 @@ export function ProfileCard({ card, gender, photos, photosLoading, onInterest, b
           onPress={() => photos.length > 1 && setIndex((i) => (i + 1) % photos.length)}
           style={[styles.photo, compactPhoto ? { aspectRatio: undefined, height: compactPhotoHeight(windowHeight) } : null, { backgroundColor: app.border }]}
         >
-          {uri ? <Image source={{ uri }} style={styles.img} resizeMode="cover" /> : null}
+          {uri ? <FocusImage uri={uri} /> : null}
           {photosLoading && !uri ? <ActivityIndicator color={app.accent} /> : null}
           <View style={styles.badges}>
             {card.is_demo ? <Badge label={t('discover.demo')} /> : null}
@@ -201,7 +202,6 @@ function PulsingHeart({ onPress, busy, label }: { onPress: () => void; busy?: bo
 const styles = StyleSheet.create({
   card: { borderRadius: 20, borderWidth: 1, overflow: 'visible' },
   photoWrap: { position: 'relative', zIndex: 2, elevation: 4 },
-  img: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%' },
   photo: { aspectRatio: 3 / 4, borderTopLeftRadius: 20, borderTopRightRadius: 20, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   badges: { position: 'absolute', top: 12, start: 12, end: 12, flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   badge: { backgroundColor: 'rgba(255,255,255,0.92)', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },

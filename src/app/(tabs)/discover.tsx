@@ -7,6 +7,8 @@ import { useTranslation } from 'react-i18next';
 import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
 import { ProfileCard } from '@/components/ProfileCard';
 import { useEndorsements } from '@/lib/tazkiya';
+import { useFeatures } from '@/lib/features';
+import { maybeAskForReview } from '@/lib/review';
 import { MatchCelebration, type CelebrationMatch } from '@/components/MatchCelebration';
 import { LinkButton, PrimaryButton } from '@/components/ui';
 import { saveProfile } from '@/lib/profile';
@@ -62,6 +64,7 @@ export default function Discover() {
   const [busy, setBusy] = useState<'interest' | 'skip' | null>(null);
   const [links, setLinks] = useState<Record<string, { photos: PhotoLink[]; at: number }>>({});
   const [celebration, setCelebration] = useState<CelebrationMatch | null>(null);
+  const features = useFeatures();
   const [filters, setFilters] = useState<Filters>({});
   const [stack, setStack] = useState<Stack>('filter');
   const stackRef = useRef<Stack>('filter');
@@ -400,7 +403,10 @@ export default function Discover() {
 
       <MatchCelebration
         match={celebration}
-        onLater={() => setCelebration(null)}
+        onLater={() => {
+          setCelebration(null);
+          maybeAskForReview(features.review_prompt);
+        }}
         onWrite={() => {
           const id = celebration?.matchId;
           setCelebration(null);

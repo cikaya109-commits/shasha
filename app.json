@@ -8,10 +8,13 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
       "bundleIdentifier": "ch.unickat.shayra",
       "config": {
         "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true
       }
     },
     "android": {
@@ -44,14 +47,14 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "shayra needs access to your photos so you can choose your profile pictures.",
+          "photosPermission": "shayra. needs access to your photos so you can choose your profile pictures.",
           "cameraPermission": false
         }
       ],
       [
         "expo-audio",
         {
-          "microphonePermission": "shayra uses the microphone only while you record a voice message in a chat.",
+          "microphonePermission": "shayra. uses the microphone only while you record a voice message in a chat.",
           "recordAudioAndroid": true
         }
       ],
@@ -81,6 +84,15 @@
       "url": "https://u.expo.dev/62b6c7f4-8cac-492f-87a6-ec0bc01285f7",
       "checkAutomatically": "ON_LOAD",
       "fallbackToCacheTimeout": 0
+    },
+    "locales": {
+      "de": "./locales/de.json",
+      "en": "./locales/en.json",
+      "fr": "./locales/fr.json",
+      "tr": "./locales/tr.json",
+      "ar": "./locales/ar.json",
+      "ur": "./locales/ur.json",
+      "id": "./locales/id.json"
     }
   }
 }

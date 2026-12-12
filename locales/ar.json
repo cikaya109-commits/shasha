@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "shayra.",
+    "NSPhotoLibraryUsageDescription": "يحتاج shayra. إلى الوصول إلى صورك لتتمكن من اختيار صور ملفك الشخصي.",
+    "NSMicrophoneUsageDescription": "يستخدم shayra. الميكروفون فقط أثناء تسجيل رسالة صوتية في المحادثة."
+  }
+}

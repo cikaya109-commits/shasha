@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "shayra.",
+    "NSPhotoLibraryUsageDescription": "shayra. needs access to your photos so you can choose your profile pictures.",
+    "NSMicrophoneUsageDescription": "shayra. uses the microphone only while you record a voice message in a chat."
+  }
+}

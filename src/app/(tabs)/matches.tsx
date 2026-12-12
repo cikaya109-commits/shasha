@@ -1,10 +1,11 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Image, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/AppText';
 import { useTranslation } from 'react-i18next';
 
 import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
+import { FocusImage } from '@/components/FocusImage';
 import { AwardIcon, LockIcon, PersonIcon, VerifiedIcon } from '@/components/icons';
 import { LinkButton } from '@/components/ui';
 import { aboutMe, aboutOther } from '@/i18n/gender';
@@ -149,7 +150,7 @@ export default function Matches() {
               >
                 <View style={[styles.photo, { backgroundColor: fresh ? brand.navy : '#E8EEFB' }]}>
                   {uri ? (
-                    <Image source={{ uri }} style={styles.img} resizeMode="cover" />
+                    <FocusImage uri={uri} />
                   ) : (
                     <Text style={[styles.initial, { color: fresh ? '#FFFFFF' : brand.navy }]}>{m.first_name.slice(0, 1).toUpperCase()}</Text>
                   )}
@@ -212,7 +213,6 @@ const styles = StyleSheet.create({
   list: { gap: 12 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 1, borderRadius: 18, paddingVertical: 16, paddingHorizontal: 16 },
   photo: { width: 52, height: 52, borderRadius: 999, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
-  img: { width: '100%', height: '100%' },
   info: { flex: 1, gap: 3 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   name: { fontFamily: fonts.bodySemiBold, fontSize: 17, lineHeight: 22, flexShrink: 1 },

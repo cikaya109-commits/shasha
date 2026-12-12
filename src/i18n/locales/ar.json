@@ -242,7 +242,15 @@
       "ramadan_male": "ما أكثر ما تحبه في رمضان؟",
       "languages_female": "ما اللغة التي تتحدثينها في البيت أكثر؟",
       "languages_male": "ما اللغة التي تتحدثها في البيت أكثر؟"
-    }
+    },
+    "shotMine_male": "التقطتَ لقطة شاشة",
+    "shotMine_female": "التقطتِ لقطة شاشة",
+    "shotOther_male": "التقط {{name}} لقطة شاشة",
+    "shotOther_female": "التقطت {{name}} لقطة شاشة",
+    "shotMineProfile_male": "التقطتَ لقطة شاشة لملف {{name}}",
+    "shotMineProfile_female": "التقطتِ لقطة شاشة لملف {{name}}",
+    "shotOtherProfile_male": "التقط {{name}} لقطة شاشة لملفكِ",
+    "shotOtherProfile_female": "التقطت {{name}} لقطة شاشة لملفكَ"
   },
   "profile": {
     "title": "ملفي الشخصي",

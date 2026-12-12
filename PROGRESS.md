@@ -784,3 +784,22 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Yusufs Test-Antworten im Werte-Fragebogen an Elif angepasst → 94 % Übereinstimmung auf den Store-Bildern.
 - Zusätzliches Store-Bild für Männer: Yusuf sieht Leyla (…02, KI-Foto, 27 J., Match f08b57ea-…, 85 %). Jetzt 7 Bilder pro Sprache.
 - Später: Foto-Ausschnitt so wählen, dass Gesichter nie abgeschnitten werden (Leyla-Problem bei hohen Fotos).
+
+## Nächster TestFlight-Build vorbereitet (12.12.2026)
+- **Nur iPhone** (`supportsTablet: false`) – kein iPad-Bildschirmfoto für den Store nötig.
+- **Erlaubnis-Fragen in 7 Sprachen** (Fotos, Mikrofon): `locales/*.json` + `CFBundleAllowMixedLocalizations`.
+- **Bewertungs-Bitte** (`src/lib/review.ts`): nach einem neuen Match, wenn die Feier-Ansicht zu ist;
+  höchstens alle 120 Tage und 3-mal pro Jahr. Schalter `review_prompt` in app_config. In TestFlight zeigt Apple sie nie.
+- **Bildschirmfoto-Hinweis**: Macht jemand im Chat oder auf dem Match-Profil ein Bildschirmfoto,
+  sehen beide eine Zeile im Chat («Du hast …» / «Elif hat …»). Tabelle `screenshot_events`, nur über
+  `note_screenshot` / `get_screenshot_events` (nur die zwei im Match), höchstens 1 Eintrag pro Minute.
+  Steht auch im Daten-Export. Schalter `screenshot_notice` (an).
+- **Aufnahme-Sperre**: Schalter `block_capture` (aus). Achtung: Das iPhone sperrt Bildschirmfotos und
+  Bildschirm-Aufnahmen nur **zusammen** – «nur Aufnahmen sperren» gibt es bei Apple nicht.
+- **Gesichter nicht abschneiden**: Fotos werden beim Zuschneiden oben gehalten statt mittig
+  (`src/lib/focusCrop.ts`, `FocusImage`). Vergleich: `docs/design/vergleich/foto-ausschnitt.png`.
+- Tests: jest 536/536, DB 172/172 (neu: 270_bildschirmfoto).
+- **Wichtig:** app.json und neue Bausteine geändert → OTA-Updates erreichen den alten Build nicht mehr.
+  Neuer Build nötig: `eas build -p ios --profile production`, dann `eas submit`.
+- Sicherheits-Check: keine neuen Geheimnisse; neue Tabelle ohne direkten Zugriff, nur über geprüfte Funktionen.
+  Grenze: Ein Foto mit einem zweiten Handy kann keine App verhindern.

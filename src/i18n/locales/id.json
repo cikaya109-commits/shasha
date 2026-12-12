@@ -242,7 +242,15 @@
       "ramadan_male": "Apa yang paling kamu sukai dari bulan Ramadan?",
       "languages_female": "Bahasa apa yang paling sering kamu gunakan di rumah?",
       "languages_male": "Bahasa apa yang paling sering kamu gunakan di rumah?"
-    }
+    },
+    "shotMine_male": "Kamu mengambil tangkapan layar",
+    "shotMine_female": "Kamu mengambil tangkapan layar",
+    "shotOther_male": "{{name}} mengambil tangkapan layar",
+    "shotOther_female": "{{name}} mengambil tangkapan layar",
+    "shotMineProfile_male": "Kamu mengambil tangkapan layar profil {{name}}",
+    "shotMineProfile_female": "Kamu mengambil tangkapan layar profil {{name}}",
+    "shotOtherProfile_male": "{{name}} mengambil tangkapan layar profilmu",
+    "shotOtherProfile_female": "{{name}} mengambil tangkapan layar profilmu"
   },
   "profile": {
     "title": "Profil saya",

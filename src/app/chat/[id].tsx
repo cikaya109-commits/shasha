@@ -30,6 +30,7 @@ import { useAuth } from '@/lib/auth';
 import { commonGround } from '@/lib/commonGround';
 import { useFeatures } from '@/lib/features';
 import { bothDone, loadNikah } from '@/lib/nikah';
+import { loadScreenshotEvents, useCaptureBlock, useScreenshotNotice, type ScreenshotEvent } from '@/lib/screenshots';
 import { pickStarters } from '@/lib/starters';
 import {
   dayKey,
@@ -57,7 +58,10 @@ import { brand, fonts } from '@/theme/tokens';
 /** «Gelesen» wird alle 10 Sekunden nachgeschaut, solange der Chat offen ist. */
 const READ_POLL_MS = 10_000;
 
-type Row = { kind: 'day'; key: string; label: string } | { kind: 'msg'; key: string; msg: Message };
+type Row =
+  | { kind: 'day'; key: string; label: string }
+  | { kind: 'msg'; key: string; msg: Message }
+  | { kind: 'shot'; key: string; shot: ScreenshotEvent };
 
 export default function Chat() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -155,6 +159,15 @@ export default function Chat() {
     });
   }, [ready, match?.status, matchId, me, load]);
 
+  // Bildschirmfoto-Hinweise (eigene und von der anderen Person)
+  const [shots, setShots] = useState<ScreenshotEvent[]>([]);
+  const reloadShots = useCallback(() => {
+    if (matchId) loadScreenshotEvents(matchId).then(setShots);
+  }, [matchId]);
+  useEffect(() => {
+    if (ready && match && match.status !== 'waiting') reloadShots();
+  }, [ready, match, reloadShots]);
+
   // Solange der Chat offen ist: gelesen markieren und «Gelesen» nachschauen
   useFocusEffect(
     useCallback(() => {
@@ -167,12 +180,15 @@ export default function Chat() {
       if (!ready || !match || match.status === 'waiting') return leave;
       markChatRead(matchId);
       if (match.status !== 'active') return leave;
-      const timer = setInterval(() => getPartnerRead(matchId).then(setPartnerRead), READ_POLL_MS);
+      const timer = setInterval(() => {
+        getPartnerRead(matchId).then(setPartnerRead);
+        reloadShots();
+      }, READ_POLL_MS);
       return () => {
         leave();
         clearInterval(timer);
       };
-    }, [ready, match, matchId]),
+    }, [ready, match, matchId, reloadShots]),
   );
 
   const loadOlder = async () => {
@@ -304,21 +320,31 @@ export default function Chat() {
     let lastDay = '';
     const today = dayKey(new Date().toISOString());
     const yesterday = dayKey(new Date(Date.now() - 86_400_000).toISOString());
-    for (const m of messages) {
-      const d = dayKey(m.created_at);
+    // Hinweise nur ab der ältesten geladenen Nachricht einsortieren (ältere kommen mit «Ältere laden»)
+    const from = messages.length > 0 && hasMore ? messages[0].created_at : '';
+    type Item = { at: string; msg?: Message; shot?: ScreenshotEvent };
+    const items: Item[] = [
+      ...messages.map((m) => ({ at: m.created_at, msg: m })),
+      ...shots.filter((x) => x.created_at >= from).map((x) => ({ at: x.created_at, shot: x })),
+    ].sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
+    for (const it of items) {
+      const d = dayKey(it.at);
       if (d !== lastDay) {
         const label =
-          d === today ? t('chat.today') : d === yesterday ? t('chat.yesterday') : new Date(m.created_at).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' });
+          d === today ? t('chat.today') : d === yesterday ? t('chat.yesterday') : new Date(it.at).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' });
         out.push({ kind: 'day', key: `day-${d}`, label });
         lastDay = d;
       }
-      out.push({ kind: 'msg', key: m.id, msg: m });
+      if (it.msg) out.push({ kind: 'msg', key: it.msg.id, msg: it.msg });
+      else if (it.shot) out.push({ kind: 'shot', key: `shot-${it.shot.created_at}-${it.shot.by_me}`, shot: it.shot });
     }
     return out.reverse();
-  }, [messages, lang, t]);
+  }, [messages, shots, hasMore, lang, t]);
 
   // Neue Hilfen (einzeln abschaltbar in app_config «features»)
   const features = useFeatures();
+  useScreenshotNotice(match && match.status !== 'waiting' ? matchId : null, 'chat', features.screenshot_notice, reloadShots);
+  useCaptureBlock('chat', features.block_capture);
   const common = useMemo(() => (profile && match ? commonGround(profile, match) : []), [profile, match]);
   const starters = useMemo(() => pickStarters(matchId, common), [matchId, common]);
   const [nikahDone, setNikahDone] = useState<number | null>(null);
@@ -340,6 +366,16 @@ export default function Chat() {
   const renderRow = ({ item }: { item: Row }) => {
     if (item.kind === 'day') {
       return <Text style={[styles.day, { color: app.textMuted }]}>{item.label}</Text>;
+    }
+    if (item.kind === 'shot') {
+      const place = item.shot.place === 'profile' ? 'Profile' : '';
+      const key = item.shot.by_me ? `chat.shotMine${place}` : `chat.shotOther${place}`;
+      const who = item.shot.by_me ? aboutMe(gender) : aboutOther(gender);
+      return (
+        <Text accessibilityRole="text" style={[styles.shot, { color: app.textMuted }]}>
+          {t(key, { ...who, name: match?.first_name ?? '' })} · {time(item.shot.created_at)}
+        </Text>
+      );
     }
     const m = item.msg;
     const mine = m.sender_id === me;
@@ -725,6 +761,7 @@ const styles = StyleSheet.create({
   list: { padding: 14, gap: 6, flexGrow: 1 },
   empty: { flex: 1, justifyContent: 'center', padding: 6 },
   day: { alignSelf: 'center', fontFamily: fonts.bodySemiBold, fontSize: 12, marginVertical: 10 },
+  shot: { alignSelf: 'center', textAlign: 'center', fontFamily: fonts.body, fontSize: 12, fontStyle: 'italic', marginVertical: 8, paddingHorizontal: 24 },
   msgWrap: { width: '100%' },
   flagBox: { maxWidth: '82%', borderWidth: 1, borderRadius: 12, padding: 10, marginTop: 4, gap: 4 },
   flagText: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },

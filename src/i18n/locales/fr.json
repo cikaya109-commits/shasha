@@ -242,7 +242,15 @@
       "ramadan_male": "Qu'est-ce que tu aimes le plus pendant le Ramadan ?",
       "languages_female": "Quelle langue parles-tu le plus à la maison ?",
       "languages_male": "Quelle langue parles-tu le plus à la maison ?"
-    }
+    },
+    "shotMine_male": "Tu as fait une capture d'écran",
+    "shotMine_female": "Tu as fait une capture d'écran",
+    "shotOther_male": "{{name}} a fait une capture d'écran",
+    "shotOther_female": "{{name}} a fait une capture d'écran",
+    "shotMineProfile_male": "Tu as fait une capture d'écran du profil de {{name}}",
+    "shotMineProfile_female": "Tu as fait une capture d'écran du profil de {{name}}",
+    "shotOtherProfile_male": "{{name}} a fait une capture d'écran de ton profil",
+    "shotOtherProfile_female": "{{name}} a fait une capture d'écran de ton profil"
   },
   "profile": {
     "title": "Mon profil",

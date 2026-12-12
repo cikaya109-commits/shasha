@@ -1,12 +1,22 @@
 /**
  * Schalter für neue Funktionen (app_config «features»): ohne neue App-Version an- oder ausschaltbar.
- * Fehlt ein Schalter oder klappt das Laden nicht, ist die Funktion an.
+ * Fehlt ein Schalter oder klappt das Laden nicht, gilt der Standardwert unten.
  */
 import { useEffect, useState } from 'react';
 
 import { supabase } from './supabase';
 
-export const FEATURE_DEFAULTS = { common_ground: true, starters: true, nikah_guide: true };
+export const FEATURE_DEFAULTS = {
+  common_ground: true,
+  starters: true,
+  nikah_guide: true,
+  /** Hinweis an die andere Person, wenn jemand ein Bildschirmfoto macht */
+  screenshot_notice: true,
+  /** Bildschirm schwarz bei Bildschirmfoto und Aufnahme (iPhone sperrt immer beides zusammen) – Standard aus */
+  block_capture: false,
+  /** Bewertungs-Bitte nach einem neuen Match */
+  review_prompt: true,
+};
 export type Features = typeof FEATURE_DEFAULTS;
 
 export function parseFeatures(value: unknown): Features {

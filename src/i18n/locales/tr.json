@@ -242,7 +242,15 @@
       "ramadan_male": "Ramazan'da en çok neyi seversin?",
       "languages_female": "Evde en çok hangi dili konuşuyorsun?",
       "languages_male": "Evde en çok hangi dili konuşuyorsun?"
-    }
+    },
+    "shotMine_male": "Ekran görüntüsü aldın",
+    "shotMine_female": "Ekran görüntüsü aldın",
+    "shotOther_male": "{{name}} ekran görüntüsü aldı",
+    "shotOther_female": "{{name}} ekran görüntüsü aldı",
+    "shotMineProfile_male": "{{name}} adlı kişinin profilinin ekran görüntüsünü aldın",
+    "shotMineProfile_female": "{{name}} adlı kişinin profilinin ekran görüntüsünü aldın",
+    "shotOtherProfile_male": "{{name}} profilinin ekran görüntüsünü aldı",
+    "shotOtherProfile_female": "{{name}} profilinin ekran görüntüsünü aldı"
   },
   "profile": {
     "title": "Profilim",

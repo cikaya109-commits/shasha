@@ -17,6 +17,7 @@ import { CommonGroundCard } from '@/components/CommonGround';
 import { NikahLink } from '@/components/NikahLink';
 import { commonGround } from '@/lib/commonGround';
 import { useFeatures } from '@/lib/features';
+import { useCaptureBlock, useScreenshotNotice } from '@/lib/screenshots';
 import { bothDone, loadNikah } from '@/lib/nikah';
 import { LinkButton, PrimaryButton } from '@/components/ui';
 import { isRTL, type Language } from '@/i18n/languages';
@@ -45,6 +46,9 @@ export default function MatchProfile() {
   const endorsements = useEndorsements(match?.id);
   const [confirmBlock, setConfirmBlock] = useState(false);
   const [endOpen, setEndOpen] = useState(false);
+  // Bildschirmfoto auf dem Profil: die andere Person sieht es im Chat; optional Bildschirm schwarz
+  useScreenshotNotice(match && match.status !== 'waiting' ? match.match_id : null, 'profile', features.screenshot_notice);
+  useCaptureBlock('profile', features.block_capture);
 
   const back = () => (router.canGoBack() ? router.back() : router.replace('/matches'));
 
