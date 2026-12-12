@@ -333,7 +333,8 @@
     "rulesTitle": "Règles de shayra.",
     "imprintTitle": "Mentions légales",
     "deleteTitle": "Supprimer le compte",
-    "germanOnly": "La traduction suivra. D'ici là, la version allemande fait foi."
+    "germanOnly": "La traduction suivra. D'ici là, la version allemande fait foi.",
+    "supportTitle": "Aide & contact"
   },
   "setup": {
     "search": "Rechercher",

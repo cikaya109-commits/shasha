@@ -1,6 +1,6 @@
 import { router, type Href } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/AppText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +13,7 @@ import { Logo } from '@/components/Logo';
 import { BRAND_WORDMARK } from '@/lib/brand';
 import { LANGUAGES, isRTL, type Language } from '@/i18n/languages';
 import { useAuth } from '@/lib/auth';
+import { COMPANY } from '@/legal/company';
 import { useTheme } from '@/theme/ThemeContext';
 import { brand, fonts, type Gender } from '@/theme/tokens';
 
@@ -50,7 +51,7 @@ export default function Welcome() {
     { Icon: ShieldIcon, key: 'welcome.pointVerified' },
   ] as const;
 
-  const legalRows: { key: string; label: string; href: Href }[] = [
+  const legalRows: { key: string; label: string; href?: Href; onPress?: () => void }[] = [
     ...(['privacy', 'terms', 'rules', 'imprint'] as const).map((d) => ({ key: d, label: t(`legal.${d}Title`), href: `/legal/${d}` as Href })),
     ...(registered && profile
       ? [
@@ -59,6 +60,7 @@ export default function Welcome() {
           { key: 'myData', label: t('myData.title'), href: '/my-data' as Href },
         ]
       : []),
+    { key: 'support', label: t('legal.supportTitle'), onPress: () => Linking.openURL(`mailto:${COMPANY.email}`).catch(() => undefined) },
   ];
 
   const genders: { value: Gender; label: string }[] = [
@@ -171,17 +173,17 @@ export default function Welcome() {
               <Text style={[styles.small, { color: neutral.textMuted, textDecorationLine: 'underline' }]}>{t('wali.welcomeLink')}</Text>
             </Pressable>
 
-            <ConnectionBadge textColor={neutral.textMuted} />
+            {__DEV__ ? <ConnectionBadge textColor={neutral.textMuted} /> : null}
           </View>
 
           {/* Rechtliches (für alle) und – wenn angemeldet – Daten und Konto */}
           <View style={[styles.legalBox, { borderColor: neutral.border }]}>
             <Text style={[styles.legalHead, { color: neutral.textMuted, textAlign }]}>{t('legal.sectionTitle')}</Text>
-            {legalRows.map(({ key, label, href }) => (
+            {legalRows.map(({ key, label, href, onPress }) => (
               <Pressable
                 key={key}
                 accessibilityRole="link"
-                onPress={() => router.push(href)}
+                onPress={() => (onPress ? onPress() : href && router.push(href))}
                 style={({ pressed }) => [styles.legalRow, { borderTopColor: neutral.border, opacity: pressed ? 0.6 : 1 }]}
               >
                 <Text style={[styles.legalText, { color: neutral.text, textAlign }]}>{label}</Text>

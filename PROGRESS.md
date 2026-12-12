@@ -759,3 +759,9 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 | Häkchen zeigen, worüber zwei Personen gesprochen haben | Gering: nur die zwei sehen es, kein Inhalt | So lassen |
 | Wali sieht die Häkchen nicht | Keins (bewusst); Wali liest den Chat | Falls gewünscht später für Wali lesbar machen |
 | Gemeinsamkeiten könnten Glaubensangaben verraten | Keins: nur schon sichtbare Profilangaben | So lassen |
+
+## Etappe 8 – Store-Check (12.12.2026)
+- Bericht: docs/store/store-check.md (Apple-Regeln Punkt für Punkt, App-Privacy-Liste, Review-Notiz-Entwurf).
+- Sofort behoben (per Update): Anzeige «Supabase: Verbindung OK» nur noch in der Entwicklung; «Hilfe & Kontakt» (E-Mail) auf der Startseite.
+- Offen: Demo-Konto Mann (+41 79 000 00 04), Testnummern verlängern, Moderation 24 h klären, App Privacy ausfüllen, EULA-Link, beim nächsten Build supportsTablet false + Berechtigungstexte in 7 Sprachen + Bewertungs-Bitte.
+- Sicherheitscheck: keine neuen Daten, keine neuen Rechte. Kontakt-E-Mail ist öffentlich (freigegeben).

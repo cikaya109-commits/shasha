@@ -333,7 +333,8 @@
     "rulesTitle": "Regeln von shayra.",
     "imprintTitle": "Impressum",
     "deleteTitle": "Konto löschen",
-    "germanOnly": "Die Übersetzung folgt. Bis dahin gilt die deutsche Fassung."
+    "germanOnly": "Die Übersetzung folgt. Bis dahin gilt die deutsche Fassung.",
+    "supportTitle": "Hilfe & Kontakt"
   },
   "setup": {
     "search": "Suchen",

@@ -333,7 +333,8 @@
     "rulesTitle": "shayra. kuralları",
     "imprintTitle": "Künye",
     "deleteTitle": "Hesabı sil",
-    "germanOnly": "Çeviri gelecek. O zamana kadar Almanca metin geçerlidir."
+    "germanOnly": "Çeviri gelecek. O zamana kadar Almanca metin geçerlidir.",
+    "supportTitle": "Yardım ve iletişim"
   },
   "setup": {
     "search": "Ara",
