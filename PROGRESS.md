@@ -767,3 +767,8 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Sicherheitscheck: keine neuen Daten, keine neuen Rechte. Kontakt-E-Mail ist öffentlich (freigegeben).
 - Demo-Konto Mann für Apple: Karim, +41 79 000 00 04 (Code 123456), vollständig, 2 gezeichnete Fotos (freigegeben), 10 Antworten; Match mit Amina (…02) zum Testen von Chat und «Fragen vor der Nikah». Vor dem Start löschen (wie alle Testdaten).
 - Store-Texte in 7 Sprachen: docs/store/store-texte.md (Name, Untertitel, Werbetext, Stichwörter, Kurzbeschreibung Google, Beschreibung mit Abo-Hinweis und Links zu AGB/Datenschutz; alle Längen geprüft).
+
+## Google Play Console (12.12.2026)
+- Entwicklerkonto als Organisation erstellt (Login: Firmen-Google-Konto, nicht privat), Entwicklername «UniCKat Aesthetics GmbH», Gebühr bezahlt. Ausweis-/D-U-N-S-Prüfung durch Google kann einige Tage dauern.
+- Versehentlich gestartete Google-Workspace-Testversion gekündigt (keine Zahlungsmethode, keine DNS-Änderung).
+- Offen Android: App in der Play Console anlegen, Firebase (Push), Gold-Abos bei Google + RevenueCat, erster Android-Test-Build, Datensicherheit-Formular.
