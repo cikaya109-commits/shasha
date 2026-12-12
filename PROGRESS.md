@@ -776,5 +776,5 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 
 ## App-Store-Bilder (12.12.2026)
 - Je 6 Bilder 1320×2868 in de/en/ar unter `docs/store/screenshots/` (Entwurf, wartet auf Freigabe).
-- Gefunden: Demo-Konto Amina (…02) ist seit 10.12. zur Löschung vorgemerkt → vor Apple-Prüfung klären.
+- Demo-Konto Amina (…02): Löschung von Cigdem getestet, «Konto behalten» → aktiv. Match Amina–Karim neu angelegt (3b4d0e25-…), weil Löschen Matches entfernt. Vor der Apple-Prüfung Amina NICHT mehr löschen.
 - Gefunden: «1 Männer aktiv» – Einzahl fehlt bei der Zählzeile (klein, noch nicht behoben).
