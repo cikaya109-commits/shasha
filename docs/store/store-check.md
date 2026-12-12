@@ -7,7 +7,7 @@ Vor dem Einreichen die aktuelle Fassung der App Store Review Guidelines noch ein
 
 | Regel | Stand | Was noch fehlt |
 | --- | --- | --- |
-| 1.2 Inhalte von Nutzenden: Filter, Melden, Blockieren, Kontakt | ✅ Bild- und Textprüfung, Melden, Blockieren, Verwaltung mit Protokoll. **Neu:** «Hilfe & Kontakt» auf der Startseite (E-Mail) | Klären, wer Meldungen innert 24 h bearbeitet (auch am Wochenende) |
+| 1.2 Inhalte von Nutzenden: Filter, Melden, Blockieren, Kontakt | ✅ Bild- und Textprüfung, Melden, Blockieren, Verwaltung mit Protokoll. **Neu:** «Hilfe & Kontakt» auf der Startseite (E-Mail) | Entscheid 13.12.: Cigdem prüft Meldungen innert 24 h (Verwaltungs-Seite) |
 | 1.2 Moderation | ✅ Auto-Pause nach 3 Meldungen, Verwarnen/Sperren | – |
 | 2.1 Vollständig und testbar | ✅ Testanzeige ausgeblendet; Demo-Konten Amina (Frau, …02) und Karim (Mann, …04), miteinander gematcht | Testnummern-Codes laufen am 31.01.2027 ab → vor dem Einreichen verlängern |
 | 2.3 Richtige Angaben | ⚠️ `supportsTablet: true` → Apple verlangt dann iPad-Screenshots und prüft auf dem iPad | Beim nächsten Build auf `false` stellen (App läuft auf dem iPad trotzdem, im iPhone-Format) |
