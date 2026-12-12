@@ -1,7 +1,8 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/AppText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
@@ -97,7 +98,7 @@ export default function MatchProfile() {
           <>
             {match.status === 'waiting' ? <PlaceholderCard text={t('matches.waitingLong')} /> : null}
             {match.status === 'ended' ? <PlaceholderCard text={t('focus.ended')} /> : null}
-            <ProfileCard card={{ ...match, rank: 0, my_action: 'interest' }} gender={cardGender(gender)} photos={photos ?? []} photosLoading={photos === null} endorsements={endorsements} />
+            <ProfileCard card={{ ...match, rank: 0, my_action: 'interest' }} gender={cardGender(gender)} photos={photos ?? []} photosLoading={photos === null} endorsements={endorsements} compactPhoto />
             {match.status === 'active' ? (
               <PrimaryButton label={t('match.write')} onPress={() => router.push({ pathname: '/chat/[id]', params: { id: match.match_id } })} />
             ) : null}

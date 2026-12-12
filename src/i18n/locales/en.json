@@ -247,7 +247,9 @@
       "valuesAll": "Tip: Answer all values questions for a more accurate match.",
       "verified": "Tip: Verify yourself with ID and selfie – it builds trust.",
       "endorsement": "Tip: Ask someone you trust for an endorsement (Tazkiya)."
-    }
+    },
+    "legalAndAccount": "Legal, data & account",
+    "legalAndAccountHint": "Privacy, faith information, your data and account deletion are on the start page."
   },
   "meta": {
     "locale": "en"
@@ -724,7 +726,7 @@
     "endedByOther_male": "{{name}} has kindly ended the conversation. You can no longer write. The history stays visible until {{date}}."
   },
   "gold": {
-    "title": "shayra Gold",
+    "title": "shayra. Gold",
     "badge": "You have Gold",
     "intro": "With Gold you see more suitable people and get more options. Your values and the rules stay the same for everyone.",
     "active": "Gold is active and renews on {{date}}.",
@@ -767,8 +769,10 @@
     },
     "restore": "Restore purchases",
     "autoRenew": "The subscription renews automatically unless you cancel it at least 24 hours before it ends. Payment and cancellation go through your app store.",
-    "profileRow": "shayra Gold",
-    "profileHint": "More suggestions, see who's interested, advanced filters."
+    "profileRow": "shayra. Gold",
+    "profileHint": "More suggestions, see who's interested, advanced filters.",
+    "soonButton": "Available soon",
+    "guideHint": "Gold will be available soon. Prices are guide prices – the App Store price applies at purchase and may differ slightly."
   },
   "ghost": {
     "title": "Ghost mode",

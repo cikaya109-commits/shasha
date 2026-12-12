@@ -1,6 +1,7 @@
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/AppText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -48,6 +49,17 @@ export default function Welcome() {
     { Icon: FamilyIcon, key: 'welcome.pointWali' },
     { Icon: ShieldIcon, key: 'welcome.pointVerified' },
   ] as const;
+
+  const legalRows: { key: string; label: string; href: Href }[] = [
+    ...(['privacy', 'terms', 'rules', 'imprint'] as const).map((d) => ({ key: d, label: t(`legal.${d}Title`), href: `/legal/${d}` as Href })),
+    ...(registered && profile
+      ? [
+          ...(profile.gender === 'female' ? [{ key: 'wali', label: t('wali.profileRow'), href: '/guardians' as Href }] : []),
+          { key: 'faith', label: t('faith.title'), href: '/faith-consent' as Href },
+          { key: 'myData', label: t('myData.title'), href: '/my-data' as Href },
+        ]
+      : []),
+  ];
 
   const genders: { value: Gender; label: string }[] = [
     { value: 'female', label: t('welcome.iAmWoman') },
@@ -161,6 +173,27 @@ export default function Welcome() {
 
             <ConnectionBadge textColor={neutral.textMuted} />
           </View>
+
+          {/* Rechtliches (für alle) und – wenn angemeldet – Daten und Konto */}
+          <View style={[styles.legalBox, { borderColor: neutral.border }]}>
+            <Text style={[styles.legalHead, { color: neutral.textMuted, textAlign }]}>{t('legal.sectionTitle')}</Text>
+            {legalRows.map(({ key, label, href }) => (
+              <Pressable
+                key={key}
+                accessibilityRole="link"
+                onPress={() => router.push(href)}
+                style={({ pressed }) => [styles.legalRow, { borderTopColor: neutral.border, opacity: pressed ? 0.6 : 1 }]}
+              >
+                <Text style={[styles.legalText, { color: neutral.text, textAlign }]}>{label}</Text>
+                <Text style={[styles.legalText, { color: neutral.textMuted }]}>{rtl ? '‹' : '›'}</Text>
+              </Pressable>
+            ))}
+          </View>
+          {registered && profile ? (
+            <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.push('/delete-account')} style={({ pressed }) => [styles.deleteLink, { opacity: pressed ? 0.6 : 1 }]}>
+              <Text style={styles.deleteText}>{t('deleteAccount.title')}</Text>
+            </Pressable>
+          ) : null}
         </ScrollView>
       </SafeAreaView>
     </View>
@@ -186,5 +219,11 @@ const styles = StyleSheet.create({
   genderButton: { height: 56, borderRadius: 999, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
   switchText: { fontFamily: fonts.bodySemiBold, fontSize: 16, lineHeight: 22, textAlign: 'center', textDecorationLine: 'underline', paddingVertical: 6 },
   genderText: { fontFamily: fonts.bodySemiBold, fontSize: 19, lineHeight: 24 },
+  legalBox: { borderRadius: 18, borderWidth: 1, paddingHorizontal: 16, paddingTop: 12, backgroundColor: '#FFFFFF' },
+  legalHead: { fontFamily: fonts.bodySemiBold, fontSize: 13, letterSpacing: 0.6, textTransform: 'uppercase', paddingBottom: 6 },
+  legalRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 48, borderTopWidth: 1 },
+  legalText: { fontFamily: fonts.body, fontSize: 15 },
+  deleteLink: { height: 44, alignItems: 'center', justifyContent: 'center' },
+  deleteText: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: '#B42318', textAlign: 'center' },
   small: { fontFamily: fonts.bodyMedium, fontSize: 12, lineHeight: 16, letterSpacing: 0.2, textAlign: 'center' },
 });

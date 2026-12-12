@@ -5,7 +5,8 @@
 import { Redirect, router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/AppText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
@@ -101,7 +102,7 @@ export default function Preview() {
         {age === undefined ? (
           <ActivityIndicator color={app.accent} style={{ marginTop: 40 }} />
         ) : (
-          <ProfileCard card={card} gender={profile.gender} photos={photos ?? []} photosLoading={photos === null} endorsements={endorsements} />
+          <ProfileCard card={card} gender={profile.gender} photos={photos ?? []} photosLoading={photos === null} endorsements={endorsements} compactPhoto />
         )}
         <LinkButton label={t('profile.edit')} onPress={() => router.push('/setup')} />
       </ScrollView>

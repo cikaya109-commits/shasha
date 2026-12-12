@@ -1,6 +1,7 @@
 import { WebHead } from '@/components/WebHead';
 import { useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '@/components/AppText';
 import { useTranslation } from 'react-i18next';
 
 import { PlainPage } from '@/components/PlainPage';

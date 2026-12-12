@@ -247,7 +247,9 @@
       "valuesAll": "Tips: Jawab semua pertanyaan untuk kecocokan yang lebih akurat.",
       "verified": "Tips: Verifikasi dengan KTP dan selfie – ini membangun kepercayaan.",
       "endorsement": "Tips: Minta rekomendasi dari orang yang kamu percaya (Tazkiya)."
-    }
+    },
+    "legalAndAccount": "Hukum, data & akun",
+    "legalAndAccountHint": "Privasi, informasi keagamaan, datamu dan hapus akun ada di halaman awal."
   },
   "meta": {
     "locale": "id"
@@ -724,7 +726,7 @@
     "endedByOther_male": "{{name}} mengakhiri percakapan dengan baik. Kalian tidak bisa menulis lagi. Riwayat tetap terlihat sampai {{date}}."
   },
   "gold": {
-    "title": "shayra Gold",
+    "title": "shayra. Gold",
     "badge": "Kamu punya Gold",
     "intro": "Dengan Gold kamu melihat lebih banyak orang yang cocok dan punya lebih banyak pilihan. Nilai-nilaimu dan aturan tetap sama untuk semua.",
     "active": "Gold aktif dan diperpanjang pada {{date}}.",
@@ -767,8 +769,10 @@
     },
     "restore": "Pulihkan pembelian",
     "autoRenew": "Langganan diperpanjang otomatis kecuali kamu membatalkannya paling lambat 24 jam sebelum berakhir. Pembayaran dan pembatalan melalui app store-mu.",
-    "profileRow": "shayra Gold",
-    "profileHint": "Lebih banyak saran, lihat siapa yang tertarik, filter lanjutan."
+    "profileRow": "shayra. Gold",
+    "profileHint": "Lebih banyak saran, lihat siapa yang tertarik, filter lanjutan.",
+    "soonButton": "Segera tersedia",
+    "guideHint": "Gold akan segera tersedia. Harga bersifat perkiraan – saat membeli berlaku harga App Store, bisa sedikit berbeda."
   },
   "ghost": {
     "title": "Mode hantu",

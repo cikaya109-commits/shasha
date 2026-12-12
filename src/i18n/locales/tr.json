@@ -247,7 +247,9 @@
       "valuesAll": "İpucu: Daha doğru bir eşleşme için tüm soruları yanıtla.",
       "verified": "İpucu: Kimlik ve selfie ile doğrulan – bu güven verir.",
       "endorsement": "İpucu: Güvendiğin birinden tavsiye iste (Tazkiya)."
-    }
+    },
+    "legalAndAccount": "Yasal bilgiler, veriler ve hesap",
+    "legalAndAccountHint": "Gizlilik, inanç bilgileri, verilerin ve hesap silme başlangıç sayfasında."
   },
   "meta": {
     "locale": "tr"
@@ -724,7 +726,7 @@
     "endedByOther_male": "{{name}} sohbeti nazikçe sonlandırdı. Artık yazamazsınız. Geçmiş {{date}} tarihine kadar görünür kalır."
   },
   "gold": {
-    "title": "shayra Gold",
+    "title": "shayra. Gold",
     "badge": "Gold üyesisin",
     "intro": "Gold ile sana daha uygun kişileri görür ve daha fazla seçeneğe sahip olursun. Değerlerin ve kurallar herkes için aynı kalır.",
     "active": "Gold aktif ve {{date}} tarihinde yenilenir.",
@@ -767,8 +769,10 @@
     },
     "restore": "Satın alımları geri yükle",
     "autoRenew": "Abonelik, bitişinden en az 24 saat önce iptal etmezsen otomatik olarak yenilenir. Ödeme ve iptal uygulama mağazan üzerinden yapılır.",
-    "profileRow": "shayra Gold",
-    "profileHint": "Daha fazla öneri, kimin ilgilendiğini gör, gelişmiş filtreler."
+    "profileRow": "shayra. Gold",
+    "profileHint": "Daha fazla öneri, kimin ilgilendiğini gör, gelişmiş filtreler.",
+    "soonButton": "Yakında satın alınabilir",
+    "guideHint": "Gold yakında satın alınabilecek. Fiyatlar tahminidir – satın alırken App Store fiyatı geçerlidir ve biraz farklı olabilir."
   },
   "ghost": {
     "title": "Hayalet modu",

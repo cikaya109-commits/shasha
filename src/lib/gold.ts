@@ -109,3 +109,34 @@ export function compareRows(limits: { free: number; gold: number }, ghostFree: b
     { key: 'ghost', free: ghostFree, gold: true },
   ];
 }
+
+/**
+ * Richtpreise je Markt (SPEC, Preisliste) – nur zur Anzeige, solange der App Store noch keine Preise liefert
+ * (z. B. Vertrag bei Apple noch nicht aktiv, im Web). Gekauft wird immer zum Preis des App Stores.
+ */
+export const GUIDE_PRICES: Record<string, { currency: string; prices: [number, number, number] }> = {
+  CH: { currency: 'CHF', prices: [19.9, 44.9, 119] },
+  EU: { currency: 'EUR', prices: [19.99, 44.99, 119.99] },
+  UK: { currency: 'GBP', prices: [16.99, 37.99, 99.99] },
+  NA: { currency: 'USD', prices: [19.99, 44.99, 119.99] },
+  GCC: { currency: 'AED', prices: [79, 179, 449] },
+  TR: { currency: 'TRY', prices: [299, 699, 1799] },
+  SEA: { currency: 'MYR', prices: [39.9, 89.9, 239.9] },
+  OTHER: { currency: 'USD', prices: [14.99, 34.99, 89.99] },
+};
+
+export type GuidePlan = { duration: Duration; months: number; price: number; currency: string };
+
+/** Die drei Laufzeiten mit Richtpreis für den Markt der Person (unbekannt → «Andere») */
+export function guidePlans(market: string | null | undefined): GuidePlan[] {
+  const g = GUIDE_PRICES[market ?? ''] ?? GUIDE_PRICES.OTHER;
+  return DURATIONS.map((d, i) => ({ duration: d, months: MONTHS[d], price: g.prices[i], currency: g.currency }));
+}
+
+export function formatMoney(amount: number, currency: string, lang: string): string {
+  try {
+    return new Intl.NumberFormat(lang, { style: 'currency', currency, maximumFractionDigits: Number.isInteger(amount) ? 0 : 2 }).format(amount);
+  } catch {
+    return `${currency} ${amount}`;
+  }
+}

@@ -1,6 +1,7 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/AppText';
 import { useTranslation } from 'react-i18next';
 
 import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
@@ -23,7 +24,7 @@ import { brand, fonts } from '@/theme/tokens';
 export default function Profile() {
   const { t, i18n } = useTranslation();
   const { theme } = useTheme();
-  const { signOut, profile, refreshProfile } = useAuth();
+  const { profile, refreshProfile } = useAuth();
   const [answered, setAnswered] = useState<number | null>(null);
   const [unblurred, setUnblurred] = useState<boolean | null>(null);
   const [savingUnblur, setSavingUnblur] = useState(false);
@@ -297,42 +298,17 @@ export default function Profile() {
         {tile('gold', <AwardIcon color={brand.gold} size={20} />, t('profile.tileGold'), () => router.push('/gold'))}
       </View>
 
-      <View style={[styles.legalBox, { backgroundColor: app.surface, borderColor: app.border }]}>
-        <Text style={[styles.legalHead, { color: app.textMuted }]}>{t('legal.sectionTitle')}</Text>
-        {(['privacy', 'terms', 'rules', 'imprint'] as const).map((d) => (
-          <Pressable key={d} accessibilityRole="link" onPress={() => router.push(`/legal/${d}`)} style={({ pressed }) => [styles.legalRow, { borderTopColor: app.border, opacity: pressed ? 0.6 : 1 }]}>
-            <Text style={[styles.legalText, { color: app.text }]}>{t(`legal.${d}Title`)}</Text>
-            <Text style={[styles.legalText, { color: app.textMuted }]}>›</Text>
-          </Pressable>
-        ))}
-        {profile?.gender === 'female' ? (
-          <Pressable accessibilityRole="link" onPress={() => router.push('/guardians')} style={({ pressed }) => [styles.legalRow, { borderTopColor: app.border, opacity: pressed ? 0.6 : 1 }]}>
-            <Text style={[styles.legalText, { color: app.text }]}>{t('wali.profileRow')}</Text>
-            <Text style={[styles.legalText, { color: app.textMuted }]}>›</Text>
-          </Pressable>
-        ) : null}
-        <Pressable accessibilityRole="link" onPress={() => router.push('/faith-consent')} style={({ pressed }) => [styles.legalRow, { borderTopColor: app.border, opacity: pressed ? 0.6 : 1 }]}>
-          <Text style={[styles.legalText, { color: app.text }]}>{t('faith.title')}</Text>
-          <Text style={[styles.legalText, { color: app.textMuted }]}>›</Text>
-        </Pressable>
-        <Pressable accessibilityRole="link" onPress={() => router.push('/my-data')} style={({ pressed }) => [styles.legalRow, { borderTopColor: app.border, opacity: pressed ? 0.6 : 1 }]}>
-          <Text style={[styles.legalText, { color: app.text }]}>{t('myData.title')}</Text>
-          <Text style={[styles.legalText, { color: app.textMuted }]}>›</Text>
-        </Pressable>
-      </View>
-
+      {/* Rechtliches, Daten und Konto stehen auf der Startseite – hier nur der Weg dorthin */}
       <Pressable
-        accessibilityRole="button"
-        onPress={async () => {
-          await signOut();
-          router.replace('/');
-        }}
-        style={({ pressed }) => [styles.link, { borderColor: app.border, backgroundColor: app.surface, opacity: pressed ? 0.7 : 1 }]}
+        accessibilityRole="link"
+        onPress={() => router.replace('/')}
+        style={({ pressed }) => [styles.row, styles.legalLinkRow, { backgroundColor: app.surface, borderColor: app.border, opacity: pressed ? 0.7 : 1 }]}
       >
-        <Text style={[styles.linkText, { color: app.accent }]}>{t('profile.signOut')}</Text>
-      </Pressable>
-      <Pressable accessibilityRole="button" onPress={() => router.push('/delete-account')} style={({ pressed }) => [styles.deleteLink, { opacity: pressed ? 0.6 : 1 }]}>
-        <Text style={[styles.linkText, { color: app.error }]}>{t('deleteAccount.title')}</Text>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={[styles.rowTitle, { color: app.text }]}>{t('profile.legalAndAccount')}</Text>
+          <Text style={[styles.rowHint, { color: app.textMuted }]}>{t('profile.legalAndAccountHint')}</Text>
+        </View>
+        <Text style={[styles.legalText, { color: app.textMuted }]}>›</Text>
       </Pressable>
     </AppScreen>
   );
@@ -341,11 +317,8 @@ export default function Profile() {
 const styles = StyleSheet.create({
   link: { height: 48, borderRadius: 999, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
   linkText: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
-  deleteLink: { height: 44, alignItems: 'center', justifyContent: 'center' },
-  legalBox: { borderRadius: 18, borderWidth: 1, paddingHorizontal: 16, paddingTop: 12 },
-  legalHead: { fontFamily: fonts.bodySemiBold, fontSize: 13, letterSpacing: 0.6, textTransform: 'uppercase', paddingBottom: 6 },
-  legalRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 48, borderTopWidth: 1 },
   legalText: { fontFamily: fonts.body, fontSize: 15 },
+  legalLinkRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   row: { borderRadius: 18, borderWidth: 1, padding: 16, gap: 4 },
   rowTitle: { fontFamily: fonts.bodySemiBold, fontSize: 16 },
   rowHint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20 },

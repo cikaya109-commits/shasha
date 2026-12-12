@@ -6,7 +6,8 @@
 import { Redirect, router, useFocusEffect } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/AppText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
@@ -15,7 +16,7 @@ import { Background } from '@/components/Background';
 import { ErrorText, LinkButton, PrimaryButton } from '@/components/ui';
 import { isRTL, type Language } from '@/i18n/languages';
 import { useAuth } from '@/lib/auth';
-import { compareRows, loadDailyLimits, loadPlan, monthsOf, savingsPercent, sortPackages, syncPlan, trialDays, type Plan } from '@/lib/gold';
+import { compareRows, formatMoney, guidePlans, loadDailyLimits, loadPlan, monthsOf, savingsPercent, sortPackages, syncPlan, trialDays, type Duration, type Plan } from '@/lib/gold';
 import { buy, loadPackages, manageSubscription, restore, STORE_AVAILABLE, type StorePackage } from '@/lib/purchases';
 import { useTheme } from '@/theme/ThemeContext';
 import { brand, fonts } from '@/theme/tokens';
@@ -37,6 +38,7 @@ export default function Gold() {
   const [selected, setSelected] = useState<string | null>(null);
   const [busy, setBusy] = useState<'buy' | 'restore' | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
+  const [guideSel, setGuideSel] = useState<Duration>('MONTHLY');
 
   const load = useCallback(async () => {
     if (!profile) return;
@@ -155,12 +157,44 @@ export default function Gold() {
         {plan?.ghost_free ? <Text style={[styles.hint, { color: app.textMuted, textAlign: align }]}>{t('gold.ghostFree')}</Text> : null}
 
         {/* Kaufen */}
-        {plan?.is_gold ? null : Platform.OS === 'web' ? (
-          <Text style={[styles.body, { color: app.textMuted, textAlign: align }]}>{t('gold.webOnly')}</Text>
-        ) : packages === undefined ? (
+        {plan?.is_gold ? null : Platform.OS !== 'web' && packages === undefined ? (
           <ActivityIndicator color={app.accent} />
-        ) : !packages?.length ? (
-          <Text style={[styles.body, { color: app.textMuted, textAlign: align }]}>{t('gold.notReady')}</Text>
+        ) : Platform.OS === 'web' || !packages?.length ? (
+          // Noch keine Preise vom App Store (Vertrag bei Apple noch nicht aktiv) oder Web: die 3 Abos mit Richtpreisen zeigen, Kauf gesperrt
+          <>
+            {guidePlans(plan?.market).map((g, _i, all) => {
+              const on = g.duration === guideSel;
+              const save = savingsPercent(all[0].price, g.price, g.months);
+              return (
+                <Pressable
+                  key={g.duration}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected: on }}
+                  onPress={() => setGuideSel(g.duration)}
+                  style={[styles.card, styles.pkg, { backgroundColor: app.surface, borderColor: on ? brand.gold : app.border, borderWidth: on ? 2 : 1 }]}
+                >
+                  <View style={{ flex: 1, gap: 2 }}>
+                    <Text style={[styles.pkgTitle, { color: app.text, textAlign: align }]}>{t(`gold.durations.${g.duration}`)}</Text>
+                    {g.months > 1 ? (
+                      <Text style={[styles.hint, { color: app.textMuted, textAlign: align }]}>
+                        {t('gold.perMonth', { price: formatMoney(Math.round((g.price / g.months) * 100) / 100, g.currency, lang) })}
+                      </Text>
+                    ) : null}
+                  </View>
+                  <View style={{ alignItems: 'flex-end', gap: 4 }}>
+                    <Text style={[styles.price, { color: app.text }]}>{formatMoney(g.price, g.currency, lang)}</Text>
+                    {save ? (
+                      <View style={styles.save}>
+                        <Text style={styles.saveText}>{t('gold.save', { percent: save })}</Text>
+                      </View>
+                    ) : null}
+                  </View>
+                </Pressable>
+              );
+            })}
+            <PrimaryButton label={Platform.OS === 'web' ? t('gold.buy') : t('gold.soonButton')} onPress={() => undefined} disabled />
+            <Text style={[styles.hint, { color: app.textMuted, textAlign: align }]}>{Platform.OS === 'web' ? t('gold.webOnly') : t('gold.guideHint')}</Text>
+          </>
         ) : (
           <>
             {packages.map((p) => {

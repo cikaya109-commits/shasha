@@ -728,3 +728,16 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - RevenueCat: App «shayra. (App Store)» mit In-App-Kauf-Schlüssel; Produkte an «gold»; Offering «default» mit $rc_monthly / $rc_three_month / $rc_annual.
 - Öffentlicher App-Schlüssel (appl_…) in src/lib/purchases.ts.
 - Offen: Vertrag für bezahlte Apps (Geschäftliches) aktiv? · Screenshot der Gold-Seite je Abo für die Prüfung · Preise je Markt (SPEC) in App Store Connect setzen · Abos mit der nächsten App-Version zur Prüfung schicken.
+
+## 4 Wünsche + schönere Schrift (12.12.2026)
+- **Rechtliches auf der Startseite:** Datenschutz, Nutzungsbedingungen, Regeln, Impressum, Wali (nur Frauen), Glaubensangaben, Meine Daten und «Konto löschen» sind jetzt auf der Startseite. Auf «Mein Profil» bleibt nur eine Zeile «Rechtliches, Daten & Konto», die zur Startseite führt (Apple will, dass «Konto löschen» leicht zu finden ist).
+- **Foto kleiner:** Auf Vorschau und Match-Profil nimmt das Foto ⅓ der Höhe ein (220–340 px, `compactPhotoHeight`). Entdecken bleibt mit großem Foto.
+- **«shayra. Gold»** mit Punkt in allen 7 Sprachen.
+- **Gold-Seite:** zeigt die 3 Abos (1/3/12 Monate) mit Richtpreisen pro Markt (`GUIDE_PRICES`), solange der Store noch nichts liefert. Knopf ist grau («Bald verfügbar»). Echte Preise kommen später aus dem App Store.
+- **Arabisch/Urdu:** Noto Naskh Arabic (AR) und Noto Nastaliq Urdu (UR), mehr Zeilenabstand. `AppText` ersetzt `Text`/`TextInput` in 43 Dateien; die Schrift wird nur bei arabischer Schrift geladen.
+- Tests: 495/495 grün, tsc OK. Bilder: docs/design/vergleich/etappe6-*.png
+
+**Sicherheitscheck**
+- Problem: Richtpreise in der App können von den echten Store-Preisen abweichen. Risiko: Verwirrung. Vorschlag: Sobald Store-Pakete kommen, zeigt die App nur noch Store-Preise (ist so gebaut).
+- Problem: Schrift-Pakete sind neu. Risiko: klein, offizielle Google Fonts von Expo. Vorschlag: keiner nötig.
+- Keine DB-Änderung, keine neuen Schlüssel.

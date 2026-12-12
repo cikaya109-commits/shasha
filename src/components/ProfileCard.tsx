@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, Easing, Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Animated, Easing, Image, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Text } from '@/components/AppText';
 import Svg, { Path } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 
@@ -7,6 +8,7 @@ import { isRTL, type Language } from '@/i18n/languages';
 import type { Card } from '@/lib/discover';
 import { countryName, flagOf, LANGUAGE_OPTIONS } from '@/lib/places';
 import type { ShownEndorsement } from '@/lib/tazkiya';
+import { compactPhotoHeight } from '@/lib/layout';
 import { useTheme } from '@/theme/ThemeContext';
 import { brand, fonts, type Gender } from '@/theme/tokens';
 
@@ -23,10 +25,14 @@ type Props = {
   busy?: boolean;
   /** Tazkiya-Empfehlungen (null = noch nicht geladen) */
   endorsements?: ShownEndorsement[] | null;
+  /** Profilseite: Foto nur etwa ein Drittel der Bildschirmhöhe (statt Hochformat über die ganze Breite) */
+  compactPhoto?: boolean;
 };
 
+
 /** Profil als Karte: Foto(s), Herz an der Fotokante, Werte-Match, Eckdaten, Texte. */
-export function ProfileCard({ card, gender, photos, photosLoading, onInterest, busy, endorsements }: Props) {
+export function ProfileCard({ card, gender, photos, photosLoading, onInterest, busy, endorsements, compactPhoto }: Props) {
+  const { height: windowHeight } = useWindowDimensions();
   const { t: tt, i18n } = useTranslation();
   const t = tt as unknown as (key: string, opts?: object) => string;
   const { theme } = useTheme();
@@ -64,7 +70,7 @@ export function ProfileCard({ card, gender, photos, photosLoading, onInterest, b
           accessibilityRole="imagebutton"
           accessibilityLabel={t('discover.photoOf', { n: index + 1, total: Math.max(photos.length, 1) })}
           onPress={() => photos.length > 1 && setIndex((i) => (i + 1) % photos.length)}
-          style={[styles.photo, { backgroundColor: app.border }]}
+          style={[styles.photo, compactPhoto ? { aspectRatio: undefined, height: compactPhotoHeight(windowHeight) } : null, { backgroundColor: app.border }]}
         >
           {uri ? <Image source={{ uri }} style={styles.img} resizeMode="cover" /> : null}
           {photosLoading && !uri ? <ActivityIndicator color={app.accent} /> : null}

@@ -247,7 +247,9 @@
       "valuesAll": "Tipp: Beantworte alle Werte-Fragen für einen genaueren Werte-Match.",
       "verified": "Tipp: Verifiziere dich mit Ausweis und Selfie – das schafft Vertrauen.",
       "endorsement": "Tipp: Bitte eine Vertrauensperson um eine Empfehlung (Tazkiya)."
-    }
+    },
+    "legalAndAccount": "Rechtliches, Daten & Konto",
+    "legalAndAccountHint": "Datenschutz, Glaubensangaben, deine Daten und Konto löschen findest du auf der Startseite."
   },
   "meta": {
     "locale": "de-CH"
@@ -724,7 +726,7 @@
     "endedByOther_male": "{{name}} hat das Gespräch freundlich beendet. Schreiben geht nicht mehr. Der Verlauf bleibt bis {{date}} sichtbar."
   },
   "gold": {
-    "title": "shayra Gold",
+    "title": "shayra. Gold",
     "badge": "Du hast Gold",
     "intro": "Mit Gold siehst du mehr passende Menschen und hast mehr Möglichkeiten. Deine Werte und die Regeln bleiben für alle gleich.",
     "active": "Gold ist aktiv und verlängert sich am {{date}}.",
@@ -767,8 +769,10 @@
     },
     "restore": "Käufe wiederherstellen",
     "autoRenew": "Das Abo verlängert sich automatisch, wenn du es nicht spätestens 24 Stunden vor Ablauf kündigst. Bezahlt und gekündigt wird über deinen App Store.",
-    "profileRow": "shayra Gold",
-    "profileHint": "Mehr Vorschläge, sehen wer Interesse hat, erweiterte Filter."
+    "profileRow": "shayra. Gold",
+    "profileHint": "Mehr Vorschläge, sehen wer Interesse hat, erweiterte Filter.",
+    "soonButton": "Bald buchbar",
+    "guideHint": "Gold ist bald buchbar. Die Preise sind Richtpreise – beim Kauf gilt der Preis im App Store, er kann leicht abweichen."
   },
   "ghost": {
     "title": "Ghost-Modus",

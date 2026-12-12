@@ -247,7 +247,9 @@
       "valuesAll": "Astuce : réponds à toutes les questions pour un résultat plus précis.",
       "verified": "Astuce : vérifie-toi avec pièce d'identité et selfie – cela inspire confiance.",
       "endorsement": "Astuce : demande une recommandation à une personne de confiance (Tazkiya)."
-    }
+    },
+    "legalAndAccount": "Mentions légales, données et compte",
+    "legalAndAccountHint": "Confidentialité, informations religieuses, tes données et la suppression du compte se trouvent sur la page d’accueil."
   },
   "meta": {
     "locale": "fr"
@@ -724,7 +726,7 @@
     "endedByOther_male": "{{name}} a terminé la conversation avec bienveillance. Vous ne pouvez plus écrire. L'historique reste visible jusqu'au {{date}}."
   },
   "gold": {
-    "title": "shayra Gold",
+    "title": "shayra. Gold",
     "badge": "Tu as Gold",
     "intro": "Avec Gold, tu vois plus de personnes qui te correspondent et tu as plus d'options. Tes valeurs et les règles restent les mêmes pour tous.",
     "active": "Gold est actif et se renouvelle le {{date}}.",
@@ -767,8 +769,10 @@
     },
     "restore": "Restaurer les achats",
     "autoRenew": "L'abonnement se renouvelle automatiquement si tu ne le résilies pas au moins 24 heures avant la fin. Le paiement et la résiliation passent par ton app store.",
-    "profileRow": "shayra Gold",
-    "profileHint": "Plus de suggestions, voir qui est intéressé, filtres avancés."
+    "profileRow": "shayra. Gold",
+    "profileHint": "Plus de suggestions, voir qui est intéressé, filtres avancés.",
+    "soonButton": "Bientôt disponible",
+    "guideHint": "Gold sera bientôt disponible. Les prix sont indicatifs – le prix de l’App Store s’applique à l’achat et peut légèrement varier."
   },
   "ghost": {
     "title": "Mode fantôme",
