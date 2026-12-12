@@ -796,6 +796,7 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
   Steht auch im Daten-Export. Schalter `screenshot_notice` (an).
 - **Aufnahme-Sperre**: Schalter `block_capture` (aus). Achtung: Das iPhone sperrt Bildschirmfotos und
   Bildschirm-Aufnahmen nur **zusammen** – «nur Aufnahmen sperren» gibt es bei Apple nicht.
+  **Entscheid (12.12.):** nur Hinweis, keine Sperre – damit man Belästigung im Chat als Beweis festhalten kann.
 - **Gesichter nicht abschneiden**: Fotos werden wie bisher mittig zugeschnitten. Nur wenn dabei
   der Kopf (oder das Kinn) abgeschnitten würde, rückt das Bild gerade so weit wie nötig
   (`src/lib/focusCrop.ts`, `FocusImage`). Die Lage des Gesichts kommt von der Bildprüfung
