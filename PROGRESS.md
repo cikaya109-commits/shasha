@@ -773,3 +773,8 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Versehentlich gestartete Google-Workspace-Testversion gekündigt (keine Zahlungsmethode, keine DNS-Änderung).
 - Prüfung pausiert: Handelsregisterauszug bestellt (wartet auf Post). Danach weiter mit: Identität, Händlerstatus (Händlerkonto, öffentlich nur Firmen-Kontakt), Website unickataesthetics.ch über Search Console (URL-Präfix; MX nie anfassen), Telefon.
 - Offen Android: App in der Play Console anlegen, Firebase (Push), Gold-Abos bei Google + RevenueCat, erster Android-Test-Build, Datensicherheit-Formular.
+
+## App-Store-Bilder (12.12.2026)
+- Je 6 Bilder 1320×2868 in de/en/ar unter `docs/store/screenshots/` (Entwurf, wartet auf Freigabe).
+- Gefunden: Demo-Konto Amina (…02) ist seit 10.12. zur Löschung vorgemerkt → vor Apple-Prüfung klären.
+- Gefunden: «1 Männer aktiv» – Einzahl fehlt bei der Zählzeile (klein, noch nicht behoben).
