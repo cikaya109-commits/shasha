@@ -11,10 +11,10 @@ export const COMPANY = {
 } as const;
 
 /** Stand der Texte (bei jeder Änderung anpassen; neue Fassung = neue Zustimmung in der App). */
-export const LEGAL_UPDATED = '10.12.2026';
+export const LEGAL_UPDATED = '13.12.2026';
 
 /** Gibt es noch Platzhalter? (Test schlägt Alarm, sobald LEGAL_FINAL gesetzt ist) */
-export const LEGAL_FINAL = false;
+export const LEGAL_FINAL = true;
 
 export function hasPlaceholders(text: string): boolean {
   return /\[[A-ZÄÖÜ -]+ FOLGT\]/.test(text);
