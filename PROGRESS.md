@@ -734,7 +734,8 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - **Foto kleiner:** Auf Vorschau und Match-Profil nimmt das Foto ⅓ der Höhe ein (220–340 px, `compactPhotoHeight`). Entdecken bleibt mit großem Foto.
 - **«shayra. Gold»** mit Punkt in allen 7 Sprachen.
 - **Gold-Seite:** zeigt die 3 Abos (1/3/12 Monate) mit Richtpreisen pro Markt (`GUIDE_PRICES`), solange der Store noch nichts liefert. Knopf ist grau («Bald verfügbar»). Echte Preise kommen später aus dem App Store.
-- **Arabisch/Urdu:** Noto Naskh Arabic (AR) und Noto Nastaliq Urdu (UR), mehr Zeilenabstand. `AppText` ersetzt `Text`/`TextInput` in 43 Dateien; die Schrift wird nur bei arabischer Schrift geladen.
+- **Arabisch/Urdu:** Noto Naskh Arabic (AR) und Noto Nastaliq Urdu (UR), mehr Zeilenabstand.
+- **Nachbesserung:** In gemischten Zeilen (z. B. «Köln, ألمانيا», «Elif» im Knopf, «CHF 14.97») bekommen nur die arabischen Buchstaben die neue Schrift. Lateinische Buchstaben und Zahlen sehen in allen 7 Sprachen gleich aus (`splitScript`). Bild: etappe6-latein-gleich.png `AppText` ersetzt `Text`/`TextInput` in 43 Dateien; die Schrift wird nur bei arabischer Schrift geladen.
 - Tests: 495/495 grün, tsc OK. Bilder: docs/design/vergleich/etappe6-*.png
 
 **Sicherheitscheck**

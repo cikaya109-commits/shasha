@@ -1,6 +1,7 @@
 /**
- * Text und TextInput der App: wie in React Native, aber Text in arabischer Schrift bekommt automatisch
- * eine passende Schrift (Naskh bzw. Nastaliq für Urdu). Alle Seiten nutzen diese Bausteine.
+ * Text und TextInput der App: wie in React Native, aber arabische Buchstaben bekommen automatisch
+ * eine passende Schrift (Naskh bzw. Nastaliq für Urdu). Lateinische Buchstaben und Zahlen im selben Text
+ * (z. B. «Elif», «Köln», «CHF 19.90») behalten die Markenschrift – in allen 7 Sprachen gleich.
  */
 import { Children, useEffect, useSyncExternalStore, type ComponentProps, type ReactNode } from 'react';
 import {
@@ -16,8 +17,12 @@ import {
   hasArabicScript,
   scriptFontsVersion,
   scriptFor,
+  scriptLineHeight,
   scriptLoaded,
+  scriptSpanStyle,
   scriptStyle,
+  splitScript,
+  type Script,
   subscribeScriptFonts,
 } from '@/lib/scriptFonts';
 
@@ -47,17 +52,44 @@ function useScript(wanted: boolean) {
   return wanted && scriptLoaded(script) ? script : null;
 }
 
+/** Zeichenketten in Abschnitte teilen: nur die arabischen bekommen die arabische Schrift */
+function withScriptSpans(children: ReactNode, span: TextStyle): ReactNode {
+  let key = 0;
+  const map = (c: ReactNode): ReactNode => {
+    if (Array.isArray(c)) return c.map(map);
+    if (typeof c !== 'string' || !hasArabicScript(c)) return c;
+    return splitScript(c).map((r) =>
+      r.arabic ? (
+        <RNText key={`s${key++}`} style={span}>
+          {r.text}
+        </RNText>
+      ) : (
+        r.text
+      ),
+    );
+  };
+  return Children.count(children) === 1 && !Array.isArray(children) ? map(children) : map(Children.toArray(children));
+}
+
 export function Text(props: ComponentProps<typeof RNText>) {
   const arabic = hasArabicScript(ownText(props.children));
-  const script = useScript(arabic);
+  const script: Script | null = useScript(arabic);
   if (!script) return <RNText {...props} />;
   const flat = (StyleSheet.flatten(props.style) ?? {}) as TextStyle;
-  return <RNText {...props} style={scriptStyle(flat, script)} />;
+  const lineHeight = scriptLineHeight(flat, script);
+  return (
+    <RNText {...props} style={lineHeight ? [props.style, { lineHeight }] : props.style}>
+      {withScriptSpans(props.children, scriptSpanStyle(flat, script))}
+    </RNText>
+  );
 }
 
 export function TextInput(props: ComponentProps<typeof RNTextInput>) {
   const lang = i18n.language ?? '';
-  const arabic = hasArabicScript(props.value ?? props.defaultValue ?? '') || lang.startsWith('ar') || lang.startsWith('ur');
+  // Ein Eingabefeld kann nur eine Schrift haben: arabische Schrift nur, wenn keine lateinischen Buchstaben drin sind
+  const shown = props.value || props.defaultValue || props.placeholder || '';
+  const latin = /[A-Za-zÀ-ɏ]/.test(shown);
+  const arabic = !latin && (hasArabicScript(shown) || (!shown && (lang.startsWith('ar') || lang.startsWith('ur'))));
   const script = useScript(arabic);
   if (!script) return <RNTextInput {...props} />;
   const flat = (StyleSheet.flatten(props.style) ?? {}) as TextStyle;

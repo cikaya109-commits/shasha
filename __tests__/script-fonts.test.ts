@@ -26,3 +26,27 @@ describe('Schrift für Arabisch und Urdu', () => {
     expect(scriptStyle({ fontSize: 14 }, 'naskh').lineHeight).toBeUndefined();
   });
 });
+
+describe('Lateinische Buchstaben bleiben in allen Sprachen gleich', () => {
+  const { splitScript, scriptSpanStyle } = jest.requireActual('@/lib/scriptFonts');
+  it('teilt gemischten Text: nur Arabisches bekommt die arabische Schrift', () => {
+    expect(splitScript('Köln, ألمانيا')).toEqual([
+      { text: 'Köln, ', arabic: false },
+      { text: 'ألمانيا', arabic: true },
+    ]);
+    expect(splitScript('المتابعة باسم Elif')).toEqual([
+      { text: 'المتابعة باسم', arabic: true },
+      { text: ' Elif', arabic: false },
+    ]);
+    expect(splitScript('CHF 14.97 شهريًا').filter((r: { arabic: boolean }) => !r.arabic).map((r: { text: string }) => r.text)).toEqual(['CHF 14.97 ']);
+  });
+  it('zusammengesetzt ergibt sich wieder der ganze Text', () => {
+    for (const t of ['Elif, 28', 'shayra. Gold مع', 'آپ کے ملک میں Ghost موڈ مفت ہے۔', '']) {
+      expect(splitScript(t).map((r: { text: string }) => r.text).join('')).toBe(t);
+    }
+  });
+  it('fett bleibt fett auch im arabischen Teil', () => {
+    expect(scriptSpanStyle({ fontFamily: fonts.heading }, 'nastaliq').fontFamily).toBe(SCRIPT_FONTS.nastaliq.bold);
+    expect(scriptSpanStyle({ fontFamily: fonts.body }, 'naskh').fontFamily).toBe(SCRIPT_FONTS.naskh.regular);
+  });
+});

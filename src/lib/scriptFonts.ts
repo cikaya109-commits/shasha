@@ -21,22 +21,55 @@ export type Script = keyof typeof SCRIPT_FONTS;
 const ARABIC = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;
 export const hasArabicScript = (text: string): boolean => ARABIC.test(text);
 
+/** Arabische Abschnitte (mit Leerzeichen/ZWNJ dazwischen) – alles andere (Latein, Zahlen 0-9) bleibt Markenschrift */
+const ARABIC_RUN = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]+(?:[\s\u200c\u200d]+[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]+)*/g;
+
+export type ScriptRun = { text: string; arabic: boolean };
+
+/** Teilt Text in Abschnitte: arabische Schrift vs. alles andere. Zusammengefügt ergibt es wieder den Text. */
+export function splitScript(text: string): ScriptRun[] {
+  const runs: ScriptRun[] = [];
+  let last = 0;
+  for (const m of text.matchAll(ARABIC_RUN)) {
+    const i = m.index ?? 0;
+    if (i > last) runs.push({ text: text.slice(last, i), arabic: false });
+    runs.push({ text: m[0], arabic: true });
+    last = i + m[0].length;
+  }
+  if (last < text.length) runs.push({ text: text.slice(last), arabic: false });
+  return runs;
+}
+
 /** Welche Schrift für arabische Buchstaben: Urdu-Oberfläche → Nastaliq, sonst Naskh */
 export const scriptFor = (lang: string): Script => (lang.startsWith('ur') ? 'nastaliq' : 'naskh');
 
 const BOLD = new Set<string>([fonts.heading, fonts.bodySemiBold]);
 
+const isBold = (style: TextStyle) =>
+  (!!style.fontFamily && BOLD.has(style.fontFamily)) || (!!style.fontWeight && Number(style.fontWeight) >= 600);
+
+/** Stil nur für die arabischen Buchstaben innerhalb eines Textes (lateinische behalten die Markenschrift) */
+export function scriptSpanStyle(style: TextStyle, script: Script): TextStyle {
+  const f = SCRIPT_FONTS[script];
+  return { fontFamily: isBold(style) ? f.bold : f.regular, fontWeight: 'normal', letterSpacing: 0 };
+}
+
+/** Zeilenhöhe für einen Absatz mit arabischen Buchstaben (sonst schneiden Nastaliq-Bögen ab) */
+export function scriptLineHeight(style: TextStyle, script: Script): number | undefined {
+  const size = style.fontSize ?? 14;
+  const minLine = Math.round(size * (script === 'nastaliq' ? 2.0 : 1.6));
+  return style.lineHeight ? Math.max(style.lineHeight, minLine) : undefined;
+}
+
 /** Stil für Text in arabischer Schrift: passende Schrift, keine Sperrung (zerreisst die Buchstaben), genug Zeilenhöhe */
 export function scriptStyle(style: TextStyle, script: Script): TextStyle {
   const f = SCRIPT_FONTS[script];
-  const size = style.fontSize ?? 14;
-  const minLine = Math.round(size * (script === 'nastaliq' ? 2.0 : 1.6));
   return {
     ...style,
-    fontFamily: style.fontFamily && BOLD.has(style.fontFamily) ? f.bold : style.fontWeight && Number(style.fontWeight) >= 600 ? f.bold : f.regular,
+    fontFamily: isBold(style) ? f.bold : f.regular,
     fontWeight: undefined,
     letterSpacing: 0,
-    lineHeight: style.lineHeight ? Math.max(style.lineHeight, minLine) : undefined,
+    lineHeight: scriptLineHeight(style, script),
   };
 }
 
