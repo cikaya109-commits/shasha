@@ -13,6 +13,11 @@ import { EndConversationDialog } from '@/components/EndConversationDialog';
 import { ProfileCard } from '@/components/ProfileCard';
 import { useEndorsements } from '@/lib/tazkiya';
 import { BlockDialog } from '@/components/BlockDialog';
+import { CommonGroundCard } from '@/components/CommonGround';
+import { NikahLink } from '@/components/NikahLink';
+import { commonGround } from '@/lib/commonGround';
+import { useFeatures } from '@/lib/features';
+import { bothDone, loadNikah } from '@/lib/nikah';
 import { LinkButton, PrimaryButton } from '@/components/ui';
 import { isRTL, type Language } from '@/i18n/languages';
 import { useAuth } from '@/lib/auth';
@@ -31,7 +36,9 @@ export default function MatchProfile() {
   const { theme, gender } = useTheme();
   const app = theme.app;
   const rtl = isRTL(i18n.language as Language);
-  const { loading, registered, complete } = useAuth();
+  const { loading, registered, complete, profile } = useAuth();
+  const features = useFeatures();
+  const [nikahDone, setNikahDone] = useState<number | null>(null);
   const [match, setMatch] = useState<Match | null | undefined>(undefined);
   const [error, setError] = useState(false);
   const [photos, setPhotos] = useState<PhotoLink[] | null>(null);
@@ -50,6 +57,7 @@ export default function MatchProfile() {
     }
     const m = findMatch(res.matches, String(id ?? ''));
     setMatch(m);
+    if (m && m.status !== 'waiting') loadNikah(m.match_id).then((s) => setNikahDone(s ? bothDone(s) : null));
     if (m) {
       const links = await loadPhotoLinks([m.id]);
       setPhotos(links.filter((l) => l.owner === m.id).sort((a, b) => a.position - b.position));
@@ -98,10 +106,12 @@ export default function MatchProfile() {
           <>
             {match.status === 'waiting' ? <PlaceholderCard text={t('matches.waitingLong')} /> : null}
             {match.status === 'ended' ? <PlaceholderCard text={t('focus.ended')} /> : null}
+            {features.common_ground && profile && match.status !== 'ended' ? <CommonGroundCard items={commonGround(profile, match)} /> : null}
             <ProfileCard card={{ ...match, rank: 0, my_action: 'interest' }} gender={cardGender(gender)} photos={photos ?? []} photosLoading={photos === null} endorsements={endorsements} compactPhoto />
             {match.status === 'active' ? (
               <PrimaryButton label={t('match.write')} onPress={() => router.push({ pathname: '/chat/[id]', params: { id: match.match_id } })} />
             ) : null}
+            {features.nikah_guide && match.status !== 'waiting' ? <NikahLink matchId={match.match_id} done={nikahDone} /> : null}
             {match.status === 'waiting' ? <LinkButton label={t('focus.endButton')} onPress={() => setEndOpen(true)} /> : null}
             <EndConversationDialog
               visible={endOpen}

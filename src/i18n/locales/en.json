@@ -214,6 +214,28 @@
       "money": "Careful: this is about money. Never send money, gift cards or bank details to people you don't know in person.",
       "insult": "This message seems insulting. You don't have to put up with that.",
       "report": "Report {{name}}"
+    },
+    "startersTitle": "Ideas for your first message – tap and adjust",
+    "startersHint": "Puts the question in the text field. You can still change it.",
+    "starterGreeting": "Salam {{name}}! ",
+    "starters": {
+      "dayOff_female": "How do you like to spend a day off?",
+      "dayOff_male": "How do you like to spend a day off?",
+      "faith": "What does faith mean to you in everyday life?",
+      "family": "What role does your family play in your life?",
+      "children_female": "How do you picture family life with children?",
+      "children_male": "How do you picture family life with children?",
+      "future_female": "Where do you see yourself in five years?",
+      "future_male": "Where do you see yourself in five years?",
+      "home_female": "Where would you most like to live in the future?",
+      "home_male": "Where would you most like to live in the future?",
+      "work": "What do you enjoy about your work?",
+      "travel": "Which trip has stayed with you the most?",
+      "marriage": "What matters most to you in a marriage?",
+      "ramadan_female": "What do you love most about Ramadan?",
+      "ramadan_male": "What do you love most about Ramadan?",
+      "languages_female": "Which language do you speak most at home?",
+      "languages_male": "Which language do you speak most at home?"
     }
   },
   "profile": {
@@ -1052,5 +1074,82 @@
     "valuesBlocked": "You have withdrawn your consent to faith data. To fill in the questionnaire, you first need to consent again.",
     "openSettings": "Go to faith data",
     "whyCover": "Your headscarf/niqab information is shown in your profile and men can use it as a filter."
+  },
+  "together": {
+    "title": "What you agree on",
+    "topics": "Shared values on: {{topics}}",
+    "timing": {
+      "within_6_months": "You both want to marry within the next 6 months",
+      "within_1_year": "You both want to marry within a year",
+      "within_2_years": "You both want to marry within 2 years"
+    },
+    "languages": "You both speak {{languages}}",
+    "country": "You both live in {{country}}",
+    "nationality": "Same nationality: {{country}}",
+    "relocate": "You are both open to moving"
+  },
+  "nikah": {
+    "title": "Questions before Nikah",
+    "intro": "These 12 topics help you talk openly about what matters before marriage. Tick what you have discussed. {{name}} sees your ticks, and you see {{name}}'s.",
+    "progress": "You have both discussed {{count}} of {{total}} topics",
+    "progressShort": "{{count}}/{{total}}",
+    "meDone": "Discussed",
+    "otherDone": "{{name}}: discussed",
+    "otherOpen": "{{name}}: still open",
+    "ended": "This conversation has ended. You can still read the topics but can't tick anything.",
+    "error": "The topics could not be loaded.",
+    "saveError": "The tick could not be saved. Please try again.",
+    "openHint": "12 topics to discuss before marriage",
+    "privacy": "Only you and {{name}} see these ticks. What you discuss stays in your chat.",
+    "topics": {
+      "faith": {
+        "title": "Faith in daily life",
+        "q": "How do we live prayer, fasting and the mosque? What matters to us together?"
+      },
+      "family": {
+        "title": "Family and in-laws",
+        "q": "How much contact with both families? Who has a say in decisions?"
+      },
+      "children": {
+        "title": "Children",
+        "q": "Do we want children – when and how many? How will we raise them?"
+      },
+      "home": {
+        "title": "Where to live",
+        "q": "Which country and city do we want to live in? Our own home or with family?"
+      },
+      "money": {
+        "title": "Money and mahr",
+        "q": "Mahr, income, spending, saving, debts: how do we handle them?"
+      },
+      "work": {
+        "title": "Work and studies",
+        "q": "Will we both work? What changes when children come?"
+      },
+      "roles": {
+        "title": "Household tasks",
+        "q": "Who takes on which tasks? What do we expect from each other?"
+      },
+      "conflict": {
+        "title": "Handling conflict",
+        "q": "How do we resolve disagreements? Whom do we ask for advice when we're stuck?"
+      },
+      "health": {
+        "title": "Health",
+        "q": "Are there health matters the other should know about?"
+      },
+      "past": {
+        "title": "The past",
+        "q": "Previous marriage, children or important experiences: what should the other know?"
+      },
+      "lifestyle": {
+        "title": "Daily life and free time",
+        "q": "Friends, travel, hobbies, phones and social media: what matters to us?"
+      },
+      "wedding": {
+        "title": "Nikah and wedding",
+        "q": "When and how should the Nikah be? How big the celebration, and who is there?"
+      }
+    }
   }
 }

@@ -742,3 +742,20 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Problem: Richtpreise in der App können von den echten Store-Preisen abweichen. Risiko: Verwirrung. Vorschlag: Sobald Store-Pakete kommen, zeigt die App nur noch Store-Preise (ist so gebaut).
 - Problem: Schrift-Pakete sind neu. Risiko: klein, offizielle Google Fonts von Expo. Vorschlag: keiner nötig.
 - Keine DB-Änderung, keine neuen Schlüssel.
+
+## Hilfen fürs Kennenlernen (12.12.2026)
+- **Darin seid ihr euch einig:** Karte mit bis zu 3 Gemeinsamkeiten auf dem Match-Profil und im leeren Chat. Nur Angaben, die im Profil sowieso sichtbar sind (Heiratszeitpunkt, Sprachen, Wohnland, Nationalität, Umzug) und die «Gemeinsam»-Themen, die es schon gab. Keine einzelnen Glaubensantworten.
+- **Gesprächsstarter:** Solange ich im Chat noch nichts geschrieben habe, zeigt die App 3 Fragen zum Antippen (passend zu den Gemeinsamkeiten zuerst). Antippen setzt «Salam Name! + Frage» ins Textfeld, man kann es noch ändern. Auf Arabisch mit er/sie-Form.
+- **Fragen vor der Nikah:** 12 Themen (Glaube, Familie, Kinder, Wohnort, Geld und Mahr, Beruf, Haushalt, Streit, Gesundheit, Vergangenheit, Alltag, Hochzeit). Jede Person hakt selbst ab, beide sehen beide Häkchen und den Fortschritt. Leiste oben im Chat und Karte auf dem Match-Profil. Bei beendetem Gespräch nur lesen.
+  - DB: Tabelle nikah_topics nur über get_nikah_topics / set_nikah_topic (nur die zwei im Match, nicht bei Blockierung, ändern nur bei aktivem Gespräch). Im Daten-Export enthalten.
+- **Schalter:** app_config «features» {common_ground, starters, nikah_guide} – jede Hilfe ohne neue App-Version ausschaltbar.
+- **Bewertungs-Bitte:** braucht ein neues Paket mit Handy-Code → kommt mit dem nächsten Build (Etappe 8).
+- Tests: App 519/519, DB 171/171. Bilder: hilfen-frau.png, hilfen-mann-arabisch.png.
+- Testdaten: Match Elif (09) ↔ Omar (12) angelegt (vor dem Start mit den Testdaten löschen).
+
+**Sicherheitscheck**
+| Problem | Risiko | Vorschlag |
+| --- | --- | --- |
+| Häkchen zeigen, worüber zwei Personen gesprochen haben | Gering: nur die zwei sehen es, kein Inhalt | So lassen |
+| Wali sieht die Häkchen nicht | Keins (bewusst); Wali liest den Chat | Falls gewünscht später für Wali lesbar machen |
+| Gemeinsamkeiten könnten Glaubensangaben verraten | Keins: nur schon sichtbare Profilangaben | So lassen |

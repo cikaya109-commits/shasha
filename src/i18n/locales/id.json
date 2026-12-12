@@ -214,6 +214,28 @@
       "money": "Hati-hati: ini soal uang. Jangan pernah mengirim uang, kartu hadiah, atau data bank kepada orang yang tidak kamu kenal secara langsung.",
       "insult": "Pesan ini tampak menghina. Kamu tidak perlu menerimanya.",
       "report": "Laporkan {{name}}"
+    },
+    "startersTitle": "Ide untuk pesan pertamamu – ketuk dan sesuaikan",
+    "startersHint": "Memasukkan pertanyaan ke kolom teks. Kamu masih bisa mengubahnya.",
+    "starterGreeting": "Salam {{name}}! ",
+    "starters": {
+      "dayOff_female": "Bagaimana kamu suka menghabiskan hari libur?",
+      "dayOff_male": "Bagaimana kamu suka menghabiskan hari libur?",
+      "faith": "Apa arti iman bagimu dalam kehidupan sehari-hari?",
+      "family": "Seberapa penting keluarga dalam hidupmu?",
+      "children_female": "Bagaimana kamu membayangkan kehidupan keluarga dengan anak?",
+      "children_male": "Bagaimana kamu membayangkan kehidupan keluarga dengan anak?",
+      "future_female": "Di mana kamu melihat dirimu lima tahun lagi?",
+      "future_male": "Di mana kamu melihat dirimu lima tahun lagi?",
+      "home_female": "Di mana kamu paling ingin tinggal nanti?",
+      "home_male": "Di mana kamu paling ingin tinggal nanti?",
+      "work": "Apa yang kamu sukai dari pekerjaanmu?",
+      "travel": "Perjalanan mana yang paling berkesan bagimu?",
+      "marriage": "Apa yang paling penting bagimu dalam pernikahan?",
+      "ramadan_female": "Apa yang paling kamu sukai dari bulan Ramadan?",
+      "ramadan_male": "Apa yang paling kamu sukai dari bulan Ramadan?",
+      "languages_female": "Bahasa apa yang paling sering kamu gunakan di rumah?",
+      "languages_male": "Bahasa apa yang paling sering kamu gunakan di rumah?"
     }
   },
   "profile": {
@@ -1052,5 +1074,82 @@
     "valuesBlocked": "Kamu telah menarik persetujuan untuk data keyakinan. Untuk mengisi kuesioner, berikan persetujuan lagi terlebih dahulu.",
     "openSettings": "Ke data keyakinan",
     "whyCover": "Keteranganmu tentang jilbab/niqab tampil di profilmu dan pria bisa memakainya sebagai filter."
+  },
+  "together": {
+    "title": "Kesamaan kalian",
+    "topics": "Nilai yang sama: {{topics}}",
+    "timing": {
+      "within_6_months": "Kalian berdua ingin menikah dalam 6 bulan ke depan",
+      "within_1_year": "Kalian berdua ingin menikah dalam setahun",
+      "within_2_years": "Kalian berdua ingin menikah dalam 2 tahun"
+    },
+    "languages": "Kalian berdua berbicara {{languages}}",
+    "country": "Kalian berdua tinggal di {{country}}",
+    "nationality": "Kewarganegaraan sama: {{country}}",
+    "relocate": "Kalian berdua siap pindah"
+  },
+  "nikah": {
+    "title": "Pertanyaan sebelum Nikah",
+    "intro": "12 topik ini membantu kalian membicarakan hal penting secara terbuka sebelum menikah. Centang yang sudah kalian bahas. {{name}} melihat centangmu, dan kamu melihat centang {{name}}.",
+    "progress": "Kalian berdua sudah membahas {{count}} dari {{total}} topik",
+    "progressShort": "{{count}}/{{total}}",
+    "meDone": "Sudah dibahas",
+    "otherDone": "{{name}}: sudah dibahas",
+    "otherOpen": "{{name}}: belum",
+    "ended": "Percakapan sudah berakhir. Kamu masih bisa membaca topiknya, tapi tidak bisa mencentang lagi.",
+    "error": "Topik tidak dapat dimuat.",
+    "saveError": "Centang tidak dapat disimpan. Silakan coba lagi.",
+    "openHint": "12 topik yang sebaiknya dibahas sebelum menikah",
+    "privacy": "Hanya kamu dan {{name}} yang melihat centang ini. Apa yang kalian bahas tetap di chat kalian.",
+    "topics": {
+      "faith": {
+        "title": "Iman sehari-hari",
+        "q": "Bagaimana kita menjalani salat, puasa, dan masjid? Apa yang penting bagi kita berdua?"
+      },
+      "family": {
+        "title": "Keluarga dan mertua",
+        "q": "Seberapa sering berhubungan dengan kedua keluarga? Siapa yang ikut memutuskan?"
+      },
+      "children": {
+        "title": "Anak",
+        "q": "Apakah kita ingin anak – kapan dan berapa? Bagaimana kita mendidik mereka?"
+      },
+      "home": {
+        "title": "Tempat tinggal",
+        "q": "Di negara dan kota mana kita ingin tinggal? Rumah sendiri atau bersama keluarga?"
+      },
+      "money": {
+        "title": "Uang dan mahar",
+        "q": "Mahar, penghasilan, pengeluaran, tabungan, utang: bagaimana kita mengaturnya?"
+      },
+      "work": {
+        "title": "Pekerjaan dan pendidikan",
+        "q": "Apakah kita berdua bekerja? Apa yang berubah saat ada anak?"
+      },
+      "roles": {
+        "title": "Tugas rumah tangga",
+        "q": "Siapa mengerjakan apa? Apa yang kita harapkan satu sama lain?"
+      },
+      "conflict": {
+        "title": "Menghadapi konflik",
+        "q": "Bagaimana kita menyelesaikan perselisihan? Kepada siapa kita minta nasihat jika buntu?"
+      },
+      "health": {
+        "title": "Kesehatan",
+        "q": "Adakah masalah kesehatan yang perlu diketahui pihak lain?"
+      },
+      "past": {
+        "title": "Masa lalu",
+        "q": "Pernikahan sebelumnya, anak, atau pengalaman penting: apa yang perlu diketahui pihak lain?"
+      },
+      "lifestyle": {
+        "title": "Keseharian dan waktu luang",
+        "q": "Teman, perjalanan, hobi, ponsel dan media sosial: apa yang penting bagi kita?"
+      },
+      "wedding": {
+        "title": "Nikah dan pesta",
+        "q": "Kapan dan bagaimana akad nikahnya? Seberapa besar pestanya, dan siapa yang hadir?"
+      }
+    }
   }
 }

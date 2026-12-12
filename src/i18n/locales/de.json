@@ -214,6 +214,28 @@
       "money": "Vorsicht: Hier geht es um Geld. Schicke nie Geld, Gutscheine oder Bankdaten an Personen, die du nicht persönlich kennst.",
       "insult": "Diese Nachricht wirkt beleidigend. Du musst dir das nicht gefallen lassen.",
       "report": "{{name}} melden"
+    },
+    "startersTitle": "Ideen für deine erste Nachricht – antippen und anpassen",
+    "startersHint": "Setzt die Frage ins Textfeld. Du kannst sie noch ändern.",
+    "starterGreeting": "Salam {{name}}! ",
+    "starters": {
+      "dayOff_female": "Wie verbringst du am liebsten einen freien Tag?",
+      "dayOff_male": "Wie verbringst du am liebsten einen freien Tag?",
+      "faith": "Was bedeutet dir der Glaube im Alltag?",
+      "family": "Welche Rolle spielt deine Familie in deinem Leben?",
+      "children_female": "Wie stellst du dir ein Familienleben mit Kindern vor?",
+      "children_male": "Wie stellst du dir ein Familienleben mit Kindern vor?",
+      "future_female": "Wo siehst du dich in fünf Jahren?",
+      "future_male": "Wo siehst du dich in fünf Jahren?",
+      "home_female": "Wo möchtest du später am liebsten leben?",
+      "home_male": "Wo möchtest du später am liebsten leben?",
+      "work": "Was gefällt dir an deiner Arbeit?",
+      "travel": "Welche Reise ist dir besonders in Erinnerung geblieben?",
+      "marriage": "Was ist dir in einer Ehe am wichtigsten?",
+      "ramadan_female": "Was magst du am Ramadan am meisten?",
+      "ramadan_male": "Was magst du am Ramadan am meisten?",
+      "languages_female": "Welche Sprache sprichst du zu Hause am meisten?",
+      "languages_male": "Welche Sprache sprichst du zu Hause am meisten?"
     }
   },
   "profile": {
@@ -1052,5 +1074,82 @@
     "valuesBlocked": "Du hast deine Zustimmung zu Glaubensangaben widerrufen. Um den Fragebogen auszufüllen, musst du zuerst wieder zustimmen.",
     "openSettings": "Zu den Glaubensangaben",
     "whyCover": "Deine Angabe zu Kopftuch/Niqab steht in deinem Profil und kann von Männern als Filter genutzt werden."
+  },
+  "together": {
+    "title": "Darin seid ihr euch einig",
+    "topics": "Gleiche Werte bei: {{topics}}",
+    "timing": {
+      "within_6_months": "Ihr möchtet beide in den nächsten 6 Monaten heiraten",
+      "within_1_year": "Ihr möchtet beide innerhalb eines Jahres heiraten",
+      "within_2_years": "Ihr möchtet beide innerhalb von 2 Jahren heiraten"
+    },
+    "languages": "Ihr sprecht beide {{languages}}",
+    "country": "Ihr lebt beide in {{country}}",
+    "nationality": "Gleiche Nationalität: {{country}}",
+    "relocate": "Ihr seid beide bereit umzuziehen"
+  },
+  "nikah": {
+    "title": "Fragen vor der Nikah",
+    "intro": "Diese 12 Themen helfen euch, vor der Ehe offen über das Wichtige zu sprechen. Hake ab, was ihr besprochen habt. {{name}} sieht deine Häkchen, du siehst die von {{name}}.",
+    "progress": "{{count}} von {{total}} Themen habt ihr beide besprochen",
+    "progressShort": "{{count}}/{{total}}",
+    "meDone": "Besprochen",
+    "otherDone": "{{name}}: besprochen",
+    "otherOpen": "{{name}}: noch offen",
+    "ended": "Das Gespräch ist beendet. Du kannst die Themen noch lesen, aber nichts mehr abhaken.",
+    "error": "Die Themen konnten nicht geladen werden.",
+    "saveError": "Das Häkchen konnte nicht gespeichert werden. Bitte versuch es noch einmal.",
+    "openHint": "12 Themen, die ihr vor der Ehe besprechen solltet",
+    "privacy": "Nur du und {{name}} seht diese Häkchen. Was ihr besprecht, bleibt in eurem Chat.",
+    "topics": {
+      "faith": {
+        "title": "Glaube im Alltag",
+        "q": "Wie leben wir Gebet, Fasten und Moschee? Was ist uns gemeinsam wichtig?"
+      },
+      "family": {
+        "title": "Familie und Schwiegerfamilie",
+        "q": "Wie viel Kontakt zu beiden Familien? Wer redet bei Entscheidungen mit?"
+      },
+      "children": {
+        "title": "Kinder",
+        "q": "Wünschen wir uns Kinder – wann und wie viele? Wie erziehen wir sie?"
+      },
+      "home": {
+        "title": "Wohnort",
+        "q": "In welchem Land und welcher Stadt wollen wir leben? Eigene Wohnung oder bei der Familie?"
+      },
+      "money": {
+        "title": "Geld und Mahr",
+        "q": "Mahr, Einkommen, Ausgaben, Sparen, Schulden: Wie regeln wir das?"
+      },
+      "work": {
+        "title": "Beruf und Ausbildung",
+        "q": "Arbeiten wir beide? Was ändert sich, wenn Kinder kommen?"
+      },
+      "roles": {
+        "title": "Aufgaben im Haushalt",
+        "q": "Wer übernimmt welche Aufgaben? Was erwarten wir voneinander?"
+      },
+      "conflict": {
+        "title": "Umgang mit Streit",
+        "q": "Wie lösen wir Konflikte? Wen fragen wir um Rat, wenn wir nicht weiterkommen?"
+      },
+      "health": {
+        "title": "Gesundheit",
+        "q": "Gibt es gesundheitliche Themen, die der andere wissen sollte?"
+      },
+      "past": {
+        "title": "Vergangenheit",
+        "q": "Frühere Ehe, Kinder oder wichtige Erlebnisse: Was sollte der andere wissen?"
+      },
+      "lifestyle": {
+        "title": "Alltag und Freizeit",
+        "q": "Freunde, Reisen, Hobbys, Handy und soziale Medien: Was ist uns wichtig?"
+      },
+      "wedding": {
+        "title": "Nikah und Hochzeit",
+        "q": "Wann und wie soll die Nikah sein? Wie gross die Feier, wer ist dabei?"
+      }
+    }
   }
 }

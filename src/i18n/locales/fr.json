@@ -214,6 +214,28 @@
       "money": "Attention : il est question d’argent. N’envoie jamais d’argent, de cartes cadeaux ou de coordonnées bancaires à des personnes que tu ne connais pas en vrai.",
       "insult": "Ce message semble insultant. Tu n’as pas à l’accepter.",
       "report": "Signaler {{name}}"
+    },
+    "startersTitle": "Idées pour ton premier message – touche et adapte",
+    "startersHint": "Place la question dans le champ de texte. Tu peux encore la modifier.",
+    "starterGreeting": "Salam {{name}} ! ",
+    "starters": {
+      "dayOff_female": "Comment aimes-tu passer un jour de repos ?",
+      "dayOff_male": "Comment aimes-tu passer un jour de repos ?",
+      "faith": "Que représente la foi pour toi au quotidien ?",
+      "family": "Quelle place ta famille a-t-elle dans ta vie ?",
+      "children_female": "Comment imagines-tu la vie de famille avec des enfants ?",
+      "children_male": "Comment imagines-tu la vie de famille avec des enfants ?",
+      "future_female": "Où te vois-tu dans cinq ans ?",
+      "future_male": "Où te vois-tu dans cinq ans ?",
+      "home_female": "Où aimerais-tu vivre plus tard ?",
+      "home_male": "Où aimerais-tu vivre plus tard ?",
+      "work": "Qu'est-ce qui te plaît dans ton travail ?",
+      "travel": "Quel voyage t'a le plus marqué(e) ?",
+      "marriage": "Qu'est-ce qui compte le plus pour toi dans un mariage ?",
+      "ramadan_female": "Qu'est-ce que tu aimes le plus pendant le Ramadan ?",
+      "ramadan_male": "Qu'est-ce que tu aimes le plus pendant le Ramadan ?",
+      "languages_female": "Quelle langue parles-tu le plus à la maison ?",
+      "languages_male": "Quelle langue parles-tu le plus à la maison ?"
     }
   },
   "profile": {
@@ -1052,5 +1074,82 @@
     "valuesBlocked": "Tu as retiré ton consentement aux données sur la foi. Pour remplir le questionnaire, tu dois d’abord le redonner.",
     "openSettings": "Vers les données sur la foi",
     "whyCover": "Ton indication sur le foulard/niqab figure dans ton profil et les hommes peuvent l’utiliser comme filtre."
+  },
+  "together": {
+    "title": "Ce qui vous rapproche",
+    "topics": "Mêmes valeurs sur : {{topics}}",
+    "timing": {
+      "within_6_months": "Vous souhaitez tous les deux vous marier dans les 6 prochains mois",
+      "within_1_year": "Vous souhaitez tous les deux vous marier d'ici un an",
+      "within_2_years": "Vous souhaitez tous les deux vous marier d'ici 2 ans"
+    },
+    "languages": "Vous parlez tous les deux {{languages}}",
+    "country": "Vous vivez tous les deux en/au {{country}}",
+    "nationality": "Même nationalité : {{country}}",
+    "relocate": "Vous êtes tous les deux prêts à déménager"
+  },
+  "nikah": {
+    "title": "Questions avant le Nikah",
+    "intro": "Ces 12 thèmes vous aident à parler ouvertement de l'essentiel avant le mariage. Coche ce dont vous avez parlé. {{name}} voit tes coches et tu vois celles de {{name}}.",
+    "progress": "Vous avez parlé tous les deux de {{count}} thèmes sur {{total}}",
+    "progressShort": "{{count}}/{{total}}",
+    "meDone": "Discuté",
+    "otherDone": "{{name}} : discuté",
+    "otherOpen": "{{name}} : pas encore",
+    "ended": "La conversation est terminée. Tu peux encore lire les thèmes, mais plus rien cocher.",
+    "error": "Les thèmes n'ont pas pu être chargés.",
+    "saveError": "La coche n'a pas pu être enregistrée. Réessaie.",
+    "openHint": "12 thèmes à aborder avant le mariage",
+    "privacy": "Seuls toi et {{name}} voyez ces coches. Ce dont vous parlez reste dans votre chat.",
+    "topics": {
+      "faith": {
+        "title": "La foi au quotidien",
+        "q": "Comment vivons-nous la prière, le jeûne et la mosquée ? Qu'est-ce qui compte pour nous deux ?"
+      },
+      "family": {
+        "title": "Famille et belle-famille",
+        "q": "Quel contact avec les deux familles ? Qui participe aux décisions ?"
+      },
+      "children": {
+        "title": "Enfants",
+        "q": "Voulons-nous des enfants – quand et combien ? Comment les élever ?"
+      },
+      "home": {
+        "title": "Lieu de vie",
+        "q": "Dans quel pays et quelle ville vivre ? Logement à nous ou avec la famille ?"
+      },
+      "money": {
+        "title": "Argent et mahr",
+        "q": "Mahr, revenus, dépenses, épargne, dettes : comment les gérer ?"
+      },
+      "work": {
+        "title": "Travail et études",
+        "q": "Travaillons-nous tous les deux ? Qu'est-ce qui change avec des enfants ?"
+      },
+      "roles": {
+        "title": "Tâches ménagères",
+        "q": "Qui s'occupe de quoi ? Qu'attendons-nous l'un de l'autre ?"
+      },
+      "conflict": {
+        "title": "Gérer les conflits",
+        "q": "Comment résoudre nos désaccords ? À qui demander conseil si nous bloquons ?"
+      },
+      "health": {
+        "title": "Santé",
+        "q": "Y a-t-il des questions de santé que l'autre devrait connaître ?"
+      },
+      "past": {
+        "title": "Le passé",
+        "q": "Mariage précédent, enfants ou événements importants : que doit savoir l'autre ?"
+      },
+      "lifestyle": {
+        "title": "Quotidien et loisirs",
+        "q": "Amis, voyages, loisirs, téléphone et réseaux sociaux : qu'est-ce qui compte pour nous ?"
+      },
+      "wedding": {
+        "title": "Nikah et mariage",
+        "q": "Quand et comment faire le Nikah ? Quelle taille pour la fête, et qui sera là ?"
+      }
+    }
   }
 }

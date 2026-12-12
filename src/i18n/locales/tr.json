@@ -214,6 +214,28 @@
       "money": "Dikkat: Konu para. Şahsen tanımadığın kişilere asla para, hediye kartı veya banka bilgisi gönderme.",
       "insult": "Bu mesaj hakaret içeriyor gibi görünüyor. Buna katlanmak zorunda değilsin.",
       "report": "{{name}} kişisini bildir"
+    },
+    "startersTitle": "İlk mesajın için fikirler – dokun ve düzenle",
+    "startersHint": "Soruyu yazı alanına ekler. Hâlâ değiştirebilirsin.",
+    "starterGreeting": "Selam {{name}}! ",
+    "starters": {
+      "dayOff_female": "Boş bir gününü en çok nasıl geçirmeyi seversin?",
+      "dayOff_male": "Boş bir gününü en çok nasıl geçirmeyi seversin?",
+      "faith": "Günlük hayatta inanç senin için ne ifade ediyor?",
+      "family": "Ailen hayatında nasıl bir yere sahip?",
+      "children_female": "Çocuklu bir aile hayatını nasıl hayal ediyorsun?",
+      "children_male": "Çocuklu bir aile hayatını nasıl hayal ediyorsun?",
+      "future_female": "Beş yıl sonra kendini nerede görüyorsun?",
+      "future_male": "Beş yıl sonra kendini nerede görüyorsun?",
+      "home_female": "İleride en çok nerede yaşamak istersin?",
+      "home_male": "İleride en çok nerede yaşamak istersin?",
+      "work": "İşinde en çok neyi seviyorsun?",
+      "travel": "Hangi seyahat aklında en çok kaldı?",
+      "marriage": "Bir evlilikte senin için en önemli şey ne?",
+      "ramadan_female": "Ramazan'da en çok neyi seversin?",
+      "ramadan_male": "Ramazan'da en çok neyi seversin?",
+      "languages_female": "Evde en çok hangi dili konuşuyorsun?",
+      "languages_male": "Evde en çok hangi dili konuşuyorsun?"
     }
   },
   "profile": {
@@ -1052,5 +1074,82 @@
     "valuesBlocked": "İnanç bilgileri için onayını geri aldın. Anketi doldurmak için önce tekrar onay vermelisin.",
     "openSettings": "İnanç bilgilerine git",
     "whyCover": "Başörtüsü/peçe bilgin profilinde görünür ve erkekler bunu filtre olarak kullanabilir."
+  },
+  "together": {
+    "title": "Ortak noktalarınız",
+    "topics": "Aynı değerler: {{topics}}",
+    "timing": {
+      "within_6_months": "İkiniz de önümüzdeki 6 ay içinde evlenmek istiyorsunuz",
+      "within_1_year": "İkiniz de bir yıl içinde evlenmek istiyorsunuz",
+      "within_2_years": "İkiniz de 2 yıl içinde evlenmek istiyorsunuz"
+    },
+    "languages": "İkiniz de {{languages}} konuşuyorsunuz",
+    "country": "İkiniz de {{country}} ülkesinde yaşıyorsunuz",
+    "nationality": "Aynı uyruk: {{country}}",
+    "relocate": "İkiniz de taşınmaya açıksınız"
+  },
+  "nikah": {
+    "title": "Nikâhtan önce sorular",
+    "intro": "Bu 12 konu, evlilikten önce önemli şeyleri açıkça konuşmanıza yardımcı olur. Konuştuklarınızı işaretle. {{name}} senin işaretlerini görür, sen de {{name}} kişisinin işaretlerini görürsün.",
+    "progress": "{{total}} konudan {{count}} tanesini ikiniz de konuştunuz",
+    "progressShort": "{{count}}/{{total}}",
+    "meDone": "Konuşuldu",
+    "otherDone": "{{name}}: konuşuldu",
+    "otherOpen": "{{name}}: henüz değil",
+    "ended": "Sohbet sona erdi. Konuları okuyabilirsin ama artık işaretleyemezsin.",
+    "error": "Konular yüklenemedi.",
+    "saveError": "İşaret kaydedilemedi. Lütfen tekrar dene.",
+    "openHint": "Evlilikten önce konuşulması gereken 12 konu",
+    "privacy": "Bu işaretleri sadece sen ve {{name}} görür. Konuştuklarınız sohbetinizde kalır.",
+    "topics": {
+      "faith": {
+        "title": "Günlük hayatta inanç",
+        "q": "Namazı, orucu ve camiyi nasıl yaşıyoruz? Bizim için birlikte ne önemli?"
+      },
+      "family": {
+        "title": "Aile ve kayın aile",
+        "q": "İki aileyle ne kadar görüşelim? Kararlarda kimin sözü olsun?"
+      },
+      "children": {
+        "title": "Çocuklar",
+        "q": "Çocuk istiyor muyuz – ne zaman ve kaç tane? Onları nasıl yetiştireceğiz?"
+      },
+      "home": {
+        "title": "Yaşanacak yer",
+        "q": "Hangi ülkede ve şehirde yaşamak istiyoruz? Ayrı ev mi, aileyle mi?"
+      },
+      "money": {
+        "title": "Para ve mehir",
+        "q": "Mehir, gelir, harcama, birikim, borç: bunları nasıl düzenleyeceğiz?"
+      },
+      "work": {
+        "title": "İş ve eğitim",
+        "q": "İkimiz de çalışacak mıyız? Çocuklar olunca ne değişir?"
+      },
+      "roles": {
+        "title": "Ev işleri",
+        "q": "Kim hangi işi üstlenecek? Birbirimizden ne bekliyoruz?"
+      },
+      "conflict": {
+        "title": "Tartışmalarla başa çıkmak",
+        "q": "Anlaşmazlıkları nasıl çözeriz? Takıldığımızda kime danışırız?"
+      },
+      "health": {
+        "title": "Sağlık",
+        "q": "Karşı tarafın bilmesi gereken sağlık konuları var mı?"
+      },
+      "past": {
+        "title": "Geçmiş",
+        "q": "Önceki evlilik, çocuklar veya önemli yaşanmışlıklar: karşı taraf neyi bilmeli?"
+      },
+      "lifestyle": {
+        "title": "Günlük hayat ve boş zaman",
+        "q": "Arkadaşlar, seyahat, hobiler, telefon ve sosyal medya: bizim için ne önemli?"
+      },
+      "wedding": {
+        "title": "Nikâh ve düğün",
+        "q": "Nikâh ne zaman ve nasıl olsun? Düğün ne büyüklükte, kimler olacak?"
+      }
+    }
   }
 }

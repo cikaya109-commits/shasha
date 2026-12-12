@@ -19,12 +19,18 @@ import { PlaceholderCard } from '@/components/AppScreen';
 import { Background } from '@/components/Background';
 import { BlockDialog } from '@/components/BlockDialog';
 import { EndConversationDialog } from '@/components/EndConversationDialog';
+import { CommonGroundCard } from '@/components/CommonGround';
 import { ShieldIcon } from '@/components/icons';
+import { NikahLink } from '@/components/NikahLink';
 import { LinkButton } from '@/components/ui';
 import { VoiceBubble } from '@/components/VoiceBubble';
 import { aboutMe, aboutOther } from '@/i18n/gender';
 import { isRTL, type Language } from '@/i18n/languages';
 import { useAuth } from '@/lib/auth';
+import { commonGround } from '@/lib/commonGround';
+import { useFeatures } from '@/lib/features';
+import { bothDone, loadNikah } from '@/lib/nikah';
+import { pickStarters } from '@/lib/starters';
 import {
   dayKey,
   getPartnerRead,
@@ -311,6 +317,17 @@ export default function Chat() {
     return out.reverse();
   }, [messages, lang, t]);
 
+  // Neue Hilfen (einzeln abschaltbar in app_config «features»)
+  const features = useFeatures();
+  const common = useMemo(() => (profile && match ? commonGround(profile, match) : []), [profile, match]);
+  const starters = useMemo(() => pickStarters(matchId, common), [matchId, common]);
+  const [nikahDone, setNikahDone] = useState<number | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      if (features.nikah_guide && matchId) loadNikah(matchId).then((st) => setNikahDone(st ? bothDone(st) : null));
+    }, [features.nikah_guide, matchId]),
+  );
+
   if (loading) return null;
   if (!registered) return <Redirect href="/" />;
   if (!complete) return <Redirect href="/setup" />;
@@ -418,6 +435,7 @@ export default function Chat() {
             </Svg>
           </Pressable>
         </View>
+        {features.nikah_guide && match && match.status !== 'waiting' ? <NikahLink matchId={matchId} done={nikahDone} compact /> : null}
       </SafeAreaView>
 
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -462,7 +480,10 @@ export default function Chat() {
             ListFooterComponent={loadingOlder ? <ActivityIndicator color={app.accent} style={{ marginVertical: 12 }} /> : undefined}
             ListEmptyComponent={
               <View style={[styles.empty, { transform: [{ scaleY: -1 }] }]}>
-                <PlaceholderCard heading={t('chat.emptyTitle')} text={t('chat.empty', ctx)} />
+                <View style={{ gap: 12 }}>
+                  {features.common_ground ? <CommonGroundCard items={common} /> : null}
+                  <PlaceholderCard heading={t('chat.emptyTitle')} text={t('chat.empty', ctx)} />
+                </View>
               </View>
             }
           />
@@ -472,6 +493,22 @@ export default function Chat() {
           <SafeAreaView edges={['bottom']} style={{ backgroundColor: app.surface }}>
             {daysLeft !== null && match.ends_at ? (
               <Text accessibilityRole="alert" style={[styles.rule, { color: app.accent }]}>{t('focus.endsOn', { date: dateText(match.ends_at) })}</Text>
+            ) : null}
+            {features.starters && !preview && !draft && messages && !messages.some((m) => m.sender_id === me) ? (
+              <View style={styles.starters}>
+                <Text style={[styles.startersTitle, { color: app.textMuted, textAlign: rtl ? 'right' : 'left' }]}>{t('chat.startersTitle')}</Text>
+                {starters.map((k) => (
+                  <Pressable
+                    key={k}
+                    accessibilityRole="button"
+                    accessibilityHint={t('chat.startersHint')}
+                    onPress={() => setDraft(`${t('chat.starterGreeting', { name: match.first_name })}${t(`chat.starters.${k}`, ctx)}`.slice(0, MESSAGE_MAX))}
+                    style={({ pressed }) => [styles.starter, { borderColor: app.accent, opacity: pressed ? 0.6 : 1 }]}
+                  >
+                    <Text style={[styles.starterText, { color: app.accent, textAlign: rtl ? 'right' : 'left' }]}>{t(`chat.starters.${k}`, ctx)}</Text>
+                  </Pressable>
+                ))}
+              </View>
             ) : null}
             {messages && messages.filter((m) => m.sender_id === me).length < 3 ? (
               <Text style={[styles.rule, { color: app.textMuted }]}>{t('chat.rule')}</Text>
@@ -693,6 +730,10 @@ const styles = StyleSheet.create({
   flagText: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
   flagLink: { fontFamily: fonts.bodySemiBold, fontSize: 13, lineHeight: 18, textDecorationLine: 'underline' },
   tips: { borderWidth: 1, borderRadius: 16, padding: 14, gap: 6, marginTop: 10 },
+  starters: { paddingHorizontal: 16, paddingTop: 10, gap: 8 },
+  startersTitle: { fontFamily: fonts.bodySemiBold, fontSize: 13, lineHeight: 18 },
+  starter: { borderWidth: 1.5, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 9 },
+  starterText: { fontFamily: fonts.bodyMedium, fontSize: 14, lineHeight: 20 },
   tipsHead: { alignItems: 'center', gap: 8 },
   tipsTitle: { fontFamily: fonts.bodySemiBold, fontSize: 15, lineHeight: 20, flex: 1 },
   tipText: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20 },
