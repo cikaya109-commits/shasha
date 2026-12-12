@@ -796,9 +796,13 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
   Steht auch im Daten-Export. Schalter `screenshot_notice` (an).
 - **Aufnahme-Sperre**: Schalter `block_capture` (aus). Achtung: Das iPhone sperrt Bildschirmfotos und
   Bildschirm-Aufnahmen nur **zusammen** – «nur Aufnahmen sperren» gibt es bei Apple nicht.
-- **Gesichter nicht abschneiden**: Fotos werden beim Zuschneiden oben gehalten statt mittig
-  (`src/lib/focusCrop.ts`, `FocusImage`). Vergleich: `docs/design/vergleich/foto-ausschnitt.png`.
-- Tests: jest 536/536, DB 172/172 (neu: 270_bildschirmfoto).
+- **Gesichter nicht abschneiden**: Fotos werden wie bisher mittig zugeschnitten. Nur wenn dabei
+  der Kopf (oder das Kinn) abgeschnitten würde, rückt das Bild gerade so weit wie nötig
+  (`src/lib/focusCrop.ts`, `FocusImage`). Die Lage des Gesichts kommt von der Bildprüfung
+  (Sightengine) und steht in `photos.face_top / face_bottom`; ältere Fotos werden von der
+  stündlichen Nachprüfung einmal nachgetragen (`face_checked_at`). Ohne Angabe: mittig.
+  Vergleich: `docs/design/vergleich/foto-ausschnitt.png`. Kommt per Update (kein Build nötig).
+- Tests: jest 543/543, DB 174/174 (neu: 270_bildschirmfoto, 280_gesicht_position).
 - **Wichtig:** app.json und neue Bausteine geändert → OTA-Updates erreichen den alten Build nicht mehr.
   Neuer Build nötig: `eas build -p ios --profile production`, dann `eas submit`.
 - Sicherheits-Check: keine neuen Geheimnisse; neue Tabelle ohne direkten Zugriff, nur über geprüfte Funktionen.

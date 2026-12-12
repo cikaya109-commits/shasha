@@ -43,9 +43,21 @@ export type AccessRow = {
   status: string;
   full_path: string | null;
   blur_path: string | null;
+  face_top?: number | null;
+  face_bottom?: number | null;
 };
 
-export type PhotoLink = { owner: string; id: string; position: number; status: string; full: string | null; blur: string | null };
+export type PhotoLink = {
+  owner: string;
+  id: string;
+  position: number;
+  status: string;
+  full: string | null;
+  blur: string | null;
+  /** Lage des Gesichts (0 = oben, 1 = unten), null = unbekannt */
+  faceTop: number | null;
+  faceBottom: number | null;
+};
 
 /** Freigabe-Zeilen und signierte Links zusammenführen. */
 export function combine(rows: AccessRow[], fullLinks: Map<string, string>, blurLinks: Map<string, string>): PhotoLink[] {
@@ -56,6 +68,8 @@ export function combine(rows: AccessRow[], fullLinks: Map<string, string>, blurL
     status: r.status,
     full: r.full_path ? fullLinks.get(r.full_path) ?? null : null,
     blur: r.blur_path ? blurLinks.get(r.blur_path) ?? null : null,
+    faceTop: r.face_top ?? null,
+    faceBottom: r.face_bottom ?? null,
   }));
 }
 

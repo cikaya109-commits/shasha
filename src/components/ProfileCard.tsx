@@ -10,6 +10,7 @@ import { countryName, flagOf, LANGUAGE_OPTIONS } from '@/lib/places';
 import type { ShownEndorsement } from '@/lib/tazkiya';
 import { compactPhotoHeight } from '@/lib/layout';
 import { FocusImage } from '@/components/FocusImage';
+import { faceOf } from '@/lib/focusCrop';
 import { useTheme } from '@/theme/ThemeContext';
 import { brand, fonts, type Gender } from '@/theme/tokens';
 
@@ -73,7 +74,7 @@ export function ProfileCard({ card, gender, photos, photosLoading, onInterest, b
           onPress={() => photos.length > 1 && setIndex((i) => (i + 1) % photos.length)}
           style={[styles.photo, compactPhoto ? { aspectRatio: undefined, height: compactPhotoHeight(windowHeight) } : null, { backgroundColor: app.border }]}
         >
-          {uri ? <FocusImage uri={uri} /> : null}
+          {uri ? <FocusImage uri={uri} face={faceOf(photo)} /> : null}
           {photosLoading && !uri ? <ActivityIndicator color={app.accent} /> : null}
           <View style={styles.badges}>
             {card.is_demo ? <Badge label={t('discover.demo')} /> : null}

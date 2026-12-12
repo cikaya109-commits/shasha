@@ -24,6 +24,7 @@ import {
 } from './logic.ts';
 import {
   decidePhoto,
+  faceSpan,
   MAX_CHECK_ATTEMPTS,
   orderAfterDelete,
   parseCheckResponse,
@@ -70,6 +71,9 @@ type CheckColumns = {
   moderation_reason: string | null;
   has_face: boolean | null;
   moderation_checked_at: string | null;
+  face_top?: number | null;
+  face_bottom?: number | null;
+  face_checked_at?: string | null;
 };
 
 /** Prüfergebnis in die Spalten der Tabelle photos übersetzen. */
@@ -78,15 +82,16 @@ function toColumns(result: Awaited<ReturnType<typeof checkImage>>, isMain: boole
   const d = decidePhoto(result.check, { isMain, cover });
   const now = new Date().toISOString();
   if (d.action === 'reject') return { reject: d.reason };
-  if (d.action === 'pending') return { moderation_status: 'pending', moderation_reason: 'review', has_face: d.hasFace, moderation_checked_at: now };
-  return { moderation_status: 'approved', moderation_reason: null, has_face: d.hasFace, moderation_checked_at: now };
+  const span = { ...(faceSpan(result.check.faces) ?? { face_top: null, face_bottom: null }), face_checked_at: now };
+  if (d.action === 'pending') return { moderation_status: 'pending', moderation_reason: 'review', has_face: d.hasFace, moderation_checked_at: now, ...span };
+  return { moderation_status: 'approved', moderation_reason: null, has_face: d.hasFace, moderation_checked_at: now, ...span };
 }
 
 /**
  * Fotos nachprüfen, die noch nie geprüft wurden (Prüfdienst war nicht erreichbar oder Foto ist
  * älter als die Bildprüfung). Wird etwas nachträglich abgelehnt, bleibt es nur für die Person sichtbar.
  */
-async function recheck(filter: { userId?: string }, limit: number): Promise<{ found: number; checked: number; errors: string[] }> {
+async function recheck(filter: { userId?: string }, limit: number): Promise<{ found: number; checked: number; errors: string[]; faces?: number }> {
   let q = admin
     .from('photos')
     .select('id, user_id, position, path_full, check_attempts')
@@ -122,7 +127,40 @@ async function recheck(filter: { userId?: string }, limit: number): Promise<{ fo
     if (!('reject' in cols) && cols.moderation_reason === 'unchecked') continue;
     done++;
   }
-  return { found: rows?.length ?? 0, checked: done, errors };
+  if (filter.userId) return { found: rows?.length ?? 0, checked: done, errors };
+  const faces = await backfillFaces(10).catch((e) => {
+    console.error('faces', e instanceof Error ? e.message : e);
+    return 0;
+  });
+  return { found: rows?.length ?? 0, checked: done, errors, faces };
+}
+
+/** Ältere, freigegebene Fotos: einmal nachschauen, wo das Gesicht ist (Freigabe bleibt unverändert). */
+async function backfillFaces(limit: number): Promise<number> {
+  const { data: rows, error } = await admin
+    .from('photos')
+    .select('id, path_full')
+    .eq('moderation_status', 'approved')
+    .is('face_checked_at', null)
+    .order('created_at')
+    .limit(limit);
+  if (error) console.error('faces query', error.message);
+  let n = 0;
+  for (const row of rows ?? []) {
+    const { data: file } = await admin.storage.from('photos-full').download(row.path_full);
+    if (!file) continue;
+    const result = await checkImage(new Uint8Array(await file.arrayBuffer()));
+    const span = result.ok ? faceSpan(result.check.faces) : null;
+    // Nur bei einer Antwort als erledigt markieren; ohne Netz nächste Stunde nochmals
+    if (!result.ok && result.error === 'network') continue;
+    const { error: upError } = await admin
+      .from('photos')
+      .update({ face_top: span?.face_top ?? null, face_bottom: span?.face_bottom ?? null, face_checked_at: new Date().toISOString() })
+      .eq('id', row.id);
+    if (upError) console.error('faces update', upError.message);
+    else n++;
+  }
+  return n;
 }
 
 /** Vergleich in konstanter Zeit (für den Dienstschlüssel). */

@@ -119,3 +119,19 @@ export function orderAfterDelete<T extends { id: string; position: number; has_f
   }
   return sorted.map((r, i) => ({ id: r.id, position: i }));
 }
+
+/**
+ * Wo ist das Gesicht? Ober- und Unterkante (0 = oben, 1 = unten) des grössten erkannten Gesichts.
+ * Damit kann die App mittig zuschneiden und nur rücken, wenn sonst der Kopf fehlt.
+ */
+export function faceSpan(faces: unknown): { face_top: number; face_bottom: number } | null {
+  if (!Array.isArray(faces)) return null;
+  let best: { top: number; bottom: number; area: number } | null = null;
+  for (const f of faces as Record<string, unknown>[]) {
+    const [x1, y1, x2, y2] = [f?.x1, f?.y1, f?.x2, f?.y2].map(Number);
+    if (![x1, y1, x2, y2].every((v) => Number.isFinite(v) && v >= 0 && v <= 1) || y2 <= y1 || x2 <= x1) continue;
+    const area = (x2 - x1) * (y2 - y1);
+    if (!best || area > best.area) best = { top: y1, bottom: y2, area };
+  }
+  return best ? { face_top: Math.round(best.top * 1000) / 1000, face_bottom: Math.round(best.bottom * 1000) / 1000 } : null;
+}

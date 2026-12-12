@@ -40,7 +40,7 @@ describe('Foto-Links: Ergebnis zusammensetzen', () => {
   const links = combine(rows, full, blur);
 
   it('ohne Freigabe keine scharfe Version, auch wenn ein Link existiert', () => {
-    expect(links.find((l) => l.id === 'p3')).toEqual({ owner: B, id: 'p3', position: 0, status: 'approved', full: null, blur: 'B3' });
+    expect(links.find((l) => l.id === 'p3')).toEqual({ owner: B, id: 'p3', position: 0, status: 'approved', full: null, blur: 'B3', faceTop: null, faceBottom: null });
   });
   it('eigene Fotos sortiert nach Position, fremde nicht dabei', () => {
     expect(toMyPhotos(links, A).map((p) => [p.id, p.fullUrl, p.blurUrl])).toEqual([

@@ -155,3 +155,16 @@ describe('Bildprüfung in der App', () => {
     expect(mainPhotoNotice([{ position: 0, status: 'rejected' }])).toBe('rejected');
   });
 });
+
+import { faceSpan } from '../supabase/functions/photos/moderation';
+describe('Gesichtslage', () => {
+  it('nimmt das grösste Gesicht', () => {
+    expect(faceSpan([{ x1: 0.1, y1: 0.1, x2: 0.2, y2: 0.2 }, { x1: 0.3, y1: 0.15, x2: 0.7, y2: 0.45 }])).toEqual({ face_top: 0.15, face_bottom: 0.45 });
+  });
+  it('keine oder kaputte Angaben → null', () => {
+    expect(faceSpan([])).toBeNull();
+    expect(faceSpan(null)).toBeNull();
+    expect(faceSpan([{ x1: 0.1, y1: 0.5, x2: 0.2, y2: 0.4 }])).toBeNull();
+    expect(faceSpan([{ x1: 'a', y1: 0, x2: 1, y2: 1 }])).toBeNull();
+  });
+});

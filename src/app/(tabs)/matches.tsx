@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
 import { FocusImage } from '@/components/FocusImage';
+import { faceOf, type FaceSpan } from '@/lib/focusCrop';
 import { AwardIcon, LockIcon, PersonIcon, VerifiedIcon } from '@/components/icons';
 import { LinkButton } from '@/components/ui';
 import { aboutMe, aboutOther } from '@/i18n/gender';
@@ -26,7 +27,7 @@ export default function Matches() {
   const align = isRTL(i18n.language as Language) ? 'right' : 'left';
   const [list, setList] = useState<Match[] | null>(null);
   const [error, setError] = useState(false);
-  const [covers, setCovers] = useState<Record<string, string | null>>({});
+  const [covers, setCovers] = useState<Record<string, { uri: string | null; face: FaceSpan }>>({});
   const [focusMax, setFocusMax] = useState(DEFAULT_FOCUS_MAX);
   useEffect(() => {
     loadFocusMax().then(setFocusMax);
@@ -48,10 +49,10 @@ export default function Matches() {
     const owners = res.matches.map((m) => m.id).slice(0, 30);
     if (owners.length === 0) return;
     const links = await loadPhotoLinks(owners);
-    const out: Record<string, string | null> = {};
+    const out: Record<string, { uri: string | null; face: FaceSpan }> = {};
     for (const id of owners) {
       const cover = links.filter((l) => l.owner === id).sort((a, b) => a.position - b.position)[0];
-      out[id] = cover?.full ?? cover?.blur ?? null;
+      out[id] = { uri: cover?.full ?? cover?.blur ?? null, face: faceOf(cover) };
     }
     setCovers(out);
   }, []);
@@ -134,7 +135,7 @@ export default function Matches() {
           </View>
           {list.map((m) => {
             const soon = silenceDaysLeft(m) !== null;
-            const uri = covers[m.id];
+            const uri = covers[m.id]?.uri;
             const fresh = !m.last_message_at && isFreshMatch(m.matched_at);
             return (
               <Pressable
@@ -150,7 +151,7 @@ export default function Matches() {
               >
                 <View style={[styles.photo, { backgroundColor: fresh ? brand.navy : '#E8EEFB' }]}>
                   {uri ? (
-                    <FocusImage uri={uri} />
+                    <FocusImage uri={uri} face={covers[m.id]?.face ?? null} />
                   ) : (
                     <Text style={[styles.initial, { color: fresh ? '#FFFFFF' : brand.navy }]}>{m.first_name.slice(0, 1).toUpperCase()}</Text>
                   )}

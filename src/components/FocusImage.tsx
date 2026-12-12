@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Image, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
-import { focusCrop } from '@/lib/focusCrop';
+import { focusCrop, type FaceSpan } from '@/lib/focusCrop';
 
-/** Füllt den Rahmen wie «cover», schneidet aber oben weniger ab (Gesichter bleiben drin). */
-export function FocusImage({ uri }: { uri: string }) {
+/** Füllt den Rahmen wie «cover» (mittig); ist die Gesichtslage bekannt, bleibt der ganze Kopf im Bild. */
+export function FocusImage({ uri, face = null }: { uri: string; face?: FaceSpan }) {
   const [box, setBox] = useState({ width: 0, height: 0 });
   const [img, setImg] = useState<{ width: number; height: number } | null>(null);
 
@@ -26,7 +26,7 @@ export function FocusImage({ uri }: { uri: string }) {
     setBox((b) => (b.width === width && b.height === height ? b : { width, height }));
   };
 
-  const pos = img && box.width ? focusCrop(box, img) : null;
+  const pos = img && box.width ? focusCrop(box, img, face) : null;
   return (
     <View style={styles.fill} onLayout={onLayout} pointerEvents="none">
       {pos ? (
