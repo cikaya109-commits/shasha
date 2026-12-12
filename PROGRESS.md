@@ -771,4 +771,5 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 ## Google Play Console (12.12.2026)
 - Entwicklerkonto als Organisation erstellt (Login: Firmen-Google-Konto, nicht privat), Entwicklername «UniCKat Aesthetics GmbH», Gebühr bezahlt. Ausweis-/D-U-N-S-Prüfung durch Google kann einige Tage dauern.
 - Versehentlich gestartete Google-Workspace-Testversion gekündigt (keine Zahlungsmethode, keine DNS-Änderung).
+- Prüfung pausiert: Handelsregisterauszug bestellt (wartet auf Post). Danach weiter mit: Identität, Händlerstatus (Händlerkonto, öffentlich nur Firmen-Kontakt), Website unickataesthetics.ch über Search Console (URL-Präfix; MX nie anfassen), Telefon.
 - Offen Android: App in der Play Console anlegen, Firebase (Push), Gold-Abos bei Google + RevenueCat, erster Android-Test-Build, Datensicherheit-Formular.
