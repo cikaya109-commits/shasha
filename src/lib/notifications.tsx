@@ -12,6 +12,7 @@ import { useAuth } from './auth';
 import type { Message } from './chat';
 import { bannerPreview, getActiveChat, loadInboxCount, onInboxChange, shouldShowBanner, subscribeInbox, type BannerPreview } from './inbox';
 import { findMatch, loadMatches } from './matches';
+import { setAppBadge } from './push';
 
 export const BANNER_MS = 6000;
 
@@ -93,6 +94,11 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
   }, []);
+
+  // Rote Zahl auf dem App-Symbol = Zahl im Tab «Matches» (nach dem Abmelden 0)
+  useEffect(() => {
+    setAppBadge(on ? count : 0);
+  }, [on, count]);
 
   const open = () => {
     if (!banner) return;

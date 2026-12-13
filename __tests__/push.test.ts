@@ -1,5 +1,5 @@
 import { pushLanguage, safePushUrl, shouldOfferPush } from '../src/lib/push';
-import { buildNotification, deadTokens, langOf, parseJob, TEXTS, type PushJob } from '../supabase/functions/push/logic';
+import { badgeCount, buildNotification, deadTokens, langOf, parseJob, TEXTS, type PushJob } from '../supabase/functions/push/logic';
 import de from '../src/i18n/locales/de.json';
 import en from '../src/i18n/locales/en.json';
 import fr from '../src/i18n/locales/fr.json';
@@ -115,5 +115,20 @@ describe('Push: Fokus-Regel (5b.5)', () => {
         expect(withName).toContain('{name}');
       }
     }
+  });
+});
+
+describe('Zahl auf dem App-Symbol', () => {
+  test('gültige Zahlen', () => {
+    expect(badgeCount(3)).toBe(3);
+    expect(badgeCount('7')).toBe(7);
+    expect(badgeCount(0)).toBe(0);
+    expect(badgeCount(5000)).toBe(999);
+    expect(badgeCount(-2)).toBe(0);
+  });
+  test('unbrauchbar → Zahl nicht ändern', () => {
+    expect(badgeCount(null)).toBeNull();
+    expect(badgeCount('abc')).toBeNull();
+    expect(badgeCount(undefined)).toBeNull();
   });
 });

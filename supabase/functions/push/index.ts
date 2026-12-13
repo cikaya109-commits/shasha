@@ -3,7 +3,7 @@
 // Ob benachrichtigt wird (offener Chat, Schalter, 1 pro Minute), entscheidet die Datenbank.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-import { buildNotification, deadTokens, EXPO_PUSH_URL, langOf, parseJob, pickKey } from './logic.ts';
+import { badgeCount, buildNotification, deadTokens, EXPO_PUSH_URL, langOf, parseJob, pickKey } from './logic.ts';
 
 const url = Deno.env.get('SUPABASE_URL')!;
 const serviceKey = pickKey(Deno.env.get('SUPABASE_SECRET_KEYS'), Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'))!;
@@ -27,6 +27,10 @@ Deno.serve(async (req) => {
   }
   if (!devices?.length) return json({ sent: 0 });
 
+  // Rote Zahl auf dem App-Symbol (gleich wie im Tab «Matches»); bei Fehler ohne Zahl senden
+  const { data: badgeData } = await admin.rpc('push_badge', { p_user: job.recipient });
+  const badge = badgeCount(badgeData);
+
   const messages = devices.map((d) => {
     const n = buildNotification(job, langOf(d.language));
     return {
@@ -38,6 +42,7 @@ Deno.serve(async (req) => {
       priority: 'high',
       channelId: 'messages',
       threadId: job.match,
+      ...(badge === null ? {} : { badge }),
     };
   });
 

@@ -87,3 +87,10 @@ export function pickKey(jsonKeys: string | undefined, legacy: string | undefined
   }
   return legacy;
 }
+
+/** Zahl für das App-Symbol aus der Datenbank-Antwort (0–999), sonst null = Zahl nicht ändern. */
+export function badgeCount(v: unknown): number | null {
+  const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() ? Number(v) : NaN;
+  if (!Number.isFinite(n)) return null;
+  return Math.min(999, Math.max(0, Math.floor(n)));
+}

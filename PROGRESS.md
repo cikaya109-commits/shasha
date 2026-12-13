@@ -909,3 +909,8 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Offen: Stream-Dashboard Rechte einschränken; neuer iOS-Build; Datenschutzerklärung + App Privacy (Stream als Dienstleister); Anruf-Einträge im Chat; VoIP-Push.
 - Korrektur (Test auf dem Handy): Videoanruf stürzte ab (Stream-Bild-Baustein ohne StreamVideo-Hülle) → behoben, dazu Schutz: ein Fehler im Anruf beendet nur den Anruf, nie die App. Neuer Knopf «Lautsprecher» (Sprachanruf startet am Ohr, Video mit Lautsprecher). Per Update (OTA) für Build 23.
 - Entscheid Gründerin (ja): Blockieren, Gespräch beenden, Pause, Sperre oder Löschen beendet laufende/klingelnde Anrufe sofort (Server-Trigger, beide Apps legen live auf). Wali sieht Anrufe als Eintrag («Videoanruf · 12 Min.» / «nicht angenommen», wer angerufen hat) ab seinem Beitritt, nie Inhalt; im Chat erscheinen dieselben Einträge, solange ein Wali mitliest. Tests: jest 579/579, Datenbank 181/181 (`330_anrufe_ende_wali.sql`).
+
+## Rote Zahl auf dem App-Symbol (13.12.2026)
+- Gleiche Zahl wie im Tab «Matches» (ungelesene Nachrichten + neue Matches). Farbe Rot bestimmt Apple (nicht änderbar).
+- Bei jeder Mitteilung schickt die Serverfunktion «push» die aktuelle Zahl mit (`push_badge`, nur Server-Schlüssel); in der App wird sie beim Lesen sofort angepasst, nach dem Abmelden 0.
+- Tests: jest 581/581, Datenbank 182/182 (`340_app_symbol_zahl.sql`). Function push v27 live. App-Teil per OTA.

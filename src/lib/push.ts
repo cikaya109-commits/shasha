@@ -127,3 +127,9 @@ export function listenForPushTaps(open: (url: string) => void): () => void {
   const sub = Notifications.addNotificationResponseReceivedListener(handle);
   return () => sub.remove();
 }
+
+/** Rote Zahl auf dem App-Symbol setzen (0 = ausblenden). Nur iPhone/Android; Fehler sind egal. */
+export function setAppBadge(count: number): void {
+  if (!pushSupported) return;
+  Notifications.setBadgeCountAsync(Math.min(999, Math.max(0, Math.floor(count)))).catch(() => undefined);
+}
