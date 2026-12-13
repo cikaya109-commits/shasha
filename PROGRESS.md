@@ -828,7 +828,7 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Datenschutz: keine Personendaten (`sendDefaultPii: false`), **kein Session Replay** (Entscheid Cigdem), keine Bildschirmfotos, keine Konsolen-Texte, Adressen ohne Abfrage-Teil, Telefonnummern/E-Mails/Tokens im Text ersetzt. In Sentry zusätzlich: IP-Adressen nicht speichern, Daten-Scrubber an. Leistungsmessung 10 %.
 - Test: Fehler aus der Web-Vorschau kam an (SHAYRA-1, Zahl im Text als «[nummer]» ersetzt → Filter wirkt), danach erledigt; Test-Seite wieder gelöscht.
 - Geheimer Schlüssel `SENTRY_AUTH_TOKEN` (nur Upload-Rechte, «eas-build») direkt als Expo-Variable (production + preview, sensitive) gespeichert – nie im Chat oder Code. Damit lädt der Build die Code-Karten hoch (lesbare Fehlerzeilen).
-- Datenschutzerklärung: Sentry bei den Dienstleistern ergänzt. App-Datenschutz: **Absturzdaten + Leistungsdaten (nicht verknüpft)** in App Store Connect nachtragen (docs/store/app-datenschutz.md).
+- Datenschutzerklärung: Sentry bei den Dienstleistern ergänzt. App-Datenschutz in App Store Connect: Crash-Daten + Leistungsdaten (nicht verknüpft, kein Tracking) eingetragen und veröffentlicht (14.12.), jetzt 16 Datentypen.
 - **Braucht neuen Build** (neuer nativer Baustein; per Update nicht möglich). Gratis-Builds für Dezember aufgebraucht → Build ab 01.01.2027. Bis dahin keine OTA-Updates aus diesem Stand.
 - Später: Code-Karten auch bei OTA-Updates hochladen (`eas env:exec production 'npx @sentry/expo-upload-sourcemaps dist'` nach `eas update`).
 - Webseite mit Sentry und neuer Datenschutzerklärung veröffentlicht (13.12., shasha.expo.app).
