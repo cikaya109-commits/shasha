@@ -27,6 +27,8 @@ const privacy: LegalDoc = {
         'Profil: Vorname, Geschlecht, Geburtsdatum (andere sehen nur dein Alter), Land, Stadt, Nationalität, Beruf, Ausbildung, Grösse, Gewicht (freiwillig), Familienstand, Kinder, Sprachen, gewünschter Zeitpunkt der Heirat, Umzugsbereitschaft, Einkommensbereich (freiwillig), deine Texte («Über mich», «Idealer Partner») und deine Fotos.',
         'Glaube und Werte: deine Antworten im Werte-Fragebogen (z. B. zu Gebet, Kopftuch, Familie) und – bei Frauen – deine Angabe zu Kopftuch/Niqab im Profil. Das sind besonders schützenswerte Personendaten (Art. 5 DSG) bzw. besondere Kategorien von Daten (Art. 9 DSGVO). Wir bearbeiten sie nur mit deiner ausdrücklichen Einwilligung, die du bei der Registrierung separat gibst.',
         'Nutzung: wem du Interesse zeigst oder wen du überspringst, deine Matches, Nachrichten und Sprachnachrichten, Lesebestätigungen, Meldungen und Blockierungen, Einstellungen (z. B. Pause, Ghost, Benachrichtigungen). Machst du im Chat oder auf dem Profil eines Matches ein Bildschirmfoto, speichern wir Zeitpunkt und Ort (Chat oder Profil); die andere Person sieht dazu einen Hinweis im Chat.',
+        'Anrufe: wann, mit wem, ob Ton- oder Videoanruf, ob angenommen und wie lange (für das Tageslimit und die Anrufliste). Ton und Bild werden nur live zwischen euch übertragen und nie aufgezeichnet oder gespeichert – weder von uns noch von unserem Dienstleister.',
+        'Wali (freiwillig, nur für Frauen): Wenn du eine Vertrauensperson (z. B. Vater oder Bruder) als Wali einlädst, speichern wir ihre Handynummer, die Beziehung zu dir und wann sie beigetreten ist.',
         'Empfehlungen (Tazkiya): Name, Beziehung und Text der Person, die dich empfiehlt. Ihre Handynummer speichern wir nur als unlesbaren Fingerabdruck, damit niemand mehrfach empfehlen kann.',
         'Verifizierung (freiwillig): Das Ergebnis der Ausweis- und Gesichtsprüfung (verifiziert ja/nein). Ausweisbilder und Selfie bearbeitet nur unser Dienstleister Veriff; wir erhalten sie nicht.',
         'Abo (Gold): ob und bis wann du Gold hast. Zahlungsdaten sehen wir nie; die Zahlung läuft über Apple oder Google.',
@@ -46,7 +48,8 @@ const privacy: LegalDoc = {
       h: '4. Wer deine Daten sieht',
       p: [
         'Andere Mitglieder sehen dein Profil erst, wenn ihr euch gegenseitig vorgeschlagen werdet. Deine Fotos bleiben unscharf, bis ihr beide Interesse gezeigt habt. Telefonnummer, Geburtsdatum und deine privaten Angaben sieht niemand.',
-        'Nachrichten sehen nur die zwei Personen eines Matches. Unser Team sieht Inhalte nur, wenn sie gemeldet wurden oder wir einen Missbrauch prüfen müssen.',
+        'Nachrichten sehen nur die zwei Personen eines Matches – und, wenn eine Frau einen Wali eingeladen hat, dieser Wali. Er liest ihre Chats ab dem Tag seines Beitritts mit (Texte, Sprachnachrichten und Anruf-Einträge wie «Videoanruf · 12 Min.», nie Ton oder Bild der Anrufe), kann aber selbst nichts schreiben. Beide Personen im Chat sehen den Hinweis, dass ein Wali mitliest. Die Frau kann den Wali jederzeit entfernen.',
+        'Unser Team sieht Inhalte nur, wenn sie gemeldet wurden oder wir einen Missbrauch prüfen müssen.',
       ],
     },
     {
@@ -57,6 +60,7 @@ const privacy: LegalDoc = {
         'Sightengine (Prüfung neuer Fotos auf Nacktheit und Gesicht) – Frankreich (EU).',
         'Veriff (Ausweis- und Gesichtsprüfung, nur wenn du dich verifizierst) – Estland (EU).',
         'Vonage (Versand des SMS-Codes) – Grossbritannien/USA.',
+        'Stream (Übertragung von Ton- und Videoanrufen; erhält eine zufällige Konto-Kennung und deinen Vornamen; Ton und Bild werden nur weitergeleitet, nicht aufgezeichnet) – Server in der EU, Unternehmen in den USA.',
         'Expo (Zustellung von Push-Mitteilungen und Webseiten) – USA. Wenn du «Vorschau in Mitteilungen» ausschaltest, enthält die Mitteilung keinen Nachrichtentext.',
         'RevenueCat (Verwaltung des Gold-Abos; erhält eine zufällige Konto-Kennung und die Kaufdaten, keinen Namen) – USA.',
         'Sentry (Fehler- und Absturzmeldungen der App: Bildschirm, Gerätetyp, App-Version und technischer Fehlertext; ohne Namen, Telefonnummer, IP-Adresse, Nachrichten oder Fotos) – Server in Frankfurt (EU). Die Meldungen werden nach höchstens 90 Tagen gelöscht.',

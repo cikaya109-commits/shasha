@@ -223,6 +223,17 @@ export default function Discover() {
     setUnpausing(false);
   };
   const other = cardGender(gender);
+  // Gold-Knopf, wenn keine Karte mehr da ist (für Frauen und Männer gleich; wer Gold hat, sieht nichts)
+  const goldButton = !isGold ? (
+    <Pressable
+      accessibilityRole="button"
+      onPress={() => router.push('/gold')}
+      style={({ pressed }) => [styles.lockedBtn, styles.emptyGold, { opacity: pressed ? 0.8 : 1 }]}
+    >
+      <AwardIcon color={brand.navy} size={18} />
+      <Text style={styles.lockedBtnText}>{t('profile.tileGold')}</Text>
+    </Pressable>
+  ) : null;
   const filtered = hasFilters(filters);
   const align = rtl ? 'right' : 'left';
   const quote = quoteFor(new Date());
@@ -396,16 +407,7 @@ export default function Discover() {
             <View style={styles.center}>
               <PlaceholderCard heading={t('discover.emptyTitle')} text={t(stack === 'outside' ? 'discover.outsideEmpty' : 'discover.emptyText')} />
               {/* Filter sind oben schon zweimal erreichbar – hier stattdessen Gold (wer Gold hat, sieht nichts) */}
-              {!isGold ? (
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => router.push('/gold')}
-                  style={({ pressed }) => [styles.lockedBtn, styles.emptyGold, { opacity: pressed ? 0.8 : 1 }]}
-                >
-                  <AwardIcon color={brand.navy} size={18} />
-                  <Text style={styles.lockedBtnText}>{t('profile.tileGold')}</Text>
-                </Pressable>
-              ) : null}
+              {goldButton}
             </View>
           ) : !current && locked > 0 ? (
             <View accessibilityRole="summary" style={styles.lockedCard}>
@@ -439,6 +441,7 @@ export default function Discover() {
                 text={stack === 'outside' ? t('discover.outsideDone', { free: 5, gold: 10 }) : t('discover.doneText')}
               />
               {stack === 'filter' && filtered ? <LinkButton label={t('discover.stackOutside')} onPress={() => chooseStack('outside')} /> : null}
+              {goldButton}
             </View>
           ) : (
             <View style={styles.stack}>
