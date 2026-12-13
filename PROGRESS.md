@@ -839,3 +839,29 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
   | Fehlertexte könnten Personendaten enthalten | Gering: Filter ersetzt Nummern/E-Mails/Tokens, Sentry-Scrubber zusätzlich | So lassen; bei neuen Fehlermeldungen keine Namen in Texte schreiben |
   | DSN steht in der App | Keins: öffentlich gedacht; jemand könnte höchstens falsche Fehler schicken | Bei Missbrauch in Sentry Rate-Limit setzen |
   | Sentry-Anmeldung in der Arbeitsumgebung von Claude | Gering: nur in dieser Umgebung, nicht im Projekt | Nach der Einrichtung in Sentry unter Settings → Auth Tokens widerrufbar |
+
+## Wohnort passend zum Land + Gold-Knopf auf Entdecken (13.12.2026)
+
+**Was neu ist**
+- Wohnort wird aus einer Städteliste gewählt, die zum Wohnland passt (Andorra + Zürich geht nicht mehr).
+  Liste: GeoNames (CC BY 4.0, im Impressum genannt), nur Städte ab 15'000 Einwohnern, dazu Haupt- und
+  Provinzstädte und je Land die 5 grössten Orte. Keine Dörfer, keine Stadtteile. 33'041 Städte (Schweiz: 80).
+- Suche: nur im gewählten Land, nur am Wortanfang, ohne Akzente («zurich» findet «Zürich»), höchstens 20 Treffer.
+- Wohnland ändern löscht den Wohnort, man muss neu wählen. Alte, frei getippte Orte: Hinweis «bitte neu wählen».
+- Entdecken: unter «Gerade keine passenden Profile» steht statt «Filter» der Knopf «shayra. Gold».
+  Wer Gold hat, sieht dort nichts.
+- Nikah-Fragen unverändert (wie gewünscht).
+
+**Server-Regel**: Wohnort muss in der Liste und im Wohnland liegen (Trigger `profiles_check_city`).
+Sie ist **noch ausgeschaltet**, bis das OTA-Update draussen ist (sonst könnten alte Apps Land/Ort nicht speichern).
+Danach mit einer neuen Migration einschalten.
+
+**Tests**: jest 555/555, Datenbank 176/176 (neu: 290_orte.sql), tsc sauber. Vergleichsbild: docs/vergleich-orte-gold.png.
+
+**Sicherheits-Check**
+| Problem | Risiko | Vorschlag / Stand |
+|---|---|---|
+| Ortsliste direkt lesbar? | niedrig | Tabelle für App gesperrt, nur Suche (Login nötig, max. 20 Treffer) – erledigt |
+| Suche mit `%`/`_` missbrauchen | niedrig | Zeichen werden entschärft, 2–60 Zeichen – erledigt |
+| Falscher Ort per direktem Aufruf | mittel | Server-Regel vorhanden, nach OTA einschalten – offen |
+| Viele Suchanfragen | niedrig | kleine Abfrage pro Land, 250 ms Pause in der App; bei Bedarf Bremse im Server |

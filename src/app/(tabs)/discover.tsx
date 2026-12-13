@@ -1,4 +1,6 @@
 import { router, useFocusEffect } from 'expo-router';
+
+import { useGhost } from '@/lib/ghost';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { Text } from '@/components/AppText';
@@ -67,6 +69,8 @@ export default function Discover() {
   const features = useFeatures();
   const [filters, setFilters] = useState<Filters>({});
   const [stack, setStack] = useState<Stack>('filter');
+  const { plan } = useGhost();
+  const isGold = !!plan?.is_gold;
   const stackRef = useRef<Stack>('filter');
   stackRef.current = stack;
   const [counts, setCounts] = useState<Counts | null>(null);
@@ -335,7 +339,17 @@ export default function Discover() {
           ) : total === 0 ? (
             <View style={styles.center}>
               <PlaceholderCard heading={t('discover.emptyTitle')} text={t(stack === 'outside' ? 'discover.outsideEmpty' : 'discover.emptyText')} />
-              <LinkButton label={t('discover.filters')} onPress={() => openFilters()} />
+              {/* Filter sind oben schon zweimal erreichbar – hier stattdessen Gold (wer Gold hat, sieht nichts) */}
+              {!isGold ? (
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => router.push('/gold')}
+                  style={({ pressed }) => [styles.lockedBtn, styles.emptyGold, { opacity: pressed ? 0.8 : 1 }]}
+                >
+                  <AwardIcon color={brand.navy} size={18} />
+                  <Text style={styles.lockedBtnText}>{t('profile.tileGold')}</Text>
+                </Pressable>
+              ) : null}
             </View>
           ) : !current && locked > 0 ? (
             <View accessibilityRole="summary" style={styles.lockedCard}>
@@ -459,6 +473,7 @@ const styles = StyleSheet.create({
   lockedFaceMid: { width: 74, height: 74, borderRadius: 37, zIndex: 1, backgroundColor: '#34486A' },
   lockedTitle: { fontFamily: fonts.heading, fontSize: 22, lineHeight: 28, color: '#FFFFFF', textAlign: 'center' },
   lockedText: { fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: 'rgba(255,255,255,0.85)', textAlign: 'center' },
+  emptyGold: { alignSelf: 'stretch', marginTop: 4 },
   lockedBtn: {
     alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
     backgroundColor: brand.gold, borderRadius: 999, paddingVertical: 15, marginTop: 6,

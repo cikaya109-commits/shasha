@@ -15,7 +15,7 @@ do $$
 declare a uuid := tests.registered('41790000052', 'female');
 begin
   perform tests.as_user(a);
-  update public.profiles set first_name = 'Amina', nationality = 'CH', country = 'CH', city = 'Zürich',
+  update public.profiles set first_name = 'Amina', nationality = 'CH', country = 'CH', city = 'Zürich', city_id = 2657896,
     job = 'Pflegefachfrau', education = 'Bachelor', height_cm = 165, marital_status = 'single', children = 0,
     marriage_timing = 'within_1_year', relocate = 'maybe', languages = array['de', 'ar'],
     about = 'Ich bin offen, herzlich und suche etwas Ernsthaftes.' where id = a;

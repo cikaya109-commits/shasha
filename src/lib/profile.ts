@@ -20,6 +20,8 @@ export type Profile = {
   nationality: string | null;
   country: string | null;
   city: string | null;
+  /** Ort aus der Ortsliste (GeoNames-ID); muss im Wohnland liegen (prüft der Server) */
+  city_id: number | null;
   job: string | null;
   education: string | null;
   height_cm: number | null;
@@ -112,7 +114,7 @@ export function cleanForGender(patch: ProfilePatch, gender: Gender): ProfilePatc
 }
 
 const COLUMNS =
-  'id, gender, first_name, nationality, country, city, job, education, height_cm, weight_kg, marital_status, children, marriage_timing, relocate, languages, about, ideal_partner, cover, income_range, show_photos_unblurred, read_receipts, push_enabled, push_preview, is_paused, deletion_requested_at, last_chance, last_chance_seen_at, review_paused_at, verified_level';
+  'id, gender, first_name, nationality, country, city, city_id, job, education, height_cm, weight_kg, marital_status, children, marriage_timing, relocate, languages, about, ideal_partner, cover, income_range, show_photos_unblurred, read_receipts, push_enabled, push_preview, is_paused, deletion_requested_at, last_chance, last_chance_seen_at, review_paused_at, verified_level';
 
 export async function loadMyProfile(userId: string): Promise<Profile | null> {
   if (!supabase) return null;
@@ -128,13 +130,14 @@ export async function loadMyProfile(userId: string): Promise<Profile | null> {
  * Ergebnis beim Speichern: 'contact' = Telefon/E-Mail/Link abgelehnt,
  * 'text' = Beleidigung oder Geldforderung abgelehnt (Server).
  */
-export type SaveResult = 'ok' | 'contact' | 'text' | 'error';
+export type SaveResult = 'ok' | 'contact' | 'text' | 'city' | 'error';
 
 export function toSaveResult(error: { message?: string } | null): SaveResult {
   if (!error) return 'ok';
   const m = error.message ?? '';
   if (m.includes('contact_not_allowed')) return 'contact';
   if (m.includes('text_not_allowed')) return 'text';
+  if (m.includes('city_country_mismatch')) return 'city';
   return 'error';
 }
 

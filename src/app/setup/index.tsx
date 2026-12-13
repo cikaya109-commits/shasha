@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/AppText';
 import { useTranslation } from 'react-i18next';
 
+import { CityPicker } from '@/components/CityPicker';
 import { CountryPicker } from '@/components/CountryPicker';
 import { PhotoGrid } from '@/components/PhotoGrid';
 import { RegisterFrame } from '@/components/RegisterFrame';
@@ -12,6 +13,7 @@ import { hasContact } from '@/lib/contact';
 import { aboutMe } from '@/i18n/gender';
 import { useAuth } from '@/lib/auth';
 import { useFaithConsent } from '@/lib/faithConsent';
+import { cityNeedsChoice } from '@/lib/cities';
 import { countryName, flagOf, LANGUAGE_OPTIONS } from '@/lib/places';
 import { loadMyAnswers } from '@/lib/values';
 import { canCancelSetup, setupBack } from '@/lib/setupNav';
@@ -65,13 +67,14 @@ function Wizard({ profile }: { profile: Profile }) {
   const [step, setStep] = useState(1);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [picker, setPicker] = useState<'nationality' | 'country' | null>(null);
+  const [picker, setPicker] = useState<'nationality' | 'country' | 'city' | null>(null);
 
   // Entwurf (Zahlen als Text, solange getippt wird)
   const [firstName, setFirstName] = useState(profile.first_name ?? '');
   const [nationality, setNationality] = useState(profile.nationality);
   const [country, setCountry] = useState(profile.country);
   const [city, setCity] = useState(profile.city ?? '');
+  const [cityId, setCityId] = useState<number | null>(profile.city_id ?? null);
   const [job, setJob] = useState(profile.job ?? '');
   const [education, setEducation] = useState(profile.education ?? '');
   const [height, setHeight] = useState(profile.height_cm?.toString() ?? '');
@@ -99,7 +102,7 @@ function Wizard({ profile }: { profile: Profile }) {
   const clean = (...texts: string[]) => texts.every((x) => !hasContact(x));
 
   const valid: Record<number, boolean> = {
-    1: firstName.trim() !== '' && !!nationality && !!country && city.trim() !== '' && clean(firstName, city),
+    1: firstName.trim() !== '' && !!nationality && !!country && !cityNeedsChoice(cityId) && clean(firstName),
     2: job.trim() !== '' && education.trim() !== '' && typeof heightN === 'number' && weightN !== null && clean(job, education),
     3: !!marital && children != null && !!timing && !!relocate,
     4: languages.length > 0 && clean(mahr),
@@ -110,7 +113,7 @@ function Wizard({ profile }: { profile: Profile }) {
   function patchFor(s: number): ProfilePatch {
     switch (s) {
       case 1:
-        return { first_name: firstName.trim(), nationality, country, city: city.trim() };
+        return { first_name: firstName.trim(), nationality, country, city, city_id: cityId };
       case 2:
         return { job: job.trim(), education: education.trim(), height_cm: heightN ?? null, weight_kg: weightN ?? null };
       case 3:
@@ -131,7 +134,7 @@ function Wizard({ profile }: { profile: Profile }) {
     if (res === 'ok' && step === 4 && g === 'female') res = await saveMahr(profile.id, mahr);
     if (res !== 'ok') {
       setBusy(false);
-      setError(res === 'contact' ? t('setup.contactError') : res === 'text' ? t('setup.textError') : t('setup.saveError'));
+      setError(res === 'contact' ? t('setup.contactError') : res === 'text' ? t('setup.textError') : res === 'city' ? t('setup.cityMismatch') : t('setup.saveError'));
       return;
     }
     if (step < STEPS) {
@@ -183,16 +186,41 @@ function Wizard({ profile }: { profile: Profile }) {
             />
           </Field>
           <Field label={t('setup.city')}>
-            <Input value={city} onChangeText={(v) => setCity(v.slice(0, 80))} autoComplete="postal-address-locality" accessibilityLabel={t('setup.city')} />
-            <ContactWarning text={city} />
+            <SelectButton
+              label={t('setup.city')}
+              placeholder={country ? t('setup.cityChoose') : t('setup.cityCountryFirst')}
+              text={!cityNeedsChoice(cityId) && city ? city : undefined}
+              onPress={() => (country ? setPicker('city') : setPicker('country'))}
+            />
+            {cityNeedsChoice(cityId) && city ? <Body muted style={styles.hint}>{t('setup.cityReselect', { city })}</Body> : null}
           </Field>
           <CountryPicker
-            visible={picker !== null}
+            visible={picker === 'nationality' || picker === 'country'}
             title={picker === 'nationality' ? t('setup.nationality') : t('setup.country')}
             selected={picker === 'nationality' ? nationality : country}
-            onSelect={(iso) => (picker === 'nationality' ? setNationality(iso) : setCountry(iso))}
+            onSelect={(iso) => {
+              if (picker === 'nationality') return setNationality(iso);
+              if (iso !== country) {
+                // Anderes Land: Wohnort muss neu gewählt werden
+                setCityId(null);
+                setCity('');
+              }
+              setCountry(iso);
+            }}
             onClose={() => setPicker(null)}
           />
+          {country ? (
+            <CityPicker
+              visible={picker === 'city'}
+              country={country}
+              selected={cityId}
+              onSelect={(p) => {
+                setCityId(p.id);
+                setCity(p.name);
+              }}
+              onClose={() => setPicker(null)}
+            />
+          ) : null}
         </>
       )}
 

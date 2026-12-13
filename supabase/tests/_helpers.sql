@@ -98,7 +98,9 @@ create function tests.complete_user(p_phone text, p_gender public.gender,
 returns uuid language plpgsql as $$
 declare v_id uuid := tests.registered(p_phone, p_gender, p_birthdate);
 begin
-  update public.profiles set first_name = 'Test', nationality = 'CH', country = p_country, city = 'Zürich',
+  update public.profiles set first_name = 'Test', nationality = 'CH', country = p_country,
+         city_id = (select id from public.places where country = p_country order by population desc limit 1),
+         city = coalesce((select name from public.places where country = p_country order by population desc limit 1), 'Zürich'),
          job = 'Pflege', education = 'Bachelor', height_cm = 170, marital_status = p_marital, children = 0,
          marriage_timing = 'within_1_year', relocate = 'maybe', languages = array['de'],
          about = 'Ich bin ein ehrlicher Mensch und suche Ernsthaftigkeit.'

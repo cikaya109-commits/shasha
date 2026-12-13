@@ -221,6 +221,10 @@ const imprint: LegalDoc = {
       h: 'Verantwortlich für den Inhalt',
       p: [`${c.name}, vertreten durch die Geschäftsführung.`],
     },
+    {
+      h: 'Quellen',
+      p: ['Ortsliste für den Wohnort: GeoNames (geonames.org), Lizenz CC BY 4.0.'],
+    },
   ],
 };
 

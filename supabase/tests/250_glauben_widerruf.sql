@@ -24,7 +24,7 @@ begin
   -- ohne Zustimmung nichts neu speichern
   perform tests.expect_error(format('insert into public.value_answers (user_id, question_id, answer, accepted, importance) values (%L, 1, 0, %L, ''important'')', w, '{0}'), 'faith_consent_missing', 'Antwort ohne Zustimmung: nein');
   perform tests.expect_error(format('update public.profiles set cover = ''niqab'' where id = %L', w), 'faith_consent_missing', 'Kopftuch ohne Zustimmung: nein');
-  update public.profiles set city = 'Bern' where id = w;   -- anderes ändern geht weiter
+  update public.profiles set city = 'Bern', city_id = 2661552 where id = w;   -- anderes ändern geht weiter
   perform tests.expect_eq((select city from public.profiles where id = w), 'Bern', 'Profil sonst änderbar');
 
   -- wieder zustimmen

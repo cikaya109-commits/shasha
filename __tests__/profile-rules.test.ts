@@ -4,7 +4,7 @@ import { countryName, countryOptions, flagOf, LANGUAGE_OPTIONS, matchesSearch } 
 import { cleanForGender, isComplete, missingFields, parseIntInRange, toggleLanguage, type Profile } from '@/lib/profile';
 
 const empty: Omit<Profile, 'id' | 'gender'> = {
-  first_name: null, nationality: null, country: null, city: null, job: null, education: null,
+  first_name: null, nationality: null, country: null, city: null, city_id: null, job: null, education: null,
   height_cm: null, weight_kg: null, marital_status: null, children: null, marriage_timing: null,
   relocate: null, languages: [], about: null, ideal_partner: null, cover: null, income_range: null,
   show_photos_unblurred: false,
@@ -21,7 +21,7 @@ const empty: Omit<Profile, 'id' | 'gender'> = {
 
 const full: Omit<Profile, 'id' | 'gender'> = {
   ...empty,
-  first_name: 'Amina', nationality: 'CH', country: 'CH', city: 'Zürich', job: 'Pflegefachfrau',
+  first_name: 'Amina', nationality: 'CH', country: 'CH', city: 'Zürich', city_id: 2657896, job: 'Pflegefachfrau',
   education: 'Bachelor', height_cm: 165, marital_status: 'single', children: 0,
   marriage_timing: 'within_1_year', relocate: 'maybe', languages: ['de', 'ar'],
   about: 'Ich bin offen, herzlich und suche etwas Ernsthaftes.',
