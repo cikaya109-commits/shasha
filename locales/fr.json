@@ -2,6 +2,7 @@
   "ios": {
     "CFBundleDisplayName": "shayra.",
     "NSPhotoLibraryUsageDescription": "shayra. a besoin d'accéder à tes photos pour que tu puisses choisir tes photos de profil.",
-    "NSMicrophoneUsageDescription": "shayra. utilise le micro uniquement pendant que tu enregistres un message vocal dans un chat."
+    "NSMicrophoneUsageDescription": "shayra. utilise le micro uniquement pour les messages vocaux et les appels dans un chat.",
+    "NSCameraUsageDescription": "shayra. utilise la caméra uniquement pendant un appel vidéo avec ton match."
   }
 }

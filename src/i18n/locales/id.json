@@ -1180,5 +1180,46 @@
         "q": "Kapan dan bagaimana akad nikahnya? Seberapa besar pestanya, dan siapa yang hadir?"
       }
     }
+  },
+  "call": {
+    "startAudio": "Panggilan suara dengan {{name}}",
+    "startVideo": "Panggilan video dengan {{name}}",
+    "incomingAudio": "Panggilan suara …",
+    "incomingVideo": "Panggilan video …",
+    "calling": "Memanggil {{name}} …",
+    "accept": "Terima",
+    "decline": "Tolak",
+    "hangup": "Tutup",
+    "mute": "Bisukan",
+    "unmute": "Suara aktif",
+    "cameraOff": "Kamera mati",
+    "cameraOn": "Kamera nyala",
+    "flip": "Ganti",
+    "warn": "Panggilan berakhir dalam 2 menit.",
+    "webOnly": "Panggilan hanya tersedia di aplikasi iPhone.",
+    "allowTitle": "Izinkan panggilan",
+    "allowHint": "Match kamu bisa menelepon kamu, dengan suara atau video. Gratis: 30 menit per hari, dengan shayra. Gold: 60. Tidak ada yang direkam.",
+    "goldHint": "Dengan shayra. Gold kamu punya 60 menit per hari.",
+    "toGold": "Ke shayra. Gold",
+    "ok": "OK",
+    "end": {
+      "ended": "Panggilan berakhir",
+      "declined": "Panggilan ditolak",
+      "noAnswer": "Tidak dijawab",
+      "limit": "Waktu panggilan kamu hari ini sudah habis.",
+      "failed": "Koneksi gagal. Coba lagi nanti."
+    },
+    "error": {
+      "busy": "{{name}} sedang dalam panggilan lain.",
+      "no_minutes_me": "Menit panggilan kamu hari ini sudah habis.",
+      "no_minutes_other": "Menit panggilan {{name}} hari ini sudah habis.",
+      "calls_off_me": "Kamu mematikan panggilan di profilmu.",
+      "calls_off_other": "Panggilan dimatikan untuk {{name}}.",
+      "calls_disabled": "Panggilan sedang tidak tersedia.",
+      "video_disabled": "Panggilan video sedang tidak tersedia. Panggilan suara bisa.",
+      "too_many_calls": "Terlalu banyak panggilan. Tunggu sebentar.",
+      "not_available": "Panggilan ini tidak memungkinkan.",
+      "unknown": "Terjadi kesalahan. Coba lagi."
+    }
   }
 }

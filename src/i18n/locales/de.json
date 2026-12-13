@@ -1180,5 +1180,46 @@
         "q": "Wann und wie soll die Nikah sein? Wie gross die Feier, wer ist dabei?"
       }
     }
+  },
+  "call": {
+    "startAudio": "Sprachanruf an {{name}}",
+    "startVideo": "Videoanruf an {{name}}",
+    "incomingAudio": "Sprachanruf …",
+    "incomingVideo": "Videoanruf …",
+    "calling": "Klingelt bei {{name}} …",
+    "accept": "Annehmen",
+    "decline": "Ablehnen",
+    "hangup": "Auflegen",
+    "mute": "Stumm",
+    "unmute": "Ton an",
+    "cameraOff": "Kamera aus",
+    "cameraOn": "Kamera an",
+    "flip": "Wechseln",
+    "warn": "Der Anruf endet in 2 Minuten.",
+    "webOnly": "Anrufe gibt es nur in der iPhone-App.",
+    "allowTitle": "Anrufe erlauben",
+    "allowHint": "Deine Matches können dich anrufen, mit Ton oder Video. Gratis 30 Minuten pro Tag, mit shayra. Gold 60. Nichts wird aufgezeichnet.",
+    "goldHint": "Mit shayra. Gold hast du 60 Minuten pro Tag.",
+    "toGold": "Zu shayra. Gold",
+    "ok": "OK",
+    "end": {
+      "ended": "Anruf beendet",
+      "declined": "Anruf abgelehnt",
+      "noAnswer": "Keine Antwort",
+      "limit": "Die Anrufzeit für heute ist um.",
+      "failed": "Verbindung fehlgeschlagen. Versuche es später noch einmal."
+    },
+    "error": {
+      "busy": "{{name}} telefoniert gerade.",
+      "no_minutes_me": "Deine Anrufminuten für heute sind aufgebraucht.",
+      "no_minutes_other": "{{name}} hat heute keine Anrufminuten mehr.",
+      "calls_off_me": "Du hast Anrufe in deinem Profil ausgeschaltet.",
+      "calls_off_other": "Anrufe sind bei {{name}} ausgeschaltet.",
+      "calls_disabled": "Anrufe sind gerade nicht verfügbar.",
+      "video_disabled": "Videoanrufe sind gerade nicht verfügbar. Ein Sprachanruf geht.",
+      "too_many_calls": "Zu viele Anrufe. Bitte warte ein wenig.",
+      "not_available": "Dieser Anruf ist nicht möglich.",
+      "unknown": "Etwas ist schiefgelaufen. Versuche es noch einmal."
+    }
   }
 }

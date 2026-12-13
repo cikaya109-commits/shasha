@@ -1180,5 +1180,46 @@
         "q": "Nikâh ne zaman ve nasıl olsun? Düğün ne büyüklükte, kimler olacak?"
       }
     }
+  },
+  "call": {
+    "startAudio": "{{name}} ile sesli arama",
+    "startVideo": "{{name}} ile görüntülü arama",
+    "incomingAudio": "Sesli arama …",
+    "incomingVideo": "Görüntülü arama …",
+    "calling": "{{name}} aranıyor …",
+    "accept": "Kabul et",
+    "decline": "Reddet",
+    "hangup": "Kapat",
+    "mute": "Sessiz",
+    "unmute": "Sesi aç",
+    "cameraOff": "Kamera kapalı",
+    "cameraOn": "Kamera açık",
+    "flip": "Çevir",
+    "warn": "Arama 2 dakika içinde bitecek.",
+    "webOnly": "Aramalar yalnızca iPhone uygulamasında var.",
+    "allowTitle": "Aramalara izin ver",
+    "allowHint": "Eşleşmelerin seni sesli veya görüntülü arayabilir. Ücretsiz: günde 30 dakika, shayra. Gold ile 60. Hiçbir şey kaydedilmez.",
+    "goldHint": "shayra. Gold ile günde 60 dakikan olur.",
+    "toGold": "shayra. Gold’a git",
+    "ok": "Tamam",
+    "end": {
+      "ended": "Arama bitti",
+      "declined": "Arama reddedildi",
+      "noAnswer": "Cevap yok",
+      "limit": "Bugünkü arama süren doldu.",
+      "failed": "Bağlantı kurulamadı. Lütfen daha sonra tekrar dene."
+    },
+    "error": {
+      "busy": "{{name}} şu an başka bir aramada.",
+      "no_minutes_me": "Bugünkü arama dakikaların doldu.",
+      "no_minutes_other": "{{name}} için bugün arama dakikası kalmadı.",
+      "calls_off_me": "Profilinde aramaları kapattın.",
+      "calls_off_other": "{{name}} için aramalar kapalı.",
+      "calls_disabled": "Aramalar şu an kullanılamıyor.",
+      "video_disabled": "Görüntülü aramalar şu an kullanılamıyor. Sesli arama yapabilirsin.",
+      "too_many_calls": "Çok fazla arama. Lütfen biraz bekle.",
+      "not_available": "Bu arama mümkün değil.",
+      "unknown": "Bir sorun oluştu. Lütfen tekrar dene."
+    }
   }
 }

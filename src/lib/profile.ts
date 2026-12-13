@@ -38,6 +38,7 @@ export type Profile = {
   /** Fotos für Vorschläge scharf zeigen (Unschärfe abgeschaltet) */
   show_photos_unblurred: boolean;
   read_receipts: boolean;
+  calls_allowed?: boolean;
   push_enabled: boolean;
   push_preview: boolean;
   /** Selbst gewählte Pause: unsichtbar für alle, keine neuen Vorschläge, Chats bleiben */
@@ -114,7 +115,7 @@ export function cleanForGender(patch: ProfilePatch, gender: Gender): ProfilePatc
 }
 
 const COLUMNS =
-  'id, gender, first_name, nationality, country, city, city_id, job, education, height_cm, weight_kg, marital_status, children, marriage_timing, relocate, languages, about, ideal_partner, cover, income_range, show_photos_unblurred, read_receipts, push_enabled, push_preview, is_paused, deletion_requested_at, last_chance, last_chance_seen_at, review_paused_at, verified_level';
+  'id, gender, first_name, nationality, country, city, city_id, job, education, height_cm, weight_kg, marital_status, children, marriage_timing, relocate, languages, about, ideal_partner, cover, income_range, show_photos_unblurred, read_receipts, calls_allowed, push_enabled, push_preview, is_paused, deletion_requested_at, last_chance, last_chance_seen_at, review_paused_at, verified_level';
 
 export async function loadMyProfile(userId: string): Promise<Profile | null> {
   if (!supabase) return null;

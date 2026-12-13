@@ -14,6 +14,8 @@ import { useEndorsements } from '@/lib/tazkiya';
 import { useAuth } from '@/lib/auth';
 import { refreshGhost, toggleGhost, useGhost } from '@/lib/ghost';
 import { setReadReceipts } from '@/lib/chat';
+import { setCallsAllowed } from '@/lib/calls';
+import { CALLS_SUPPORTED } from '@/components/calls/CallLayer';
 import { openPushSettings, pushSupported, registerPush } from '@/lib/push';
 import { saveProfile } from '@/lib/profile';
 import { PauseDialog } from '@/components/PauseDialog';
@@ -71,6 +73,18 @@ export default function Profile() {
     if (!ok) setReadReceiptsState(!value);
     else await refreshProfile();
     setSavingRead(false);
+  };
+  const [callsOn, setCallsOn] = useState<boolean | null>(null);
+  const [savingCalls, setSavingCalls] = useState(false);
+  const allowCalls = callsOn ?? profile?.calls_allowed ?? true;
+  const toggleCalls = async (value: boolean) => {
+    if (!profile) return;
+    setCallsOn(value);
+    setSavingCalls(true);
+    const ok = await setCallsAllowed(profile.id, value);
+    if (!ok) setCallsOn(!value);
+    else await refreshProfile();
+    setSavingCalls(false);
   };
   // Benachrichtigungen: Schalter im Profil (gilt für alle Geräte). Einschalten fragt bei Bedarf das Handy.
   const [push, setPush] = useState<{ enabled?: boolean; preview?: boolean }>({});
@@ -230,6 +244,9 @@ export default function Profile() {
         <SwitchRow grouped title={t('pause.title')} hint={t('pause.hint')} value={paused} onChange={onPause} disabled={savingPause} />
         <SwitchRow grouped title={t('profile.protectTitle')} hint={t('profile.protectHint')} value={!showUnblurred} onChange={(v) => toggleUnblur(!v)} disabled={savingUnblur} />
         <SwitchRow grouped title={t('profile.readTitle')} hint={t('profile.readHint')} value={showRead} onChange={toggleRead} disabled={savingRead} />
+        {CALLS_SUPPORTED ? (
+          <SwitchRow grouped title={t('call.allowTitle')} hint={t('call.allowHint')} value={allowCalls} onChange={toggleCalls} disabled={savingCalls} />
+        ) : null}
         {pushSupported ? (
           <>
             <SwitchRow

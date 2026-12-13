@@ -1,0 +1,404 @@
+import {
+  type Call,
+  callManager,
+  ParticipantView,
+  StreamCall,
+  useCallStateHooks,
+} from '@stream-io/video-react-native-sdk';
+import { router } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
+
+import { Text } from '@/components/AppText';
+import { FlipIcon, MicIcon, MicOffIcon, PhoneIcon, VideoIcon, VideoOffIcon } from '@/components/icons';
+import {
+  answerCall,
+  CALL_WARN_SECONDS,
+  type CallError,
+  callRemaining,
+  type CallKind,
+  clock,
+  endCall,
+  fetchCallToken,
+  RING_SECONDS,
+} from '@/lib/calls';
+import { supabase } from '@/lib/supabase';
+import { brand, fonts } from '@/theme/tokens';
+
+import { getVideoClient } from './CallLayer.native';
+import type { CallScreenProps } from './CallScreen';
+
+export type { CallScreenProps };
+
+type Phase = 'ringing' | 'connecting' | 'live' | 'ended';
+type EndReason = 'ended' | 'declined' | 'noAnswer' | 'limit' | 'failed' | CallError;
+const END_KEYS = ['ended', 'declined', 'noAnswer', 'limit', 'failed'];
+
+const FINISHED = ['ended', 'missed', 'declined'];
+
+function leaveScreen() {
+  if (router.canGoBack()) router.back();
+  else router.replace('/matches');
+}
+
+/**
+ * Anruf auf dem iPhone. Ob der Anruf läuft, endet oder abgelehnt wurde, sagt unsere
+ * eigene Datenbank (Tabelle calls, live); Stream überträgt nur Ton und Bild.
+ */
+export function CallScreen({ callId, incoming, kind, name }: CallScreenProps) {
+  const { t } = useTranslation();
+  const client = getVideoClient();
+  const [phase, setPhase] = useState<Phase>(incoming ? 'ringing' : 'connecting');
+  const [call, setCall] = useState<Call | null>(null);
+  const [maxSeconds, setMaxSeconds] = useState<number | null>(null);
+  const [reason, setReason] = useState<EndReason | null>(null);
+  const done = useRef(false);
+  const mounted = useRef(true);
+  const callRef = useRef<Call | null>(null);
+  const video = kind === 'video';
+
+  const finish = useCallback(
+    async (why: EndReason, opts: { reject?: boolean } = {}) => {
+      if (done.current) return;
+      done.current = true;
+      setReason(why);
+      setPhase('ended');
+      const c = callRef.current;
+      try {
+        if (c) await c.leave(opts.reject ? { reject: true, reason: 'decline' } : { reject: false });
+      } catch {
+        // schon verlassen
+      }
+      callManager.stop();
+      await endCall(callId);
+      setTimeout(() => {
+        if (mounted.current) leaveScreen();
+      }, why === 'ended' ? 900 : 1800);
+    },
+    [callId],
+  );
+
+  // Unsere Datenbank sagt, wenn die andere Seite auflegt, ablehnt oder nicht abnimmt.
+  useEffect(() => {
+    if (!supabase || !callId) return;
+    const sb = supabase;
+    const ch = sb
+      .channel(`call-row:${callId}`)
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'calls', filter: `id=eq.${callId}` }, (p) => {
+        const row = p.new as { status?: string; max_seconds?: number };
+        if (typeof row.max_seconds === 'number') setMaxSeconds(row.max_seconds);
+        if (row.status && FINISHED.includes(row.status)) {
+          finish(row.status === 'declined' ? 'declined' : row.status === 'missed' ? 'noAnswer' : 'ended');
+        }
+      })
+      .subscribe();
+    return () => {
+      sb.removeChannel(ch);
+    };
+  }, [callId, finish]);
+
+  // Ich rufe an: Schlüssel holen (legt den Anruf bei Stream an und lässt es klingeln), dann beitreten.
+  useEffect(() => {
+    if (incoming || !callId) return;
+    let cancelled = false;
+    (async () => {
+      const tk = await fetchCallToken('call', callId);
+      if (cancelled) return;
+      if (!tk || !client) return finish('failed');
+      if (typeof tk.maxSeconds === 'number') setMaxSeconds(tk.maxSeconds);
+      const c = client.call('default', callId);
+      callRef.current = c;
+      try {
+        callManager.start({ audioRole: 'communicator', deviceEndpointType: video ? 'speaker' : 'earpiece' });
+        if (video) await c.camera.enable();
+        else await c.camera.disable();
+        await c.join();
+        if (cancelled || done.current) return;
+        setCall(c);
+      } catch {
+        finish('failed');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // nur einmal beim Öffnen
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [callId, incoming]);
+
+  // Niemand nimmt ab / niemand ruft mehr an: nach der Klingelzeit aufhören
+  useEffect(() => {
+    if (phase === 'live' || phase === 'ended') return;
+    const timer = setTimeout(() => finish('noAnswer'), (RING_SECONDS + 5) * 1000);
+    return () => clearTimeout(timer);
+  }, [phase, finish]);
+
+  // Fenster geschlossen (z. B. Wischen zurück): sauber auflegen
+  useEffect(
+    () => () => {
+      mounted.current = false;
+      void finish('ended');
+    },
+    [finish],
+  );
+
+  const accept = async () => {
+    if (!client) return finish('failed');
+    setPhase('connecting');
+    const res = await answerCall(callId);
+    if (!res.ok) return finish(res.error === 'unknown' ? 'failed' : res.error);
+    setMaxSeconds(res.maxSeconds);
+    const c = client.call('default', callId, { reuseInstance: true });
+    callRef.current = c;
+    try {
+      callManager.start({ audioRole: 'communicator', deviceEndpointType: video ? 'speaker' : 'earpiece' });
+      if (video) await c.camera.enable();
+      else await c.camera.disable();
+      await c.join();
+      if (done.current) return;
+      setCall(c);
+    } catch {
+      finish('failed');
+    }
+  };
+
+  const decline = () => {
+    if (client && !callRef.current) callRef.current = client.call('default', callId, { reuseInstance: true });
+    finish('declined', { reject: true });
+  };
+
+  const status =
+    phase === 'ended'
+      ? END_KEYS.includes(reason ?? 'ended')
+        ? t(`call.end.${reason ?? 'ended'}`)
+        : t(`call.error.${reason}`, { name })
+      : phase === 'ringing'
+        ? t(video ? 'call.incomingVideo' : 'call.incomingAudio')
+        : t('call.calling', { name });
+
+  return (
+    <View style={styles.root}>
+      <StatusBar style="light" />
+      {call && phase !== 'ended' ? (
+        <StreamCall call={call}>
+          <Live
+            name={name}
+            video={video}
+            maxSeconds={maxSeconds}
+            onLive={() => setPhase('live')}
+            onEnd={(why) => finish(why)}
+            call={call}
+          />
+        </StreamCall>
+      ) : (
+        <SafeAreaView style={styles.center}>
+          <Avatar name={name} />
+          <Text style={styles.name} numberOfLines={1}>{name}</Text>
+          <Text style={styles.status} accessibilityLiveRegion="polite">{status}</Text>
+          {phase === 'connecting' ? <ActivityIndicator color={brand.white} style={{ marginTop: 16 }} /> : null}
+          <View style={styles.row}>
+            {phase === 'ringing' ? (
+              <>
+                <RoundButton label={t('call.decline')} color={brand.red} onPress={decline}>
+                  <View style={styles.hangIcon}><PhoneIcon color={brand.white} size={28} /></View>
+                </RoundButton>
+                <RoundButton label={t('call.accept')} color={brand.green} onPress={accept}>
+                  {video ? <VideoIcon color={brand.white} size={28} /> : <PhoneIcon color={brand.white} size={28} />}
+                </RoundButton>
+              </>
+            ) : phase === 'connecting' ? (
+              <RoundButton label={t('call.hangup')} color={brand.red} onPress={() => finish('ended')}>
+                <View style={styles.hangIcon}><PhoneIcon color={brand.white} size={28} /></View>
+              </RoundButton>
+            ) : null}
+          </View>
+        </SafeAreaView>
+      )}
+    </View>
+  );
+}
+
+/** Läuft innerhalb von StreamCall: Bild, Ton, Restzeit, Knöpfe */
+function Live({
+  call,
+  name,
+  video,
+  maxSeconds,
+  onLive,
+  onEnd,
+}: {
+  call: Call;
+  name: string;
+  video: boolean;
+  maxSeconds: number | null;
+  onLive: () => void;
+  onEnd: (why: EndReason) => void;
+}) {
+  const { t } = useTranslation();
+  const { useLocalParticipant, useRemoteParticipants, useMicrophoneState, useCameraState } = useCallStateHooks();
+  const local = useLocalParticipant();
+  const remote = useRemoteParticipants()[0];
+  const { isMute } = useMicrophoneState();
+  const { isMute: camOff } = useCameraState();
+  const [connectedAt, setConnectedAt] = useState<number | null>(null);
+  const [now, setNow] = useState(Date.now());
+
+  useEffect(() => {
+    if (remote && connectedAt === null) {
+      setConnectedAt(Date.now());
+      onLive();
+    }
+    // andere Seite hat aufgelegt
+    if (!remote && connectedAt !== null) onEnd('ended');
+  }, [remote, connectedAt, onLive, onEnd]);
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const left = maxSeconds === null ? null : callRemaining(maxSeconds, connectedAt, now);
+  useEffect(() => {
+    if (left === 0 && connectedAt !== null) onEnd('limit');
+  }, [left, connectedAt, onEnd]);
+
+  const warn = left !== null && connectedAt !== null && left <= CALL_WARN_SECONDS;
+
+  return (
+    <View style={StyleSheet.absoluteFill}>
+      {video && remote ? (
+        <ParticipantView
+          participant={remote}
+          style={StyleSheet.absoluteFill}
+          objectFit="cover"
+          ParticipantLabel={null}
+          ParticipantReaction={null}
+          ParticipantNetworkQualityIndicator={null}
+        />
+      ) : null}
+      <SafeAreaView style={styles.live}>
+        <View style={styles.top}>
+          {!(video && remote) ? <Avatar name={name} /> : null}
+          <Text style={styles.name} numberOfLines={1}>{name}</Text>
+          <Text style={styles.status} accessibilityLiveRegion="polite">
+            {connectedAt === null ? t('call.calling', { name }) : left !== null ? clock(left) : ''}
+          </Text>
+          {warn ? (
+            <View style={styles.warn} accessibilityRole="alert">
+              <Text style={styles.warnText}>{t('call.warn')}</Text>
+            </View>
+          ) : null}
+        </View>
+        {video && local ? (
+          <View style={styles.pip}>
+            <ParticipantView
+              participant={local}
+              style={StyleSheet.absoluteFill}
+              objectFit="cover"
+              videoZOrder={1}
+              ParticipantLabel={null}
+              ParticipantReaction={null}
+              ParticipantNetworkQualityIndicator={null}
+            />
+          </View>
+        ) : null}
+        <View style={styles.row}>
+          <RoundButton label={t(isMute ? 'call.unmute' : 'call.mute')} color={isMute ? brand.white : 'rgba(255,255,255,0.18)'} onPress={() => call.microphone.toggle()}>
+            {isMute ? <MicOffIcon color={brand.navy} size={26} /> : <MicIcon color={brand.white} size={26} />}
+          </RoundButton>
+          {video ? (
+            <>
+              <RoundButton label={t(camOff ? 'call.cameraOn' : 'call.cameraOff')} color={camOff ? brand.white : 'rgba(255,255,255,0.18)'} onPress={() => call.camera.toggle()}>
+                {camOff ? <VideoOffIcon color={brand.navy} size={26} /> : <VideoIcon color={brand.white} size={26} />}
+              </RoundButton>
+              <RoundButton label={t('call.flip')} color="rgba(255,255,255,0.18)" onPress={() => call.camera.flip()} disabled={camOff}>
+                <FlipIcon color={brand.white} size={26} />
+              </RoundButton>
+            </>
+          ) : null}
+          <RoundButton label={t('call.hangup')} color={brand.red} onPress={() => onEnd('ended')}>
+            <View style={styles.hangIcon}><PhoneIcon color={brand.white} size={28} /></View>
+          </RoundButton>
+        </View>
+      </SafeAreaView>
+    </View>
+  );
+}
+
+function Avatar({ name }: { name: string }) {
+  return (
+    <View style={styles.avatar} importantForAccessibility="no">
+      <Text style={styles.avatarText}>{(name.trim()[0] ?? '·').toUpperCase()}</Text>
+    </View>
+  );
+}
+
+function RoundButton({
+  label,
+  color,
+  onPress,
+  disabled,
+  children,
+}: {
+  label: string;
+  color: string;
+  onPress: () => void;
+  disabled?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <View style={styles.btnWrap}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        onPress={onPress}
+        disabled={disabled}
+        style={({ pressed }) => [styles.btn, { backgroundColor: color, opacity: disabled ? 0.4 : pressed ? 0.8 : 1 }]}
+      >
+        {children}
+      </Pressable>
+      <Text style={styles.btnLabel} numberOfLines={1}>{label}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: brand.navy },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
+  live: { flex: 1, justifyContent: 'space-between', paddingHorizontal: 16 },
+  top: { alignItems: 'center', paddingTop: 40 },
+  avatar: {
+    width: 112,
+    height: 112,
+    borderRadius: 56,
+    backgroundColor: 'rgba(255,255,255,0.14)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 16,
+  },
+  avatarText: { color: brand.white, fontFamily: fonts.heading, fontSize: 48 },
+  name: { color: brand.white, fontFamily: fonts.heading, fontSize: 30, textAlign: 'center' },
+  status: { color: 'rgba(255,255,255,0.85)', fontFamily: fonts.bodyMedium, fontSize: 17, marginTop: 6, textAlign: 'center' },
+  warn: { marginTop: 14, backgroundColor: brand.yellow, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 8 },
+  warnText: { color: brand.navy, fontFamily: fonts.bodySemiBold, fontSize: 15, textAlign: 'center' },
+  pip: {
+    position: 'absolute',
+    top: 60,
+    right: 16,
+    width: 104,
+    height: 150,
+    borderRadius: 14,
+    overflow: 'hidden',
+    borderWidth: 2,
+    borderColor: 'rgba(255,255,255,0.7)',
+    backgroundColor: '#000',
+  },
+  row: { flexDirection: 'row', justifyContent: 'center', gap: 22, marginTop: 40, marginBottom: 24 },
+  btnWrap: { alignItems: 'center', width: 76 },
+  btn: { width: 68, height: 68, borderRadius: 34, alignItems: 'center', justifyContent: 'center' },
+  btnLabel: { color: brand.white, fontFamily: fonts.body, fontSize: 13, marginTop: 6, textAlign: 'center' },
+  hangIcon: { transform: [{ rotate: '135deg' }] },
+});

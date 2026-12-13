@@ -48,13 +48,13 @@
         "expo-image-picker",
         {
           "photosPermission": "shayra. needs access to your photos so you can choose your profile pictures.",
-          "cameraPermission": false
+          "cameraPermission": "shayra. uses the camera only during a video call with your match."
         }
       ],
       [
         "expo-audio",
         {
-          "microphonePermission": "shayra. uses the microphone only while you record a voice message in a chat.",
+          "microphonePermission": "shayra. uses the microphone only for voice messages and calls in a chat.",
           "recordAudioAndroid": true
         }
       ],
@@ -74,7 +74,8 @@
           "organization": "unickat-aesthetics-gmbh",
           "project": "shayra"
         }
-      ]
+      ],
+      "@stream-io/video-react-native-sdk"
     ],
     "scheme": "shayra",
     "experiments": {

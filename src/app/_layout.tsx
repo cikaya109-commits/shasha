@@ -11,6 +11,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { CallLayer } from '@/components/calls/CallLayer';
 import { AuthProvider } from '@/lib/auth';
 import { initSentry, navigationIntegration, Sentry } from '@/lib/sentry';
 import { NotificationsProvider } from '@/lib/notifications';
@@ -43,7 +44,11 @@ function RootLayout() {
       <ThemeProvider>
         <AuthProvider>
           <NotificationsProvider>
-            <Stack screenOptions={{ headerShown: false }} />
+            <CallLayer>
+              <Stack screenOptions={{ headerShown: false }}>
+                <Stack.Screen name="call/[id]" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+              </Stack>
+            </CallLayer>
           </NotificationsProvider>
         </AuthProvider>
       </ThemeProvider>

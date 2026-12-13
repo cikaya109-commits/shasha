@@ -1,7 +1,7 @@
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, FlatList, Image, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Alert, FlatList, Image, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { Text, TextInput } from '@/components/AppText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
@@ -20,7 +20,9 @@ import { Background } from '@/components/Background';
 import { BlockDialog } from '@/components/BlockDialog';
 import { EndConversationDialog } from '@/components/EndConversationDialog';
 import { CommonGroundCard } from '@/components/CommonGround';
-import { ShieldIcon } from '@/components/icons';
+import { PhoneIcon, ShieldIcon, VideoIcon } from '@/components/icons';
+import { CALLS_SUPPORTED } from '@/components/calls/CallLayer';
+import { type CallKind, getCallMinutes, GOLD_CALL_SECONDS, startCall } from '@/lib/calls';
 import { NikahLink } from '@/components/NikahLink';
 import { LinkButton } from '@/components/ui';
 import { VoiceBubble } from '@/components/VoiceBubble';
@@ -477,6 +479,25 @@ export default function Chat() {
   };
 
   const canWrite = match?.status === 'active';
+  const [calling, setCalling] = useState(false);
+  const call = async (kind: CallKind) => {
+    if (!match || calling) return;
+    setCalling(true);
+    const res = await startCall(matchId, kind);
+    setCalling(false);
+    if (res.ok) {
+      router.push({ pathname: '/call/[id]', params: { id: res.callId, dir: 'out', kind, name: match.first_name ?? '' } });
+      return;
+    }
+    const msg = t(`call.error.${res.error}`, { name: match.first_name ?? '' });
+    const mins = res.error === 'no_minutes_me' ? await getCallMinutes() : null;
+    if (mins && mins.limit < GOLD_CALL_SECONDS) {
+      Alert.alert(msg, t('call.goldHint'), [
+        { text: t('call.ok'), style: 'cancel' },
+        { text: t('call.toGold'), onPress: () => router.push('/gold') },
+      ]);
+    } else Alert.alert(msg);
+  };
   const daysLeft = match ? silenceDaysLeft(match) : null;
   const ended = match ? endedKind(match) : null;
   const until = match ? readableUntil(match) : null;
@@ -505,6 +526,16 @@ export default function Chat() {
               ) : null}
             </View>
           </Pressable>
+          {CALLS_SUPPORTED && canWrite ? (
+            <>
+              <Pressable accessibilityRole="button" accessibilityLabel={t('call.startAudio', { name: match?.first_name ?? '' })} hitSlop={6} onPress={() => call('audio')} style={styles.iconBtn} disabled={calling}>
+                <PhoneIcon color={app.text} size={21} />
+              </Pressable>
+              <Pressable accessibilityRole="button" accessibilityLabel={t('call.startVideo', { name: match?.first_name ?? '' })} hitSlop={6} onPress={() => call('video')} style={styles.iconBtn} disabled={calling}>
+                <VideoIcon color={app.text} size={23} />
+              </Pressable>
+            </>
+          ) : null}
           <Pressable accessibilityRole="button" accessibilityLabel={t('chat.menu')} hitSlop={10} onPress={() => setMenu(true)} style={styles.iconBtn} disabled={!match}>
             <Svg width={22} height={22} viewBox="0 0 24 24" fill={app.text}>
               <Circle cx="5" cy="12" r="2" />

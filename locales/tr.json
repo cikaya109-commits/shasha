@@ -2,6 +2,7 @@
   "ios": {
     "CFBundleDisplayName": "shayra.",
     "NSPhotoLibraryUsageDescription": "shayra., profil fotoğraflarını seçebilmen için fotoğraflarına erişmek istiyor.",
-    "NSMicrophoneUsageDescription": "shayra. mikrofonu yalnızca sohbette sesli mesaj kaydederken kullanır."
+    "NSMicrophoneUsageDescription": "shayra. mikrofonu yalnızca sohbetteki sesli mesajlar ve aramalar için kullanır.",
+    "NSCameraUsageDescription": "shayra. kamerayı yalnızca eşleşmenle yaptığın görüntülü arama sırasında kullanır."
   }
 }

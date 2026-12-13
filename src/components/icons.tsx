@@ -139,3 +139,50 @@ export const VerifiedIcon = ({ color, size = 16 }: IconProps) => (
     <Path d="M8.5 12.2l2.3 2.3 4.7-4.9" stroke="#FFFFFF" strokeWidth={2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
   </Svg>
 );
+
+/** Telefonhörer */
+export const PhoneIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2z" />
+  </Base>
+);
+
+/** Videokamera */
+export const VideoIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Path d="m22 8-6 4 6 4V8z" />
+    <Rect x="2" y="6" width="14" height="12" rx="2" />
+  </Base>
+);
+
+/** Videokamera durchgestrichen */
+export const VideoOffIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Path d="M16 16v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.7 0H14a2 2 0 0 1 2 2v3.3l1 1L22 8v8" />
+    <Path d="m2 2 20 20" />
+  </Base>
+);
+
+/** Mikrofon */
+export const MicIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Rect x="9" y="2" width="6" height="12" rx="3" />
+    <Path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4" />
+  </Base>
+);
+
+/** Mikrofon durchgestrichen */
+export const MicOffIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Path d="m2 2 20 20" />
+    <Path d="M18.9 13.4A7 7 0 0 0 19 11v-1M5 10v1a7 7 0 0 0 12 5M15 9.3V5a3 3 0 0 0-5.7-1.3M9 9v2a3 3 0 0 0 5.1 2.1M12 18v4" />
+  </Base>
+);
+
+/** Kamera wechseln (vorne/hinten) */
+export const FlipIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Path d="M20 7h-3l-2-3H9L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
+    <Path d="M9 13a3 3 0 0 1 5-2.2M15 13a3 3 0 0 1-5 2.2M14 9.5v1.5h-1.5M10 16.5V15h1.5" />
+  </Base>
+);

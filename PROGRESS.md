@@ -898,3 +898,12 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Übersprungene kommen ohnehin nach 30 Tagen von selbst wieder.
 - Tests: jest 562/562, Datenbank 178/178 (`310_rueckgaengig.sql`), Vorschau gratis und Gold geprüft. Bild: docs/vergleich-rueckgaengig.png.
 - Sicherheits-Check: nur eigene Überspringen-Einträge von heute, nur mit Gold (Server prüft), keine fremden Daten – nichts offen.
+
+## Anrufe: Ton und Video (Zweig etappe-7/anrufe, 13.12.2026)
+- Entscheidung Gründerin: Anrufe für alle mit Match; gratis 30 Min./Tag, Gold 60 Min./Tag (Ton + Video zusammen). Es gilt die kürzere Restzeit der beiden. Nichts wird aufgezeichnet.
+- Anbieter: Stream (Video). Geheimer Schlüssel nur in Supabase-Secrets; die App bekommt vom Server nur einen kurz gültigen Schlüssel (2 Std.), und nur wer ein aktives Match hat.
+- Server: Tabelle `calls`, `start_call` / `answer_call` / `end_call` / `get_call_minutes`, Schalter in `app_config` (calls_enabled, video_enabled, Minuten, max. 20 Anrufe/Std.). Edge Function `call-token` legt den Anruf bei Stream an: genau 2 Mitglieder, Höchstdauer, Video nur bei Videoanruf, keine Aufnahme/Transkription/Bildschirmteilen.
+- App (nur iPhone, braucht neuen Build): Telefon- und Kamera-Knopf oben im Chat (nur bei aktivem Match), Anruf-Bildschirm (Annehmen/Ablehnen, Stumm, Kamera an/aus, Kamera wechseln, Auflegen), Restzeit als Uhr, Hinweis 2 Min. vor Ende, legt bei 0 von selbst auf. Klingeln kommt, solange die App offen ist (gesperrtes iPhone = späterer Schritt mit VoIP-Push).
+- Profil: Schalter «Anrufe erlauben». 7 Sprachen. Web zeigt «nur in der iPhone-App».
+- Tests: jest 577/577, Datenbank 180/180 (`320_anrufe.sql`), call-token 5/5, Live-Probe der Function (Anruf anlegen, fremder Anruf → 403). iOS- und Web-Export ok, Prebuild ok (Mikrofon/Kamera-Texte, Hintergrund-Audio).
+- Offen: Stream-Dashboard Rechte einschränken; neuer iOS-Build; Datenschutzerklärung + App Privacy (Stream als Dienstleister); Anruf-Einträge im Chat; VoIP-Push.

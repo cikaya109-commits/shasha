@@ -1180,5 +1180,46 @@
         "q": "Quand et comment faire le Nikah ? Quelle taille pour la fête, et qui sera là ?"
       }
     }
+  },
+  "call": {
+    "startAudio": "Appel vocal avec {{name}}",
+    "startVideo": "Appel vidéo avec {{name}}",
+    "incomingAudio": "Appel vocal …",
+    "incomingVideo": "Appel vidéo …",
+    "calling": "Appel de {{name}} en cours …",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "hangup": "Raccrocher",
+    "mute": "Couper le micro",
+    "unmute": "Activer le micro",
+    "cameraOff": "Caméra off",
+    "cameraOn": "Caméra on",
+    "flip": "Changer",
+    "warn": "L’appel se termine dans 2 minutes.",
+    "webOnly": "Les appels ne sont disponibles que dans l’app iPhone.",
+    "allowTitle": "Autoriser les appels",
+    "allowHint": "Tes matchs peuvent t’appeler, en vocal ou en vidéo. Gratuit : 30 minutes par jour, avec shayra. Gold : 60. Rien n’est enregistré.",
+    "goldHint": "Avec shayra. Gold, tu as 60 minutes par jour.",
+    "toGold": "Voir shayra. Gold",
+    "ok": "OK",
+    "end": {
+      "ended": "Appel terminé",
+      "declined": "Appel refusé",
+      "noAnswer": "Pas de réponse",
+      "limit": "Ton temps d’appel pour aujourd’hui est épuisé.",
+      "failed": "La connexion a échoué. Réessaie plus tard."
+    },
+    "error": {
+      "busy": "{{name}} est déjà en appel.",
+      "no_minutes_me": "Tes minutes d’appel du jour sont épuisées.",
+      "no_minutes_other": "{{name}} n’a plus de minutes d’appel aujourd’hui.",
+      "calls_off_me": "Tu as désactivé les appels dans ton profil.",
+      "calls_off_other": "Les appels sont désactivés chez {{name}}.",
+      "calls_disabled": "Les appels ne sont pas disponibles pour le moment.",
+      "video_disabled": "Les appels vidéo ne sont pas disponibles pour le moment. Un appel vocal est possible.",
+      "too_many_calls": "Trop d’appels. Merci d’attendre un peu.",
+      "not_available": "Cet appel n’est pas possible.",
+      "unknown": "Un problème est survenu. Réessaie."
+    }
   }
 }

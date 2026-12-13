@@ -1180,5 +1180,46 @@
         "q": "When and how should the Nikah be? How big the celebration, and who is there?"
       }
     }
+  },
+  "call": {
+    "startAudio": "Voice call with {{name}}",
+    "startVideo": "Video call with {{name}}",
+    "incomingAudio": "Voice call …",
+    "incomingVideo": "Video call …",
+    "calling": "Calling {{name}} …",
+    "accept": "Accept",
+    "decline": "Decline",
+    "hangup": "Hang up",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "cameraOff": "Camera off",
+    "cameraOn": "Camera on",
+    "flip": "Switch",
+    "warn": "The call ends in 2 minutes.",
+    "webOnly": "Calls are only available in the iPhone app.",
+    "allowTitle": "Allow calls",
+    "allowHint": "Your matches can call you, with voice or video. Free: 30 minutes a day, with shayra. Gold: 60. Nothing is recorded.",
+    "goldHint": "With shayra. Gold you get 60 minutes a day.",
+    "toGold": "Go to shayra. Gold",
+    "ok": "OK",
+    "end": {
+      "ended": "Call ended",
+      "declined": "Call declined",
+      "noAnswer": "No answer",
+      "limit": "Your call time for today is used up.",
+      "failed": "Connection failed. Please try again later."
+    },
+    "error": {
+      "busy": "{{name}} is on another call.",
+      "no_minutes_me": "Your call minutes for today are used up.",
+      "no_minutes_other": "{{name}} has no call minutes left today.",
+      "calls_off_me": "You turned off calls in your profile.",
+      "calls_off_other": "Calls are turned off for {{name}}.",
+      "calls_disabled": "Calls are not available right now.",
+      "video_disabled": "Video calls are not available right now. A voice call works.",
+      "too_many_calls": "Too many calls. Please wait a little.",
+      "not_available": "This call is not possible.",
+      "unknown": "Something went wrong. Please try again."
+    }
   }
 }
