@@ -21,3 +21,8 @@ Andere Sprachen (fr, tr, ur, id) nutzen im Store die englischen Bilder, bis eige
 App Store Connect nimmt im Feld «iPhone mit Dynamic Island» nur 1179×2556 oder 1206×2622.
 Darum gibt es jede Sprache auch als 1206 × 2622 in `de-6.3/`, `en-6.3/`, `ar-6.3/`
 (aus den grossen Bildern verkleinert, ohne Transparenz). Diese hochladen.
+
+## Sprach-Mix (Wunsch Cigdem, 13.12.2026)
+Gemischte Sätze zeigen, dass die App mehrsprachig ist: `mix-de-6.3/` (für die deutsche Store-Seite,
+beginnt Deutsch) und `mix-en-6.3/` (für die englische, beginnt Englisch). Reihenfolge = Zahl im Dateinamen.
+Übersicht: `uebersicht-mix-de.png`, `uebersicht-mix-en.png`. Arabisch ist noch nicht muttersprachlich geprüft.
