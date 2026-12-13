@@ -10,6 +10,7 @@ gehören **nicht** in diese Datei – nur der Stand.
 | 3 | **Handelsregisterauszug** | Bestellung ist unterwegs | Google Play Console fertig verifizieren (Identität, Händlerkonto, Website über Search Console) → Android |
 | 4 | **Fachperson prüft AGB und Datenschutzerklärung** | Anwalt oder Treuhänder | Danach die Texte in die anderen 6 Sprachen übersetzen |
 | 5 | **Arabische Store-Texte** | Durchsicht durch eine Person mit Arabisch als Muttersprache | Korrekturen übernehmen |
-| 6 | **Testnummern (Code 123456) laufen am 31.01.2027 ab** | Datum | Vor Ablauf verlängern, solange die Apple-Prüfung oder Tests laufen |
+| 6 | **Preise je Markt in App Store Connect** (laut SPEC: EU, UK, Nordamerika, GCC, Türkei, Südostasien, Andere) – jetzt nur Schweiz gesetzt, Rest Apple-Umrechnung | Bankkonto / Vertrag «Kostenpflichtige Apps» | Bei jedem Abo «Alle Preise und Währungen» → Länder anpassen; auch App Store Small Business Program (15 %) beantragen |
+| 7 | **Testnummern (Code 123456) laufen am 31.01.2027 ab** | Datum | Vor Ablauf verlängern, solange die Apple-Prüfung oder Tests laufen |
 
 Erledigt wird hier abgehakt und mit Datum in PROGRESS.md festgehalten.
