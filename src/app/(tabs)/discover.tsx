@@ -14,7 +14,7 @@ import { maybeAskForReview } from '@/lib/review';
 import { MatchCelebration, type CelebrationMatch } from '@/components/MatchCelebration';
 import { LinkButton, PrimaryButton } from '@/components/ui';
 import { saveProfile } from '@/lib/profile';
-import { AwardIcon, ChevronIcon, HeartFilledIcon, HeartIcon, LockIcon, SearchIcon } from '@/components/icons';
+import { AwardIcon, ChevronIcon, HeartFilledIcon, HeartIcon, LockIcon, SearchIcon, UndoIcon } from '@/components/icons';
 import { useAuth } from '@/lib/auth';
 import {
   cardGender,
@@ -27,6 +27,7 @@ import {
   loadSuggestions,
   markRated,
   skipProfile,
+  undoLastSkip,
   type Card,
   type Counts,
   type Filters,
@@ -63,7 +64,9 @@ export default function Discover() {
   const [locked, setLocked] = useState(0);
   const [loadError, setLoadError] = useState(false);
   const [actionError, setActionError] = useState(false);
-  const [busy, setBusy] = useState<'interest' | 'skip' | null>(null);
+  const [busy, setBusy] = useState<'interest' | 'skip' | 'undo' | null>(null);
+  /** Zuletzt übersprungen (für «Rückgängig», Gold) */
+  const [lastSkipped, setLastSkipped] = useState<string | null>(null);
   const [links, setLinks] = useState<Record<string, { photos: PhotoLink[]; at: number }>>({});
   const [celebration, setCelebration] = useState<CelebrationMatch | null>(null);
   const features = useFeatures();
@@ -151,6 +154,7 @@ export default function Discover() {
       });
     }
     afterRating(current.id, 'interest');
+    setLastSkipped(null);
   };
 
   const onSkip = async () => {
@@ -165,6 +169,28 @@ export default function Discover() {
       return;
     }
     afterRating(current.id, 'pass');
+    setLastSkipped(current.id);
+  };
+
+  // Gold: letzten übersprungenen Vorschlag zurückholen; ohne Gold zur Gold-Seite
+  const onUndo = async () => {
+    if (busy) return;
+    if (!isGold) {
+      router.push('/gold');
+      return;
+    }
+    setBusy('undo');
+    setActionError(false);
+    const res = await undoLastSkip();
+    setBusy(null);
+    setLastSkipped(null);
+    if (!res.ok) {
+      if (res.error === 'gold_required') router.push('/gold');
+      else if (res.error === 'unknown') setActionError(true);
+      return;
+    }
+    await load();
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
   };
 
   const chooseStack = (s: Stack) => {
@@ -174,6 +200,7 @@ export default function Discover() {
     setCards(null);
     setLocked(0);
     setActionError(false);
+    setLastSkipped(null);
     load();
   };
 
@@ -210,9 +237,38 @@ export default function Discover() {
     maritalCount: (count) => t('discover.maritalN', { n: count }),
   });
 
+  const undoBtn = lastSkipped ? (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t('discover.undo')}
+      accessibilityHint={isGold ? undefined : t('discover.undoGold')}
+      disabled={!!busy}
+      onPress={onUndo}
+      hitSlop={6}
+      style={({ pressed }) => [styles.undoBtn, { borderColor: isGold ? brand.gold : app.border, backgroundColor: app.surface, opacity: pressed || busy ? 0.6 : 1 }]}
+    >
+      {busy === 'undo' ? <ActivityIndicator color={app.text} /> : <UndoIcon color={isGold ? brand.gold : app.textMuted} size={20} />}
+    </Pressable>
+  ) : null;
+
   const footer =
-    !paused && !selfPaused && current ? (
+    !paused && !selfPaused && !current && lastSkipped ? (
+      <Pressable
+        accessibilityRole="button"
+        disabled={!!busy}
+        onPress={onUndo}
+        style={({ pressed }) => [styles.skipBtn, styles.undoWide, { borderColor: isGold ? brand.gold : app.border, backgroundColor: app.surface, opacity: pressed || busy ? 0.6 : 1 }]}
+      >
+        {busy === 'undo' ? <ActivityIndicator color={app.text} /> : (
+          <>
+            <UndoIcon color={isGold ? brand.gold : app.textMuted} size={18} />
+            <Text style={[styles.skipBtnText, { color: app.text }]}>{t('discover.undo')}</Text>
+          </>
+        )}
+      </Pressable>
+    ) : !paused && !selfPaused && current ? (
       <>
+        {undoBtn}
         <Pressable
           accessibilityRole="button"
           disabled={!!busy}
@@ -460,6 +516,8 @@ const styles = StyleSheet.create({
   counterRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   counterLead: { flex: 1, fontFamily: fonts.body, fontSize: 14 },
   counter: { fontFamily: fonts.bodySemiBold, fontSize: 14 },
+  undoBtn: { width: 50, height: 50, borderRadius: 25, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  undoWide: { flexDirection: 'row', gap: 8 },
   skipBtn: { flex: 1, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 999, paddingVertical: 14, minHeight: 50 },
   skipBtnText: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
   interestBtn: { flex: 2, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 999, paddingVertical: 14, minHeight: 50, backgroundColor: brand.yellow },

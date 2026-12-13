@@ -115,6 +115,14 @@ export const SearchIcon = (p: IconProps) => (
 );
 
 /** Gefülltes Herz (z. B. im Knopf «Interesse zeigen») */
+/** Rückgängig: Pfeil zurück */
+export const UndoIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Path d="M9 14 4 9l5-5" />
+    <Path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+  </Base>
+);
+
 export const HeartFilledIcon = ({ color, size = 18 }: IconProps) => (
   <Svg width={size} height={size} viewBox="0 0 24 24">
     <Path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill={color} />

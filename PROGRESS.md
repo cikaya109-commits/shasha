@@ -890,3 +890,11 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 | Fremde hören Tipp-Signale mit | mittel | Regel auf realtime.messages: nur die zwei im aktiven Match (gleiche Prüfung wie Nachrichten lesen) – erledigt, getestet |
 | Gefälschte Signale im eigenen Chat | niedrig | App nimmt nur Signale mit der ID des Gegenübers an; mehr als «tippt ja/nein» geht nicht |
 | Viele Signale (Kosten) | niedrig | höchstens 1 pro 2 s, nur bei offenem Chat |
+
+## Gold: «Rückgängig» auf Entdecken (13.12.2026)
+- Nach «Überspringen» erscheint ein Knopf «↶» (neben Überspringen) bzw. «Rückgängig» (wenn keine Karte mehr da ist).
+- Mit Gold: holt den zuletzt übersprungenen Vorschlag von heute zurück (Karte erscheint wieder). Ohne Gold: öffnet die Gold-Seite.
+- Server `undo_last_skip()`: nur Gold, nur heutige Vorschläge, nur der letzte Schritt, nur wenn er ein Überspringen war (Interesse wird nie zurückgenommen), nicht bei Blockierung/gesperrtem Konto.
+- Übersprungene kommen ohnehin nach 30 Tagen von selbst wieder.
+- Tests: jest 562/562, Datenbank 178/178 (`310_rueckgaengig.sql`), Vorschau gratis und Gold geprüft. Bild: docs/vergleich-rueckgaengig.png.
+- Sicherheits-Check: nur eigene Überspringen-Einträge von heute, nur mit Gold (Server prüft), keine fremden Daten – nichts offen.

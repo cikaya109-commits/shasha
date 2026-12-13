@@ -162,6 +162,20 @@ export function splitLocked(rows: (Card & { locked?: boolean })[]): { cards: Car
   return { cards, locked };
 }
 
+/** Gold: den zuletzt übersprungenen Vorschlag von heute zurückholen. */
+export type UndoResult = { ok: true; id: string } | { ok: false; error: 'gold_required' | 'nothing_to_undo' | 'unknown' };
+export function mapUndoError(message: string | undefined): 'gold_required' | 'nothing_to_undo' | 'unknown' {
+  if (message?.includes('gold_required')) return 'gold_required';
+  if (message?.includes('nothing_to_undo')) return 'nothing_to_undo';
+  return 'unknown';
+}
+export async function undoLastSkip(): Promise<UndoResult> {
+  if (!supabase) return { ok: false, error: 'unknown' };
+  const { data, error } = await supabase.rpc('undo_last_skip');
+  if (error) return { ok: false, error: mapUndoError(error.message) };
+  return typeof data === 'string' ? { ok: true, id: data } : { ok: false, error: 'nothing_to_undo' };
+}
+
 export async function expressInterest(id: string): Promise<{ ok: true; matched: boolean; matchId: string | null } | { ok: false; error: ServerError }> {
   if (!supabase) return { ok: false, error: 'unknown' };
   const { data, error } = await supabase.rpc('express_interest', { p_to: id });

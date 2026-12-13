@@ -127,7 +127,9 @@
     "lockedTitleOne_male": "Masih ada 1 pria menunggumu hari ini",
     "lockedTitleOne_female": "Masih ada 1 wanita menunggumu hari ini",
     "lockedText": "Buka dengan shayra. Gold dan lihat hingga {{n}} saran per hari. Foto tetap terlindungi sampai ada minat bersama.",
-    "lockedButton": "Buka dengan Gold"
+    "lockedButton": "Buka dengan Gold",
+    "undo": "Urungkan",
+    "undoGold": "Dengan shayra. Gold kamu bisa mengembalikan profil terakhir yang kamu lewati."
   },
   "matches": {
     "empty_female": "Belum ada kecocokan. Tunjukkan minatmu – jika dia juga tertarik, dia akan muncul di sini.",

@@ -127,7 +127,9 @@
     "lockedTitleOne_male": "Encore 1 homme t’attend aujourd’hui",
     "lockedTitleOne_female": "Encore 1 femme t’attend aujourd’hui",
     "lockedText": "Débloque-les avec shayra. Gold et vois jusqu’à {{n}} suggestions par jour. Les photos restent protégées jusqu’à l’intérêt mutuel.",
-    "lockedButton": "Débloquer avec Gold"
+    "lockedButton": "Débloquer avec Gold",
+    "undo": "Annuler",
+    "undoGold": "Avec shayra. Gold, tu peux récupérer le dernier profil passé."
   },
   "matches": {
     "empty_female": "Pas encore de match. Montre ton intérêt – si elle est aussi intéressée, elle apparaîtra ici.",

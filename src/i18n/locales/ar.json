@@ -127,7 +127,9 @@
     "lockedTitleOne_male": "رجل آخر ينتظرك اليوم",
     "lockedTitleOne_female": "امرأة أخرى تنتظرك اليوم",
     "lockedText": "افتحها مع shayra. Gold وشاهد حتى {{n}} اقتراحًا يوميًا. تبقى الصور محمية حتى الاهتمام المتبادل.",
-    "lockedButton": "افتح مع Gold"
+    "lockedButton": "افتح مع Gold",
+    "undo": "تراجع",
+    "undoGold": "مع shayra. Gold يمكنك استعادة آخر ملف شخصي تخطيته."
   },
   "matches": {
     "empty_female": "لا توجد توافقات بعد. أظهِر اهتمامك – وإذا أبدت اهتمامها أيضًا فستظهر هنا.",

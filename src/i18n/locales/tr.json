@@ -127,7 +127,9 @@
     "lockedTitleOne_male": "Bugün 1 erkek daha seni bekliyor",
     "lockedTitleOne_female": "Bugün 1 kadın daha seni bekliyor",
     "lockedText": "shayra. Gold ile kilidi aç ve günde {{n}} öneriye kadar gör. Fotoğraflar karşılıklı ilgiye kadar korunur.",
-    "lockedButton": "Gold ile kilidi aç"
+    "lockedButton": "Gold ile kilidi aç",
+    "undo": "Geri al",
+    "undoGold": "shayra. Gold ile son geçtiğin profili geri getirebilirsin."
   },
   "matches": {
     "empty_female": "Henüz eşleşme yok. İlgini göster – o da ilgi gösterirse burada görünecek.",
