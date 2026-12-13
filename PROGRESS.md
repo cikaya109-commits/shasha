@@ -831,6 +831,7 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Datenschutzerklärung: Sentry bei den Dienstleistern ergänzt. App-Datenschutz: **Absturzdaten + Leistungsdaten (nicht verknüpft)** in App Store Connect nachtragen (docs/store/app-datenschutz.md).
 - **Braucht neuen Build** (neuer nativer Baustein; per Update nicht möglich). Gratis-Builds für Dezember aufgebraucht → Build ab 01.01.2027. Bis dahin keine OTA-Updates aus diesem Stand.
 - Später: Code-Karten auch bei OTA-Updates hochladen (`eas env:exec production 'npx @sentry/expo-upload-sourcemaps dist'` nach `eas update`).
+- Webseite mit Sentry und neuer Datenschutzerklärung veröffentlicht (13.12., shasha.expo.app).
 - Jest 550/550, tsc sauber.
 - Sicherheits-Check:
   | Problem | Risiko | Vorschlag |
