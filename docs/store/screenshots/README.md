@@ -16,3 +16,8 @@ Je 7 Bilder auf Deutsch (`de/`), Englisch (`en/`) und Arabisch (`ar/`), Übersic
 Herkunft: Web-Vorschau der App mit Testkonten (Elif …09, Yusuf …11; Match Elif–Yusuf a632691a-…, Fatima–Yusuf 963d24cc-…). Profilfotos sind KI-generiert (keine echten Personen), deshalb steht auf jedem Bild «Beispielprofile». Schild «Testprofil» und eine Test-Nachricht ausgeblendet.
 Arabische Texte vor dem Hochladen von einer Muttersprachlerin prüfen lassen.
 Andere Sprachen (fr, tr, ur, id) nutzen im Store die englischen Bilder, bis eigene Bilder gemacht sind.
+
+## Grösse 6,3″ (13.12.2026)
+App Store Connect nimmt im Feld «iPhone mit Dynamic Island» nur 1179×2556 oder 1206×2622.
+Darum gibt es jede Sprache auch als 1206 × 2622 in `de-6.3/`, `en-6.3/`, `ar-6.3/`
+(aus den grossen Bildern verkleinert, ohne Transparenz). Diese hochladen.
