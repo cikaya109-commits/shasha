@@ -1220,6 +1220,8 @@
       "too_many_calls": "Çok fazla arama. Lütfen biraz bekle.",
       "not_available": "Bu arama mümkün değil.",
       "unknown": "Bir sorun oluştu. Lütfen tekrar dene."
-    }
+    },
+    "speakerOn": "Hoparlör",
+    "speakerOff": "Hoparlör kapalı"
   }
 }

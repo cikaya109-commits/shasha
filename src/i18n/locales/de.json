@@ -1220,6 +1220,8 @@
       "too_many_calls": "Zu viele Anrufe. Bitte warte ein wenig.",
       "not_available": "Dieser Anruf ist nicht möglich.",
       "unknown": "Etwas ist schiefgelaufen. Versuche es noch einmal."
-    }
+    },
+    "speakerOn": "Lautsprecher",
+    "speakerOff": "Lautsprecher aus"
   }
 }

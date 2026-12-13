@@ -1220,6 +1220,8 @@
       "too_many_calls": "Terlalu banyak panggilan. Tunggu sebentar.",
       "not_available": "Panggilan ini tidak memungkinkan.",
       "unknown": "Terjadi kesalahan. Coba lagi."
-    }
+    },
+    "speakerOn": "Speaker",
+    "speakerOff": "Speaker mati"
   }
 }

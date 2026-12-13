@@ -3,17 +3,18 @@ import {
   callManager,
   ParticipantView,
   StreamCall,
+  StreamVideo,
   useCallStateHooks,
 } from '@stream-io/video-react-native-sdk';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Component, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { Text } from '@/components/AppText';
-import { FlipIcon, MicIcon, MicOffIcon, PhoneIcon, VideoIcon, VideoOffIcon } from '@/components/icons';
+import { FlipIcon, MicIcon, MicOffIcon, PhoneIcon, SpeakerIcon, VideoIcon, VideoOffIcon } from '@/components/icons';
 import {
   answerCall,
   CALL_WARN_SECONDS,
@@ -182,17 +183,22 @@ export function CallScreen({ callId, incoming, kind, name }: CallScreenProps) {
   return (
     <View style={styles.root}>
       <StatusBar style="light" />
-      {call && phase !== 'ended' ? (
-        <StreamCall call={call}>
-          <Live
-            name={name}
-            video={video}
-            maxSeconds={maxSeconds}
-            onLive={() => setPhase('live')}
-            onEnd={(why) => finish(why)}
-            call={call}
-          />
-        </StreamCall>
+      {call && client && phase !== 'ended' ? (
+        // Stream-Bausteine (Bild) brauchen StreamVideo als Hülle; Fehler beenden nur den Anruf, nie die App
+        <CallErrorBoundary onError={() => finish('failed')}>
+          <StreamVideo client={client}>
+            <StreamCall call={call}>
+              <Live
+                name={name}
+                video={video}
+                maxSeconds={maxSeconds}
+                onLive={() => setPhase('live')}
+                onEnd={(why) => finish(why)}
+                call={call}
+              />
+            </StreamCall>
+          </StreamVideo>
+        </CallErrorBoundary>
       ) : (
         <SafeAreaView style={styles.center}>
           <Avatar name={name} />
@@ -243,6 +249,17 @@ function Live({
   const remote = useRemoteParticipants()[0];
   const { isMute } = useMicrophoneState();
   const { isMute: camOff } = useCameraState();
+  // Lautsprecher: bei Video an, bei Sprachanruf am Ohr (wie beim Telefon)
+  const [speakerOn, setSpeakerOn] = useState(video);
+  const toggleSpeaker = () => {
+    const next = !speakerOn;
+    setSpeakerOn(next);
+    try {
+      callManager.speaker.setForceSpeakerphoneOn(next);
+    } catch {
+      setSpeakerOn(!next);
+    }
+  };
   const [connectedAt, setConnectedAt] = useState<number | null>(null);
   const [now, setNow] = useState(Date.now());
 
@@ -309,6 +326,9 @@ function Live({
           <RoundButton label={t(isMute ? 'call.unmute' : 'call.mute')} color={isMute ? brand.white : 'rgba(255,255,255,0.18)'} onPress={() => call.microphone.toggle()}>
             {isMute ? <MicOffIcon color={brand.navy} size={26} /> : <MicIcon color={brand.white} size={26} />}
           </RoundButton>
+          <RoundButton label={t(speakerOn ? 'call.speakerOff' : 'call.speakerOn')} color={speakerOn ? brand.white : 'rgba(255,255,255,0.18)'} onPress={toggleSpeaker}>
+            <SpeakerIcon color={speakerOn ? brand.navy : brand.white} size={26} />
+          </RoundButton>
           {video ? (
             <>
               <RoundButton label={t(camOff ? 'call.cameraOn' : 'call.cameraOff')} color={camOff ? brand.white : 'rgba(255,255,255,0.18)'} onPress={() => call.camera.toggle()}>
@@ -326,6 +346,19 @@ function Live({
       </SafeAreaView>
     </View>
   );
+}
+
+class CallErrorBoundary extends Component<{ onError: () => void; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onError();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
 }
 
 function Avatar({ name }: { name: string }) {
@@ -396,9 +429,9 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255,255,255,0.7)',
     backgroundColor: '#000',
   },
-  row: { flexDirection: 'row', justifyContent: 'center', gap: 22, marginTop: 40, marginBottom: 24 },
-  btnWrap: { alignItems: 'center', width: 76 },
-  btn: { width: 68, height: 68, borderRadius: 34, alignItems: 'center', justifyContent: 'center' },
-  btnLabel: { color: brand.white, fontFamily: fonts.body, fontSize: 13, marginTop: 6, textAlign: 'center' },
+  row: { flexDirection: 'row', justifyContent: 'center', gap: 8, marginTop: 40, marginBottom: 24 },
+  btnWrap: { alignItems: 'center', width: 66 },
+  btn: { width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center' },
+  btnLabel: { color: brand.white, fontFamily: fonts.body, fontSize: 12, marginTop: 6, textAlign: 'center' },
   hangIcon: { transform: [{ rotate: '135deg' }] },
 });

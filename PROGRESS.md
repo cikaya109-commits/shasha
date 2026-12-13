@@ -907,3 +907,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Profil: Schalter «Anrufe erlauben». 7 Sprachen. Web zeigt «nur in der iPhone-App».
 - Tests: jest 577/577, Datenbank 180/180 (`320_anrufe.sql`), call-token 5/5, Live-Probe der Function (Anruf anlegen, fremder Anruf → 403). iOS- und Web-Export ok, Prebuild ok (Mikrofon/Kamera-Texte, Hintergrund-Audio).
 - Offen: Stream-Dashboard Rechte einschränken; neuer iOS-Build; Datenschutzerklärung + App Privacy (Stream als Dienstleister); Anruf-Einträge im Chat; VoIP-Push.
+- Korrektur (Test auf dem Handy): Videoanruf stürzte ab (Stream-Bild-Baustein ohne StreamVideo-Hülle) → behoben, dazu Schutz: ein Fehler im Anruf beendet nur den Anruf, nie die App. Neuer Knopf «Lautsprecher» (Sprachanruf startet am Ohr, Video mit Lautsprecher). Per Update (OTA) für Build 23.

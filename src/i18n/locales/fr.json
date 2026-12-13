@@ -1220,6 +1220,8 @@
       "too_many_calls": "Trop d’appels. Merci d’attendre un peu.",
       "not_available": "Cet appel n’est pas possible.",
       "unknown": "Un problème est survenu. Réessaie."
-    }
+    },
+    "speakerOn": "Haut-parleur",
+    "speakerOff": "Haut-parleur off"
   }
 }

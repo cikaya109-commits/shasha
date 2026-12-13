@@ -186,3 +186,11 @@ export const FlipIcon = (p: IconProps) => (
     <Path d="M9 13a3 3 0 0 1 5-2.2M15 13a3 3 0 0 1-5 2.2M14 9.5v1.5h-1.5M10 16.5V15h1.5" />
   </Base>
 );
+
+/** Lautsprecher mit Schallwellen */
+export const SpeakerIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Path d="M11 5 6 9H2v6h4l5 4V5z" />
+    <Path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+  </Base>
+);

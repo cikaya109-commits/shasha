@@ -1220,6 +1220,8 @@
       "too_many_calls": "Too many calls. Please wait a little.",
       "not_available": "This call is not possible.",
       "unknown": "Something went wrong. Please try again."
-    }
+    },
+    "speakerOn": "Speaker",
+    "speakerOff": "Speaker off"
   }
 }
