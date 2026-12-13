@@ -865,3 +865,9 @@ Danach mit einer neuen Migration einschalten.
 | Suche mit `%`/`_` missbrauchen | niedrig | Zeichen werden entschärft, 2–60 Zeichen – erledigt |
 | Falscher Ort per direktem Aufruf | mittel | Server-Regel vorhanden, nach OTA einschalten – offen |
 | Viele Suchanfragen | niedrig | kleine Abfrage pro Land, 250 ms Pause in der App; bei Bedarf Bremse im Server |
+
+## Profil bearbeiten → danach zurück zum Profil (13.12.2026)
+- Wer ein fertiges Profil bearbeitet und am Ende «Profil speichern» drückt, landet wieder auf «Mein Profil» (vorher: Entdecken).
+- Neu Angemeldete: wie bisher Fragebogen bzw. Entdecken.
+- Regel in `src/lib/setupNav.ts` (`setupDone`), Tests in `__tests__/setup-nav.test.ts`. jest 557/557, in der Vorschau geprüft.
+- Sicherheit: nur Navigation, keine Daten- oder Rechte-Änderung.

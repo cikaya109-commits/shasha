@@ -1,5 +1,5 @@
 import { Redirect, router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/AppText';
 import { useTranslation } from 'react-i18next';
@@ -16,7 +16,7 @@ import { useFaithConsent } from '@/lib/faithConsent';
 import { cityNeedsChoice } from '@/lib/cities';
 import { countryName, flagOf, LANGUAGE_OPTIONS } from '@/lib/places';
 import { loadMyAnswers } from '@/lib/values';
-import { canCancelSetup, setupBack } from '@/lib/setupNav';
+import { canCancelSetup, setupBack, setupDone } from '@/lib/setupNav';
 import { useTheme } from '@/theme/ThemeContext';
 import { fonts } from '@/theme/tokens';
 import {
@@ -55,6 +55,8 @@ export default function ProfileSetup() {
 function Wizard({ profile }: { profile: Profile }) {
   const { t, i18n } = useTranslation();
   const { refreshProfile, complete, signOut } = useAuth();
+  // Beim Öffnen merken, ob ein fertiges Profil bearbeitet wird (ändert sich nach dem Speichern)
+  const wasComplete = useRef(complete).current;
   const { theme } = useTheme();
   const [cancelAsk, setCancelAsk] = useState(false);
   // Kopftuch/Niqab ist eine Glaubensangabe: nur mit aktiver Zustimmung (null = lädt / offline → zeigen)
@@ -143,10 +145,10 @@ function Wizard({ profile }: { profile: Profile }) {
       return;
     }
     await refreshProfile();
-    // Fragebogen direkt anbieten, solange noch keine Frage beantwortet ist
-    const answered = (await loadMyAnswers()).length;
+    // Bearbeiten: zurück zum Profil. Neu dabei: Fragebogen, solange noch keine Frage beantwortet ist.
+    const answered = wasComplete ? 0 : (await loadMyAnswers()).length;
     setBusy(false);
-    router.replace(answered > 0 ? '/discover' : '/values');
+    router.replace(setupDone(wasComplete, answered));
   }
 
   const title = (t as unknown as (key: string) => string)(`setup.s${step}Title`);
