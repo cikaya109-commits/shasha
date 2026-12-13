@@ -919,4 +919,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Entdecken: Gold-Knopf jetzt auch, wenn die Karten für heute durch sind (nicht nur bei leerer Liste) – für Frauen und Männer gleich. Regel der Gründerin: was beim Mann geändert wird, gilt auch bei der Frau.
 - Datenschutzerklärung (de): Anrufe (Metadaten, nie Ton/Bild gespeichert), Stream als Dienstleister, Wali (liest Chats ab Beitritt inkl. Sprachnachrichten und Anruf-Einträge; Nummer des Wali) – der Wali fehlte bisher ganz.
 - Daten-Export: neue Liste «calls» (mit wem, Art, Status, Dauer).
-- Offen bei Cigdem: App Privacy in App Store Connect um «Audiodaten» und «Fotos oder Videos» ergänzen (nicht gespeichert, nur übertragen → App-Funktionalität, nicht verknüpft mit Tracking).
+- App Privacy: keine Änderung nötig – Apple zählt Daten, die nur in Echtzeit übertragen und nicht gespeichert werden (Ton/Bild der Anrufe), nicht als «gesammelt». Sprachnachrichten (Audiodaten) sind schon angegeben.
