@@ -818,3 +818,5 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - App-Datenschutz ausgefüllt und veröffentlicht (14 Datentypen, kein Tracking), Datenschutz-URL eingetragen.
 - Datenschutzerklärung: Bildschirmfoto-Hinweis ergänzt, Entwurf-Hinweis entfernt (`LEGAL_FINAL = true`), Stand 13.12.2026. Nur Deutsch; andere Sprachen zeigen «Übersetzung folgt».
 - Meldungen: **Cigdem prüft innert 24 h** über die Verwaltungs-Seite. Offen: Benachrichtigung bei neuer Meldung (gibt es noch nicht).
+- Informationen zur App-Prüfung eingetragen und gesichert (Demo-Login Amina, Kontakt, englische Notiz). Noch nicht eingereicht: wartet auf Bankkonto und Screenshots.
+- Offene Wartepunkte stehen in `docs/todo-wartend.md`.
