@@ -50,7 +50,7 @@ export default function TabsLayout() {
             title: t('tabs.matches'),
             tabBarIcon: ({ color }) => <ChatIcon color={color} size={20} />,
             tabBarBadge: badgeLabel(count),
-            tabBarBadgeStyle: { backgroundColor: brand.red, color: '#FFFFFF', fontFamily: fonts.bodySemiBold, fontSize: 11 },
+            tabBarBadgeStyle: { backgroundColor: brand.green, color: '#FFFFFF', fontFamily: fonts.bodySemiBold, fontSize: 11 },
             tabBarAccessibilityLabel: count > 0 ? `${t('tabs.matches')}, ${t('notify.badge', { count })}` : t('tabs.matches'),
           }}
         />

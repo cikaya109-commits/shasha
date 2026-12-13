@@ -871,3 +871,8 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Neu Angemeldete: wie bisher Fragebogen bzw. Entdecken.
 - Regel in `src/lib/setupNav.ts` (`setupDone`), Tests in `__tests__/setup-nav.test.ts`. jest 557/557, in der Vorschau geprüft.
 - Sicherheit: nur Navigation, keine Daten- oder Rechte-Änderung.
+
+## Zähler für neue Matches/Nachrichten grün (13.12.2026)
+- Zahl am Tab «Matches» und Zahl neben jedem Gespräch: grün (#1E7F46, Kontrast zur weissen Zahl 5:1) statt rot.
+- Rot bleibt für Interesse-Herz, Löschen, Aufnahme. Das rote Zeichen am App-Symbol auf dem Home-Bildschirm färbt iOS selbst (nicht änderbar).
+- Bild: docs/vergleich-zaehler-gruen.png. jest 557/557, tsc sauber. Sicherheit: nur Farbe.

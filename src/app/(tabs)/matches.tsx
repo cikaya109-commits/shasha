@@ -182,7 +182,7 @@ export default function Matches() {
                     <Text style={[styles.when, { color: app.textMuted }]}>{when(m.last_message_at)}</Text>
                   ) : null}
                   {m.unread_count ? (
-                    <View style={[styles.count, { backgroundColor: brand.red }]}>
+                    <View style={[styles.count, { backgroundColor: brand.green }]}>
                       <Text style={styles.countText}>{m.unread_count > 99 ? '99+' : m.unread_count}</Text>
                     </View>
                   ) : null}

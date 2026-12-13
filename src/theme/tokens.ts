@@ -11,6 +11,7 @@ export const brand = {
   yellow: '#F6C445', // Hauptbuttons, Slogan (Männer)
   gold: '#C9A24A', // Gold-Abo
   red: '#E5484D', // Interesse-Herz
+  green: '#1E7F46', // Zähler neue Matches/Nachrichten (weisse Zahl gut lesbar)
   white: '#FFFFFF',
   navy: '#1B2A41',
   pinkLight: '#F2B8C6',
