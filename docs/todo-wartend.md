@@ -12,6 +12,6 @@ gehören **nicht** in diese Datei – nur der Stand.
 | 5 | **Arabische Store-Texte** | Durchsicht durch eine Person mit Arabisch als Muttersprache | Korrekturen übernehmen |
 | 6 | **Preise je Markt in App Store Connect** (laut SPEC: EU, UK, Nordamerika, GCC, Türkei, Südostasien, Andere) – jetzt nur Schweiz gesetzt, Rest Apple-Umrechnung | Bankkonto / Vertrag «Kostenpflichtige Apps» | Bei jedem Abo «Alle Preise und Währungen» → Länder anpassen; auch App Store Small Business Program (15 %) beantragen |
 | 7 | **Testnummern (Code 123456) laufen am 31.01.2027 ab** | Datum | Vor Ablauf verlängern, solange die Apple-Prüfung oder Tests laufen |
-| 8 | **iOS-Build mit Sentry** – Gratis-Builds für Dezember aufgebraucht | 01.01.2027 (neue Gratis-Builds) oder bezahlter Expo-Plan | Build + Submit; danach prüfen, ob das iPhone sich bei Sentry meldet. **Bis dahin keine OTA-Updates** (der Code mit Sentry passt nicht zum installierten Build) |
+| 8 | **iOS-Build mit Sentry** – Gratis-Builds für Dezember aufgebraucht | Expo-Plan am 13.12. auf Starter umgestellt → Build kann sofort laufen | Build + Submit; danach prüfen, ob das iPhone sich bei Sentry meldet. **Bis dahin keine OTA-Updates** (der Code mit Sentry passt nicht zum installierten Build) |
 
 Erledigt wird hier abgehakt und mit Datum in PROGRESS.md festgehalten.
