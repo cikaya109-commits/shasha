@@ -250,7 +250,10 @@
     "shotMineProfile_male": "التقطتَ لقطة شاشة لملف {{name}}",
     "shotMineProfile_female": "التقطتِ لقطة شاشة لملف {{name}}",
     "shotOtherProfile_male": "التقط {{name}} لقطة شاشة لملفكِ",
-    "shotOtherProfile_female": "التقطت {{name}} لقطة شاشة لملفكَ"
+    "shotOtherProfile_female": "التقطت {{name}} لقطة شاشة لملفكَ",
+    "typing": "{{name}} يكتب …",
+    "typing_male": "{{name}} يكتب …",
+    "typing_female": "{{name}} تكتب …"
   },
   "profile": {
     "title": "ملفي الشخصي",

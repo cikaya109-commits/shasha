@@ -876,3 +876,17 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Zahl am Tab «Matches» und Zahl neben jedem Gespräch: grün (#1E7F46, Kontrast zur weissen Zahl 5:1) statt rot.
 - Rot bleibt für Interesse-Herz, Löschen, Aufnahme. Das rote Zeichen am App-Symbol auf dem Home-Bildschirm färbt iOS selbst (nicht änderbar).
 - Bild: docs/vergleich-zaehler-gruen.png. jest 557/557, tsc sauber. Sicherheit: nur Farbe.
+
+## Tipp-Anzeige im Chat (13.12.2026)
+- Schreibt das Gegenüber, erscheint im Chat eine graue Blase mit drei animierten Punkten (dort, wo die nächste Nachricht kommt). Verschwindet nach ~4,5 s ohne Tippen, beim Senden oder wenn die Nachricht ankommt.
+- Technik: Supabase Realtime Broadcast, privater Kanal `typing:<match-id>`, höchstens 1 Signal pro 2 s. Kein Text, nichts gespeichert.
+- Vorlesefunktion (VoiceOver): «Elif schreibt …» in 7 Sprachen (Arabisch/Urdu nach Geschlecht). Bei «Bewegung reduzieren» stehen die Punkte still.
+- Wali sieht die Anzeige nicht.
+- Tests: jest 561/561 (`__tests__/typing.test.ts`), Datenbank 177/177 (`300_tippen.sql`), in der Vorschau mit zwei Fenstern (Elif tippt, Yusuf sieht Punkte). Bild: docs/vergleich-tippen.png.
+
+**Sicherheits-Check**
+| Problem | Risiko | Vorschlag / Stand |
+|---|---|---|
+| Fremde hören Tipp-Signale mit | mittel | Regel auf realtime.messages: nur die zwei im aktiven Match (gleiche Prüfung wie Nachrichten lesen) – erledigt, getestet |
+| Gefälschte Signale im eigenen Chat | niedrig | App nimmt nur Signale mit der ID des Gegenübers an; mehr als «tippt ja/nein» geht nicht |
+| Viele Signale (Kosten) | niedrig | höchstens 1 pro 2 s, nur bei offenem Chat |

@@ -250,7 +250,10 @@
     "shotMineProfile_male": "آپ نے {{name}} کی پروفائل کا اسکرین شاٹ لیا",
     "shotMineProfile_female": "آپ نے {{name}} کی پروفائل کا اسکرین شاٹ لیا",
     "shotOtherProfile_male": "{{name}} نے آپ کی پروفائل کا اسکرین شاٹ لیا",
-    "shotOtherProfile_female": "{{name}} نے آپ کی پروفائل کا اسکرین شاٹ لیا"
+    "shotOtherProfile_female": "{{name}} نے آپ کی پروفائل کا اسکرین شاٹ لیا",
+    "typing": "{{name}} لکھ رہا ہے …",
+    "typing_male": "{{name}} لکھ رہا ہے …",
+    "typing_female": "{{name}} لکھ رہی ہے …"
   },
   "profile": {
     "title": "میری پروفائل",

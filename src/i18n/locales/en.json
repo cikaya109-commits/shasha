@@ -250,7 +250,10 @@
     "shotMineProfile_male": "You took a screenshot of {{name}}'s profile",
     "shotMineProfile_female": "You took a screenshot of {{name}}'s profile",
     "shotOtherProfile_male": "{{name}} took a screenshot of your profile",
-    "shotOtherProfile_female": "{{name}} took a screenshot of your profile"
+    "shotOtherProfile_female": "{{name}} took a screenshot of your profile",
+    "typing": "{{name}} is typing …",
+    "typing_male": "{{name}} is typing …",
+    "typing_female": "{{name}} is typing …"
   },
   "profile": {
     "title": "My profile",

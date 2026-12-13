@@ -250,7 +250,10 @@
     "shotMineProfile_male": "Kamu mengambil tangkapan layar profil {{name}}",
     "shotMineProfile_female": "Kamu mengambil tangkapan layar profil {{name}}",
     "shotOtherProfile_male": "{{name}} mengambil tangkapan layar profilmu",
-    "shotOtherProfile_female": "{{name}} mengambil tangkapan layar profilmu"
+    "shotOtherProfile_female": "{{name}} mengambil tangkapan layar profilmu",
+    "typing": "{{name}} sedang mengetik …",
+    "typing_male": "{{name}} sedang mengetik …",
+    "typing_female": "{{name}} sedang mengetik …"
   },
   "profile": {
     "title": "Profil saya",

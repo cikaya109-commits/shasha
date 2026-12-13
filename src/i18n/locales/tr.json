@@ -250,7 +250,10 @@
     "shotMineProfile_male": "{{name}} adlı kişinin profilinin ekran görüntüsünü aldın",
     "shotMineProfile_female": "{{name}} adlı kişinin profilinin ekran görüntüsünü aldın",
     "shotOtherProfile_male": "{{name}} profilinin ekran görüntüsünü aldı",
-    "shotOtherProfile_female": "{{name}} profilinin ekran görüntüsünü aldı"
+    "shotOtherProfile_female": "{{name}} profilinin ekran görüntüsünü aldı",
+    "typing": "{{name}} yazıyor …",
+    "typing_male": "{{name}} yazıyor …",
+    "typing_female": "{{name}} yazıyor …"
   },
   "profile": {
     "title": "Profilim",

@@ -46,6 +46,8 @@ import {
   type ChatError,
   type Message,
 } from '@/lib/chat';
+import { TypingBubble } from '@/components/TypingBubble';
+import { openTypingChannel, readTypingSignal, shouldSendTyping, TYPING_SHOW_MS, type TypingChannel } from '@/lib/typing';
 import { getActiveChat, setActiveChat } from '@/lib/inbox';
 import { flagNotice, markSafetyTipsSeen, safetyTipsSeen } from '@/lib/safety';
 import { endedKind, findMatch, loadMatches, readableUntil, silenceDaysLeft, type Match } from '@/lib/matches';
@@ -153,11 +155,49 @@ export default function Chat() {
     if (!ready || match?.status !== 'active') return;
     return subscribeMessages(matchId, (msg) => {
       setMessages((old) => mergeMessages(old ?? [], [msg]));
+      if (msg.sender_id !== me) setPartnerTyping(false);
       if (msg.sender_id !== me && focused.current) markChatRead(matchId);
       // Das Gegenüber hat freundlich beendet → Zustand neu laden
       if (msg.farewell && msg.sender_id !== me) load();
     });
   }, [ready, match?.status, matchId, me, load]);
+
+  // Tipp-Anzeige: Gegenüber schreibt gerade (nur im aktiven Match, Server prüft)
+  const [partnerTyping, setPartnerTyping] = useState(false);
+  const typingRef = useRef<TypingChannel | null>(null);
+  const lastTypingSent = useRef<number | null>(null);
+  const partnerId = match?.id ?? null;
+  useEffect(() => {
+    if (!ready || match?.status !== 'active' || !me || !partnerId) return;
+    let hideTimer: ReturnType<typeof setTimeout> | null = null;
+    const ch = openTypingChannel(matchId, me, (payload) => {
+      const on = readTypingSignal(payload, partnerId);
+      if (on === null) return;
+      if (hideTimer) clearTimeout(hideTimer);
+      setPartnerTyping(on);
+      if (on) hideTimer = setTimeout(() => setPartnerTyping(false), TYPING_SHOW_MS);
+    });
+    typingRef.current = ch;
+    return () => {
+      if (hideTimer) clearTimeout(hideTimer);
+      ch.send(false);
+      ch.close();
+      typingRef.current = null;
+      lastTypingSent.current = null;
+      setPartnerTyping(false);
+    };
+  }, [ready, match?.status, partnerId, matchId, me]);
+
+  const signalTyping = (text: string) => {
+    const now = Date.now();
+    if (shouldSendTyping(text, lastTypingSent.current, now)) {
+      typingRef.current?.send(true);
+      lastTypingSent.current = now;
+    } else if (!text.trim() && lastTypingSent.current !== null) {
+      typingRef.current?.send(false);
+      lastTypingSent.current = null;
+    }
+  };
 
   // Bildschirmfoto-Hinweise (eigene und von der anderen Person)
   const [shots, setShots] = useState<ScreenshotEvent[]>([]);
@@ -214,6 +254,8 @@ export default function Chat() {
       return;
     }
     setDraft('');
+    typingRef.current?.send(false);
+    lastTypingSent.current = null;
     setMessages((old) => mergeMessages(old ?? [], [res.message]));
   };
 
@@ -498,7 +540,8 @@ export default function Chat() {
             onEndReachedThreshold={0.3}
             keyboardShouldPersistTaps="handled"
             ListHeaderComponent={
-              showTips && canWrite ? (
+              <>
+              {showTips && canWrite ? (
                 <View style={[styles.tips, { backgroundColor: app.surface, borderColor: app.border }]}>
                   <View style={[styles.tipsHead, { flexDirection: rtl ? 'row-reverse' : 'row' }]}>
                     <ShieldIcon color={app.accent} size={20} />
@@ -511,7 +554,16 @@ export default function Chat() {
                     <Text style={[styles.tipsOk, { color: app.accent }]}>{t('chat.safety.ok')}</Text>
                   </Pressable>
                 </View>
-              ) : undefined
+              ) : null}
+              {partnerTyping && canWrite ? (
+                <TypingBubble
+                  label={t('chat.typing', { ...aboutOther(gender), name: match?.first_name ?? '' })}
+                  background={app.surface}
+                  border={app.border}
+                  dot={app.textMuted}
+                />
+              ) : null}
+              </>
             }
             ListFooterComponent={loadingOlder ? <ActivityIndicator color={app.accent} style={{ marginVertical: 12 }} /> : undefined}
             ListEmptyComponent={
@@ -590,6 +642,7 @@ export default function Chat() {
                     value={draft}
                     onChangeText={(v) => {
                       setDraft(v.slice(0, MESSAGE_MAX));
+                      signalTyping(v);
                       if (sendError) setSendError(null);
                       if (voiceHint) setVoiceHint(null);
                     }}
