@@ -59,6 +59,7 @@ const privacy: LegalDoc = {
         'Vonage (Versand des SMS-Codes) – Grossbritannien/USA.',
         'Expo (Zustellung von Push-Mitteilungen und Webseiten) – USA. Wenn du «Vorschau in Mitteilungen» ausschaltest, enthält die Mitteilung keinen Nachrichtentext.',
         'RevenueCat (Verwaltung des Gold-Abos; erhält eine zufällige Konto-Kennung und die Kaufdaten, keinen Namen) – USA.',
+        'Sentry (Fehler- und Absturzmeldungen der App: Bildschirm, Gerätetyp, App-Version und technischer Fehlertext; ohne Namen, Telefonnummer, IP-Adresse, Nachrichten oder Fotos) – Server in Frankfurt (EU). Die Meldungen werden nach höchstens 90 Tagen gelöscht.',
         'Apple und Google (App-Stores, Zahlung des Abos) nach deren eigenen Datenschutzbestimmungen.',
         'Bei Dienstleistern in Ländern ohne angemessenes Datenschutzniveau (z. B. USA) sichern wir die Übermittlung mit den Standardvertragsklauseln der EU-Kommission oder einer gleichwertigen Garantie ab.',
       ],

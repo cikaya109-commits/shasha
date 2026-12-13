@@ -29,10 +29,14 @@ Nie ankreuzen: Werbung von Drittanbietern, Werbung/Marketing des Entwicklers, An
 | Kennungen | **Geräte-ID** | Push-Kennung für Mitteilungen | App-Funktionalität |
 | Käufe | **Kaufverlauf** | shayra. Gold (über Apple / RevenueCat) | App-Funktionalität |
 | Nutzungsdaten | **Produktinteraktion** | Interesse/Überspringen, Matches, Bildschirmfoto-Hinweis | App-Funktionalität, Produktpersonalisierung |
+| Diagnose | **Absturzdaten** | Absturz- und Fehlermeldungen über Sentry (EU), **nicht** mit der Person verknüpft | App-Funktionalität |
+| Diagnose | **Leistungsdaten** | Ladezeiten von 10 % der Bildschirme (Sentry), **nicht** mit der Person verknüpft | App-Funktionalität |
 | Sonstige Daten | **Andere Datentypen** | Geburtsdatum, Geschlecht, Grösse, Beruf, Ausbildung, Sprachen, Familienstand, Kinder, Nationalität | App-Funktionalität, Produktpersonalisierung |
 
 **Nicht ankreuzen:** Gesundheit & Fitness, Genauer Standort, E-Mail-Adresse, Kontakte (Adressbuch),
-Browserverlauf, Suchverlauf, Diagnose (keine Absturz-Analyse eingebaut), Andere Nutzungsdaten, Werbedaten.
+Browserverlauf, Suchverlauf, Andere Diagnosedaten, Andere Nutzungsdaten, Werbedaten.
+
+**Neu ab dem Build mit Sentry (13.12.2026):** Absturzdaten und Leistungsdaten ergänzen (siehe Tabelle) – jeweils «nicht verknüpft», kein Tracking.
 
 ## Warum so
 - Moderation (Sightengine), Ausweis-Prüfung (Veriff), Abos (RevenueCat) zählen als **App-Funktionalität**

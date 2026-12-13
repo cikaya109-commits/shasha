@@ -66,7 +66,15 @@
         }
       ],
       "expo-web-browser",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "@sentry/react-native",
+        {
+          "url": "https://sentry.io/",
+          "organization": "unickat-aesthetics-gmbh",
+          "project": "shayra"
+        }
+      ]
     ],
     "scheme": "shayra",
     "experiments": {

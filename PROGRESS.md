@@ -821,3 +821,20 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Informationen zur App-Prüfung eingetragen und gesichert (Demo-Login Amina, Kontakt, englische Notiz). Noch nicht eingereicht: wartet auf Bankkonto und Screenshots.
 - Store-Bilder hochgeladen (6,3″, 1206×2622): Deutsch = Mix ab Deutsch, Englisch = Mix ab Englisch, je 7 Bilder (de/en/ar gemischt). Arabisch vor dem Einreichen noch muttersprachlich prüfen.
 - Offene Wartepunkte stehen in `docs/todo-wartend.md`.
+
+## Absturz-Meldungen mit Sentry (13.12.2026)
+- Sentry-Konto «UniCKat Aesthetics GmbH», Speicherort **EU (Frankfurt)**, Projekt «shayra» (React Native). Gratis-Plan.
+- Eingebaut: `@sentry/react-native` (Expo-Plugin in app.json, metro.config.js, `src/lib/sentry.ts`, `Sentry.wrap` im Root-Layout, Bildschirm-Namen über Expo Router).
+- Datenschutz: keine Personendaten (`sendDefaultPii: false`), **kein Session Replay** (Entscheid Cigdem), keine Bildschirmfotos, keine Konsolen-Texte, Adressen ohne Abfrage-Teil, Telefonnummern/E-Mails/Tokens im Text ersetzt. In Sentry zusätzlich: IP-Adressen nicht speichern, Daten-Scrubber an. Leistungsmessung 10 %.
+- Test: Fehler aus der Web-Vorschau kam an (SHAYRA-1, Zahl im Text als «[nummer]» ersetzt → Filter wirkt), danach erledigt; Test-Seite wieder gelöscht.
+- Geheimer Schlüssel `SENTRY_AUTH_TOKEN` (nur Upload-Rechte, «eas-build») direkt als Expo-Variable (production + preview, sensitive) gespeichert – nie im Chat oder Code. Damit lädt der Build die Code-Karten hoch (lesbare Fehlerzeilen).
+- Datenschutzerklärung: Sentry bei den Dienstleistern ergänzt. App-Datenschutz: **Absturzdaten + Leistungsdaten (nicht verknüpft)** in App Store Connect nachtragen (docs/store/app-datenschutz.md).
+- **Braucht neuen Build** (neuer nativer Baustein; per Update nicht möglich).
+- Später: Code-Karten auch bei OTA-Updates hochladen (`eas env:exec production 'npx @sentry/expo-upload-sourcemaps dist'` nach `eas update`).
+- Jest 550/550, tsc sauber.
+- Sicherheits-Check:
+  | Problem | Risiko | Vorschlag |
+  | --- | --- | --- |
+  | Fehlertexte könnten Personendaten enthalten | Gering: Filter ersetzt Nummern/E-Mails/Tokens, Sentry-Scrubber zusätzlich | So lassen; bei neuen Fehlermeldungen keine Namen in Texte schreiben |
+  | DSN steht in der App | Keins: öffentlich gedacht; jemand könnte höchstens falsche Fehler schicken | Bei Missbrauch in Sentry Rate-Limit setzen |
+  | Sentry-Anmeldung in der Arbeitsumgebung von Claude | Gering: nur in dieser Umgebung, nicht im Projekt | Nach der Einrichtung in Sentry unter Settings → Auth Tokens widerrufbar |
