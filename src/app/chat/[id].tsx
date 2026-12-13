@@ -22,7 +22,7 @@ import { EndConversationDialog } from '@/components/EndConversationDialog';
 import { CommonGroundCard } from '@/components/CommonGround';
 import { PhoneIcon, ShieldIcon, VideoIcon } from '@/components/icons';
 import { CALLS_SUPPORTED } from '@/components/calls/CallLayer';
-import { type CallKind, getCallMinutes, GOLD_CALL_SECONDS, startCall } from '@/lib/calls';
+import { type CallKind, type CallLogEntry, callLogText, getCallMinutes, GOLD_CALL_SECONDS, loadCallLog, startCall } from '@/lib/calls';
 import { NikahLink } from '@/components/NikahLink';
 import { LinkButton } from '@/components/ui';
 import { VoiceBubble } from '@/components/VoiceBubble';
@@ -65,7 +65,8 @@ const READ_POLL_MS = 10_000;
 type Row =
   | { kind: 'day'; key: string; label: string }
   | { kind: 'msg'; key: string; msg: Message }
-  | { kind: 'shot'; key: string; shot: ScreenshotEvent };
+  | { kind: 'shot'; key: string; shot: ScreenshotEvent }
+  | { kind: 'call'; key: string; call: CallLogEntry };
 
 export default function Chat() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -357,6 +358,15 @@ export default function Chat() {
 
   const readId = useMemo(() => (messages ? lastReadOwnId(messages, me, partnerRead) : null), [messages, me, partnerRead]);
 
+  // Anruf-Einträge: sichtbar, solange ein Wali mitliest (beide sehen, was der Wali sieht)
+  const [callLog, setCallLog] = useState<CallLogEntry[]>([]);
+  useFocusEffect(
+    useCallback(() => {
+      if (waliActive && matchId) loadCallLog(matchId).then(setCallLog);
+      else setCallLog([]);
+    }, [waliActive, matchId]),
+  );
+
   // Zeilen für die umgedrehte Liste: neueste zuerst, Tages-Trennlinien
   const rows = useMemo<Row[]>(() => {
     if (!messages) return [];
@@ -366,10 +376,11 @@ export default function Chat() {
     const yesterday = dayKey(new Date(Date.now() - 86_400_000).toISOString());
     // Hinweise nur ab der ältesten geladenen Nachricht einsortieren (ältere kommen mit «Ältere laden»)
     const from = messages.length > 0 && hasMore ? messages[0].created_at : '';
-    type Item = { at: string; msg?: Message; shot?: ScreenshotEvent };
+    type Item = { at: string; msg?: Message; shot?: ScreenshotEvent; call?: CallLogEntry };
     const items: Item[] = [
       ...messages.map((m) => ({ at: m.created_at, msg: m })),
       ...shots.filter((x) => x.created_at >= from).map((x) => ({ at: x.created_at, shot: x })),
+      ...callLog.filter((x) => x.created_at >= from).map((x) => ({ at: x.created_at, call: x })),
     ].sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
     for (const it of items) {
       const d = dayKey(it.at);
@@ -380,10 +391,11 @@ export default function Chat() {
         lastDay = d;
       }
       if (it.msg) out.push({ kind: 'msg', key: it.msg.id, msg: it.msg });
+      else if (it.call) out.push({ kind: 'call', key: `call-${it.call.created_at}`, call: it.call });
       else if (it.shot) out.push({ kind: 'shot', key: `shot-${it.shot.created_at}-${it.shot.by_me}`, shot: it.shot });
     }
     return out.reverse();
-  }, [messages, shots, hasMore, lang, t]);
+  }, [messages, shots, callLog, hasMore, lang, t]);
 
   // Neue Hilfen (einzeln abschaltbar in app_config «features»)
   const features = useFeatures();
@@ -410,6 +422,14 @@ export default function Chat() {
   const renderRow = ({ item }: { item: Row }) => {
     if (item.kind === 'day') {
       return <Text style={[styles.day, { color: app.textMuted }]}>{item.label}</Text>;
+    }
+    if (item.kind === 'call') {
+      const { key, min } = callLogText(item.call.kind, item.call.seconds);
+      return (
+        <Text accessibilityRole="text" style={[styles.shot, { color: app.textMuted }]}>
+          {t(key, { min })} · {time(item.call.created_at)}
+        </Text>
+      );
     }
     if (item.kind === 'shot') {
       const place = item.shot.place === 'profile' ? 'Profile' : '';

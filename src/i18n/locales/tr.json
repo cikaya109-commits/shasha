@@ -1222,6 +1222,10 @@
       "unknown": "Bir sorun oluştu. Lütfen tekrar dene."
     },
     "speakerOn": "Hoparlör",
-    "speakerOff": "Hoparlör kapalı"
+    "speakerOff": "Hoparlör kapalı",
+    "logVideo": "Görüntülü arama · {{min}} dk",
+    "logAudio": "Sesli arama · {{min}} dk",
+    "logMissedVideo": "Görüntülü arama cevaplanmadı",
+    "logMissedAudio": "Sesli arama cevaplanmadı"
   }
 }

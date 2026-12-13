@@ -34,3 +34,17 @@ describe('Anrufe: Hilfsfunktionen', () => {
     }
   });
 });
+
+import { callLogText } from '@/lib/calls';
+
+describe('Anruf-Einträge', () => {
+  test('Dauer in ganzen Minuten, mindestens 1', () => {
+    expect(callLogText('video', 720)).toEqual({ key: 'call.logVideo', min: 12 });
+    expect(callLogText('audio', 20)).toEqual({ key: 'call.logAudio', min: 1 });
+    expect(callLogText('audio', 61)).toEqual({ key: 'call.logAudio', min: 2 });
+  });
+  test('nicht angenommen', () => {
+    expect(callLogText('video', null).key).toBe('call.logMissedVideo');
+    expect(callLogText('audio', 0).key).toBe('call.logMissedAudio');
+  });
+});

@@ -1222,6 +1222,10 @@
       "unknown": "Etwas ist schiefgelaufen. Versuche es noch einmal."
     },
     "speakerOn": "Lautsprecher",
-    "speakerOff": "Lautsprecher aus"
+    "speakerOff": "Lautsprecher aus",
+    "logVideo": "Videoanruf · {{min}} Min.",
+    "logAudio": "Sprachanruf · {{min}} Min.",
+    "logMissedVideo": "Videoanruf nicht angenommen",
+    "logMissedAudio": "Sprachanruf nicht angenommen"
   }
 }

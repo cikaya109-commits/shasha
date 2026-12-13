@@ -35,6 +35,7 @@ import {
   type WaliMessage,
   type WaliWoman,
 } from '@/lib/wali';
+import { callLogText } from '@/lib/calls';
 import { useTheme } from '@/theme/ThemeContext';
 import { fonts } from '@/theme/tokens';
 
@@ -233,7 +234,17 @@ export default function WaliPage() {
         </View>
         {messages === null ? <ActivityIndicator color={app.accent} /> : null}
         {messages?.length === 0 ? <Text style={[styles.small, { color: app.textMuted, textAlign: 'center' }]}>{t('wali.noMessages')}</Text> : null}
-        {messages?.map((m) => (
+        {messages?.map((m) => {
+          if (m.type === 'call') {
+            const c = callLogText(m.call_kind === 'video' ? 'video' : 'audio', m.call_seconds ?? null);
+            return (
+              <Text key={m.id} style={[styles.small, { color: app.textMuted, textAlign: 'center', fontStyle: 'italic', marginVertical: 6 }]}>
+                {(m.from_her ? open.woman.first_name : open.chat.first_name) ?? ''} · {t(c.key, { min: c.min })} ·{' '}
+                {new Date(m.created_at).toLocaleString(t('meta.locale'), { dateStyle: 'short', timeStyle: 'short' })}
+              </Text>
+            );
+          }
+          return (
           <View key={m.id} style={{ alignItems: m.from_her ? 'flex-end' : 'flex-start' }}>
             <Text style={[styles.sender, { color: app.textMuted }]}>
               {m.from_her ? open.woman.first_name : open.chat.first_name} · {new Date(m.created_at).toLocaleString(t('meta.locale'), { dateStyle: 'short', timeStyle: 'short' })}
@@ -256,7 +267,8 @@ export default function WaliPage() {
               )}
             </View>
           </View>
-        ))}
+          );
+        })}
         <PrimaryButton label={t('wali.refresh')} onPress={() => openChat(open.woman, open.chat)} />
       </PlainPage>
     );

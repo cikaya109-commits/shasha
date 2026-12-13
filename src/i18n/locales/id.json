@@ -1222,6 +1222,10 @@
       "unknown": "Terjadi kesalahan. Coba lagi."
     },
     "speakerOn": "Speaker",
-    "speakerOff": "Speaker mati"
+    "speakerOff": "Speaker mati",
+    "logVideo": "Panggilan video · {{min}} mnt",
+    "logAudio": "Panggilan suara · {{min}} mnt",
+    "logMissedVideo": "Panggilan video tidak dijawab",
+    "logMissedAudio": "Panggilan suara tidak dijawab"
   }
 }

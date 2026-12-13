@@ -1222,6 +1222,10 @@
       "unknown": "Un problème est survenu. Réessaie."
     },
     "speakerOn": "Haut-parleur",
-    "speakerOff": "Haut-parleur off"
+    "speakerOff": "Haut-parleur off",
+    "logVideo": "Appel vidéo · {{min}} min",
+    "logAudio": "Appel vocal · {{min}} min",
+    "logMissedVideo": "Appel vidéo sans réponse",
+    "logMissedAudio": "Appel vocal sans réponse"
   }
 }

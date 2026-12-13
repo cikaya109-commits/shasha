@@ -110,3 +110,20 @@ export async function setCallsAllowed(userId: string, value: boolean): Promise<b
   const { error } = await supabase.from('profiles').update({ calls_allowed: value }).eq('id', userId);
   return !error;
 }
+
+/** Anruf-Eintrag im Chat (kein Inhalt, nur Art und Dauer) */
+export type CallLogEntry = { kind: CallKind; status: 'ended' | 'missed' | 'declined'; by_me: boolean; created_at: string; seconds: number | null };
+
+export async function loadCallLog(matchId: string): Promise<CallLogEntry[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase.rpc('call_log', { p_match: matchId });
+  if (error || !Array.isArray(data)) return [];
+  return data as CallLogEntry[];
+}
+
+/** Text-Schlüssel und Minuten für einen Anruf-Eintrag («Videoanruf · 12 Min.» / «… nicht angenommen») */
+export function callLogText(kind: CallKind, seconds: number | null): { key: string; min: number } {
+  const video = kind === 'video';
+  if (!seconds) return { key: video ? 'call.logMissedVideo' : 'call.logMissedAudio', min: 0 };
+  return { key: video ? 'call.logVideo' : 'call.logAudio', min: Math.max(1, Math.ceil(seconds / 60)) };
+}

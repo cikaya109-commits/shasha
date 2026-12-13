@@ -1222,6 +1222,10 @@
       "unknown": "Something went wrong. Please try again."
     },
     "speakerOn": "Speaker",
-    "speakerOff": "Speaker off"
+    "speakerOff": "Speaker off",
+    "logVideo": "Video call · {{min}} min",
+    "logAudio": "Voice call · {{min}} min",
+    "logMissedVideo": "Video call not answered",
+    "logMissedAudio": "Voice call not answered"
   }
 }

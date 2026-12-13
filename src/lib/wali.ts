@@ -13,7 +13,19 @@ export type InviteState = 'open' | 'used' | 'expired' | 'invalid';
 export type InviteInfo = { state: InviteState; firstName: string | null; relation: Relation | null };
 export type WaliChat = { match_id: string; first_name: string | null; age: number | null; city: string | null; last_at: string | null; count: number };
 export type WaliWoman = { id: string; first_name: string | null; relation: Relation; since: string; chats: WaliChat[] };
-export type WaliMessage = { id: string; from_her: boolean; type: 'text' | 'voice'; body: string | null; hidden_kind: string | null; audio_path: string | null; duration_s: number | null; created_at: string };
+export type WaliMessage = {
+  id: string;
+  from_her: boolean;
+  type: 'text' | 'voice' | 'call';
+  body: string | null;
+  hidden_kind: string | null;
+  audio_path: string | null;
+  duration_s: number | null;
+  created_at: string;
+  /** nur bei Anrufen: Art und Dauer, nie Inhalt */
+  call_kind?: 'audio' | 'video' | null;
+  call_seconds?: number | null;
+};
 
 export type WaliError = 'women_only' | 'too_many_guardians' | 'has_profile' | 'invalid_invite' | 'invite_used' | 'invite_expired' | 'already_guardian' | 'not_available' | 'network' | 'unknown';
 
