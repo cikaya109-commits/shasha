@@ -819,4 +819,5 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Datenschutzerklärung: Bildschirmfoto-Hinweis ergänzt, Entwurf-Hinweis entfernt (`LEGAL_FINAL = true`), Stand 13.12.2026. Nur Deutsch; andere Sprachen zeigen «Übersetzung folgt».
 - Meldungen: **Cigdem prüft innert 24 h** über die Verwaltungs-Seite. Offen: Benachrichtigung bei neuer Meldung (gibt es noch nicht).
 - Informationen zur App-Prüfung eingetragen und gesichert (Demo-Login Amina, Kontakt, englische Notiz). Noch nicht eingereicht: wartet auf Bankkonto und Screenshots.
+- Store-Bilder hochgeladen (6,3″, 1206×2622): Deutsch = Mix ab Deutsch, Englisch = Mix ab Englisch, je 7 Bilder (de/en/ar gemischt). Arabisch vor dem Einreichen noch muttersprachlich prüfen.
 - Offene Wartepunkte stehen in `docs/todo-wartend.md`.
