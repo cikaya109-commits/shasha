@@ -853,8 +853,8 @@ Gewünscht: Gratis mehr sehen, damit die App nicht langweilig ist, und Gold lohn
 - Nikah-Fragen unverändert (wie gewünscht).
 
 **Server-Regel**: Wohnort muss in der Liste und im Wohnland liegen (Trigger `profiles_check_city`).
-Sie ist **noch ausgeschaltet**, bis das OTA-Update draussen ist (sonst könnten alte Apps Land/Ort nicht speichern).
-Danach mit einer neuen Migration einschalten.
+Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update draussen war.
+
 
 **Tests**: jest 555/555, Datenbank 176/176 (neu: 290_orte.sql), tsc sauber. Vergleichsbild: docs/vergleich-orte-gold.png.
 
@@ -863,7 +863,7 @@ Danach mit einer neuen Migration einschalten.
 |---|---|---|
 | Ortsliste direkt lesbar? | niedrig | Tabelle für App gesperrt, nur Suche (Login nötig, max. 20 Treffer) – erledigt |
 | Suche mit `%`/`_` missbrauchen | niedrig | Zeichen werden entschärft, 2–60 Zeichen – erledigt |
-| Falscher Ort per direktem Aufruf | mittel | Server-Regel vorhanden, nach OTA einschalten – offen |
+| Falscher Ort per direktem Aufruf | mittel | Server-Regel eingeschaltet – erledigt |
 | Viele Suchanfragen | niedrig | kleine Abfrage pro Land, 250 ms Pause in der App; bei Bedarf Bremse im Server |
 
 ## Profil bearbeiten → danach zurück zum Profil (13.12.2026)
