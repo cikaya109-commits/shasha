@@ -1,4 +1,4 @@
-import { callRemaining, clock, mapCallError, minutesLeft } from '@/lib/calls';
+import { callRemaining, callSound, clock, mapCallError, minutesLeft, waitingKey } from '@/lib/calls';
 import de from '@/i18n/locales/de.json';
 import ar from '@/i18n/locales/ar.json';
 
@@ -46,5 +46,28 @@ describe('Anruf-Einträge', () => {
   test('nicht angenommen', () => {
     expect(callLogText('video', null).key).toBe('call.logMissedVideo');
     expect(callLogText('audio', 0).key).toBe('call.logMissedAudio');
+  });
+});
+
+describe('Anruf-Töne und Wartetext', () => {
+  it('Angerufene: Klingelton nur beim Klingeln', () => {
+    expect(callSound('ringing', true)).toBe('ring');
+    expect(callSound('connecting', true)).toBeNull();
+    expect(callSound('live', true)).toBeNull();
+    expect(callSound('ended', true)).toBeNull();
+  });
+  it('Anrufer: Freiton nur bis zur Verbindung', () => {
+    expect(callSound('connecting', false)).toBe('ringback');
+    expect(callSound('live', false)).toBeNull();
+    expect(callSound('ended', false)).toBeNull();
+  });
+  it('wer angenommen hat, sieht «Verbinde», wer anruft «Klingelt bei …»', () => {
+    expect(waitingKey(true)).toBe('call.connecting');
+    expect(waitingKey(false)).toBe('call.calling');
+  });
+  it('Töne gibt es als Dateien', () => {
+    const fs = require('node:fs');
+    expect(fs.statSync('assets/sounds/ring.wav').size).toBeGreaterThan(1000);
+    expect(fs.statSync('assets/sounds/ringback.wav').size).toBeGreaterThan(1000);
   });
 });

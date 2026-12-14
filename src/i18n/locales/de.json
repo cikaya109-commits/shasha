@@ -1187,6 +1187,7 @@
     "incomingAudio": "Sprachanruf …",
     "incomingVideo": "Videoanruf …",
     "calling": "Klingelt bei {{name}} …",
+    "connecting": "Verbinde …",
     "accept": "Annehmen",
     "decline": "Ablehnen",
     "hangup": "Auflegen",

@@ -1187,6 +1187,7 @@
     "incomingAudio": "Appel vocal …",
     "incomingVideo": "Appel vidéo …",
     "calling": "Appel de {{name}} en cours …",
+    "connecting": "Connexion …",
     "accept": "Accepter",
     "decline": "Refuser",
     "hangup": "Raccrocher",

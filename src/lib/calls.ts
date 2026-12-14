@@ -62,6 +62,18 @@ export function callRemaining(maxSeconds: number, connectedAt: number | null, no
   return Math.max(0, maxSeconds - Math.floor((now - connectedAt) / 1000));
 }
 
+/** Welcher Ton gerade läuft: Klingeln beim Angerufenen, Freiton beim Anrufer, sonst Stille */
+export type CallSound = 'ring' | 'ringback' | null;
+export function callSound(phase: 'ringing' | 'connecting' | 'live' | 'ended', incoming: boolean): CallSound {
+  if (incoming) return phase === 'ringing' ? 'ring' : null;
+  return phase === 'connecting' ? 'ringback' : null;
+}
+
+/** Text, solange noch keine Verbindung steht: wer angenommen hat, sieht «Verbinde …» */
+export function waitingKey(incoming: boolean): 'call.connecting' | 'call.calling' {
+  return incoming ? 'call.connecting' : 'call.calling';
+}
+
 export type CallMinutes = { remaining: number; limit: number; callsEnabled: boolean; videoEnabled: boolean };
 
 export async function getCallMinutes(): Promise<CallMinutes | null> {

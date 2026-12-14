@@ -1187,6 +1187,7 @@
     "incomingAudio": "Panggilan suara …",
     "incomingVideo": "Panggilan video …",
     "calling": "Memanggil {{name}} …",
+    "connecting": "Menghubungkan …",
     "accept": "Terima",
     "decline": "Tolak",
     "hangup": "Tutup",

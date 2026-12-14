@@ -1187,6 +1187,7 @@
     "incomingAudio": "Sesli arama …",
     "incomingVideo": "Görüntülü arama …",
     "calling": "{{name}} aranıyor …",
+    "connecting": "Bağlanıyor …",
     "accept": "Kabul et",
     "decline": "Reddet",
     "hangup": "Kapat",

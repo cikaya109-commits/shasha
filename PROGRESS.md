@@ -927,3 +927,11 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Hinweis Testnummern: pro Nummer nur 1 Code-Anforderung pro Minute (Supabase `sms_max_frequency` 60 s) → sonst «Zu viele Versuche».
 - Externe TestFlight-Gruppe «Tester» zur Beta-Prüfung eingereicht (für öffentlichen Link).
 - Offen: VoIP-Push (Klingeln bei geschlossener App), Stream auf Prod-Modus vor Start.
+
+## Klingelton, Freiton, «Verbinde …» (14.12.2026)
+- Angerufene: eigener Klingelton (sanfter Dreiklang, selbst erzeugt: `scripts/make-call-sounds.mjs`) in Schleife + Vibration alle 2 s; Lautlos-Schalter gilt (dann nur Vibration).
+- Anrufer: leiser Freiton 425 Hz (1 s an / 4 s aus) über die Anruf-Tonleitung, bis die andere Seite verbunden ist.
+- Die Ton-Player halten die Audio-Sitzung offen (keepAudioSessionActive) und werden erst nach Anrufende freigegeben, damit der laufende Anruf nie stumm wird.
+- Text: Wer angenommen hat, sieht «Verbinde …» statt «Klingelt bei …» (7 Sprachen).
+- Tests: jest 586/586, tsc ok, iOS-Export ok, Fingerprint unverändert c180… → per OTA.
+- Sicherheits-Check: keine neuen Daten, keine Rechte, keine Netzwerkaufrufe; Töne lokal in der App.

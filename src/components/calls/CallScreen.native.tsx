@@ -21,14 +21,17 @@ import {
   type CallError,
   callRemaining,
   type CallKind,
+  callSound,
   clock,
   endCall,
   fetchCallToken,
   RING_SECONDS,
+  waitingKey,
 } from '@/lib/calls';
 import { supabase } from '@/lib/supabase';
 import { brand, fonts } from '@/theme/tokens';
 
+import { useCallSound } from './callSounds.native';
 import { getVideoClient } from './CallLayer.native';
 import type { CallScreenProps } from './CallScreen';
 
@@ -60,6 +63,10 @@ export function CallScreen({ callId, incoming, kind, name }: CallScreenProps) {
   const mounted = useRef(true);
   const callRef = useRef<Call | null>(null);
   const video = kind === 'video';
+
+  // Klingelton (Angerufene) bzw. Freiton (Anrufer, erst wenn die Anruf-Tonleitung steht)
+  const sound = callSound(phase, incoming);
+  useCallSound(sound === 'ringback' && !call ? null : sound, phase === 'ended');
 
   const finish = useCallback(
     async (why: EndReason, opts: { reject?: boolean } = {}) => {
@@ -178,7 +185,7 @@ export function CallScreen({ callId, incoming, kind, name }: CallScreenProps) {
         : t(`call.error.${reason}`, { name })
       : phase === 'ringing'
         ? t(video ? 'call.incomingVideo' : 'call.incomingAudio')
-        : t('call.calling', { name });
+        : t(waitingKey(incoming), { name });
 
   return (
     <View style={styles.root}>
@@ -190,6 +197,7 @@ export function CallScreen({ callId, incoming, kind, name }: CallScreenProps) {
             <StreamCall call={call}>
               <Live
                 name={name}
+                incoming={incoming}
                 video={video}
                 maxSeconds={maxSeconds}
                 onLive={() => setPhase('live')}
@@ -231,6 +239,7 @@ export function CallScreen({ callId, incoming, kind, name }: CallScreenProps) {
 function Live({
   call,
   name,
+  incoming,
   video,
   maxSeconds,
   onLive,
@@ -238,6 +247,7 @@ function Live({
 }: {
   call: Call;
   name: string;
+  incoming: boolean;
   video: boolean;
   maxSeconds: number | null;
   onLive: () => void;
@@ -301,7 +311,7 @@ function Live({
           {!(video && remote) ? <Avatar name={name} /> : null}
           <Text style={styles.name} numberOfLines={1}>{name}</Text>
           <Text style={styles.status} accessibilityLiveRegion="polite">
-            {connectedAt === null ? t('call.calling', { name }) : left !== null ? clock(left) : ''}
+            {connectedAt === null ? t(waitingKey(incoming), { name }) : left !== null ? clock(left) : ''}
           </Text>
           {warn ? (
             <View style={styles.warn} accessibilityRole="alert">
