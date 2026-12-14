@@ -936,3 +936,17 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Tests: jest 586/586, tsc ok, iOS-Export ok, Fingerprint unverändert c180… → per OTA.
 - Auf zwei iPhones getestet (OTA): Klingelton, Vibration, Freiton, «Verbinde …» – alles ok.
 - Sicherheits-Check: keine neuen Daten, keine Rechte, keine Netzwerkaufrufe; Töne lokal in der App.
+
+## Klingeln bei geschlossener App (VoIP, Zweig etappe-7/anrufe, 14.12.2026) – braucht Build 24
+- Entscheid Gründerin: Sperrbildschirm zeigt Vornamen + «shayra.»; shayra.-Anrufe NICHT in der iPhone-Anrufliste (callsHistory false).
+- Technik (Stream, kein neuer Anbieter): `@stream-io/react-native-callingx` 0.13.0 (CallKit) + Plugin-Option `ringing: true` (Hintergrund-Modi voip/remote-notification, VoIP-Registrierung im AppDelegate). Einstieg `index.js` ruft `setupCallPush()` ausserhalb von React (App kann bei Anruf nur im Hintergrund starten).
+- Firebase (von callingx nur für Android verlangt) wird per `react-native.config.js` NICHT eingebaut (Autolinking-Prüfung: keine Firebase-Pods).
+- Push-Anbieter im Stream-Dashboard: Name `shayra-voip` (APNs-Schlüssel .p8 lädt die Gründerin selbst hoch).
+- Annehmen auf der iPhone-Anzeige: Stream tritt bei; vorher meldet `onBeforeCallJoin` es unserer Datenbank (`answer_call`, genau einmal – `answerOnce`); scheitert das (z. B. keine Minuten), wird nicht beigetreten und der Anruf beendet. Danach öffnet sich unser Anruf-Bildschirm («attached»).
+- Ablehnen auf der iPhone-Anzeige: Stream meldet `call.rejected` an den Anrufer → `call_declined` (neue Funktion, nur Anrufer, nur klingelnd) → «Anruf abgelehnt».
+- Anrufer legt vor dem Verbinden auf / niemand nimmt ab: `reject('cancel'|'timeout')` bei Stream → iPhone-Anzeige der anderen Seite hört sofort auf.
+- Ausfallsicherung: zeigt das iPhone nach 3 s keine Anrufanzeige (z. B. Push noch nicht eingerichtet), klingelt es wie bisher in der App.
+- Abmelden: VoIP-Gerät wird bei Stream entfernt (`forgetCallDevice`).
+- Datenschutzerklärung (de): Anruf-Mitteilung über Apple-Push mit Vorname + Art; nicht in der iPhone-Anrufliste.
+- Tests: jest 595/595 (`callPush.test.ts`), Datenbank 183/183 (`350_anruf_abgelehnt.sql`), tsc ok, iOS- und Web-Export ok, Prebuild ok (UIBackgroundModes audio, voip, fetch, processing, remote-notification; aps-environment).
+- Offen/bekannt: Wird ein klingelnder Anruf serverseitig beendet (Blockieren/Pause während es klingelt), läuft die iPhone-Anzeige bis zum Zeitlimit (35 s) weiter – Annehmen schlägt dann fehl. Später: Stream per Server informieren.

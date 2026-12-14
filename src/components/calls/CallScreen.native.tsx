@@ -1,5 +1,6 @@
 import {
   type Call,
+  CallingState,
   callManager,
   ParticipantView,
   StreamCall,
@@ -16,7 +17,6 @@ import { useTranslation } from 'react-i18next';
 import { Text } from '@/components/AppText';
 import { FlipIcon, MicIcon, MicOffIcon, PhoneIcon, SpeakerIcon, VideoIcon, VideoOffIcon } from '@/components/icons';
 import {
-  answerCall,
   CALL_WARN_SECONDS,
   type CallError,
   callRemaining,
@@ -33,6 +33,7 @@ import { brand, fonts } from '@/theme/tokens';
 
 import { useCallSound } from './callSounds.native';
 import { getVideoClient } from './CallLayer.native';
+import { answeredMaxSeconds, answerOnce } from './videoClient.native';
 import type { CallScreenProps } from './CallScreen';
 
 export type { CallScreenProps };
@@ -52,16 +53,18 @@ function leaveScreen() {
  * Anruf auf dem iPhone. Ob der Anruf läuft, endet oder abgelehnt wurde, sagt unsere
  * eigene Datenbank (Tabelle calls, live); Stream überträgt nur Ton und Bild.
  */
-export function CallScreen({ callId, incoming, kind, name }: CallScreenProps) {
+export function CallScreen({ callId, incoming, kind, name, attached = false }: CallScreenProps) {
   const { t } = useTranslation();
   const client = getVideoClient();
-  const [phase, setPhase] = useState<Phase>(incoming ? 'ringing' : 'connecting');
+  const [phase, setPhase] = useState<Phase>(incoming && !attached ? 'ringing' : 'connecting');
   const [call, setCall] = useState<Call | null>(null);
   const [maxSeconds, setMaxSeconds] = useState<number | null>(null);
   const [reason, setReason] = useState<EndReason | null>(null);
   const done = useRef(false);
   const mounted = useRef(true);
   const callRef = useRef<Call | null>(null);
+  const cleanups = useRef<(() => void)[]>([]);
+  const liveRef = useRef(false);
   const video = kind === 'video';
 
   // Klingelton (Angerufene) bzw. Freiton (Anrufer, erst wenn die Anruf-Tonleitung steht)
@@ -75,6 +78,10 @@ export function CallScreen({ callId, incoming, kind, name }: CallScreenProps) {
       setReason(why);
       setPhase('ended');
       const c = callRef.current;
+      // Ich rufe an und lege vor dem Verbinden auf: auch die iPhone-Anrufanzeige der anderen Seite hört sofort auf
+      if (c && !incoming && !liveRef.current && why !== 'declined') {
+        await c.reject(why === 'noAnswer' ? 'timeout' : 'cancel').catch(() => undefined);
+      }
       try {
         if (c) await c.leave(opts.reject ? { reject: true, reason: 'decline' } : { reject: false });
       } catch {
@@ -86,7 +93,7 @@ export function CallScreen({ callId, incoming, kind, name }: CallScreenProps) {
         if (mounted.current) leaveScreen();
       }, why === 'ended' ? 900 : 1800);
     },
-    [callId],
+    [callId, incoming],
   );
 
   // Unsere Datenbank sagt, wenn die andere Seite auflegt, ablehnt oder nicht abnimmt.
@@ -119,6 +126,13 @@ export function CallScreen({ callId, incoming, kind, name }: CallScreenProps) {
       if (typeof tk.maxSeconds === 'number') setMaxSeconds(tk.maxSeconds);
       const c = client.call('default', callId);
       callRef.current = c;
+      // Abgelehnt auf der iPhone-Anrufanzeige (App dort evtl. geschlossen): Stream meldet es uns
+      const offReject = c.on('call.rejected', (e) => {
+        if (e.user?.id && e.user.id === tk.userId) return;
+        void supabase?.rpc('call_declined', { p_call: callId });
+        finish('declined');
+      });
+      cleanups.current.push(offReject);
       try {
         callManager.start({ audioRole: 'communicator', deviceEndpointType: video ? 'speaker' : 'earpiece' });
         if (video) await c.camera.enable();
@@ -137,6 +151,22 @@ export function CallScreen({ callId, incoming, kind, name }: CallScreenProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [callId, incoming]);
 
+  // Schon auf der iPhone-Anrufanzeige angenommen: Stream ist (gleich) beigetreten, wir übernehmen nur
+  useEffect(() => {
+    if (!attached || !client || !callId) return;
+    const c = client.call('default', callId, { reuseInstance: true });
+    callRef.current = c;
+    const max = answeredMaxSeconds(callId);
+    if (max !== null) setMaxSeconds(max);
+    const sub = c.state.callingState$.subscribe((st) => {
+      if (st === CallingState.JOINED) setCall(c);
+      else if (st === CallingState.LEFT) finish('ended');
+    });
+    return () => sub.unsubscribe();
+    // nur einmal beim Öffnen
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [callId, attached]);
+
   // Niemand nimmt ab / niemand ruft mehr an: nach der Klingelzeit aufhören
   useEffect(() => {
     if (phase === 'live' || phase === 'ended') return;
@@ -148,6 +178,8 @@ export function CallScreen({ callId, incoming, kind, name }: CallScreenProps) {
   useEffect(
     () => () => {
       mounted.current = false;
+      for (const off of cleanups.current) off();
+      cleanups.current = [];
       void finish('ended');
     },
     [finish],
@@ -156,7 +188,7 @@ export function CallScreen({ callId, incoming, kind, name }: CallScreenProps) {
   const accept = async () => {
     if (!client) return finish('failed');
     setPhase('connecting');
-    const res = await answerCall(callId);
+    const res = await answerOnce(callId);
     if (!res.ok) return finish(res.error === 'unknown' ? 'failed' : res.error);
     setMaxSeconds(res.maxSeconds);
     const c = client.call('default', callId, { reuseInstance: true });
@@ -200,7 +232,10 @@ export function CallScreen({ callId, incoming, kind, name }: CallScreenProps) {
                 incoming={incoming}
                 video={video}
                 maxSeconds={maxSeconds}
-                onLive={() => setPhase('live')}
+                onLive={() => {
+                  liveRef.current = true;
+                  setPhase('live');
+                }}
                 onEnd={(why) => finish(why)}
                 call={call}
               />
@@ -270,6 +305,14 @@ function Live({
       setSpeakerOn(!next);
     }
   };
+  useEffect(() => {
+    if (!video) return;
+    try {
+      callManager.speaker.setForceSpeakerphoneOn(true);
+    } catch {
+      // Ton bleibt, wo er ist
+    }
+  }, [video]);
   const [connectedAt, setConnectedAt] = useState<number | null>(null);
   const [now, setNow] = useState(Date.now());
 

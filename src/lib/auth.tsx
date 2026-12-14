@@ -2,6 +2,7 @@ import type { Session } from '@supabase/supabase-js';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 
+import { forgetCallDevice } from '@/components/calls/videoClient';
 import { useTheme } from '@/theme/ThemeContext';
 import type { Gender } from '@/theme/tokens';
 
@@ -92,6 +93,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       },
       signOut: async () => {
         await unregisterPush();
+        await forgetCallDevice();
         await forgetStoreUser();
         await supabase?.auth.signOut();
         resetGhost();

@@ -32,7 +32,7 @@ const privacy: LegalDoc = {
         'Empfehlungen (Tazkiya): Name, Beziehung und Text der Person, die dich empfiehlt. Ihre Handynummer speichern wir nur als unlesbaren Fingerabdruck, damit niemand mehrfach empfehlen kann.',
         'Verifizierung (freiwillig): Das Ergebnis der Ausweis- und Gesichtsprüfung (verifiziert ja/nein). Ausweisbilder und Selfie bearbeitet nur unser Dienstleister Veriff; wir erhalten sie nicht.',
         'Abo (Gold): ob und bis wann du Gold hast. Zahlungsdaten sehen wir nie; die Zahlung läuft über Apple oder Google.',
-        'Technisch: eine Kennung für Push-Mitteilungen, Zeitzone, App-Sprache, Zeitpunkte von Anmeldung und Aktionen.',
+        'Technisch: eine Kennung für Push-Mitteilungen (und eine für Anrufe auf dem iPhone), Zeitzone, App-Sprache, Zeitpunkte von Anmeldung und Aktionen.',
       ],
     },
     {
@@ -60,7 +60,7 @@ const privacy: LegalDoc = {
         'Sightengine (Prüfung neuer Fotos auf Nacktheit und Gesicht) – Frankreich (EU).',
         'Veriff (Ausweis- und Gesichtsprüfung, nur wenn du dich verifizierst) – Estland (EU).',
         'Vonage (Versand des SMS-Codes) – Grossbritannien/USA.',
-        'Stream (Übertragung von Ton- und Videoanrufen; erhält eine zufällige Konto-Kennung und deinen Vornamen; Ton und Bild werden nur weitergeleitet, nicht aufgezeichnet) – Server in der EU, Unternehmen in den USA.',
+        'Stream (Übertragung von Ton- und Videoanrufen; erhält eine zufällige Konto-Kennung und deinen Vornamen; Ton und Bild werden nur weitergeleitet, nicht aufgezeichnet) – Server in der EU, Unternehmen in den USA. Damit ein Anruf auch bei geschlossener App klingelt, schickt Stream über den Apple-Push-Dienst eine Anruf-Mitteilung mit dem Vornamen der anrufenden Person und der Art des Anrufs (Ton oder Video). Das iPhone zeigt sie in seiner Anrufanzeige; shayra.-Anrufe erscheinen nicht in der Anrufliste des iPhones.',
         'Expo (Zustellung von Push-Mitteilungen und Webseiten) – USA. Wenn du «Vorschau in Mitteilungen» ausschaltest, enthält die Mitteilung keinen Nachrichtentext.',
         'RevenueCat (Verwaltung des Gold-Abos; erhält eine zufällige Konto-Kennung und die Kaufdaten, keinen Namen) – USA.',
         'Sentry (Fehler- und Absturzmeldungen der App: Bildschirm, Gerätetyp, App-Version und technischer Fehlertext; ohne Namen, Telefonnummer, IP-Adresse, Nachrichten oder Fotos) – Server in Frankfurt (EU). Die Meldungen werden nach höchstens 90 Tagen gelöscht.',

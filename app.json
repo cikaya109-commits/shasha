@@ -75,7 +75,12 @@
           "project": "shayra"
         }
       ],
-      "@stream-io/video-react-native-sdk"
+      [
+        "@stream-io/video-react-native-sdk",
+        {
+          "ringing": true
+        }
+      ]
     ],
     "scheme": "shayra",
     "experiments": {
