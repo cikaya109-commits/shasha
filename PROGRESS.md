@@ -920,3 +920,10 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Datenschutzerklärung (de): Anrufe (Metadaten, nie Ton/Bild gespeichert), Stream als Dienstleister, Wali (liest Chats ab Beitritt inkl. Sprachnachrichten und Anruf-Einträge; Nummer des Wali) – der Wali fehlte bisher ganz.
 - Daten-Export: neue Liste «calls» (mit wem, Art, Status, Dauer).
 - App Privacy: keine Änderung nötig – Apple zählt Daten, die nur in Echtzeit übertragen und nicht gespeichert werden (Ton/Bild der Anrufe), nicht als «gesammelt». Sprachnachrichten (Audiodaten) sind schon angegeben.
+
+## Anrufe auf zwei echten iPhones getestet (14.12.2026)
+- Build 23 + OTA, 2. iPhone per TestFlight (Yusuf ↔ Leyla). Bestanden: Klingeln (App offen), Audio, Video, Lautsprecher an/aus, Ablehnen → «Anruf abgelehnt», nicht abnehmen → nach 35 s «Keine Antwort».
+- Nicht auf dem Handy getestet, aber durch Datenbank-Tests abgedeckt: Blockieren/Gespräch beenden legt auf (`330_anrufe_ende_wali.sql`), Anruf-Einträge beim Wali.
+- Hinweis Testnummern: pro Nummer nur 1 Code-Anforderung pro Minute (Supabase `sms_max_frequency` 60 s) → sonst «Zu viele Versuche».
+- Externe TestFlight-Gruppe «Tester» zur Beta-Prüfung eingereicht (für öffentlichen Link).
+- Offen: VoIP-Push (Klingeln bei geschlossener App), Stream auf Prod-Modus vor Start.
