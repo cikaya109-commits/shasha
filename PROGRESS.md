@@ -480,7 +480,7 @@ Entscheidungen (9.12.2026): Veriff «Essential» (Ausweis + Selfie + Lebendigkei
 
 ### Erste TestFlight-Version (09.12.2026)
 - App Store Connect: App «shayra.» (ch.unickat.shayra, Firma UniCKat Aesthetics GmbH) von Hand angelegt (Expo konnte den Firmennamen beim ersten Mal nicht setzen). TestFlight-Gruppe «Team (Expo)».
-- Bau: `EAS_NO_VCS=1 npx eas-cli@latest build -p ios --profile production` (Code als ZIP, darum ohne Git), Upload: `… submit -p ios --latest`. Zertifikate, Push-Schlüssel und App-Store-Connect-Schlüssel (Rolle APP_MANAGER) liegen bei Expo.
+- Bau: `EAS_NO_VCS=1 npx eas-cli@latest build -p ios --profile production` (Code als ZIP, darum ohne Git), Upload: `… submit -p ios --latest`. App-Nummer (ascAppId 6845102005) steht in eas.json → Hochladen ohne Apple-Passwort (App-Store-Connect-Schlüssel bei Expo). Zertifikate, Push-Schlüssel und App-Store-Connect-Schlüssel (Rolle APP_MANAGER) liegen bei Expo.
 - EAS-Umgebung production: EXPO_PUBLIC_SUPABASE_URL und EXPO_PUBLIC_SUPABASE_ANON_KEY (öffentlich).
 - Expo-Bausteine auf SDK-58-Stand gebracht; RevenueCat 11.1.1 statt 12 (12 nur noch über Swift Package Manager).
 - Geschäftliches bei Apple: Händler nach EU-Gesetz über digitale Dienste, W-8BEN-E übermittelt. Offen: Bankkonto (Bank nicht in Apples Liste) – nötig, bevor Gold-Abos getestet werden können.
