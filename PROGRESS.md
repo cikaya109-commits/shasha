@@ -934,4 +934,5 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Die Ton-Player halten die Audio-Sitzung offen (keepAudioSessionActive) und werden erst nach Anrufende freigegeben, damit der laufende Anruf nie stumm wird.
 - Text: Wer angenommen hat, sieht «Verbinde …» statt «Klingelt bei …» (7 Sprachen).
 - Tests: jest 586/586, tsc ok, iOS-Export ok, Fingerprint unverändert c180… → per OTA.
+- Auf zwei iPhones getestet (OTA): Klingelton, Vibration, Freiton, «Verbinde …» – alles ok.
 - Sicherheits-Check: keine neuen Daten, keine Rechte, keine Netzwerkaufrufe; Töne lokal in der App.
