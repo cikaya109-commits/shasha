@@ -954,3 +954,10 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Tests auf dem Handy (Build 24) alle bestanden: A App geschlossen ✔, B gesperrt + Video (annehmen, entsperren, Bild) ✔, C Ablehnen (gesperrt: Seitentaste 2×; entsperrt) → «Anruf abgelehnt» ✔, D Anrufer legt vorher auf → Klingeln stoppt sofort ✔, E App offen: nur iPhone-Klingelton (kein doppelter Ton), nach Annehmen unser Bildschirm ✔. Sprachanruf zeigt Anfangsbuchstaben (gewollt).
 
 - Entscheid Gründerin (14.12.2026): Altersfreigabe im App Store **18+** (nicht 17+). In der App gilt 18+ schon (Registrierung prüft Geburtsdatum).
+
+## Google Play Console eingerichtet (15.12.2026)
+- Organisationskonto «UniCKat Aesthetics GmbH» (kein 12-Tester/14-Tage-Zwang).
+- Website unickataesthetics.ch per HTML-Tag (WordPress → The SEO Framework → Webmaster-Meta) in der Search Console bestätigt und mit dem Play-Konto verknüpft. Bei neuer Website den Code wieder einbauen.
+- Telefonnummer bestätigt. Entwicklerprofil: Symbol + Kopfzeilenbild (play-store/).
+- App «shayra.» angelegt, Paketname ch.unickat.shayra, kostenlos, Play App-Signatur akzeptiert.
+- Offen (mit der Android-Version): Paketname bei «Identitätsbestätigung für Android-Entwickler» registrieren (braucht Signatur-Fingerabdruck, Pflicht ab 2027), Store-Eintrag, Datenschutz-Formular, Altersfreigabe 18+, Android-Build (Anrufe, Push, Gold).
