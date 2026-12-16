@@ -6,7 +6,7 @@
  * 2. Gradle verbietet einen Projektnamen mit Punkt am Ende («shayra.»).
  *    Der interne Android-Projektname wird darum «shayra»; der App-Name auf dem Handy bleibt «shayra.».
  * 3. React Native Firebase ist auf Android eingebaut (callingx verlangt es). Sein eigener Push-Dienst
- *    wird entfernt, damit nur der Stream/Expo-Dienst Pushes empfängt.
+ *    wird entfernt, damit nur der Stream/Expo-Dienst Pushes empfängt. Unsere Benachrichtigungsfarbe hat Vorrang.
  */
 const fs = require('fs');
 const path = require('path');
@@ -34,6 +34,12 @@ function withoutRnfbMessagingService(config) {
     const services = (app.service ?? []).filter((s) => s.$['android:name'] !== RNFB_SERVICE);
     services.push({ $: { 'android:name': RNFB_SERVICE, 'tools:node': 'remove' } });
     app.service = services;
+    // React Native Firebase legt auch eine Benachrichtigungsfarbe fest (Weiss); unsere (Navy) soll gelten.
+    for (const meta of app['meta-data'] ?? []) {
+      if (meta.$['android:name'] === 'com.google.firebase.messaging.default_notification_color') {
+        meta.$['tools:replace'] = 'android:resource';
+      }
+    }
     return cfg;
   });
 }
