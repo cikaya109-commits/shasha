@@ -983,3 +983,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Gradle brach ab: Projektname «shayra.» darf nicht mit Punkt enden.
 - app.config.js setzt den internen Android-Projektnamen (settings.gradle) auf «shayra». App-Name auf dem Handy bleibt «shayra.».
 - iPhone-Fingerprint unverändert (666fbe9b…).
+- Zweiter Fehler: callingx verlangt auf Android die Projekte react-native-firebase app/messaging. Diese sind jetzt nur für Android verlinkt (react-native.config.js, iOS weiter aus). Der Push-Dienst von RNFB wird per app.config.js aus dem Manifest entfernt; einziger FCM-Empfänger bleibt StreamVideoMessagingService. iPhone-Fingerprint unverändert.
