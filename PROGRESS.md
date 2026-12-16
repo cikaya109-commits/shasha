@@ -1002,3 +1002,11 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Alles in «Veröffentlichungen – Übersicht» gespeichert, NICHT zur Prüfung gesendet.
 - ✅ Store-Eintrag Arabisch (ar): Texte, Screenshots play-store/screenshots-ar; Vorstellungsgrafik je Sprache (de/en/ar). Arabisch noch ohne Muttersprachler-Prüfung.
 - Offen: weitere Sprachen im Store-Eintrag (FR/TR/UR/ID aus docs/store/store-texte.md), Gold-Kauf auf Android (Play-Abos, RevenueCat-Android-Schlüssel), Test auf echtem Android-Handy, dann erst zur Prüfung senden.
+
+## Gold auf Android – Play Console (16.12.2026)
+- Zahlungsprofil (Händlerkonto) UniCKat Aesthetics GmbH angelegt; Kategorie «Internet, Netzwerke und digitale Medien»; Abrechnungsname SHAYRA. Bankkonto trägt die Gründerin selbst ein.
+- Kontogruppe (nur dieses Konto) und 15-%-Servicegebühr angemeldet.
+- Abo «gold» (shayra. Gold), Vorteile: Mehr Vorschläge pro Tag · Sehen, wer dir Interesse zeigt · Erweiterte Filter · Ghost-Modus.
+- Basis-Abos: monatlich (CHF 19.90), vierteljaehrlich (CHF 44.90), jaehrlich (CHF 119), automatische Verlängerung, alle Länder (Google-Umrechnung).
+- **Entscheid Gründerin: keine Gratistage** – weder iPhone (App Store hat keine Testphase) noch Android. Ersetzt den Plan «7 Tage gratis» vom 8.12. Die App zeigt Gratistage nur, wenn der Store welche liefert → kein Code-Umbau nötig.
+- Offen: Frage an Treuhand: MWST auf Verkäufe an Kunden in der Schweiz (Play zeigt für CH «Keine Mehrwertsteuer» = Google führt dort nichts ab; gleiche Frage bei Apple).
