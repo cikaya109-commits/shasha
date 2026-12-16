@@ -991,3 +991,11 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - ✅ Play Console: Interner Test, Release 6 (1.0.0) hochgeladen und veröffentlicht; Tester-Liste «shayra Tester» (1 Person) gespeichert.
 - Offen: Test auf echtem Android-Handy (bestellt, kommt in wenigen Tagen): Anrufe, Klingeln, Benachrichtigungen, Tastatur im Chat, Bildschirmfoto-Sperre, RTL.
 - Play Console «Anmeldedaten»: Demo-Konto Karim (+41 79 000 00 04). Google verlangt vollen Zugriff → Karim hat jetzt Test-Gold (subscriptions: store test, sandbox, bis 31.12.2027, Produkt review_demo_gold). Vor dem Start mit den Testdaten löschen.
+
+## Play Console «App einrichten» fertig (16.12.2026)
+- ✅ Datensicherheit: 17 Datentypen, nichts geteilt, Videos nur sitzungsspezifisch (in der Vorschau nicht sichtbar, Angabe aber gespeichert). Lösch-Link /legal/delete.
+- ✅ Behörden-App: Nein. Finanzfunktionen: keine. Gesundheit: keine.
+- ✅ Händlerstatus: Ja (UniCKat Aesthetics GmbH). Nutzungsbedingungen https://shasha.expo.app/legal/terms.
+- ✅ Kategorie Dating; Kontakt-E-Mail info@unickataesthetics.ch (Apple/Rechtstexte nutzen support@ – Gründerin entscheidet); kein Telefon, keine Website; externes Marketing an.
+- ✅ Store-Eintrag Deutsch: Name, Kurzbeschreibung, Beschreibung (Gold-Absatz mit «Google-Konto»), Symbol, Vorstellungsgrafik, 7 Screenshots aus play-store/screenshots-de. Screenshots als KI-erstellt gekennzeichnet.
+- Offen: weitere Sprachen im Store-Eintrag (EN usw. aus docs/store/store-texte.md, Bilder screenshots-en), Gold-Kauf auf Android (Play-Abos, RevenueCat-Android-Schlüssel), Test auf echtem Android-Handy, dann erst zur Prüfung senden.
