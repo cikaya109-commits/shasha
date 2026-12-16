@@ -644,7 +644,9 @@
     "promptTitle": "Don't miss anything?",
     "promptText": "shayra can let you know when someone returns your interest or writes to you. Without message text – nobody can read along on your lock screen.",
     "enable": "Turn on notifications",
-    "later": "Later"
+    "later": "Later",
+    "channel": "Messages and matches",
+    "callChannel": "Calls"
   },
   "tazkiya": {
     "relations": {
@@ -1197,7 +1199,7 @@
     "cameraOn": "Camera on",
     "flip": "Switch",
     "warn": "The call ends in 2 minutes.",
-    "webOnly": "Calls are only available in the iPhone app.",
+    "webOnly": "Calls are only available in the app.",
     "allowTitle": "Allow calls",
     "allowHint": "Your matches can call you, with voice or video. Free: 30 minutes a day, with shayra. Gold: 60. Nothing is recorded.",
     "goldHint": "With shayra. Gold you get 60 minutes a day.",
@@ -1208,7 +1210,8 @@
       "declined": "Call declined",
       "noAnswer": "No answer",
       "limit": "Your call time for today is used up.",
-      "failed": "Connection failed. Please try again later."
+      "failed": "Connection failed. Please try again later.",
+      "permission": "Please allow shayra. to use the microphone and camera in your phone settings."
     },
     "error": {
       "busy": "{{name}} is on another call.",
@@ -1227,6 +1230,7 @@
     "logVideo": "Video call · {{min}} min",
     "logAudio": "Voice call · {{min}} min",
     "logMissedVideo": "Video call not answered",
-    "logMissedAudio": "Voice call not answered"
+    "logMissedAudio": "Voice call not answered",
+    "declining": "Declining …"
   }
 }

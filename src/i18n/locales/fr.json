@@ -644,7 +644,9 @@
     "promptTitle": "Ne rien manquer ?",
     "promptText": "shayra peut te prévenir quand quelqu'un te rend ton intérêt ou t'écrit. Sans le texte du message – personne ne lit sur ton écran verrouillé.",
     "enable": "Activer les notifications",
-    "later": "Plus tard"
+    "later": "Plus tard",
+    "channel": "Messages et matchs",
+    "callChannel": "Appels"
   },
   "tazkiya": {
     "relations": {
@@ -1197,7 +1199,7 @@
     "cameraOn": "Caméra on",
     "flip": "Changer",
     "warn": "L’appel se termine dans 2 minutes.",
-    "webOnly": "Les appels ne sont disponibles que dans l’app iPhone.",
+    "webOnly": "Les appels sont disponibles uniquement dans l’app.",
     "allowTitle": "Autoriser les appels",
     "allowHint": "Tes matchs peuvent t’appeler, en vocal ou en vidéo. Gratuit : 30 minutes par jour, avec shayra. Gold : 60. Rien n’est enregistré.",
     "goldHint": "Avec shayra. Gold, tu as 60 minutes par jour.",
@@ -1208,7 +1210,8 @@
       "declined": "Appel refusé",
       "noAnswer": "Pas de réponse",
       "limit": "Ton temps d’appel pour aujourd’hui est épuisé.",
-      "failed": "La connexion a échoué. Réessaie plus tard."
+      "failed": "La connexion a échoué. Réessaie plus tard.",
+      "permission": "Autorise shayra. à utiliser le micro et la caméra dans les réglages du téléphone."
     },
     "error": {
       "busy": "{{name}} est déjà en appel.",
@@ -1227,6 +1230,7 @@
     "logVideo": "Appel vidéo · {{min}} min",
     "logAudio": "Appel vocal · {{min}} min",
     "logMissedVideo": "Appel vidéo sans réponse",
-    "logMissedAudio": "Appel vocal sans réponse"
+    "logMissedAudio": "Appel vocal sans réponse",
+    "declining": "Refus …"
   }
 }

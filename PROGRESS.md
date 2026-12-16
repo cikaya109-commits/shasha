@@ -961,3 +961,14 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Telefonnummer bestätigt. Entwicklerprofil: Symbol + Kopfzeilenbild (play-store/).
 - App «shayra.» angelegt, Paketname ch.unickat.shayra, kostenlos, Play App-Signatur akzeptiert.
 - Offen (mit der Android-Version): Paketname bei «Identitätsbestätigung für Android-Entwickler» registrieren (braucht Signatur-Fingerabdruck, Pflicht ab 2027), Store-Eintrag, Datenschutz-Formular, Altersfreigabe 18+, Android-Build (Anrufe, Push, Gold).
+
+## Android-Vorbereitung, Schritt 1 (16.12.2026)
+- Android-Prebuild und Android-Export laufen. Stream-Plugin baut den Firebase-Dienst selbst ein (über expo-notifications, ohne react-native-firebase).
+- Anrufe: Android fragt vor dem Anruf/Annehmen nach Mikrofon (und Kamera bei Video). Abgelehnt → «Bitte erlaube …» (7 Sprachen), Anruf wird sauber beendet bzw. abgelehnt.
+- Klingeln Android vorbereitet: Push-Anbieter «shayra-fcm» (muss im Stream-Dashboard angelegt werden), Kanal «Anrufe», Titel «Vorname · shayra.», Hörer statt Lautsprecher.
+- Benachrichtigungen: Kanal wird vor der Erlaubnis-Frage angelegt (sonst keine Frage auf Android 13+), Kanalname übersetzt. Weisses Benachrichtigungs-Symbol (assets/notification-icon.png).
+- Android-Zurück-Taste beendet einen Anruf nicht mehr aus Versehen.
+- Text «Anrufe gibt es nur in der iPhone-App» → «… nur in der App».
+- Achtung: app.json geändert → neuer iOS-Fingerabdruck. Updates (OTA) für Build 24 nur noch bis zu diesem Stand; der letzte iPhone-Build nimmt alles mit.
+- Prüfungen: tsc sauber, jest 602/602, iOS- und Android-Export OK.
+- Offen: Firebase-Projekt + google-services.json (Gründerin), FCM-Schlüssel bei Expo und Stream, RevenueCat Android, Tastatur im Chat auf echtem Gerät prüfen.

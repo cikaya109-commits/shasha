@@ -3,6 +3,7 @@ jest.mock('@stream-io/video-react-native-sdk', () => ({
   StreamVideoRN: { onPushLogout: jest.fn(), setPushConfig: jest.fn(), setRingingCallLifecycleHooks: jest.fn() },
 }));
 jest.mock('@/lib/supabase', () => ({ supabase: null }));
+jest.mock('@/i18n', () => ({ __esModule: true, default: { t: (k: string) => k } }));
 const mockAnswerCall = jest.fn();
 const mockEndCall = jest.fn(async () => undefined);
 jest.mock('@/lib/calls', () => ({
@@ -13,7 +14,7 @@ jest.mock('@/lib/calls', () => ({
 
 import { StreamVideoRN } from '@stream-io/video-react-native-sdk';
 
-import { setupCallPush, VOIP_PROVIDER } from '@/components/calls/pushSetup.native';
+import { callTitle, FCM_PROVIDER, setupCallPush, VOIP_PROVIDER } from '@/components/calls/pushSetup.native';
 import { answeredMaxSeconds, answerOnce, beforeIncomingJoin } from '@/components/calls/videoClient.native';
 
 describe('Klingeln bei geschlossener App', () => {
@@ -46,6 +47,16 @@ describe('Klingeln bei geschlossener App', () => {
     expect(cfg.ios.pushProviderName).toBe(VOIP_PROVIDER);
     expect(cfg.ios.supportsVideo).toBe(true);
     expect(StreamVideoRN.setRingingCallLifecycleHooks).toHaveBeenCalledTimes(1);
+  });
+
+  it('Android: eigener Push-Anbieter, eigener Anruf-Kanal, Titel mit Vorname und shayra.', () => {
+    const cfg = (StreamVideoRN.setPushConfig as jest.Mock).mock.calls[0][0];
+    expect(cfg.android.pushProviderName).toBe(FCM_PROVIDER);
+    expect(cfg.android.incomingChannel.id).toBe('incoming_calls');
+    expect(cfg.android.incomingChannel.name).toBeTruthy();
+    expect(cfg.android.smallIcon).toBe('notification_icon');
+    expect(cfg.android.titleTransformer('Leyla', true)).toBe('Leyla · shayra.');
+    expect(callTitle('  ')).toBe('shayra.');
   });
 
   it('eigene ausgehende Anrufe lösen kein «Annehmen» aus', async () => {

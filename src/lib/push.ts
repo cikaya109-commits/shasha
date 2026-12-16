@@ -9,11 +9,14 @@ import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { Linking, Platform } from 'react-native';
 
+import i18n from '@/i18n';
 import { LANGUAGES, type Language } from '@/i18n/languages';
 import { supabase } from './supabase';
 
 const ASKED_KEY = 'shayra.pushAsked';
 const TOKEN_KEY = 'shayra.pushToken';
+/** Android-Kanal für Nachrichten und Matches (muss zur Serverfunktion «push» passen) */
+export const PUSH_CHANNEL = 'messages';
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
 
 export const pushSupported = Platform.OS === 'ios' || Platform.OS === 'android';
@@ -71,15 +74,16 @@ export async function markPushOffered(): Promise<void> {
 export async function registerPush(language: string | undefined, ask: boolean): Promise<'ok' | 'denied' | 'failed'> {
   if (!pushSupported || !supabase || !Device.isDevice) return 'failed';
   try {
-    let status = await pushPermission();
-    if (status === 'undetermined' && ask) status = (await Notifications.requestPermissionsAsync()).status as typeof status;
-    if (status !== 'granted') return 'denied';
+    // Android 13+: Die Erlaubnis-Frage erscheint erst, wenn es einen Kanal gibt – also zuerst anlegen.
     if (Platform.OS === 'android') {
-      await Notifications.setNotificationChannelAsync('messages', {
-        name: 'Nachrichten',
+      await Notifications.setNotificationChannelAsync(PUSH_CHANNEL, {
+        name: i18n.t('push.channel'),
         importance: Notifications.AndroidImportance.HIGH,
       });
     }
+    let status = await pushPermission();
+    if (status === 'undetermined' && ask) status = (await Notifications.requestPermissionsAsync()).status as typeof status;
+    if (status !== 'granted') return 'denied';
     const projectId = Constants.expoConfig?.extra?.eas?.projectId as string | undefined;
     const { data: token } = await Notifications.getExpoPushTokenAsync({ projectId });
     const { error } = await supabase.rpc('register_push_token', {

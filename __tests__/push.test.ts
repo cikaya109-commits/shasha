@@ -1,4 +1,4 @@
-import { pushLanguage, safePushUrl, shouldOfferPush } from '../src/lib/push';
+import { PUSH_CHANNEL, pushLanguage, safePushUrl, shouldOfferPush } from '../src/lib/push';
 import { badgeCount, buildNotification, deadTokens, langOf, parseJob, TEXTS, type PushJob } from '../supabase/functions/push/logic';
 import de from '../src/i18n/locales/de.json';
 import en from '../src/i18n/locales/en.json';
@@ -13,6 +13,7 @@ jest.mock('expo-device', () => ({ isDevice: true }));
 jest.mock('expo-constants', () => ({}));
 jest.mock('@react-native-async-storage/async-storage', () => ({ getItem: jest.fn(), setItem: jest.fn(), removeItem: jest.fn() }));
 jest.mock('../src/lib/supabase', () => ({ supabase: null }));
+jest.mock('@/i18n', () => ({ __esModule: true, default: { t: (k: string) => k } }));
 
 const M = '2357aa93-2442-4eb4-9834-51853450882a';
 const R = 'ba3b21f6-14d2-43b9-9248-1027e82d3be7';
@@ -130,5 +131,12 @@ describe('Zahl auf dem App-Symbol', () => {
     expect(badgeCount(null)).toBeNull();
     expect(badgeCount('abc')).toBeNull();
     expect(badgeCount(undefined)).toBeNull();
+  });
+});
+
+describe('Android-Kanal', () => {
+  it('App und Serverfunktion benutzen denselben Kanal', () => {
+    const src = require('fs').readFileSync(require('path').join(__dirname, '../supabase/functions/push/index.ts'), 'utf8');
+    expect(src).toContain(`channelId: '${PUSH_CHANNEL}'`);
   });
 });

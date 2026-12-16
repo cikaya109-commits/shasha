@@ -644,7 +644,9 @@
     "promptTitle": "Jangan lewatkan apa pun",
     "promptText": "shayra bisa memberi tahu saat seseorang membalas ketertarikanmu atau mengirim pesan. Tanpa isi pesan – tidak ada yang bisa membaca di layar kuncimu.",
     "enable": "Aktifkan notifikasi",
-    "later": "Nanti"
+    "later": "Nanti",
+    "channel": "Pesan dan match",
+    "callChannel": "Panggilan"
   },
   "tazkiya": {
     "relations": {
@@ -1197,7 +1199,7 @@
     "cameraOn": "Kamera nyala",
     "flip": "Ganti",
     "warn": "Panggilan berakhir dalam 2 menit.",
-    "webOnly": "Panggilan hanya tersedia di aplikasi iPhone.",
+    "webOnly": "Panggilan hanya tersedia di aplikasi.",
     "allowTitle": "Izinkan panggilan",
     "allowHint": "Match kamu bisa menelepon kamu, dengan suara atau video. Gratis: 30 menit per hari, dengan shayra. Gold: 60. Tidak ada yang direkam.",
     "goldHint": "Dengan shayra. Gold kamu punya 60 menit per hari.",
@@ -1208,7 +1210,8 @@
       "declined": "Panggilan ditolak",
       "noAnswer": "Tidak dijawab",
       "limit": "Waktu panggilan kamu hari ini sudah habis.",
-      "failed": "Koneksi gagal. Coba lagi nanti."
+      "failed": "Koneksi gagal. Coba lagi nanti.",
+      "permission": "Izinkan shayra. memakai mikrofon dan kamera di pengaturan ponsel."
     },
     "error": {
       "busy": "{{name}} sedang dalam panggilan lain.",
@@ -1227,6 +1230,7 @@
     "logVideo": "Panggilan video · {{min}} mnt",
     "logAudio": "Panggilan suara · {{min}} mnt",
     "logMissedVideo": "Panggilan video tidak dijawab",
-    "logMissedAudio": "Panggilan suara tidak dijawab"
+    "logMissedAudio": "Panggilan suara tidak dijawab",
+    "declining": "Menolak …"
   }
 }

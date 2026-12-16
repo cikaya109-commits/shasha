@@ -644,7 +644,9 @@
     "promptTitle": "Nichts verpassen?",
     "promptText": "shayra kann dir Bescheid geben, wenn jemand Interesse zurückgibt oder dir schreibt. Ohne Nachrichtentext – niemand liest auf deinem Sperrbildschirm mit.",
     "enable": "Benachrichtigungen einschalten",
-    "later": "Später"
+    "later": "Später",
+    "channel": "Nachrichten und Matches",
+    "callChannel": "Anrufe"
   },
   "tazkiya": {
     "relations": {
@@ -1197,7 +1199,7 @@
     "cameraOn": "Kamera an",
     "flip": "Wechseln",
     "warn": "Der Anruf endet in 2 Minuten.",
-    "webOnly": "Anrufe gibt es nur in der iPhone-App.",
+    "webOnly": "Anrufe gibt es nur in der App.",
     "allowTitle": "Anrufe erlauben",
     "allowHint": "Deine Matches können dich anrufen, mit Ton oder Video. Gratis 30 Minuten pro Tag, mit shayra. Gold 60. Nichts wird aufgezeichnet.",
     "goldHint": "Mit shayra. Gold hast du 60 Minuten pro Tag.",
@@ -1208,7 +1210,8 @@
       "declined": "Anruf abgelehnt",
       "noAnswer": "Keine Antwort",
       "limit": "Die Anrufzeit für heute ist um.",
-      "failed": "Verbindung fehlgeschlagen. Versuche es später noch einmal."
+      "failed": "Verbindung fehlgeschlagen. Versuche es später noch einmal.",
+      "permission": "Bitte erlaube shayra. in den Handy-Einstellungen Mikrofon und Kamera."
     },
     "error": {
       "busy": "{{name}} telefoniert gerade.",
@@ -1227,6 +1230,7 @@
     "logVideo": "Videoanruf · {{min}} Min.",
     "logAudio": "Sprachanruf · {{min}} Min.",
     "logMissedVideo": "Videoanruf nicht angenommen",
-    "logMissedAudio": "Sprachanruf nicht angenommen"
+    "logMissedAudio": "Sprachanruf nicht angenommen",
+    "declining": "Wird abgelehnt …"
   }
 }

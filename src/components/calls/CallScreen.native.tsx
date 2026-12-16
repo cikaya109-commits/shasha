@@ -10,7 +10,7 @@ import {
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { Component, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, BackHandler, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -28,6 +28,7 @@ import {
   RING_SECONDS,
   waitingKey,
 } from '@/lib/calls';
+import { ensureCallPermissions } from '@/lib/callPermissions';
 import { supabase } from '@/lib/supabase';
 import { brand, fonts } from '@/theme/tokens';
 
@@ -39,8 +40,8 @@ import type { CallScreenProps } from './CallScreen';
 export type { CallScreenProps };
 
 type Phase = 'ringing' | 'connecting' | 'live' | 'ended';
-type EndReason = 'ended' | 'declined' | 'noAnswer' | 'limit' | 'failed' | CallError;
-const END_KEYS = ['ended', 'declined', 'noAnswer', 'limit', 'failed'];
+type EndReason = 'ended' | 'declined' | 'noAnswer' | 'limit' | 'failed' | 'permission' | CallError;
+const END_KEYS = ['ended', 'declined', 'noAnswer', 'limit', 'failed', 'permission'];
 
 const FINISHED = ['ended', 'missed', 'declined'];
 
@@ -120,6 +121,9 @@ export function CallScreen({ callId, incoming, kind, name, attached = false }: C
     if (incoming || !callId) return;
     let cancelled = false;
     (async () => {
+      // Android: Mikrofon (und Kamera) erst erlauben lassen, bevor es bei der anderen Person klingelt
+      if (!(await ensureCallPermissions(video))) return finish('permission');
+      if (cancelled) return;
       const tk = await fetchCallToken('call', callId);
       if (cancelled) return;
       if (!tk || !client) return finish('failed');
@@ -158,6 +162,12 @@ export function CallScreen({ callId, incoming, kind, name, attached = false }: C
     callRef.current = c;
     const max = answeredMaxSeconds(callId);
     if (max !== null) setMaxSeconds(max);
+    // Android: auf der Anrufanzeige angenommen, aber noch nie Mikrofon/Kamera erlaubt → jetzt fragen
+    void ensureCallPermissions(video).then(async (ok) => {
+      if (!ok) return finish('permission');
+      await c.microphone.enable().catch(() => undefined);
+      if (video) await c.camera.enable().catch(() => undefined);
+    });
     const sub = c.state.callingState$.subscribe((st) => {
       if (st === CallingState.JOINED) setCall(c);
       else if (st === CallingState.LEFT) finish('ended');
@@ -166,6 +176,13 @@ export function CallScreen({ callId, incoming, kind, name, attached = false }: C
     // nur einmal beim Öffnen
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [callId, attached]);
+
+  // Android-Zurück-Taste: soll einen Anruf nicht aus Versehen beenden (dafür gibt es «Auflegen»)
+  useEffect(() => {
+    if (phase === 'ended') return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => true);
+    return () => sub.remove();
+  }, [phase]);
 
   // Niemand nimmt ab / niemand ruft mehr an: nach der Klingelzeit aufhören
   useEffect(() => {
@@ -188,6 +205,10 @@ export function CallScreen({ callId, incoming, kind, name, attached = false }: C
   const accept = async () => {
     if (!client) return finish('failed');
     setPhase('connecting');
+    if (!(await ensureCallPermissions(video))) {
+      if (!callRef.current) callRef.current = client.call('default', callId, { reuseInstance: true });
+      return finish('permission', { reject: true });
+    }
     const res = await answerOnce(callId);
     if (!res.ok) return finish(res.error === 'unknown' ? 'failed' : res.error);
     setMaxSeconds(res.maxSeconds);

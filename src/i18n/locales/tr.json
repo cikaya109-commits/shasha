@@ -644,7 +644,9 @@
     "promptTitle": "Hiçbir şeyi kaçırma",
     "promptText": "Biri ilgine karşılık verdiğinde ya da sana yazdığında shayra sana haber verebilir. Mesaj metni olmadan – kilit ekranında kimse okuyamaz.",
     "enable": "Bildirimleri aç",
-    "later": "Sonra"
+    "later": "Sonra",
+    "channel": "Mesajlar ve eşleşmeler",
+    "callChannel": "Aramalar"
   },
   "tazkiya": {
     "relations": {
@@ -1197,7 +1199,7 @@
     "cameraOn": "Kamera açık",
     "flip": "Çevir",
     "warn": "Arama 2 dakika içinde bitecek.",
-    "webOnly": "Aramalar yalnızca iPhone uygulamasında var.",
+    "webOnly": "Aramalar yalnızca uygulamada kullanılabilir.",
     "allowTitle": "Aramalara izin ver",
     "allowHint": "Eşleşmelerin seni sesli veya görüntülü arayabilir. Ücretsiz: günde 30 dakika, shayra. Gold ile 60. Hiçbir şey kaydedilmez.",
     "goldHint": "shayra. Gold ile günde 60 dakikan olur.",
@@ -1208,7 +1210,8 @@
       "declined": "Arama reddedildi",
       "noAnswer": "Cevap yok",
       "limit": "Bugünkü arama süren doldu.",
-      "failed": "Bağlantı kurulamadı. Lütfen daha sonra tekrar dene."
+      "failed": "Bağlantı kurulamadı. Lütfen daha sonra tekrar dene.",
+      "permission": "Lütfen telefon ayarlarından shayra. için mikrofon ve kameraya izin ver."
     },
     "error": {
       "busy": "{{name}} şu an başka bir aramada.",
@@ -1227,6 +1230,7 @@
     "logVideo": "Görüntülü arama · {{min}} dk",
     "logAudio": "Sesli arama · {{min}} dk",
     "logMissedVideo": "Görüntülü arama cevaplanmadı",
-    "logMissedAudio": "Sesli arama cevaplanmadı"
+    "logMissedAudio": "Sesli arama cevaplanmadı",
+    "declining": "Reddediliyor …"
   }
 }
