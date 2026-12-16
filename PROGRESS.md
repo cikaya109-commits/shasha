@@ -978,3 +978,8 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - google-services.json liegt NICHT im Repo: Gründerin hat sie als ~/shayra-google-services.json; vor jedem Build in den Projektordner kopieren. app.config.js bricht einen Android-Build ohne die Datei ab; iOS-Fingerabdruck hängt nicht davon ab.
 - FCM-V1-Dienstkonto-Schlüssel: bei Expo (Konto-Credentials, «Google Service Account Keys») und bei Stream (Push provider «shayra-fcm», Firebase) hinterlegt; Datei danach gelöscht.
 - Offen: Schlüssel bei Expo der App zuordnen (Projekt-Credentials Android → FCM V1), sobald es den Android-Keystore gibt (erster Android-Build, `eas credentials -p android`).
+
+## Erster Android-Build: Fehler behoben (16.12.2026)
+- Gradle brach ab: Projektname «shayra.» darf nicht mit Punkt enden.
+- app.config.js setzt den internen Android-Projektnamen (settings.gradle) auf «shayra». App-Name auf dem Handy bleibt «shayra.».
+- iPhone-Fingerprint unverändert (666fbe9b…).
