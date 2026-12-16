@@ -990,3 +990,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - ✅ FCM-V1-Schlüssel (shayra-a7c61) der App ch.unickat.shayra bei Expo zugewiesen.
 - ✅ Play Console: Interner Test, Release 6 (1.0.0) hochgeladen und veröffentlicht; Tester-Liste «shayra Tester» (1 Person) gespeichert.
 - Offen: Test auf echtem Android-Handy (bestellt, kommt in wenigen Tagen): Anrufe, Klingeln, Benachrichtigungen, Tastatur im Chat, Bildschirmfoto-Sperre, RTL.
+- Play Console «Anmeldedaten»: Demo-Konto Karim (+41 79 000 00 04). Google verlangt vollen Zugriff → Karim hat jetzt Test-Gold (subscriptions: store test, sandbox, bis 31.12.2027, Produkt review_demo_gold). Vor dem Start mit den Testdaten löschen.
