@@ -972,3 +972,9 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Achtung: app.json geändert → neuer iOS-Fingerabdruck. Updates (OTA) für Build 24 nur noch bis zu diesem Stand; der letzte iPhone-Build nimmt alles mit.
 - Prüfungen: tsc sauber, jest 602/602, iOS- und Android-Export OK.
 - Offen: Firebase-Projekt + google-services.json (Gründerin), FCM-Schlüssel bei Expo und Stream, RevenueCat Android, Tastatur im Chat auf echtem Gerät prüfen.
+
+## Firebase für Android eingerichtet (16.12.2026)
+- Firebase-Projekt «shayra» (shayra-a7c61, Spark-Tarif, ohne Google Analytics), Android-App ch.unickat.shayra.
+- google-services.json liegt NICHT im Repo: Gründerin hat sie als ~/shayra-google-services.json; vor jedem Build in den Projektordner kopieren. app.config.js bricht einen Android-Build ohne die Datei ab; iOS-Fingerabdruck hängt nicht davon ab.
+- FCM-V1-Dienstkonto-Schlüssel: bei Expo (Konto-Credentials, «Google Service Account Keys») und bei Stream (Push provider «shayra-fcm», Firebase) hinterlegt; Datei danach gelöscht.
+- Offen: Schlüssel bei Expo der App zuordnen (Projekt-Credentials Android → FCM V1), sobald es den Android-Keystore gibt (erster Android-Build, `eas credentials -p android`).
