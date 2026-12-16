@@ -1000,4 +1000,5 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - ✅ Store-Eintrag Deutsch: Name, Kurzbeschreibung, Beschreibung (Gold-Absatz mit «Google-Konto»), Symbol, Vorstellungsgrafik, 7 Screenshots aus play-store/screenshots-de. Screenshots als KI-erstellt gekennzeichnet.
 - ✅ Store-Eintrag Englisch (en-US): Texte (Gold-Absatz «Google Account»), Screenshots aus play-store/screenshots-en.
 - Alles in «Veröffentlichungen – Übersicht» gespeichert, NICHT zur Prüfung gesendet.
-- Offen: weitere Sprachen im Store-Eintrag (FR/TR/AR/UR/ID aus docs/store/store-texte.md), Gold-Kauf auf Android (Play-Abos, RevenueCat-Android-Schlüssel), Test auf echtem Android-Handy, dann erst zur Prüfung senden.
+- ✅ Store-Eintrag Arabisch (ar): Texte, Screenshots play-store/screenshots-ar; Vorstellungsgrafik je Sprache (de/en/ar). Arabisch noch ohne Muttersprachler-Prüfung.
+- Offen: weitere Sprachen im Store-Eintrag (FR/TR/UR/ID aus docs/store/store-texte.md), Gold-Kauf auf Android (Play-Abos, RevenueCat-Android-Schlüssel), Test auf echtem Android-Handy, dann erst zur Prüfung senden.
