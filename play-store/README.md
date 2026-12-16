@@ -5,3 +5,4 @@
   seitlich mit Hintergrundfarbe auf 1311×2622 (Verhältnis 1:2) erweitert. Google erlaubt höchstens 2:1,
   die iPhone-Bilder (2,17:1) wären abgelehnt worden. Reihenfolge = Zahl im Dateinamen.
 - `screenshots-ar/`: rein arabische Bilder aus `docs/store/screenshots/ar-6.3`, gleich auf 1311×2622 erweitert.
+- `vorstellungsgrafik-1024x500-en.png` / `-ar.png`: gleiche Grafik mit Untertitel «Muslim marriage with values» bzw. «زواج إسلامي على أساس القيم» (Noto Naskh Arabic).
