@@ -985,3 +985,5 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - iPhone-Fingerprint unverändert (666fbe9b…).
 - Zweiter Fehler: callingx verlangt auf Android die Projekte react-native-firebase app/messaging. Diese sind jetzt nur für Android verlinkt (react-native.config.js, iOS weiter aus). Der Push-Dienst von RNFB wird per app.config.js aus dem Manifest entfernt; einziger FCM-Empfänger bleibt StreamVideoMessagingService. iPhone-Fingerprint unverändert.
 - Dritter Fehler: Manifest-Konflikt default_notification_color (RNFB Weiss vs. unser Navy). tools:replace setzt unsere Farbe durch.
+- ✅ Erster Android-Build erfolgreich (16.12.2026, Produktion, AAB). Keystore bei Expo (remote).
+- Nächste Schritte: FCM-V1-Schlüssel der App zuweisen (eas credentials -p android), AAB in Play Console hochladen (interner Test), Paketname mit Signatur-Fingerabdruck registrieren.
