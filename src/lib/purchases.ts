@@ -9,7 +9,7 @@ import Purchases, { PURCHASES_ERROR_CODE, type PurchasesPackage } from 'react-na
 const API_KEY = Platform.select({
   // Öffentlicher App-Schlüssel von RevenueCat (App Store) – kein Geheimnis, steckt in jeder App
   ios: process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY || 'appl_ATWQzmxWrFgeqwZHOMjdqgYipwM',
-  android: process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY,
+  android: process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY || 'goog_VBHRGEteznjascOoOfAVseDwsHA',
 });
 
 export const STORE_AVAILABLE = !!API_KEY;

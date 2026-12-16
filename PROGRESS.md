@@ -1010,3 +1010,10 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Basis-Abos: monatlich (CHF 19.90), vierteljaehrlich (CHF 44.90), jaehrlich (CHF 119), automatische Verlängerung, alle Länder (Google-Umrechnung).
 - **Entscheid Gründerin: keine Gratistage** – weder iPhone (App Store hat keine Testphase) noch Android. Ersetzt den Plan «7 Tage gratis» vom 8.12. Die App zeigt Gratistage nur, wenn der Store welche liefert → kein Code-Umbau nötig.
 - Offen: Frage an Treuhand: MWST auf Verkäufe an Kunden in der Schweiz (Play zeigt für CH «Keine Mehrwertsteuer» = Google führt dort nichts ab; gleiche Frage bei Apple).
+
+## Gold auf Android – RevenueCat (16.12.2026)
+- Google Cloud: Dienstkonto `revenuecat@shayra-a7c61.iam.gserviceaccount.com` mit JSON-Schlüssel (nur bei RevenueCat hochgeladen, lokal gelöscht).
+- Play Console: Dienstkonto eingeladen mit 3 Kontorechten (App-Infos ansehen, Finanzdaten ansehen, Bestellungen und Abos verwalten).
+- RevenueCat: App «shayra. (Play Store)», Paket ch.unickat.shayra. Produkte gold:monatlich, gold:vierteljaehrlich (abwärtskompatibel), gold:jaehrlich → Berechtigung «gold» → Angebot «default» ($rc_monthly / $rc_three_month / $rc_annual).
+- Öffentlicher Android-Schlüssel (goog_…) in src/lib/purchases.ts als Rückfall eingetragen (wie iOS) → per OTA-Update.
+- Offen: RevenueCat-Prüfung der Zugangsdaten («Check again», Google braucht bis ~36 h). Google-Echtzeit-Meldungen (Pub/Sub, «Connect to Google») später. Testkauf mit Lizenztester, sobald das Android-Handy da ist. «Could not check» bei den iPhone-Produkten in RevenueCat ansehen.
