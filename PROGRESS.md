@@ -998,4 +998,6 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - ✅ Händlerstatus: Ja (UniCKat Aesthetics GmbH). Nutzungsbedingungen https://shasha.expo.app/legal/terms.
 - ✅ Kategorie Dating; Kontakt-E-Mail info@unickataesthetics.ch (Apple/Rechtstexte nutzen support@ – Gründerin entscheidet); kein Telefon, keine Website; externes Marketing an.
 - ✅ Store-Eintrag Deutsch: Name, Kurzbeschreibung, Beschreibung (Gold-Absatz mit «Google-Konto»), Symbol, Vorstellungsgrafik, 7 Screenshots aus play-store/screenshots-de. Screenshots als KI-erstellt gekennzeichnet.
-- Offen: weitere Sprachen im Store-Eintrag (EN usw. aus docs/store/store-texte.md, Bilder screenshots-en), Gold-Kauf auf Android (Play-Abos, RevenueCat-Android-Schlüssel), Test auf echtem Android-Handy, dann erst zur Prüfung senden.
+- ✅ Store-Eintrag Englisch (en-US): Texte (Gold-Absatz «Google Account»), Screenshots aus play-store/screenshots-en.
+- Alles in «Veröffentlichungen – Übersicht» gespeichert, NICHT zur Prüfung gesendet.
+- Offen: weitere Sprachen im Store-Eintrag (FR/TR/AR/UR/ID aus docs/store/store-texte.md), Gold-Kauf auf Android (Play-Abos, RevenueCat-Android-Schlüssel), Test auf echtem Android-Handy, dann erst zur Prüfung senden.
