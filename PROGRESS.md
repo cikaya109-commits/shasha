@@ -1021,3 +1021,5 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Offen: Testkauf mit Lizenztester, sobald das Android-Handy da ist. «Could not check» bei den iPhone-Produkten in RevenueCat ansehen.
 - ✅ 17.12. iPhone in RevenueCat: Apple-Servermitteilungen (Version 2, Produktion + Sandbox) auf RevenueCat-URL gesetzt (noch keine Meldung empfangen – kommt beim ersten Kauf). App Store Connect API-Teamschlüssel «RevenueCat» (App-Manager, Key ID 46HFPVVMRG) + Issuer ID + Vendor Number in RevenueCat; .p8 nur dort hochgeladen. Status der iPhone-Abos jetzt «Ready to Submit» statt «Could not check»; Play-Abos «Published».
 - Vor dem Start: die 3 iPhone-Abos zusammen mit der nächsten App-Version bei Apple zur Prüfung einreichen («Ready to Submit»).
+
+- **Entscheid Gründerin (17.12.2026): Store-Einträge nur in Deutsch, Englisch und Arabisch** (keine FR/TR/UR/ID-Einträge). Die App selbst bleibt in 7 Sprachen.
