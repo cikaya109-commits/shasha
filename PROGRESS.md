@@ -1016,4 +1016,6 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Play Console: Dienstkonto eingeladen mit 3 Kontorechten (App-Infos ansehen, Finanzdaten ansehen, Bestellungen und Abos verwalten).
 - RevenueCat: App «shayra. (Play Store)», Paket ch.unickat.shayra. Produkte gold:monatlich, gold:vierteljaehrlich (abwärtskompatibel), gold:jaehrlich → Berechtigung «gold» → Angebot «default» ($rc_monthly / $rc_three_month / $rc_annual).
 - Öffentlicher Android-Schlüssel (goog_…) in src/lib/purchases.ts als Rückfall eingetragen (wie iOS) → per OTA-Update.
-- Offen: RevenueCat-Prüfung der Zugangsdaten («Check again», Google braucht bis ~36 h). Google-Echtzeit-Meldungen (Pub/Sub, «Connect to Google») später. Testkauf mit Lizenztester, sobald das Android-Handy da ist. «Could not check» bei den iPhone-Produkten in RevenueCat ansehen.
+- ✅ 17.12.: RevenueCat «Valid credentials» (Google-Zugang bestätigt).
+- ✅ 17.12.: Google-Echtzeit-Meldungen: Dienstkonto revenuecat bekam in Google Cloud die Rollen Pub/Sub-Administrator + Monitoring-Betrachter; RevenueCat hat das Thema «Play-Store-Notifications» angelegt; in der Play Console (Monetarisierung einrichten) Echtzeit-Benachrichtigungen an, Inhalt «Abos, ungültige Käufe und alle Einmalkaufprodukte», Testbenachrichtigung gesendet.
+- Offen: Testkauf mit Lizenztester, sobald das Android-Handy da ist. «Could not check» bei den iPhone-Produkten in RevenueCat ansehen.
