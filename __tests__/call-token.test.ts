@@ -21,6 +21,7 @@ describe('call-token: Regeln', () => {
   it('Anruf bei Stream: genau zwei Mitglieder, Höchstdauer, keine Aufnahme, Video in HD', () => {
     const b = callBody(row, true);
     expect(b.ring).toBe(true);
+    expect(b.video).toBe(true);
     expect(b.data.members).toEqual([{ user_id: A }, { user_id: B }]);
     expect(b.data.settings_override.limits).toEqual({ max_duration_seconds: 1800, max_participants: 2 });
     expect(b.data.settings_override.recording.mode).toBe('disabled');
@@ -31,6 +32,7 @@ describe('call-token: Regeln', () => {
 
   it('Audioanruf: Video aus', () => {
     const b = callBody({ ...row, kind: 'audio' }, true);
+    expect(b.video).toBe(false);
     expect(b.data.settings_override.video.enabled).toBe(false);
     expect(b.data.settings_override.video.camera_default_on).toBe(false);
   });

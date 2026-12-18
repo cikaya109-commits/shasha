@@ -1044,3 +1044,10 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 | Datenexport enthält `mahr_share` noch nicht | gering (nur ein Schalter) | beim nächsten Export-Umbau ergänzen |
 - ✅ 18.12.: Android-Test-Abo (Testkonto 03) ist um 23:18 UTC von selbst abgelaufen; Server hat Gold korrekt entfernt (`expired`, `is_gold=false`). Google-Meldungen (RTDN) über RevenueCat funktionieren damit auch beim Ablauf.
 - 18.12.: Test-Match Jenna (03) ↔ Karim (04) auf dem Server angelegt (für Mahr-Test). **Vor dem Start mit den übrigen Testdaten löschen.**
+
+## 19.12.2026 – Anrufanzeige Video/Audio, neue Builds nötig
+- Ursache iPhone: Build 24 hat Runtime 79d87db; seit den Android-Änderungen (16.12.) hat iOS 666fbe9 → **OTAs erreichen Build 24 nicht mehr**. Gold-Abzeichen, Entdecken-Ansicht und Mahr-Schalter kommen aufs iPhone erst mit **Build 25**.
+- Anrufanzeige: Server (`call-token`, Version 2, hochgeladen) schickt jetzt `video: true/false` beim Klingeln mit → iPhone zeigt «Video» statt immer «Audio» (wirkt schon mit Build 24).
+- Android: Patch für `@stream-io/react-native-callingx` 0.13.0 (`patches/`, `postinstall: patch-package`): eingehender Anruf als Video markiert (`CallStyle.setIsVideo`) → «Eingehender Videoanruf». Braucht **Android Build 7**. Lokal nicht kompilierbar (kein Android-SDK) – wird beim EAS-Build geprüft.
+- Prüfungen: tsc sauber, jest 602/602 (call-token-Test prüft `video`).
+- **Gründerin, nächste Schritte:** iOS Build 25 bauen + TestFlight; Android Build 7 bauen + AAB in den internen Test laden. Danach testen: Mahr bei Karim (Match mit Jenna), Gold-Abzeichen, Entdecken, Video-Anruf-Anzeige auf beiden.

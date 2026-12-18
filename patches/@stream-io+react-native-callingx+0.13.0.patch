@@ -1,0 +1,21 @@
+diff --git a/node_modules/@stream-io/react-native-callingx/android/src/main/java/io/getstream/rn/callingx/notifications/CallNotificationManager.kt b/node_modules/@stream-io/react-native-callingx/android/src/main/java/io/getstream/rn/callingx/notifications/CallNotificationManager.kt
+index 2759b21..e497550 100644
+--- a/node_modules/@stream-io/react-native-callingx/android/src/main/java/io/getstream/rn/callingx/notifications/CallNotificationManager.kt
++++ b/node_modules/@stream-io/react-native-callingx/android/src/main/java/io/getstream/rn/callingx/notifications/CallNotificationManager.kt
+@@ -11,6 +11,7 @@ import android.util.Log
+ import androidx.core.app.NotificationCompat
+ import androidx.core.app.NotificationManagerCompat
+ import androidx.core.app.Person
++import androidx.core.telecom.CallAttributesCompat
+ import androidx.core.graphics.drawable.IconCompat
+ import io.getstream.rn.callingx.CallService
+ import io.getstream.rn.callingx.CallingxModuleImpl
+@@ -444,7 +445,7 @@ class CallNotificationManager(
+                             CallRepository.EventSource.SYS.name.lowercase(),
+                             true
+                     )
+-            )
++            ).setIsVideo(call.callAttributes.callType == CallAttributesCompat.CALL_TYPE_VIDEO_CALL)
+         }
+ 
+         if (optimisticState == OptimisticState.REJECTING) {

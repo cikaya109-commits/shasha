@@ -41,6 +41,8 @@ export function callBody(row: CallRow, ring: boolean) {
   const video = row.kind === 'video';
   return {
     ring,
+    // Für die Anrufanzeige (iPhone/Android): «Video» oder «Audio»
+    video,
     data: {
       created_by_id: row.caller_id,
       members: [{ user_id: row.caller_id }, { user_id: row.callee_id }],
