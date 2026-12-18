@@ -8,7 +8,7 @@ import { CityPicker } from '@/components/CityPicker';
 import { CountryPicker } from '@/components/CountryPicker';
 import { PhotoGrid } from '@/components/PhotoGrid';
 import { RegisterFrame } from '@/components/RegisterFrame';
-import { Body, Chips, ContactWarning, ErrorText, Field, Input, LinkButton, PrimaryButton, SelectButton, Stepper, TextArea } from '@/components/ui';
+import { Body, Chips, ContactWarning, ErrorText, Field, Input, LinkButton, PrimaryButton, SelectButton, Stepper, SwitchRow, TextArea } from '@/components/ui';
 import { hasContact } from '@/lib/contact';
 import { aboutMe } from '@/i18n/gender';
 import { useAuth } from '@/lib/auth';
@@ -89,12 +89,13 @@ function Wizard({ profile }: { profile: Profile }) {
   const [cover, setCover] = useState(profile.cover);
   const [income, setIncome] = useState(profile.income_range);
   const [mahr, setMahr] = useState('');
+  const [mahrShare, setMahrShare] = useState(false);
   const [about, setAbout] = useState(profile.about ?? '');
   const [ideal, setIdeal] = useState(profile.ideal_partner ?? '');
   const [photoCount, setPhotoCount] = useState(profile.photo_count);
 
   useEffect(() => {
-    if (g === 'female') loadMahr(profile.id).then(setMahr);
+    if (g === 'female') loadMahr(profile.id).then((m) => { setMahr(m.note); setMahrShare(m.share); });
   }, [g, profile.id]);
 
   const heightN = parseIntInRange(height, HEIGHT.min, HEIGHT.max);
@@ -133,7 +134,7 @@ function Wizard({ profile }: { profile: Profile }) {
     setBusy(true);
     setError(null);
     let res = await saveProfile(profile.id, g, patchFor(step));
-    if (res === 'ok' && step === 4 && g === 'female') res = await saveMahr(profile.id, mahr);
+    if (res === 'ok' && step === 4 && g === 'female') res = await saveMahr(profile.id, mahr, mahrShare);
     if (res !== 'ok') {
       setBusy(false);
       setError(res === 'contact' ? t('setup.contactError') : res === 'text' ? t('setup.textError') : res === 'city' ? t('setup.cityMismatch') : t('setup.saveError'));
@@ -294,6 +295,7 @@ function Wizard({ profile }: { profile: Profile }) {
                 <Body muted style={styles.hint}>{t('setup.mahrHint')}</Body>
                 <TextArea value={mahr} onChangeText={setMahr} max={TEXT_MAX} label={t('setup.mahr')} />
                 <ContactWarning text={mahr} />
+                <SwitchRow title={t('setup.mahrShare')} hint={t('setup.mahrShareHint')} value={mahrShare} onChange={setMahrShare} />
               </Field>
             </>
           ) : (

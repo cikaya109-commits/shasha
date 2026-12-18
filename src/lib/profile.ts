@@ -149,16 +149,24 @@ export async function saveProfile(userId: string, gender: Gender, patch: Profile
   return toSaveResult(error);
 }
 
-/** Mahr-Vorstellung: privat, nur Frauen, eigene Tabelle. */
-export async function loadMahr(userId: string): Promise<string> {
-  if (!supabase) return '';
-  const { data } = await supabase.from('private_details').select('mahr_note').eq('user_id', userId).maybeSingle();
-  return (data?.mahr_note as string | null) ?? '';
+/** Mahr-Vorstellung: privat, nur Frauen, eigene Tabelle. «share»: nach einem Match zeigen (Standard aus). */
+export async function loadMahr(userId: string): Promise<{ note: string; share: boolean }> {
+  if (!supabase) return { note: '', share: false };
+  const { data } = await supabase.from('private_details').select('mahr_note, mahr_share').eq('user_id', userId).maybeSingle();
+  return { note: (data?.mahr_note as string | null) ?? '', share: !!data?.mahr_share };
 }
 
-export async function saveMahr(userId: string, note: string): Promise<SaveResult> {
+export async function saveMahr(userId: string, note: string, share: boolean): Promise<SaveResult> {
   if (!supabase) return 'error';
   const value = note.trim() === '' ? null : note.trim();
-  const { error } = await supabase.from('private_details').update({ mahr_note: value }).eq('user_id', userId);
+  const { error } = await supabase.from('private_details').update({ mahr_note: value, mahr_share: share }).eq('user_id', userId);
   return toSaveResult(error);
+}
+
+/** Mahr des Gegenübers im aktiven Match – nur wenn sie es freigegeben hat, sonst null. */
+export async function loadMatchMahr(matchId: string): Promise<string | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('get_match_mahr', { p_match: matchId });
+  if (error || typeof data !== 'string' || data.trim() === '') return null;
+  return data;
 }

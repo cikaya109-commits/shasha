@@ -161,7 +161,8 @@
     "values": "Valeurs en commun : {{percent}} %",
     "photos": "Vos photos sont maintenant nettes l’un pour l’autre.",
     "write": "Écrire un message",
-    "later": "Plus tard"
+    "later": "Plus tard",
+    "mahrTitle": "L’idée de la mahr de {{name}}"
   },
   "block": {
     "button": "Bloquer {{name}}",
@@ -393,7 +394,7 @@
     "cover": "Foulard / niqab",
     "coverHint": "Ta propre indication. Tu peux la modifier ou la laisser vide à tout moment.",
     "mahr": "Attentes concernant la mahr",
-    "mahrHint": "Enregistré uniquement pour toi. Personne d’autre ne le voit.",
+    "mahrHint": "Enregistré uniquement pour toi. Personne d’autre ne voit cette information – sauf si tu actives «Montrer après un match» ci-dessous.",
     "income": "Revenu",
     "incomeHint": "Net par mois, en CHF ou EUR. Tu peux laisser vide.",
     "about": "À propos de moi",
@@ -448,7 +449,9 @@
     "cancel": "Annuler l’inscription",
     "cancelAsk": "Annuler l’inscription ? Tu pourras continuer plus tard avec le même numéro. Ce que tu as déjà saisi reste enregistré.",
     "cancelYes": "Oui, annuler",
-    "cancelNo": "Continuer à remplir"
+    "cancelNo": "Continuer à remplir",
+    "mahrShare": "Montrer après un match",
+    "mahrShareHint": "Seul ton match la verra alors. Tu peux la désactiver à tout moment."
   },
   "photos": {
     "hint": "Jusqu’à 6 photos. La première est ta photo principale. Les autres voient tes photos floues jusqu’à ce que vous ayez tous les deux montré de l’intérêt.",

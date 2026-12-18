@@ -161,7 +161,8 @@
     "values": "Values match {{percent}}%",
     "photos": "Your photos are now clearly visible to each other.",
     "write": "Write a message",
-    "later": "Later"
+    "later": "Later",
+    "mahrTitle": "{{name}}'s idea of the mahr"
   },
   "block": {
     "button": "Block {{name}}",
@@ -393,7 +394,7 @@
     "cover": "Headscarf / niqab",
     "coverHint": "Your own statement. You can change it or leave it empty at any time.",
     "mahr": "Mahr expectations",
-    "mahrHint": "Saved only for you. Nobody else sees this.",
+    "mahrHint": "Saved only for you. Nobody else sees this – unless you turn on «Show after a match» below.",
     "income": "Income",
     "incomeHint": "Net per month, in CHF or EUR. You can leave it empty.",
     "about": "About me",
@@ -448,7 +449,9 @@
     "cancel": "Cancel sign-up",
     "cancelAsk": "Cancel sign-up? You can continue later with the same number. What you have entered so far stays saved.",
     "cancelYes": "Yes, cancel",
-    "cancelNo": "Keep filling in"
+    "cancelNo": "Keep filling in",
+    "mahrShare": "Show after a match",
+    "mahrShareHint": "Then only your match sees this. You can turn it off at any time."
   },
   "photos": {
     "hint": "Up to 6 photos. The first one is your main photo. Others see your photos blurred until you have both shown interest.",

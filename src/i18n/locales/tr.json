@@ -161,7 +161,8 @@
     "values": "Değer uyumu %{{percent}}",
     "photos": "Fotoğraflarınız artık birbirinize net görünüyor.",
     "write": "Mesaj yaz",
-    "later": "Sonra"
+    "later": "Sonra",
+    "mahrTitle": "{{name}} adlı kişinin mehir düşüncesi"
   },
   "block": {
     "button": "{{name}} kişisini engelle",
@@ -393,7 +394,7 @@
     "cover": "Başörtüsü / peçe",
     "coverHint": "Kendi beyanın. İstediğin zaman değiştirebilir veya boş bırakabilirsin.",
     "mahr": "Mehir beklentisi",
-    "mahrHint": "Yalnızca senin için kaydedilir. Başka kimse görmez.",
+    "mahrHint": "Sadece senin için kaydedilir. Aşağıda «Eşleşmeden sonra göster»i açmadıkça bunu kimse görmez.",
     "income": "Gelir",
     "incomeHint": "Aylık net, CHF veya EUR olarak. Boş bırakabilirsin.",
     "about": "Hakkımda",
@@ -448,7 +449,9 @@
     "cancel": "Kaydı iptal et",
     "cancelAsk": "Kayıt iptal edilsin mi? Daha sonra aynı numarayla devam edebilirsin. Şimdiye kadar girdiklerin kayıtlı kalır.",
     "cancelYes": "Evet, iptal et",
-    "cancelNo": "Doldurmaya devam et"
+    "cancelNo": "Doldurmaya devam et",
+    "mahrShare": "Eşleşmeden sonra göster",
+    "mahrShareHint": "O zaman bunu sadece eşleştiğin kişi görür. İstediğin zaman kapatabilirsin."
   },
   "photos": {
     "hint": "En fazla 6 fotoğraf. İlki ana fotoğrafındır. İkiniz de ilgi gösterene kadar diğerleri fotoğraflarını bulanık görür.",

@@ -161,7 +161,8 @@
     "values": "Werte-Match {{percent}} %",
     "photos": "Eure Fotos sind jetzt füreinander scharf sichtbar.",
     "write": "Nachricht schreiben",
-    "later": "Später"
+    "later": "Später",
+    "mahrTitle": "Vorstellung zur Mahr von {{name}}"
   },
   "block": {
     "button": "{{name}} blockieren",
@@ -393,7 +394,7 @@
     "cover": "Kopftuch / Niqab",
     "coverHint": "Deine eigene Angabe. Du kannst sie jederzeit ändern oder leer lassen.",
     "mahr": "Vorstellung zur Mahr",
-    "mahrHint": "Nur für dich gespeichert. Niemand sonst sieht diese Angabe.",
+    "mahrHint": "Nur für dich gespeichert. Niemand sonst sieht diese Angabe – ausser du schaltest unten «Nach einem Match zeigen» ein.",
     "income": "Einkommen",
     "incomeHint": "Netto pro Monat, in CHF oder EUR. Du kannst es leer lassen.",
     "about": "Über mich",
@@ -448,7 +449,9 @@
     "cancel": "Anmeldung abbrechen",
     "cancelAsk": "Anmeldung abbrechen? Du kannst später mit derselben Nummer weitermachen. Was du schon eingegeben hast, bleibt gespeichert.",
     "cancelYes": "Ja, abbrechen",
-    "cancelNo": "Weiter ausfüllen"
+    "cancelNo": "Weiter ausfüllen",
+    "mahrShare": "Nach einem Match zeigen",
+    "mahrShareHint": "Dann sieht nur dein Match diese Angabe. Du kannst es jederzeit wieder ausschalten."
   },
   "photos": {
     "hint": "Bis zu 6 Fotos. Das erste ist dein Hauptfoto. Andere sehen deine Fotos unscharf, bis ihr beide Interesse gezeigt habt.",

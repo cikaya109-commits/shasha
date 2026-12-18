@@ -23,6 +23,7 @@ import { LinkButton, PrimaryButton } from '@/components/ui';
 import { isRTL, type Language } from '@/i18n/languages';
 import { useAuth } from '@/lib/auth';
 import { cardGender } from '@/lib/discover';
+import { loadMatchMahr } from '@/lib/profile';
 import { findMatch, loadMatches, type Match } from '@/lib/matches';
 import { loadPhotoLinks } from '@/lib/photos';
 import { useTheme } from '@/theme/ThemeContext';
@@ -43,6 +44,8 @@ export default function MatchProfile() {
   const [match, setMatch] = useState<Match | null | undefined>(undefined);
   const [error, setError] = useState(false);
   const [photos, setPhotos] = useState<PhotoLink[] | null>(null);
+  /** Mahr der Frau – nur wenn sie es freigegeben hat (Server prüft) */
+  const [mahr, setMahr] = useState<string | null>(null);
   const endorsements = useEndorsements(match?.id);
   const [confirmBlock, setConfirmBlock] = useState(false);
   const [endOpen, setEndOpen] = useState(false);
@@ -65,6 +68,8 @@ export default function MatchProfile() {
     }
     const m = findMatch(res.matches, String(id ?? ''));
     setMatch(m);
+    setMahr(null);
+    if (m && m.status === 'active') loadMatchMahr(m.match_id).then(setMahr);
     if (m && m.status !== 'waiting') loadNikah(m.match_id).then((s) => setNikahDone(s ? bothDone(s) : null));
     if (m) {
       const links = await loadPhotoLinks([m.id]);
@@ -116,6 +121,7 @@ export default function MatchProfile() {
             {match.status === 'ended' ? <PlaceholderCard text={t('focus.ended')} /> : null}
             {features.common_ground && profile && match.status !== 'ended' ? <CommonGroundCard items={commonGround(profile, match)} /> : null}
             <ProfileCard card={{ ...match, rank: 0, my_action: 'interest' }} gender={cardGender(gender)} photos={photos ?? []} photosLoading={photos === null} endorsements={endorsements} compactPhoto />
+            {mahr && match.status === 'active' ? <PlaceholderCard heading={t('match.mahrTitle', { name: match.first_name })} text={mahr} /> : null}
             {match.status === 'active' ? (
               <PrimaryButton label={t('match.write')} onPress={() => openChat(match.match_id)} />
             ) : null}

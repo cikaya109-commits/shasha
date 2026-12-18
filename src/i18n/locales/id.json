@@ -161,7 +161,8 @@
     "values": "Kecocokan nilai {{percent}}%",
     "photos": "Foto kalian sekarang terlihat jelas satu sama lain.",
     "write": "Tulis pesan",
-    "later": "Nanti"
+    "later": "Nanti",
+    "mahrTitle": "Gambaran mahar dari {{name}}"
   },
   "block": {
     "button": "Blokir {{name}}",
@@ -393,7 +394,7 @@
     "cover": "Jilbab / cadar",
     "coverHint": "Keteranganmu sendiri. Kamu bisa mengubahnya atau mengosongkannya kapan saja.",
     "mahr": "Harapan mahar",
-    "mahrHint": "Hanya disimpan untukmu. Tidak ada orang lain yang melihatnya.",
+    "mahrHint": "Hanya disimpan untukmu. Tidak ada orang lain yang melihat ini – kecuali kamu menyalakan «Tampilkan setelah match» di bawah.",
     "income": "Penghasilan",
     "incomeHint": "Bersih per bulan, dalam CHF atau EUR. Boleh dikosongkan.",
     "about": "Tentang saya",
@@ -448,7 +449,9 @@
     "cancel": "Batalkan pendaftaran",
     "cancelAsk": "Batalkan pendaftaran? Kamu bisa melanjutkan nanti dengan nomor yang sama. Yang sudah kamu isi tetap tersimpan.",
     "cancelYes": "Ya, batalkan",
-    "cancelNo": "Lanjut mengisi"
+    "cancelNo": "Lanjut mengisi",
+    "mahrShare": "Tampilkan setelah match",
+    "mahrShareHint": "Maka hanya match-mu yang melihatnya. Kamu bisa mematikannya kapan saja."
   },
   "photos": {
     "hint": "Hingga 6 foto. Foto pertama adalah foto utamamu. Orang lain melihat fotomu buram sampai kalian berdua saling tertarik.",
