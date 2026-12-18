@@ -1026,3 +1026,19 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 
 - 18.12.2026 Android-Handy: interner Test installiert (Lizenztester = Liste «shayra Tester»). Erstes Update kam auf Android nicht an: beim `eas update` am Mac fehlte google-services.json im Ordner → anderer Android-Fingerprint. **Vor jedem Update/Build: `cp ~/shayra-google-services.json google-services.json` im Projektordner.** Danach Update nur für Android neu veröffentlicht → Gold-Seite lädt die Play-Abos.
 - Gefunden: Gold-Seite sagt auf Android «App Store» statt «Google Play» (wartet auf OK).
+
+## 18.12.2026 – Gold-Abzeichen, Entdecken-Ansicht, Mahr-Schalter
+
+- **Gold-Abzeichen** (GB1): Server gibt `is_gold` (nur bezahltes Gold, Gratis-Ghost zählt nicht) in Entdecken, Ausserhalb, «Wer hat Interesse», Matches mit. App: goldenes «★ Gold» auf dem Foto, goldener Stern in Matches-Liste und Chat-Kopf, eigene Vorschau. 7 Sprachen. Gesperrte Karten bleiben leer. Migration `20261231210000_gold_abzeichen.sql`, Test `360_gold_abzeichen.sql`; Test «geschützte Felder» erlaubt `is_gold` jetzt bewusst.
+- **Entdecken**: Nach dem ersten «Überspringen»/«Interesse» nur noch das Profil (schmale Kopfzeile mit kleinem Logo, ohne Spruch/Filter/Umschalter). Zurück zur Übersicht: Logo, Tab «Entdecken» oder wenn alle Profile durch sind. «Überspringen» bleibt in einer Zeile.
+- **Mahr-Schalter**: `private_details.mahr_share` (Standard aus; bisherige Angaben bleiben privat). Nur bei «Nach einem Match zeigen» sieht das Gegenüber im **aktiven** Match die Mahr (`get_match_mahr`), nicht bei wartend/beendet/blockiert, nie Fremde. Ausschalten wirkt sofort. Migration `20261231220000_mahr_freigabe.sql`, Test `370_mahr_freigabe.sql`. Hinweistext angepasst.
+- **Datenschutzerklärung** (DE/EN): Gold-Abzeichen sichtbar; Mahr-Freigabe.
+- Bekannt: DB-Test «Anrufe: Tageslimit» schlägt nur kurz nach Mitternacht (Zürich) fehl, weil der Test-Anruf 40 Min. zurückliegt und dann auf den Vortag fällt. Kein Fehler in der App.
+
+### Sicherheits-Check
+| Problem | Risiko | Vorschlag |
+|---|---|---|
+| Gold-Status ist für andere sichtbar | gering: verrät nur «zahlt gerade», nicht Laufzeit/Abo/Store | so lassen (von dir gewünscht), steht in der Datenschutzerklärung |
+| Mahr könnte ohne Zustimmung sichtbar werden | hoch, wenn Standard «an» | Standard aus, nur die Frau selbst kann einschalten (RLS: nur eigene Zeile), Server prüft Match aktiv + nicht blockiert; getestet |
+| Neue App-Version vor Server-Änderung | Mahr-Speichern würde scheitern | Server zuerst umstellen, dann Update |
+| Datenexport enthält `mahr_share` noch nicht | gering (nur ein Schalter) | beim nächsten Export-Umbau ergänzen |
