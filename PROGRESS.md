@@ -1042,3 +1042,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 | Mahr könnte ohne Zustimmung sichtbar werden | hoch, wenn Standard «an» | Standard aus, nur die Frau selbst kann einschalten (RLS: nur eigene Zeile), Server prüft Match aktiv + nicht blockiert; getestet |
 | Neue App-Version vor Server-Änderung | Mahr-Speichern würde scheitern | Server zuerst umstellen, dann Update |
 | Datenexport enthält `mahr_share` noch nicht | gering (nur ein Schalter) | beim nächsten Export-Umbau ergänzen |
+- ✅ 18.12.: Android-Test-Abo (Testkonto 03) ist um 23:18 UTC von selbst abgelaufen; Server hat Gold korrekt entfernt (`expired`, `is_gold=false`). Google-Meldungen (RTDN) über RevenueCat funktionieren damit auch beim Ablauf.
