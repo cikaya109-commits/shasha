@@ -79,6 +79,7 @@ export function ProfileCard({ card, gender, photos, photosLoading, onInterest, b
           <View style={styles.badges}>
             {card.is_demo ? <Badge label={t('discover.demo')} /> : null}
             {card.verified_level >= 1 ? <Badge label={`✓ ${t('verify.badge')}`} /> : null}
+            {card.is_gold ? <Badge label={`★ ${t('discover.gold')}`} gold /> : null}
             {card.is_new ? <Badge label={t('discover.new')} /> : null}
             {endorsements?.length ? <Badge label={t('discover.endorsedBy', { count: endorsements.length })} /> : null}
           </View>
@@ -155,10 +156,10 @@ export function ProfileCard({ card, gender, photos, photosLoading, onInterest, b
   );
 }
 
-function Badge({ label }: { label: string }) {
+function Badge({ label, gold }: { label: string; gold?: boolean }) {
   return (
-    <View style={styles.badge}>
-      <Text style={styles.badgeText}>{label}</Text>
+    <View style={[styles.badge, gold ? { backgroundColor: brand.gold } : null]}>
+      <Text style={[styles.badgeText, gold ? { color: '#FFFFFF' } : null]}>{label}</Text>
     </View>
   );
 }

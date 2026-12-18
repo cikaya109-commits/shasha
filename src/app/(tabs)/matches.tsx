@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
 import { FocusImage } from '@/components/FocusImage';
 import { faceOf, type FaceSpan } from '@/lib/focusCrop';
-import { AwardIcon, LockIcon, PersonIcon, VerifiedIcon } from '@/components/icons';
+import { AwardIcon, GoldIcon, LockIcon, PersonIcon, VerifiedIcon } from '@/components/icons';
 import { LinkButton } from '@/components/ui';
 import { aboutMe, aboutOther } from '@/i18n/gender';
 import { isRTL, type Language } from '@/i18n/languages';
@@ -162,6 +162,7 @@ export default function Matches() {
                       {m.first_name}, {m.age}
                     </Text>
                     {m.verified_level >= 1 ? <VerifiedIcon color={brand.navy} size={16} /> : null}
+                    {m.is_gold ? <View accessible accessibilityLabel={t('discover.goldA11y')}><GoldIcon color={brand.gold} size={16} /></View> : null}
                   </View>
                   {m.status === 'waiting' ? (
                     <Text style={[styles.meta, { color: app.accent, textAlign: align }]}>{t('matches.waiting')}</Text>

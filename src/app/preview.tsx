@@ -18,6 +18,7 @@ import { LinkButton } from '@/components/ui';
 import { isRTL, type Language } from '@/i18n/languages';
 import { useAuth } from '@/lib/auth';
 import { ageOn } from '@/lib/completion';
+import { useGhost } from '@/lib/ghost';
 import type { Card } from '@/lib/discover';
 import { loadPhotoLinks } from '@/lib/photos';
 import { supabase } from '@/lib/supabase';
@@ -36,6 +37,7 @@ export default function Preview() {
   const [photos, setPhotos] = useState<PhotoLink[] | null>(null);
   const [age, setAge] = useState<number | null | undefined>(undefined);
   const endorsements = useEndorsements(profile?.id);
+  const { plan: goldPlan } = useGhost();
 
   useEffect(() => {
     if (!profile || !supabase) return;
@@ -76,6 +78,7 @@ export default function Preview() {
     verified_level: profile.verified_level ?? 0,
     is_new: false,
     is_demo: false,
+    is_gold: !!goldPlan?.is_gold,
     percent: null,
     topics: [],
     rank: 0,

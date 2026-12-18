@@ -129,7 +129,9 @@
     "lockedText": "Unlock them with shayra. Gold and see up to {{n}} suggestions a day. Photos stay protected until mutual interest.",
     "lockedButton": "Unlock with Gold",
     "undo": "Undo",
-    "undoGold": "With shayra. Gold you can bring back the profile you skipped last."
+    "undoGold": "With shayra. Gold you can bring back the profile you skipped last.",
+    "gold": "Gold",
+    "goldA11y": "has shayra. Gold"
   },
   "matches": {
     "empty_female": "No matches yet. Show interest – if she is interested too, she will appear here.",

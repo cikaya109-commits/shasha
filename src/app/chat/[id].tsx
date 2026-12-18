@@ -20,7 +20,7 @@ import { Background } from '@/components/Background';
 import { BlockDialog } from '@/components/BlockDialog';
 import { EndConversationDialog } from '@/components/EndConversationDialog';
 import { CommonGroundCard } from '@/components/CommonGround';
-import { PhoneIcon, ShieldIcon, VideoIcon } from '@/components/icons';
+import { GoldIcon, PhoneIcon, ShieldIcon, VideoIcon } from '@/components/icons';
 import { CALLS_SUPPORTED } from '@/components/calls/CallLayer';
 import { type CallKind, type CallLogEntry, callLogText, getCallMinutes, GOLD_CALL_SECONDS, loadCallLog, startCall } from '@/lib/calls';
 import { NikahLink } from '@/components/NikahLink';
@@ -538,7 +538,10 @@ export default function Chat() {
           <Pressable accessibilityRole="button" accessibilityLabel={t('chat.viewProfile')} onPress={openProfile} style={styles.person} disabled={!match}>
             <View style={[styles.avatar, { backgroundColor: app.border }]}>{cover ? <Image source={{ uri: cover }} style={styles.avatarImg} /> : null}</View>
             <View style={{ flex: 1 }}>
-              <Text numberOfLines={1} style={[styles.name, { color: app.text }]}>{match?.first_name ?? ''}</Text>
+              <View style={styles.nameRow}>
+                <Text numberOfLines={1} style={[styles.name, { color: app.text, flexShrink: 1 }]}>{match?.first_name ?? ''}</Text>
+                {match?.is_gold ? <View accessible accessibilityLabel={t('discover.goldA11y')}><GoldIcon color={brand.gold} size={15} /></View> : null}
+              </View>
               {waliActive ? (
                 <Text numberOfLines={1} accessibilityHint={t('wali.badgeHint')} style={[styles.waliBadge, { color: app.textMuted }]}>
                   {t('wali.badge')}
@@ -860,6 +863,7 @@ const styles = StyleSheet.create({
   waliBadge: { fontFamily: fonts.body, fontSize: 12, lineHeight: 15 },
   avatar: { width: 38, height: 38, borderRadius: 999, overflow: 'hidden' },
   avatarImg: { width: '100%', height: '100%' },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   name: { fontFamily: fonts.heading, fontSize: 20, lineHeight: 26, flexShrink: 1 },
   center: { padding: 20, gap: 12 },
   list: { padding: 14, gap: 6, flexGrow: 1 },

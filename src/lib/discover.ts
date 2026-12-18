@@ -30,6 +30,8 @@ export type Card = {
   verified_level: number;
   is_new: boolean;
   is_demo: boolean;
+  /** bezahltes Gold (nur vom Server gesetzt) */
+  is_gold?: boolean;
   percent: number | null;
   topics: string[];
   rank: number;

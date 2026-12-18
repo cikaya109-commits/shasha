@@ -129,7 +129,9 @@
     "lockedText": "shayra. Gold ile kilidi aç ve günde {{n}} öneriye kadar gör. Fotoğraflar karşılıklı ilgiye kadar korunur.",
     "lockedButton": "Gold ile kilidi aç",
     "undo": "Geri al",
-    "undoGold": "shayra. Gold ile son geçtiğin profili geri getirebilirsin."
+    "undoGold": "shayra. Gold ile son geçtiğin profili geri getirebilirsin.",
+    "gold": "Gold",
+    "goldA11y": "shayra. Gold üyesi"
   },
   "matches": {
     "empty_female": "Henüz eşleşme yok. İlgini göster – o da ilgi gösterirse burada görünecek.",

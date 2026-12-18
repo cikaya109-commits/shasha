@@ -129,7 +129,9 @@
     "lockedText": "Débloque-les avec shayra. Gold et vois jusqu’à {{n}} suggestions par jour. Les photos restent protégées jusqu’à l’intérêt mutuel.",
     "lockedButton": "Débloquer avec Gold",
     "undo": "Annuler",
-    "undoGold": "Avec shayra. Gold, tu peux récupérer le dernier profil passé."
+    "undoGold": "Avec shayra. Gold, tu peux récupérer le dernier profil passé.",
+    "gold": "Gold",
+    "goldA11y": "a shayra. Gold"
   },
   "matches": {
     "empty_female": "Pas encore de match. Montre ton intérêt – si elle est aussi intéressée, elle apparaîtra ici.",

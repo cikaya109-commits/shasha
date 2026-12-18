@@ -129,7 +129,9 @@
     "lockedText": "Buka dengan shayra. Gold dan lihat hingga {{n}} saran per hari. Foto tetap terlindungi sampai ada minat bersama.",
     "lockedButton": "Buka dengan Gold",
     "undo": "Urungkan",
-    "undoGold": "Dengan shayra. Gold kamu bisa mengembalikan profil terakhir yang kamu lewati."
+    "undoGold": "Dengan shayra. Gold kamu bisa mengembalikan profil terakhir yang kamu lewati.",
+    "gold": "Gold",
+    "goldA11y": "punya shayra. Gold"
   },
   "matches": {
     "empty_female": "Belum ada kecocokan. Tunjukkan minatmu – jika dia juga tertarik, dia akan muncul di sini.",
