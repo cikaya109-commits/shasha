@@ -25,6 +25,8 @@ export function AppScreen({
   hideTitle,
   footer,
   bigBrand,
+  compact,
+  onBrandPress,
 }: {
   title: string;
   children?: ReactNode;
@@ -36,28 +38,36 @@ export function AppScreen({
   footer?: ReactNode;
   /** Startseite (Entdecken): grösseres Logo und Slogan unter der Kopfzeile */
   bigBrand?: boolean;
+  /** Schmale Kopfzeile (kleines Logo, ohne Slogan, Ghost und Filter); rechts optional eigener Inhalt */
+  compact?: { right?: ReactNode };
+  /** Statt zu Entdecken zu wechseln (z. B. Entdecken: zurück zur Übersicht) */
+  onBrandPress?: () => void;
 }) {
   const { theme } = useTheme();
   const { t, i18n } = useTranslation();
   const rtl = isRTL(i18n.language as Language);
   const app = theme.app;
-  const logoSize = bigBrand ? 56 : 44;
+  const big = bigBrand && !compact;
+  const logoSize = compact ? 36 : bigBrand ? 56 : 44;
 
   return (
     <View style={[styles.root, { direction: rtl ? 'rtl' : 'ltr' }]}>
       <StatusBar style="dark" />
       <Background colors={app.background} diagonal />
       <SafeAreaView edges={['top']} style={{ backgroundColor: app.surface }}>
-        <View style={[styles.header, { borderBottomColor: app.border }, bigBrand && { borderBottomWidth: 0 }]}>
+        <View style={[styles.header, { borderBottomColor: app.border }, big && { borderBottomWidth: 0 }, compact && styles.headerCompact]}>
           <Pressable
             accessibilityRole="link"
             accessibilityLabel={t('header.home')}
-            onPress={() => router.navigate('/discover')}
+            onPress={() => (onBrandPress ? onBrandPress() : router.navigate('/discover'))}
             style={({ pressed }) => [styles.brand, { opacity: pressed ? 0.7 : 1 }]}
           >
             <Logo size={logoSize} tileColor={app.logoTile} inkColor="#FFFFFF" animated={false} />
-            <Text style={[styles.wordmark, bigBrand && styles.wordmarkBig, { color: app.accent }]}>{BRAND_WORDMARK}</Text>
+            <Text style={[styles.wordmark, big && styles.wordmarkBig, { color: app.accent }]}>{BRAND_WORDMARK}</Text>
           </Pressable>
+          {compact ? (
+            <View style={styles.headerActions}>{compact.right}</View>
+          ) : (
           <View style={styles.headerActions}>
             <GhostButton />
             <Pressable
@@ -70,8 +80,9 @@ export function AppScreen({
               <Text style={[styles.filterText, { color: app.accent }]}>{t('header.filterShort')}</Text>
             </Pressable>
           </View>
+          )}
         </View>
-        {bigBrand ? (
+        {big ? (
           <Text style={[styles.slogan, { color: app.text, borderBottomColor: app.border }]}>
             {t('welcome.sloganStart')} <Text style={{ color: app.accent }}>{t('welcome.sloganEnd')}</Text>
           </Text>
@@ -167,6 +178,7 @@ export function PlaceholderCard({ heading, text, stage }: { heading?: string; te
 const styles = StyleSheet.create({
   root: { flex: 1 },
   footer: { flexDirection: 'row', gap: 12, paddingHorizontal: 20, paddingVertical: 12, borderTopWidth: 1 },
+  headerCompact: { paddingVertical: 8 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 20, paddingVertical: 12, borderBottomWidth: 1 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },

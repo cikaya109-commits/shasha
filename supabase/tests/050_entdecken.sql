@@ -152,7 +152,8 @@ begin
   perform tests.as_admin();
   select array_agg(lower(a)) into cols
     from unnest((select proargnames from pg_proc where proname = 'get_daily_suggestions')) a;
-  perform tests.expect_eq(cols && array['birthdate', 'phone', 'mahr_note', 'is_ghost', 'is_gold'], false, 'keine geschützten Felder');
+  -- is_gold ist seit dem Gold-Abzeichen (18.12.) bewusst sichtbar
+  perform tests.expect_eq(cols && array['birthdate', 'phone', 'mahr_note', 'is_ghost'], false, 'keine geschützten Felder');
 end $$;
 
 -- TEST: Entdecken: Filter Alter, Land, Zivilstand

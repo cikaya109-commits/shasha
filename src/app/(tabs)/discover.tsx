@@ -1,4 +1,4 @@
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useNavigation } from 'expo-router';
 
 import { useGhost } from '@/lib/ghost';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -78,6 +78,11 @@ export default function Discover() {
   stackRef.current = stack;
   const [counts, setCounts] = useState<Counts | null>(null);
   const [answered, setAnswered] = useState<number | null>(null);
+  /** Nach dem ersten Überspringen/Interesse: nur noch das Profil (ohne Spruch, Filterleiste usw.) */
+  const [focus, setFocus] = useState(false);
+  // Tippen auf den Tab «Entdecken» führt zurück zur Übersicht
+  const navigation = useNavigation();
+  useEffect(() => navigation.addListener('tabPress' as never, () => setFocus(false)), [navigation]);
 
   const load = useCallback(async () => {
     setLoadError(false);
@@ -129,6 +134,7 @@ export default function Discover() {
 
   const afterRating = (id: string, action: 'interest' | 'pass') => {
     setCards((c) => (c ? markRated(c, id, action) : c));
+    setFocus(true);
     scrollRef.current?.scrollTo({ y: 0, animated: false });
   };
 
@@ -201,6 +207,7 @@ export default function Discover() {
     setLocked(0);
     setActionError(false);
     setLastSkipped(null);
+    setFocus(false);
     load();
   };
 
@@ -237,6 +244,12 @@ export default function Discover() {
   const filtered = hasFilters(filters);
   const align = rtl ? 'right' : 'left';
   const quote = quoteFor(new Date());
+  // Profil-Ansicht nur, solange noch eine Karte da ist; danach wieder die Übersicht
+  const focused = focus && !!current && !paused && !selfPaused;
+  const backToOverview = () => {
+    setFocus(false);
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  };
 
   const summary = filterSummary(filters, {
     age: (min, max) => t('discover.summaryAge', { min, max }),
@@ -286,7 +299,7 @@ export default function Discover() {
           onPress={onSkip}
           style={({ pressed }) => [styles.skipBtn, { borderColor: app.border, backgroundColor: app.surface, opacity: pressed || busy ? 0.6 : 1 }]}
         >
-          {busy === 'skip' ? <ActivityIndicator color={app.text} /> : <Text style={[styles.skipBtnText, { color: app.text }]}>{t('discover.skip')}</Text>}
+          {busy === 'skip' ? <ActivityIndicator color={app.text} /> : <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[styles.skipBtnText, { color: app.text }]}>{t('discover.skip')}</Text>}
         </Pressable>
         <Pressable
           accessibilityRole="button"
@@ -299,7 +312,7 @@ export default function Discover() {
           ) : (
             <>
               <HeartFilledIcon color={gender === 'female' ? brand.roseDeep : brand.navy} size={18} />
-              <Text style={[styles.interestText, { color: gender === 'female' ? brand.roseDeep : brand.navy }]}>{t('discover.interest')}</Text>
+              <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[styles.interestText, { flexShrink: 1, color: gender === 'female' ? brand.roseDeep : brand.navy }]}>{t('discover.interest')}</Text>
             </>
           )}
         </Pressable>
@@ -307,7 +320,15 @@ export default function Discover() {
     ) : null;
 
   return (
-    <AppScreen title={t('tabs.discover')} hideTitle bigBrand scrollRef={scrollRef} footer={footer}>
+    <AppScreen
+      title={t('tabs.discover')}
+      hideTitle
+      bigBrand
+      scrollRef={scrollRef}
+      footer={footer}
+      compact={focused ? {} : undefined}
+      onBrandPress={focused ? backToOverview : undefined}
+    >
       {paused ? (
         <PlaceholderCard heading={t('review.title')} text={t('review.text')} />
       ) : selfPaused ? (
@@ -317,6 +338,8 @@ export default function Discover() {
         </View>
       ) : (
         <>
+          {focused ? null : (
+          <>
           {/* Wort zur Ehe: wechselt alle 3 Tage */}
           <View style={[styles.quote, { backgroundColor: QUOTE_TINT[gender].bg, borderColor: QUOTE_TINT[gender].border }]}>
             <Text style={[styles.quoteTitle, { color: app.accent, textAlign: align }]}>{t('quotes.title')}</Text>
@@ -390,6 +413,8 @@ export default function Discover() {
               </View>
             </Pressable>
           ) : null}
+          </>
+          )}
 
           {cards === null ? (
             <ActivityIndicator color={app.accent} style={{ marginTop: 40 }} />
@@ -521,9 +546,9 @@ const styles = StyleSheet.create({
   counter: { fontFamily: fonts.bodySemiBold, fontSize: 14 },
   undoBtn: { width: 50, height: 50, borderRadius: 25, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   undoWide: { flexDirection: 'row', gap: 8 },
-  skipBtn: { flex: 1, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 999, paddingVertical: 14, minHeight: 50 },
+  skipBtn: { flex: 1, paddingHorizontal: 10, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 999, paddingVertical: 14, minHeight: 50 },
   skipBtnText: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
-  interestBtn: { flex: 2, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 999, paddingVertical: 14, minHeight: 50, backgroundColor: brand.yellow },
+  interestBtn: { flex: 1.5, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 999, paddingVertical: 14, minHeight: 50, backgroundColor: brand.yellow },
   interestText: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
   lockedCard: { backgroundColor: brand.navy, borderRadius: 24, paddingVertical: 28, paddingHorizontal: 22, gap: 12, alignItems: 'center' },
   lockedFaces: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
