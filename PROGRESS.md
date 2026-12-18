@@ -1023,3 +1023,6 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Vor dem Start: die 3 iPhone-Abos zusammen mit der nächsten App-Version bei Apple zur Prüfung einreichen («Ready to Submit»).
 
 - **Entscheid Gründerin (17.12.2026): Store-Einträge nur in Deutsch, Englisch und Arabisch** (keine FR/TR/UR/ID-Einträge). Die App selbst bleibt in 7 Sprachen.
+
+- 18.12.2026 Android-Handy: interner Test installiert (Lizenztester = Liste «shayra Tester»). Erstes Update kam auf Android nicht an: beim `eas update` am Mac fehlte google-services.json im Ordner → anderer Android-Fingerprint. **Vor jedem Update/Build: `cp ~/shayra-google-services.json google-services.json` im Projektordner.** Danach Update nur für Android neu veröffentlicht → Gold-Seite lädt die Play-Abos.
+- Gefunden: Gold-Seite sagt auf Android «App Store» statt «Google Play» (wartet auf OK).
