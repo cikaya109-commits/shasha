@@ -1043,3 +1043,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 | Neue App-Version vor Server-Änderung | Mahr-Speichern würde scheitern | Server zuerst umstellen, dann Update |
 | Datenexport enthält `mahr_share` noch nicht | gering (nur ein Schalter) | beim nächsten Export-Umbau ergänzen |
 - ✅ 18.12.: Android-Test-Abo (Testkonto 03) ist um 23:18 UTC von selbst abgelaufen; Server hat Gold korrekt entfernt (`expired`, `is_gold=false`). Google-Meldungen (RTDN) über RevenueCat funktionieren damit auch beim Ablauf.
+- 18.12.: Test-Match Jenna (03) ↔ Karim (04) auf dem Server angelegt (für Mahr-Test). **Vor dem Start mit den übrigen Testdaten löschen.**
