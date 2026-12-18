@@ -25,6 +25,7 @@ begin
   perform public.apply_subscription(w, 'gold_1m', 'app_store', 'active', now() + interval '30 days', true);
   perform tests.as_user(w);
   perform tests.expect_eq((select is_gold from public.get_admirers() where id = m1), true, 'Interesse-Liste: Gold sichtbar');
+  perform tests.as_admin();
   mid := tests.make_match(w, m2);
   perform tests.as_user(m2);
   perform tests.expect_eq((select is_gold from public.get_matches() where match_id = mid), true, 'Matches: Gold sichtbar');
