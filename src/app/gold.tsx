@@ -193,7 +193,7 @@ export default function Gold() {
               );
             })}
             <PrimaryButton label={Platform.OS === 'web' ? t('gold.buy') : t('gold.soonButton')} onPress={() => undefined} disabled />
-            <Text style={[styles.hint, { color: app.textMuted, textAlign: align }]}>{Platform.OS === 'web' ? t('gold.webOnly') : t('gold.guideHint')}</Text>
+            <Text style={[styles.hint, { color: app.textMuted, textAlign: align }]}>{Platform.OS === 'web' ? t('gold.webOnly') : t('gold.guideHint', { store: Platform.OS === 'android' ? 'Google Play Store' : 'App Store' })}</Text>
           </>
         ) : (
           <>

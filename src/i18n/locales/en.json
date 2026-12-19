@@ -830,7 +830,7 @@
     "profileRow": "shayra. Gold",
     "profileHint": "More suggestions, see who's interested, advanced filters.",
     "soonButton": "Available soon",
-    "guideHint": "Gold will be available soon. Prices are guide prices – the App Store price applies at purchase and may differ slightly."
+    "guideHint": "Gold will be available soon. Prices are guide prices – the {{store}} price applies at purchase and may differ slightly."
   },
   "ghost": {
     "title": "Ghost mode",
@@ -960,6 +960,7 @@
     "point3": "After 30 days everything is permanently deleted: profile, photos, voice messages and answers.",
     "point4": "Until then you can change your mind: just log in again and tap «Keep account».",
     "storeHint": "Your Gold subscription keeps running. Please cancel it yourself in your phone's settings (Apple ID → Subscriptions).",
+    "storeHintAndroid": "Your Gold subscription keeps running. Please cancel it yourself in the Google Play Store (profile picture → Payments & subscriptions → Subscriptions).",
     "word": "DELETE",
     "typeLabel": "To be safe: type {{word}}",
     "confirm": "Delete account",

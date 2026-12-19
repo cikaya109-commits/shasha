@@ -1,6 +1,6 @@
 import { Redirect, router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/AppText';
 import { useTranslation } from 'react-i18next';
 
@@ -79,7 +79,7 @@ export default function DeleteAccount() {
       </View>
       {showStoreHint(plan) ? (
         <View style={[styles.box, styles.hintBox]}>
-          <Text style={[styles.pointText, { color: '#5B4300', textAlign: align }]}>{t('deleteAccount.storeHint')}</Text>
+          <Text style={[styles.pointText, { color: '#5B4300', textAlign: align }]}>{t(Platform.OS === 'android' ? 'deleteAccount.storeHintAndroid' : 'deleteAccount.storeHint')}</Text>
         </View>
       ) : null}
       <Field label={t('deleteAccount.typeLabel', { word })}>

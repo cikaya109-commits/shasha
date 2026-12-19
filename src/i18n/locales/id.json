@@ -830,7 +830,7 @@
     "profileRow": "shayra. Gold",
     "profileHint": "Lebih banyak saran, lihat siapa yang tertarik, filter lanjutan.",
     "soonButton": "Segera tersedia",
-    "guideHint": "Gold akan segera tersedia. Harga bersifat perkiraan – saat membeli berlaku harga App Store, bisa sedikit berbeda."
+    "guideHint": "Gold akan segera tersedia. Harga bersifat perkiraan – saat membeli berlaku harga {{store}}, bisa sedikit berbeda."
   },
   "ghost": {
     "title": "Mode hantu",
@@ -960,6 +960,7 @@
     "point3": "Setelah 30 hari semuanya dihapus permanen: profil, foto, pesan suara, dan jawaban.",
     "point4": "Sampai saat itu kamu bisa berubah pikiran: masuk lagi dan ketuk «Simpan akun».",
     "storeHint": "Langganan Gold-mu tetap berjalan. Batalkan sendiri di pengaturan ponselmu (Apple ID → Langganan).",
+    "storeHintAndroid": "Langganan Gold-mu tetap berjalan. Batalkan sendiri di Google Play Store (foto profil → Pembayaran & langganan → Langganan).",
     "word": "HAPUS",
     "typeLabel": "Demi keamanan: ketik {{word}}",
     "confirm": "Hapus akun",

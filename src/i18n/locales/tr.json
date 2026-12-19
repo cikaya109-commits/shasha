@@ -830,7 +830,7 @@
     "profileRow": "shayra. Gold",
     "profileHint": "Daha fazla öneri, kimin ilgilendiğini gör, gelişmiş filtreler.",
     "soonButton": "Yakında satın alınabilir",
-    "guideHint": "Gold yakında satın alınabilecek. Fiyatlar tahminidir – satın alırken App Store fiyatı geçerlidir ve biraz farklı olabilir."
+    "guideHint": "Gold yakında satın alınabilecek. Fiyatlar tahminidir – satın alırken {{store}} fiyatı geçerlidir ve biraz farklı olabilir."
   },
   "ghost": {
     "title": "Hayalet modu",
@@ -960,6 +960,7 @@
     "point3": "30 gün sonra her şey kalıcı olarak silinir: profil, fotoğraflar, sesli mesajlar ve cevaplar.",
     "point4": "O zamana kadar fikrini değiştirebilirsin: tekrar giriş yap ve «Hesabı koru»ya dokun.",
     "storeHint": "Gold aboneliğin devam ediyor. Lütfen telefonunun ayarlarından kendin iptal et (Apple Kimliği → Abonelikler).",
+    "storeHintAndroid": "Gold aboneliğin devam ediyor. Lütfen Google Play Store’dan kendin iptal et (profil resmi → Ödemeler ve abonelikler → Abonelikler).",
     "word": "SİL",
     "typeLabel": "Güvenlik için {{word}} yaz",
     "confirm": "Hesabı sil",

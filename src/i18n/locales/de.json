@@ -830,7 +830,7 @@
     "profileRow": "shayra. Gold",
     "profileHint": "Mehr Vorschläge, sehen wer Interesse hat, erweiterte Filter.",
     "soonButton": "Bald buchbar",
-    "guideHint": "Gold ist bald buchbar. Die Preise sind Richtpreise – beim Kauf gilt der Preis im App Store, er kann leicht abweichen."
+    "guideHint": "Gold ist bald buchbar. Die Preise sind Richtpreise – beim Kauf gilt der Preis im {{store}}, er kann leicht abweichen."
   },
   "ghost": {
     "title": "Ghost-Modus",
@@ -960,6 +960,7 @@
     "point3": "Nach 30 Tagen wird alles endgültig gelöscht: Profil, Fotos, Sprachnachrichten und Antworten.",
     "point4": "Bis dahin kannst du es dir anders überlegen: einfach wieder anmelden und «Konto behalten» tippen.",
     "storeHint": "Dein Gold-Abo läuft weiter. Bitte kündige es selbst in den Einstellungen deines Handys (Apple-ID → Abonnements).",
+    "storeHintAndroid": "Dein Gold-Abo läuft weiter. Bitte kündige es selbst im Google Play Store (Profilbild → Zahlungen und Abos → Abos).",
     "word": "LÖSCHEN",
     "typeLabel": "Zur Sicherheit: Tippe {{word}} ein",
     "confirm": "Konto löschen",
