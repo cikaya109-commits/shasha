@@ -1290,6 +1290,7 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Ab Tag 7 nur, wenn beide in den letzten 7 Tagen geschrieben haben. «Ansehen»/«Später» blendet die Karte für immer aus (pro Person). Nie gleichzeitig mit den Sicherheits-Tipps. Keine Handy-Mitteilungen.
 - Server: get_companion_step / dismiss_companion_step, private.companion_seen (nur Schritt + Zeit), Schalter Profil → «Hinweise im Chat» (profiles.companion_hints), Notschalter companion_enabled. Datenauskunft enthält «companion_hints_seen». Texte 7 Sprachen, Datenschutz DE/EN.
 - Tests: DB 201/201, Jest 675/675, tsc sauber, Fingerprints unverändert → nur OTA. Testdaten: Match Karim↔Elif auf 14 Tage zurückgesetzt + 1 Demo-Nachricht von Elif (wird mit den Testdaten gelöscht).
+- Auf dem iPhone getestet (Karim↔Elif, per SQL auf 14 bzw. 21 Tage gestellt): Nikah-Karte erscheint, «Fragen ansehen» öffnet die Nikah-Seite, danach weg; Familien-Karte mit «Verstanden» erscheint und verschwindet danach.
 
 ### Sicherheits-Check Begleitung
 | Problem | Risiko | Lösung |
