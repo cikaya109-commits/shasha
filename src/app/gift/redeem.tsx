@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 
 import { PlainPage } from '@/components/PlainPage';
 import { WebHead } from '@/components/WebHead';
-import { ErrorText, Field, Input, LinkButton, PrimaryButton } from '@/components/ui';
+import { ErrorText, Field, Input, PrimaryButton } from '@/components/ui';
 import { isRTL, type Language } from '@/i18n/languages';
 import { formatDay } from '@/lib/account';
 import { useAuth } from '@/lib/auth';
@@ -97,7 +97,6 @@ export default function RedeemGift() {
           <Text style={[styles.small, { color: app.textMuted, textAlign: align }]}>{t('gift.redeemHint')}</Text>
         </>
       )}
-      <LinkButton label={t('gift.toGift')} onPress={() => router.push('/gift')} />
     </PlainPage>
   );
 }

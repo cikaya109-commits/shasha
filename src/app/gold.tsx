@@ -252,15 +252,19 @@ export default function Gold() {
 
         {Platform.OS !== 'web' && STORE_AVAILABLE ? <LinkButton label={t('gold.restore')} onPress={onRestore} disabled={!!busy} /> : null}
 
-        {/* Gold verschenken / Geschenk einlösen */}
+        {/* Gold verschenken (für andere) */}
         <View style={card}>
           <Text style={[styles.goldBadge, { textAlign: align }]}>{t('gift.cardTitle')}</Text>
           <Text style={[styles.body, { color: app.text, textAlign: align }]}>{t('gift.cardText')}</Text>
-          <View style={styles.links}>
-            <LinkButton label={t('gift.title')} onPress={() => router.push('/gift')} />
-            <LinkButton label={t('gift.redeemTitle')} onPress={() => router.push('/gift/redeem')} />
-          </View>
+          <PrimaryButton label={t('gift.title')} onPress={() => router.push('/gift')} />
         </View>
+
+        {/* Selbst einen Code bekommen: eigener, kleiner Bereich */}
+        <View style={styles.links}>
+          <Text style={[styles.hint, { color: app.textMuted }]}>{t('gift.gotCode')}</Text>
+          <LinkButton label={t('gift.redeemTitle')} onPress={() => router.push('/gift/redeem')} />
+        </View>
+
         <Text style={[styles.hint, { color: app.textMuted, textAlign: align }]}>{t('gold.autoRenew', { store: STORE_NAME })}</Text>
         <View style={styles.links}>
           <LinkButton label={t('legal.termsTitle')} onPress={() => router.push('/legal/terms')} />

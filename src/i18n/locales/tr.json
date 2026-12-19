@@ -836,7 +836,8 @@
   "gift": {
     "title": "Gold hediye et",
     "cardTitle": "Gold hediye et",
-    "cardText": "Ailene veya arkadaşlarına shayra. Gold hediye et – ya da bir hediyeyi kullan.",
+    "cardText": "Ailene veya arkadaşlarına shayra. Gold hediye et. Sen ödersin ve onlara WhatsApp veya SMS ile göndereceğin bir kod alırsın.",
+    "gotCode": "Sana bir hediye kodu mu geldi?",
     "intro": "Birine shayra. Gold hediye et, örneğin kızına, oğluna veya bir arkadaşına. Paylaşmak için bir kod alırsın.",
     "webOnly": "Gold'u yalnızca telefondaki uygulamadan hediye edebilirsin.",
     "months1": "1 ay Gold",
@@ -853,7 +854,6 @@
     "state_redeemed": "Kullanıldı ✓",
     "state_expired": "Süresi doldu",
     "state_voided": "Geçersiz (satın alma iade edildi)",
-    "toRedeem": "Bir kod aldım",
     "redeemTitle": "Hediye kullan",
     "webIntro": "Biri sana shayra. Gold hediye etti. Kodun:",
     "webSteps": "Nasıl kullanılır: shayra. uygulamasını App Store veya Google Play'den indir, giriş yap ve Profil → shayra. Gold → Hediye kullan'ı aç.",
@@ -866,7 +866,6 @@
     "codeLabel": "Hediye kodu",
     "redeem": "Kullan",
     "redeemHint": "Büyük/küçük harf ve tireler önemli değil.",
-    "toGift": "Ben de Gold hediye etmek istiyorum",
     "errors": {
       "gift_invalid": "Bu kod yok. Lütfen tekrar kontrol et.",
       "gift_used": "Bu kod zaten kullanıldı.",

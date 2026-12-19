@@ -2,7 +2,7 @@
  * Gold verschenken: 1 oder 3 Monate kaufen (Einmalkauf, kein Abo), Code teilen, eigene Geschenke sehen.
  * Den Code erzeugt nur der Server, wenn Apple/Google den Kauf bestätigt haben.
  */
-import { Redirect, router, useFocusEffect } from 'expo-router';
+import { Redirect, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Platform, Pressable, Share, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/AppText';
@@ -179,7 +179,6 @@ export default function GiftPage() {
         );
       })}
 
-      <LinkButton label={t('gift.toRedeem')} onPress={() => router.push('/gift/redeem')} />
     </PlainPage>
   );
 }

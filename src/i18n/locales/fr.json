@@ -836,7 +836,8 @@
   "gift": {
     "title": "Offrir Gold",
     "cardTitle": "Offrir Gold",
-    "cardText": "Offre shayra. Gold à ta famille ou à tes amis – ou utilise un cadeau reçu.",
+    "cardText": "Offre shayra. Gold à ta famille ou à tes amis. Tu paies et tu reçois un code que tu leur envoies par WhatsApp ou SMS.",
+    "gotCode": "Tu as reçu toi-même un code cadeau ?",
     "intro": "Offre shayra. Gold à quelqu'un, par exemple à ta fille, ton fils ou une amie. Tu reçois un code à partager.",
     "webOnly": "Tu ne peux offrir Gold que dans l'app sur ton téléphone.",
     "months1": "1 mois de Gold",
@@ -853,7 +854,6 @@
     "state_redeemed": "Utilisé ✓",
     "state_expired": "Expiré",
     "state_voided": "Invalide (achat remboursé)",
-    "toRedeem": "J'ai reçu un code",
     "redeemTitle": "Utiliser un cadeau",
     "webIntro": "Quelqu'un t'a offert shayra. Gold. Ton code :",
     "webSteps": "Pour l'utiliser : télécharge l'app shayra. sur l'App Store ou Google Play, connecte-toi et ouvre Profil → shayra. Gold → Utiliser un cadeau.",
@@ -866,7 +866,6 @@
     "codeLabel": "Code cadeau",
     "redeem": "Utiliser",
     "redeemHint": "Majuscules, minuscules et tirets n'ont pas d'importance.",
-    "toGift": "Offrir Gold moi-même",
     "errors": {
       "gift_invalid": "Ce code n'existe pas. Vérifie-le encore une fois.",
       "gift_used": "Ce code a déjà été utilisé.",

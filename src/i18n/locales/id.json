@@ -836,7 +836,8 @@
   "gift": {
     "title": "Hadiahkan Gold",
     "cardTitle": "Hadiahkan Gold",
-    "cardText": "Hadiahkan shayra. Gold untuk keluarga atau teman – atau tukarkan hadiah.",
+    "cardText": "Hadiahkan shayra. Gold untuk keluarga atau temanmu. Kamu membayar dan mendapat kode yang kamu kirim lewat WhatsApp atau SMS.",
+    "gotCode": "Kamu sendiri menerima kode hadiah?",
     "intro": "Hadiahkan shayra. Gold untuk seseorang, misalnya putrimu, putramu, atau sahabatmu. Kamu mendapat kode untuk dibagikan.",
     "webOnly": "Gold hanya bisa dihadiahkan lewat aplikasi di ponsel.",
     "months1": "1 bulan Gold",
@@ -853,7 +854,6 @@
     "state_redeemed": "Sudah ditukar ✓",
     "state_expired": "Kedaluwarsa",
     "state_voided": "Tidak berlaku (dana dikembalikan)",
-    "toRedeem": "Aku menerima kode",
     "redeemTitle": "Tukar hadiah",
     "webIntro": "Seseorang menghadiahkanmu shayra. Gold. Kodemu:",
     "webSteps": "Cara menukarnya: unduh aplikasi shayra. dari App Store atau Google Play, masuk, lalu buka Profil → shayra. Gold → Tukar hadiah.",
@@ -866,7 +866,6 @@
     "codeLabel": "Kode hadiah",
     "redeem": "Tukar",
     "redeemHint": "Huruf besar/kecil dan tanda hubung tidak masalah.",
-    "toGift": "Hadiahkan Gold sendiri",
     "errors": {
       "gift_invalid": "Kode ini tidak ada. Silakan periksa lagi.",
       "gift_used": "Kode ini sudah ditukar.",
