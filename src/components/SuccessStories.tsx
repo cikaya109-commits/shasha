@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/AppText';
 import { useTranslation } from 'react-i18next';
@@ -15,9 +16,16 @@ export function SuccessStories() {
   const app = theme.app;
   const align = useAlign();
   const [list, setList] = useState<PublicStory[]>([]);
-  useEffect(() => {
-    loadStories().then((l) => setList(l.slice(0, 3)));
-  }, []);
+  // Bei jedem Öffnen von «Entdecken» neu laden: Zurückgezogenes verschwindet sofort
+  useFocusEffect(
+    useCallback(() => {
+      let alive = true;
+      loadStories().then((l) => alive && setList(l.slice(0, 3)));
+      return () => {
+        alive = false;
+      };
+    }, []),
+  );
   if (list.length === 0) return null;
   return (
     <View style={styles.wrap}>
