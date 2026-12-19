@@ -6,6 +6,7 @@ import { ActivityIndicator, Pressable, StyleSheet, View, type ScrollViewInstance
 import { Text } from '@/components/AppText';
 import { useTranslation } from 'react-i18next';
 
+import { NoteDialog } from '@/components/NoteDialog';
 import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
 import { ProfileCard } from '@/components/ProfileCard';
 import { useEndorsements } from '@/lib/tazkiya';
@@ -14,7 +15,7 @@ import { maybeAskForReview } from '@/lib/review';
 import { MatchCelebration, type CelebrationMatch } from '@/components/MatchCelebration';
 import { LinkButton, PrimaryButton } from '@/components/ui';
 import { saveProfile } from '@/lib/profile';
-import { AwardIcon, ChevronIcon, HeartFilledIcon, HeartIcon, LockIcon, SearchIcon, UndoIcon } from '@/components/icons';
+import { AwardIcon, ChevronIcon, HeartFilledIcon, HeartIcon, LockIcon, NoteIcon, SearchIcon, UndoIcon } from '@/components/icons';
 import { useAuth } from '@/lib/auth';
 import {
   cardGender,
@@ -65,6 +66,8 @@ export default function Discover() {
   const [loadError, setLoadError] = useState(false);
   const [actionError, setActionError] = useState(false);
   const [busy, setBusy] = useState<'interest' | 'skip' | 'undo' | null>(null);
+  /** Interesse mit Nachricht: Dialog für diese Person offen */
+  const [noteFor, setNoteFor] = useState<{ id: string; name: string } | null>(null);
   /** Zuletzt übersprungen (für «Rückgängig», Gold) */
   const [lastSkipped, setLastSkipped] = useState<string | null>(null);
   const [links, setLinks] = useState<Record<string, { photos: PhotoLink[]; at: number }>>({});
@@ -303,6 +306,16 @@ export default function Discover() {
         </Pressable>
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel={t('note.button')}
+          disabled={!!busy}
+          onPress={() => setNoteFor({ id: current.id, name: current.first_name })}
+          hitSlop={6}
+          style={({ pressed }) => [styles.undoBtn, { borderColor: brand.gold, backgroundColor: app.surface, opacity: pressed || busy ? 0.6 : 1 }]}
+        >
+          <NoteIcon color={brand.gold} size={20} />
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
           disabled={!!busy}
           onPress={onInterest}
           style={({ pressed }) => [styles.interestBtn, { opacity: pressed || busy ? 0.75 : 1 }]}
@@ -498,6 +511,23 @@ export default function Discover() {
           )}
         </>
       )}
+
+      <NoteDialog
+        visible={!!noteFor}
+        to={noteFor?.id ?? ''}
+        name={noteFor?.name ?? ''}
+        onClose={() => setNoteFor(null)}
+        onSent={(matched) => {
+          const id = noteFor?.id;
+          setNoteFor(null);
+          if (!id) return;
+          if (matched) load();
+          else {
+            afterRating(id, 'interest');
+            setLastSkipped(null);
+          }
+        }}
+      />
 
       <MatchCelebration
         match={celebration}

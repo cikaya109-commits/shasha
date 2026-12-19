@@ -22,6 +22,7 @@ import { isRTL, type Language } from '@/i18n/languages';
 import { useAuth } from '@/lib/auth';
 import { cardGender, expressInterest, loadAdmirerCount, loadAdmirers, skipProfile, type Admirer } from '@/lib/discover';
 import { loadPlan } from '@/lib/gold';
+import { loadInterestNotes } from '@/lib/notes';
 import { loadPhotoLinks } from '@/lib/photos';
 import { useEndorsements } from '@/lib/tazkiya';
 import { useTheme } from '@/theme/ThemeContext';
@@ -39,7 +40,8 @@ export default function Admirers() {
 
   const [gold, setGold] = useState<boolean | null>(null);
   const [count, setCount] = useState<number | null>(null);
-  const [list, setList] = useState<Admirer[] | null>(null);
+  /** Zuerst Interesse mit Nachricht (für alle sichtbar), danach – nur mit Gold – alle anderen */
+  const [list, setList] = useState<(Admirer & { note?: string })[] | null>(null);
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState<'interest' | 'skip' | null>(null);
   const [photos, setPhotos] = useState<Record<string, PhotoLink[]>>({});
@@ -48,14 +50,20 @@ export default function Admirers() {
 
   const load = useCallback(async () => {
     setError(false);
-    const [plan, n] = await Promise.all([loadPlan(), loadAdmirerCount()]);
+    const [plan, n, notes] = await Promise.all([loadPlan(), loadAdmirerCount(), loadInterestNotes()]);
     setGold(!!plan?.is_gold);
     setCount(n);
-    if (!plan?.is_gold) return;
+    const withNote = notes ?? [];
+    if (!plan?.is_gold) {
+      setList(withNote);
+      if (!notes) setError(true);
+      return;
+    }
     const res = await loadAdmirers();
-    if (res.ok) setList(res.list);
+    const noted = new Set(withNote.map((a) => a.id));
+    if (res.ok) setList([...withNote, ...res.list.filter((a) => !noted.has(a.id))]);
     else {
-      setList([]);
+      setList(withNote);
       setError(true);
     }
   }, []);
@@ -147,16 +155,14 @@ export default function Admirers() {
       </SafeAreaView>
 
       <ScrollView contentContainerStyle={styles.content}>
-        {gold === null ? (
+        {gold === null || list === null ? (
           <ActivityIndicator color={app.accent} style={{ marginTop: 40 }} />
-        ) : !gold ? (
+        ) : !gold && !current ? (
           <View style={[styles.card, { backgroundColor: app.surface, borderColor: brand.gold }]}>
             <Text style={[styles.big, { color: app.text, textAlign: align }]}>{t('admirers.count', { count: (count ?? 0) > 99 ? '99+' : count ?? 0 })}</Text>
             <Text style={[styles.body, { color: app.textMuted, textAlign: align }]}>{t('admirers.goldOnly')}</Text>
             <PrimaryButton label={t('admirers.toGold')} onPress={() => router.push('/gold')} />
           </View>
-        ) : list === null ? (
-          <ActivityIndicator color={app.accent} style={{ marginTop: 40 }} />
         ) : !current ? (
           <View style={[styles.card, { backgroundColor: app.surface, borderColor: app.border }]}>
             <Text style={[styles.body, { color: app.text, textAlign: align }]}>{error ? t('discover.error') : t('admirers.empty')}</Text>
@@ -164,7 +170,13 @@ export default function Admirers() {
           </View>
         ) : (
           <View style={{ gap: 12 }}>
-            <Text style={[styles.counter, { color: app.textMuted }]}>{t('admirers.left', { count: total })}</Text>
+            {gold ? <Text style={[styles.counter, { color: app.textMuted }]}>{t('admirers.left', { count: total })}</Text> : null}
+            {current.note ? (
+              <View style={[styles.note, { backgroundColor: app.surface, borderColor: brand.gold }]}>
+                <Text style={[styles.noteHead, { color: app.textMuted, textAlign: align }]}>{t('note.received', { name: current.first_name })}</Text>
+                <Text selectable style={[styles.noteText, { color: app.text, textAlign: align }]}>«{current.note}»</Text>
+              </View>
+            ) : null}
             <ProfileCard
               card={{ ...current, rank: 0, my_action: null }}
               gender={cardGender(gender)}
@@ -218,5 +230,8 @@ const styles = StyleSheet.create({
   counter: { fontFamily: fonts.bodySemiBold, fontSize: 14, textAlign: 'center' },
   skip: { alignSelf: 'center', paddingVertical: 12, paddingHorizontal: 24 },
   skipText: { fontFamily: fonts.bodyMedium, fontSize: 15 },
+  note: { borderWidth: 2, borderRadius: 18, padding: 16, gap: 6 },
+  noteHead: { fontFamily: fonts.bodySemiBold, fontSize: 13, letterSpacing: 0.4 },
+  noteText: { fontFamily: fonts.body, fontSize: 17, lineHeight: 25 },
   report: { fontFamily: fonts.bodyMedium, fontSize: 13, textDecorationLine: 'underline' },
 });

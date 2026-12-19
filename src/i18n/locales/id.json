@@ -912,6 +912,39 @@
       "generic": "Tidak berhasil. Silakan coba lagi nanti."
     }
   },
+  "note": {
+    "button": "Ketertarikan dengan pesan",
+    "title": "Pesan untuk {{name}}",
+    "intro": "Tulis untuk {{name}} satu kalimat singkat dan sopan bersama ketertarikanmu. {{name}} melihatnya paling atas, bahkan tanpa Gold.",
+    "label": "Pesanmu",
+    "placeholder": "mis. Assalamu'alaikum, saya suka bahwa keluarga sangat penting bagimu.",
+    "goldFree": "Dengan Gold: 1 pesan per minggu sudah termasuk – minggu ini masih tersedia.",
+    "credits": "Kamu masih punya {{n}} pesan.",
+    "goldNext": "Pesan Gold minggu ini sudah terpakai. Berikutnya mulai {{date}} – atau beli tambahan:",
+    "noCredits": "Untuk mengirim pesan kamu perlu kredit (pembelian sekali, bukan langganan):",
+    "send": "Kirim ketertarikan dengan pesan",
+    "buy1": "1 pesan",
+    "buy3": "3 pesan",
+    "buyHint": "Pembelian sekali lewat store, bukan langganan. Pesan yang belum dipakai tetap tersimpan.",
+    "prices": "1 pesan CHF 1.90 · 3 pesan CHF 4.90",
+    "cancel": "Batal",
+    "received": "{{name}} mengirimimu sebuah pesan",
+    "errors": {
+      "note_off": "Pesan sedang dinonaktifkan.",
+      "note_length": "Silakan tulis 2 sampai 150 karakter.",
+      "note_contact": "Mohon jangan menulis nomor telepon, email, atau nama media sosial. Kalian bertukar kontak hanya setelah match.",
+      "note_not_allowed": "Teks ini tidak diizinkan. Mohon tetap sopan dan jangan meminta uang.",
+      "note_already": "Kamu sudah mengirim pesan kepada orang ini.",
+      "note_not_needed": "Orang ini sudah menunjukkan ketertarikan – cukup ketuk «Tertarik», maka kalian match.",
+      "not_available": "Orang ini sedang tidak tersedia.",
+      "no_credits": "Pesanmu sudah habis.",
+      "too_many_attempts": "Terlalu banyak percobaan. Silakan coba lagi nanti.",
+      "generic": "Tidak berhasil. Silakan coba lagi.",
+      "buy_error": "Pembelian tidak berhasil. Tidak ada biaya yang ditagih.",
+      "buy_pending": "Pembelian masih dikonfirmasi. Kredit akan muncul setelahnya.",
+      "buy_waiting": "Terima kasih! Kredit sedang ditambahkan. Silakan buka jendela ini lagi sebentar lagi."
+    }
+  },
   "ghost": {
     "title": "Mode hantu",
     "hint": "Kamu tidak terlihat di Jelajahi. Hanya orang yang kamu beri ketertarikan yang bisa melihatmu. Kecocokanmu tetap ada.",

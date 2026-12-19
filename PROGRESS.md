@@ -1129,3 +1129,23 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 | Neue Daten | Datensammlung | Nur letzter Öffnungs-Zeitpunkt; im Export und Datenschutz erklärt |
 - Live-Test 19.12.: Test-Erinnerung an Karim (iPhone) angekommen, ohne Namen/Foto; Tippen öffnet «Entdecken». Schalter im Profil sichtbar. ✔
 - Live-Test 19.12.: auch Jenna (Android) ✔. Gesperrtes Xiaomi zeigt nur «shayra. • Jetzt» (Android blendet Inhalte auf dem Sperrbildschirm aus); nach Entsperren steht der Text, Tippen öffnet «Entdecken».
+
+## 19.12.2026 – Interesse mit Nachricht (Plan von der Gründerin freigegeben)
+- In «Entdecken» neuer runder Knopf ✉️ (gold) neben «Interesse zeigen»: kurzer Satz (2–150 Zeichen) + Interesse. Nur an Personen ohne Match; schon Interesse von der anderen Seite → «nicht nötig» (einfach Interesse zeigen). Höchstens 1 Nachricht pro Person.
+- Ohne Gold: Guthaben als Einmalkauf – ch.unickat.shayra.note.1 (CHF 1.90) / ch.unickat.shayra.note.3 (CHF 4.90), RevenueCat-Angebot «note» (Pakete note_1, note_3, OHNE Berechtigung «gold»). Gold: 1 pro 7 Tage inklusive (note_gold_per_week), danach Guthaben.
+- Empfängerin sieht «Wer hat Interesse gezeigt» → Nachrichten zuerst, mit Satz, auch ohne Gold, und kann antworten (Interesse/Überspringen). Ganze Liste bleibt Gold.
+- Server: private.note_credits / note_purchases / interest_notes; express_interest_with_note (Fehler als Antwort, Guthaben nur bei Erfolg abgezogen, 20 Versuche/Std.), get_note_status, get_interest_notes, record_note_purchase / void_note_purchase (nur Server), admin_hide_interest_note. gold_admirer erlaubt Antworten auch bei Nachricht. Testkäufe zählen nur für Testkonten. Notschalter note_enabled.
+- Serverfunktion revenuecat Version 21: Nachrichten-Pakete gutschreiben, Rückerstattung abziehen; Pakete an «gold» geben kein Gold.
+- Verwaltung: bei Meldungen wird die Nachricht der gemeldeten Person angezeigt, Knopf «Nachricht ausblenden».
+- Datenexport, AGB + Datenschutz DE/EN, 7 Sprachen. Tests: DB 193/193, Jest 649/649, tsc sauber, Fingerprints unverändert → nur OTA.
+- Offen: Produkte in App Store Connect / Play Console / RevenueCat anlegen (Gründerin); iPhone-Kauf erst mit Apple-Vertrag.
+
+### Sicherheits-Check Interesse mit Nachricht
+| Problem | Risiko | Lösung |
+|---|---|---|
+| Guthaben selbst gutschreiben | Gratis-Nachrichten | Nur der Server nach Abfrage bei RevenueCat; gleicher Kauf zählt einmal; Testkäufe nur Testkonten (getestet) |
+| Kontaktdaten / Geld / Beleidigung im Satz | Belästigung, Betrug | Server-Prüfung wie Profiltexte (contact_kind, text_flag); App warnt schon beim Tippen (getestet) |
+| Spam an viele Personen | Belästigung | Kostet Guthaben, 1 pro Person, 20 Versuche/Std., nur an sichtbare Vorschläge (gleiche Regeln wie Interesse) |
+| Satz für Fremde sichtbar | Privatsphäre | Nur die Empfängerin sieht ihn (getestet); Verwaltung erst nach Meldung |
+| Missbräuchliche Nachricht | Schaden | Melden wie bisher; Verwaltung sieht Satz und kann ihn ausblenden → Empfängerin sieht ihn nicht mehr |
+| Rückerstattung nach Senden | Gratis-Nutzung | Guthaben wird abgezogen (nicht unter 0) |

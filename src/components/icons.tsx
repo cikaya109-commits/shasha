@@ -209,3 +209,11 @@ export const InviteIcon = (p: IconProps) => (
     <Path d="M3 21c0-3.9 3.1-7 7-7 1.6 0 3 .5 4.2 1.4M19 14v6M16 17h6" />
   </Base>
 );
+
+/** Brief mit Herz (Interesse mit Nachricht) */
+export const NoteIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Rect x="3" y="5" width="18" height="14" rx="2" />
+    <Path d="M3 7l9 6 9-6" />
+  </Base>
+);

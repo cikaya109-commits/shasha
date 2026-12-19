@@ -58,6 +58,7 @@ export function planFrom(subscriberResponse: unknown, now: number = Date.now()):
   if (!ent || !ent.product_identifier) return null;
   // Falsch eingerichtet (Geschenk an «gold» gehängt): Käufer bekommt dadurch KEIN Gold
   if ((GIFT_PRODUCTS as readonly string[]).includes(ent.product_identifier)) return null;
+  if ((NOTE_PRODUCTS as readonly string[]).includes(ent.product_identifier)) return null;
   const end = Math.max(...[time(ent.expires_date), time(ent.grace_period_expires_date)].filter(Number.isFinite), -Infinity);
   const lifetime = ent.expires_date === null || ent.expires_date === undefined;
   if (!lifetime && !(end > now)) return null;
@@ -103,12 +104,15 @@ export type GiftPurchase = { transactionId: string; product: string; store: Stor
 
 type RcNonSub = { id?: string; store_transaction_id?: string; purchase_date?: string; store?: string; is_sandbox?: boolean };
 
-/** Alle gekauften Geschenke aus der Antwort von RevenueCat (höchstens 50) */
-export function giftsFrom(subscriberResponse: unknown): GiftPurchase[] {
+/** Interesse mit Nachricht (Einmalkäufe, kein Abo, ebenfalls OHNE «gold») */
+export const NOTE_PRODUCTS = ['ch.unickat.shayra.note.1', 'ch.unickat.shayra.note.3'] as const;
+
+/** Einmalkäufe der genannten Produkte aus der Antwort von RevenueCat (höchstens 50) */
+function oneTimeFrom(subscriberResponse: unknown, products: readonly string[]): GiftPurchase[] {
   const ns = ((subscriberResponse ?? {}) as { subscriber?: { non_subscriptions?: Record<string, RcNonSub[]> } }).subscriber?.non_subscriptions;
   if (!ns || typeof ns !== 'object') return [];
   const out: GiftPurchase[] = [];
-  for (const product of GIFT_PRODUCTS) {
+  for (const product of products) {
     const list = ns[product];
     if (!Array.isArray(list)) continue;
     for (const p of list) {
@@ -127,11 +131,25 @@ export function giftsFrom(subscriberResponse: unknown): GiftPurchase[] {
   return out.slice(0, 50);
 }
 
+/** Alle gekauften Geschenke aus der Antwort von RevenueCat (höchstens 50) */
+export const giftsFrom = (resp: unknown) => oneTimeFrom(resp, GIFT_PRODUCTS);
+/** Alle gekauften Nachrichten-Pakete aus der Antwort von RevenueCat (höchstens 50) */
+export const notesFrom = (resp: unknown) => oneTimeFrom(resp, NOTE_PRODUCTS);
+
 /** Rückerstattung eines Geschenks? (Meldung von RevenueCat) → Kauf-Nummer, sonst null */
 export function refundedGiftOf(body: unknown): string | null {
   const e = ((body ?? {}) as { event?: Record<string, unknown> }).event;
   if (!e || e.type !== 'CANCELLATION') return null;
   if (!GIFT_PRODUCTS.includes(e.product_id as (typeof GIFT_PRODUCTS)[number])) return null;
+  const tx = e.transaction_id ?? e.original_transaction_id;
+  return typeof tx === 'string' && tx.length > 0 && tx.length <= 200 ? tx : null;
+}
+
+/** Rückerstattung eines Nachrichten-Pakets? → Kauf-Nummer, sonst null */
+export function refundedNoteOf(body: unknown): string | null {
+  const e = ((body ?? {}) as { event?: Record<string, unknown> }).event;
+  if (!e || e.type !== 'CANCELLATION') return null;
+  if (!NOTE_PRODUCTS.includes(e.product_id as (typeof NOTE_PRODUCTS)[number])) return null;
   const tx = e.transaction_id ?? e.original_transaction_id;
   return typeof tx === 'string' && tx.length > 0 && tx.length <= 200 ? tx : null;
 }

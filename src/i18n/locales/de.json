@@ -912,6 +912,39 @@
       "generic": "Das hat nicht geklappt. Bitte versuche es später nochmals."
     }
   },
+  "note": {
+    "button": "Interesse mit Nachricht",
+    "title": "Nachricht an {{name}}",
+    "intro": "Schreib {{name}} einen kurzen, höflichen Satz zu deinem Interesse. {{name}} sieht ihn ganz oben, auch ohne Gold.",
+    "label": "Deine Nachricht",
+    "placeholder": "z. B. Assalamu alaikum, mir gefällt, dass dir Familie so wichtig ist.",
+    "goldFree": "Mit Gold: 1 Nachricht pro Woche inklusive – diese Woche noch frei.",
+    "credits": "Du hast noch {{n}} Nachricht(en).",
+    "goldNext": "Deine Gold-Nachricht dieser Woche ist verbraucht. Nächste ab {{date}} – oder dazukaufen:",
+    "noCredits": "Für eine Nachricht brauchst du ein Guthaben (Einmalkauf, kein Abo):",
+    "send": "Interesse mit Nachricht senden",
+    "buy1": "1 Nachricht",
+    "buy3": "3 Nachrichten",
+    "buyHint": "Einmalkauf über den Store, kein Abo. Nicht benutzte Nachrichten bleiben erhalten.",
+    "prices": "1 Nachricht CHF 1.90 · 3 Nachrichten CHF 4.90",
+    "cancel": "Abbrechen",
+    "received": "{{name}} hat dir eine Nachricht geschickt",
+    "errors": {
+      "note_off": "Nachrichten sind gerade ausgeschaltet.",
+      "note_length": "Bitte schreib 2 bis 150 Zeichen.",
+      "note_contact": "Bitte keine Telefonnummern, E-Mails oder Social-Media-Namen. Kontaktdaten tauscht ihr erst nach einem Match aus.",
+      "note_not_allowed": "Dieser Text ist nicht erlaubt. Bitte bleib höflich und bitte nicht um Geld.",
+      "note_already": "Du hast dieser Person schon eine Nachricht geschickt.",
+      "note_not_needed": "Diese Person hat schon Interesse gezeigt – tippe einfach auf «Interesse zeigen». Dann habt ihr ein Match.",
+      "not_available": "Diese Person ist gerade nicht verfügbar.",
+      "no_credits": "Du hast keine Nachrichten mehr.",
+      "too_many_attempts": "Zu viele Versuche. Bitte versuche es später wieder.",
+      "generic": "Das hat nicht geklappt. Bitte versuche es nochmals.",
+      "buy_error": "Der Kauf hat nicht geklappt. Es wurde nichts abgebucht.",
+      "buy_pending": "Der Kauf wird noch bestätigt. Das Guthaben erscheint gleich danach.",
+      "buy_waiting": "Danke! Das Guthaben wird gerade gutgeschrieben. Bitte öffne das Fenster gleich nochmals."
+    }
+  },
   "ghost": {
     "title": "Ghost-Modus",
     "hint": "Du bist in Entdecken unsichtbar. Nur wer von dir Interesse bekommt, kann dich sehen. Deine Matches bleiben.",

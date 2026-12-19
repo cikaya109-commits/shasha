@@ -33,6 +33,8 @@ export type Report = {
   cnt: number;
   reported: Person;
   reporter: { id: string; first_name: string | null };
+  /** Interesse mit Nachricht der gemeldeten an die meldende Person */
+  interest_note?: { text: string; hidden: boolean; at: string } | null;
 };
 export type AdminAction = 'pause' | 'unpause' | 'ban' | 'unban' | 'delete';
 
@@ -154,6 +156,7 @@ export const adminApi = {
   photoQueue: () => rpc<{ id: string; position: number; created_at: string; person: Person }[]>('admin_photo_queue'),
   decidePhoto: (id: string, approve: boolean) => rpc<void>('admin_photo_decide', { p_photo: id, p_approve: approve }),
   setStatus: (id: string, action: AdminAction, note?: string) => rpc<Person>('admin_set_status', { p_user: id, p_action: action, p_note: note ?? null }),
+  hideInterestNote: (from: string, to: string) => rpc<void>('admin_hide_interest_note', { p_from: from, p_to: to }),
   resolve: (reportId: string, action: 'dismiss' | 'pause' | 'ban', note?: string) => rpc<void>('admin_resolve_report', { p_report: reportId, p_action: action, p_note: note ?? null }),
   warn: (id: string, reason: WarnReason, note?: string, reportId?: string) =>
     rpc<Person>('admin_warn', { p_user: id, p_reason: reason, p_note: note?.trim() || null, p_report: reportId ?? null }),

@@ -4,7 +4,7 @@
 // bei RevenueCat abgefragt und dann über apply_subscription / clear_subscription gespeichert.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-import { giftsFrom, pickKey, planFrom, RC_API, refundedGiftOf, sameSecret, userIdsOf } from './logic.ts';
+import { giftsFrom, notesFrom, pickKey, planFrom, RC_API, refundedGiftOf, refundedNoteOf, sameSecret, userIdsOf } from './logic.ts';
 
 const url = Deno.env.get('SUPABASE_URL')!;
 const serviceKey = pickKey(Deno.env.get('SUPABASE_SECRET_KEYS'), Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'))!;
@@ -37,6 +37,22 @@ async function refresh(userId: string): Promise<'gold' | 'none' | 'unknown_user'
     if (error) {
       if (error.message.includes('unknown_user')) return 'unknown_user';
       console.error('gift', error.message);
+      return 'error';
+    }
+  }
+  // Gekaufte Nachrichten-Pakete → Guthaben (gleicher Kauf zählt nur einmal)
+  for (const n of notesFrom(body)) {
+    const { error } = await admin.rpc('record_note_purchase', {
+      p_user: userId,
+      p_transaction: n.transactionId,
+      p_product: n.product,
+      p_store: n.store,
+      p_sandbox: n.sandbox,
+      p_purchased_at: n.purchasedAt,
+    });
+    if (error) {
+      if (error.message.includes('unknown_user')) return 'unknown_user';
+      console.error('note', error.message);
       return 'error';
     }
   }
@@ -95,6 +111,15 @@ Deno.serve(async (req) => {
     const { error } = await admin.rpc('void_gift', { p_transaction: refunded });
     if (error) {
       console.error('void', error.message);
+      return json({ error: 'retry' }, 500);
+    }
+  }
+  // Nachrichten-Paket zurückerstattet → Guthaben abziehen
+  const refundedNote = refundedNoteOf(body);
+  if (refundedNote) {
+    const { error } = await admin.rpc('void_note_purchase', { p_transaction: refundedNote });
+    if (error) {
+      console.error('void note', error.message);
       return json({ error: 'retry' }, 500);
     }
   }

@@ -109,3 +109,32 @@ describe('Gold-Geschenke', () => {
     expect(refundedGiftOf(null)).toBeNull();
   });
 });
+
+describe('RevenueCat: Interesse mit Nachricht', () => {
+  const { notesFrom, giftsFrom, refundedNoteOf, refundedGiftOf } = require('../supabase/functions/revenuecat/logic') as typeof import('../supabase/functions/revenuecat/logic');
+  const NOW = Date.parse('2026-12-20T10:00:00Z');
+  const body = {
+    subscriber: {
+      non_subscriptions: {
+        'ch.unickat.shayra.note.1': [{ id: 'n1', store_transaction_id: '3000001', store: 'app_store' }],
+        'ch.unickat.shayra.note.3': [{ id: 'n3', store: 'play_store', is_sandbox: true }],
+        'ch.unickat.shayra.gift.1m': [{ id: 'g1', store: 'app_store' }],
+      },
+    },
+  };
+  it('liest Nachrichten-Pakete getrennt von Geschenken', () => {
+    expect(notesFrom(body).map((n) => [n.transactionId, n.product, n.sandbox])).toEqual([
+      ['3000001', 'ch.unickat.shayra.note.1', false],
+      ['n3', 'ch.unickat.shayra.note.3', true],
+    ]);
+    expect(giftsFrom(body).map((g) => g.product)).toEqual(['ch.unickat.shayra.gift.1m']);
+  });
+  it('Nachrichten-Paket an «gold» gehängt gibt kein Gold', () => {
+    expect(planFrom({ subscriber: { entitlements: { gold: { product_identifier: 'ch.unickat.shayra.note.3', expires_date: null } } } }, NOW)).toBeNull();
+  });
+  it('erkennt Rückerstattung eines Nachrichten-Pakets', () => {
+    expect(refundedNoteOf({ event: { type: 'CANCELLATION', product_id: 'ch.unickat.shayra.note.3', transaction_id: 'GPA.2' } })).toBe('GPA.2');
+    expect(refundedNoteOf({ event: { type: 'CANCELLATION', product_id: 'ch.unickat.shayra.gift.1m', transaction_id: 'x' } })).toBeNull();
+    expect(refundedGiftOf({ event: { type: 'CANCELLATION', product_id: 'ch.unickat.shayra.note.1', transaction_id: 'x' } })).toBeNull();
+  });
+});

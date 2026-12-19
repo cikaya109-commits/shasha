@@ -912,6 +912,39 @@
       "generic": "Cela n'a pas fonctionné. Réessaie plus tard."
     }
   },
+  "note": {
+    "button": "Intérêt avec message",
+    "title": "Message à {{name}}",
+    "intro": "Écris à {{name}} une phrase courte et polie avec ton intérêt. {{name}} la voit tout en haut, même sans Gold.",
+    "label": "Ton message",
+    "placeholder": "p. ex. Assalamu alaikum, j'aime que la famille compte autant pour toi.",
+    "goldFree": "Avec Gold : 1 message par semaine inclus – encore disponible cette semaine.",
+    "credits": "Il te reste {{n}} message(s).",
+    "goldNext": "Ton message Gold de la semaine est utilisé. Le prochain à partir du {{date}} – ou achète-en d'autres :",
+    "noCredits": "Pour envoyer un message, il te faut du crédit (achat unique, pas un abonnement) :",
+    "send": "Envoyer l'intérêt avec message",
+    "buy1": "1 message",
+    "buy3": "3 messages",
+    "buyHint": "Achat unique dans le store, pas un abonnement. Les messages non utilisés restent disponibles.",
+    "prices": "1 message CHF 1.90 · 3 messages CHF 4.90",
+    "cancel": "Annuler",
+    "received": "{{name}} t'a envoyé un message",
+    "errors": {
+      "note_off": "Les messages sont désactivés pour le moment.",
+      "note_length": "Écris entre 2 et 150 caractères, s'il te plaît.",
+      "note_contact": "Pas de numéros de téléphone, d'e-mails ni de noms de réseaux sociaux. Vous échangez vos coordonnées seulement après un match.",
+      "note_not_allowed": "Ce texte n'est pas autorisé. Reste poli(e) et ne demande pas d'argent.",
+      "note_already": "Tu as déjà envoyé un message à cette personne.",
+      "note_not_needed": "Cette personne a déjà montré de l'intérêt – appuie simplement sur « Intérêt » et vous avez un match.",
+      "not_available": "Cette personne n'est pas disponible pour le moment.",
+      "no_credits": "Tu n'as plus de messages.",
+      "too_many_attempts": "Trop de tentatives. Réessaie plus tard.",
+      "generic": "Cela n'a pas fonctionné. Réessaie.",
+      "buy_error": "L'achat n'a pas fonctionné. Rien n'a été débité.",
+      "buy_pending": "L'achat est encore en cours de confirmation. Le crédit apparaîtra juste après.",
+      "buy_waiting": "Merci ! Le crédit est en cours d'ajout. Rouvre cette fenêtre dans un instant."
+    }
+  },
   "ghost": {
     "title": "Mode fantôme",
     "hint": "Tu es invisible dans Découvrir. Seules les personnes à qui tu montres de l'intérêt peuvent te voir. Tes matchs restent.",

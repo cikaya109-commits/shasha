@@ -284,6 +284,26 @@ function Reports({ setError, onChange }: { setError: (e: string | null) => void;
           </View>
           <Text style={styles.p}>Gemeldet von {r.reporter.first_name ?? '–'}{r.blocked ? ' (hat auch blockiert)' : ''}</Text>
           {r.note ? <Text style={styles.quote}>«{r.note}»</Text> : null}
+          {r.interest_note ? (
+            <View style={{ gap: 6 }}>
+              <Text style={styles.p}>Interesse mit Nachricht an {r.reporter.first_name ?? '–'}{r.interest_note.hidden ? ' (ausgeblendet)' : ''}:</Text>
+              <Text style={styles.quote}>«{r.interest_note.text}»</Text>
+              {!r.interest_note.hidden ? (
+                <SmallButton
+                  label="Nachricht ausblenden"
+                  onPress={async () => {
+                    if (!window.confirm('Diese Nachricht ausblenden? Die Empfängerin sieht sie dann nicht mehr.')) return;
+                    try {
+                      await adminApi.hideInterestNote(r.reported.id, r.reporter.id);
+                      load();
+                    } catch (e) {
+                      setError(adminError(e));
+                    }
+                  }}
+                />
+              ) : null}
+            </View>
+          ) : null}
           <PersonCard person={r.reported} reportId={r.match_id ? r.id : undefined} />
           <View style={styles.buttons}>
             <SmallButton label="Kein Verstoss" onPress={() => resolve(r, 'dismiss')} />

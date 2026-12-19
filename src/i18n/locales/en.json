@@ -912,6 +912,39 @@
       "generic": "That did not work. Please try again later."
     }
   },
+  "note": {
+    "button": "Interest with a message",
+    "title": "Message to {{name}}",
+    "intro": "Write {{name}} a short, polite sentence with your interest. {{name}} sees it at the top, even without Gold.",
+    "label": "Your message",
+    "placeholder": "e.g. Assalamu alaikum, I like that family is so important to you.",
+    "goldFree": "With Gold: 1 message per week included – still free this week.",
+    "credits": "You have {{n}} message(s) left.",
+    "goldNext": "Your Gold message for this week is used. Next one from {{date}} – or buy more:",
+    "noCredits": "To send a message you need credit (one-time purchase, not a subscription):",
+    "send": "Send interest with message",
+    "buy1": "1 message",
+    "buy3": "3 messages",
+    "buyHint": "One-time purchase in the store, not a subscription. Unused messages are kept.",
+    "prices": "1 message CHF 1.90 · 3 messages CHF 4.90",
+    "cancel": "Cancel",
+    "received": "{{name}} sent you a message",
+    "errors": {
+      "note_off": "Messages are switched off at the moment.",
+      "note_length": "Please write 2 to 150 characters.",
+      "note_contact": "Please no phone numbers, e-mails or social media names. You exchange contact details only after a match.",
+      "note_not_allowed": "This text is not allowed. Please stay polite and do not ask for money.",
+      "note_already": "You have already sent this person a message.",
+      "note_not_needed": "This person has already shown interest – just tap “Interest” and you have a match.",
+      "not_available": "This person is not available right now.",
+      "no_credits": "You have no messages left.",
+      "too_many_attempts": "Too many attempts. Please try again later.",
+      "generic": "That did not work. Please try again.",
+      "buy_error": "The purchase did not work. Nothing was charged.",
+      "buy_pending": "The purchase is still being confirmed. The credit will appear right after.",
+      "buy_waiting": "Thank you! The credit is being added. Please open this window again in a moment."
+    }
+  },
   "ghost": {
     "title": "Ghost mode",
     "hint": "You're invisible in Discover. Only people you show interest in can see you. Your matches stay.",

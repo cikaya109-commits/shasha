@@ -912,6 +912,39 @@
       "generic": "Bu işe yaramadı. Lütfen daha sonra tekrar dene."
     }
   },
+  "note": {
+    "button": "Mesajlı ilgi",
+    "title": "{{name}} için mesaj",
+    "intro": "{{name}} için ilginle birlikte kısa ve kibar bir cümle yaz. {{name}} bunu Gold olmadan da en üstte görür.",
+    "label": "Mesajın",
+    "placeholder": "örn. Selamün aleyküm, ailenin senin için bu kadar önemli olması hoşuma gitti.",
+    "goldFree": "Gold ile: haftada 1 mesaj dahil – bu hafta hâlâ ücretsiz.",
+    "credits": "{{n}} mesajın kaldı.",
+    "goldNext": "Bu haftaki Gold mesajın kullanıldı. Sonraki {{date}} itibarıyla – ya da ek satın al:",
+    "noCredits": "Mesaj göndermek için krediye ihtiyacın var (tek seferlik satın alma, abonelik değil):",
+    "send": "Mesajlı ilgi gönder",
+    "buy1": "1 mesaj",
+    "buy3": "3 mesaj",
+    "buyHint": "Mağaza üzerinden tek seferlik satın alma, abonelik değil. Kullanılmayan mesajlar saklanır.",
+    "prices": "1 mesaj 1,90 CHF · 3 mesaj 4,90 CHF",
+    "cancel": "Vazgeç",
+    "received": "{{name}} sana bir mesaj gönderdi",
+    "errors": {
+      "note_off": "Mesajlar şu anda kapalı.",
+      "note_length": "Lütfen 2 ile 150 karakter arasında yaz.",
+      "note_contact": "Lütfen telefon numarası, e-posta veya sosyal medya adı yazma. İletişim bilgilerini ancak eşleşmeden sonra paylaşırsınız.",
+      "note_not_allowed": "Bu metne izin verilmiyor. Lütfen kibar ol ve para isteme.",
+      "note_already": "Bu kişiye zaten bir mesaj gönderdin.",
+      "note_not_needed": "Bu kişi zaten ilgi gösterdi – sadece «İlgi»ye dokun, eşleşirsiniz.",
+      "not_available": "Bu kişi şu anda müsait değil.",
+      "no_credits": "Hiç mesajın kalmadı.",
+      "too_many_attempts": "Çok fazla deneme. Lütfen daha sonra tekrar dene.",
+      "generic": "Bu işe yaramadı. Lütfen tekrar dene.",
+      "buy_error": "Satın alma başarısız oldu. Hiçbir ücret alınmadı.",
+      "buy_pending": "Satın alma hâlâ onaylanıyor. Kredi hemen ardından görünecek.",
+      "buy_waiting": "Teşekkürler! Kredi ekleniyor. Lütfen bu pencereyi birazdan tekrar aç."
+    }
+  },
   "ghost": {
     "title": "Hayalet modu",
     "hint": "Keşfet'te görünmezsin. Yalnızca ilgi gösterdiğin kişiler seni görebilir. Eşleşmelerin kalır.",
