@@ -121,7 +121,7 @@ export default function InvitePage() {
           <View style={[styles.card, { backgroundColor: app.surface, borderColor: app.border }]}>
             <Text style={[styles.label, { color: app.textMuted, textAlign: align }]}>{t('invite.yourCode')}</Text>
             <Text selectable style={[styles.code, { color: app.text }]}>{mine.code}</Text>
-            <PrimaryButton label={t('invite.share')} onPress={share} />
+            <PrimaryButton tone="gender" label={t('invite.share')} onPress={share} />
             <Text style={[styles.small, { color: app.textMuted, textAlign: align }]}>
               {t('invite.count', { n: mine.rewarded_this_year, max: mine.max_per_year })}
             </Text>
@@ -146,7 +146,7 @@ export default function InvitePage() {
                   accessibilityLabel={t('invite.codeLabel')}
                 />
               </Field>
-              <PrimaryButton label={t('invite.confirm')} onPress={onSubmit} loading={busy} disabled={!normalizeInviteCode(code) || busy} />
+              <PrimaryButton tone="gender" label={t('invite.confirm')} onPress={onSubmit} loading={busy} disabled={!normalizeInviteCode(code) || busy} />
               {error ? <ErrorText>{t(`invite.errors.${error}`)}</ErrorText> : null}
             </>
           ) : mine.was_invited ? (

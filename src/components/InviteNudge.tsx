@@ -60,7 +60,7 @@ export function InviteNudge() {
         <View style={[styles.dialog, { backgroundColor: app.surface, direction: rtl ? 'rtl' : 'ltr' }]} accessibilityViewIsModal>
           <Text accessibilityRole="header" style={[styles.title, { color: app.text }]}>{t('invite.nudgeTitle')}</Text>
           <Text style={[styles.text, { color: app.text }]}>{t('invite.nudgeText')}</Text>
-          <PrimaryButton label={t('invite.title')} onPress={invite} />
+          <PrimaryButton tone="gender" label={t('invite.title')} onPress={invite} />
           <LinkButton label={t('invite.later')} onPress={later} />
         </View>
       </View>

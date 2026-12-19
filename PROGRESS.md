@@ -1107,3 +1107,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 | Wer hat mich eingeladen / wen habe ich eingeladen | Privatsphäre | App zeigt nur Anzahl, keine Namen; Tabellen nur für den Server (getestet) |
 | Belohnung von der App ausgelöst | Gold ohne Bedingung | Prüfung nur im Server (check_referral nicht aufrufbar, getestet) |
 | Aktivtage | Datensammlung | Nur Datum, nach 60 Tagen gelöscht, nur für den Hinweis |
+- Nachtrag: Knöpfe «Code teilen», «Code bestätigen» und «Freunde einladen» (Hinweis-Fenster) in dunklem Pink (Frauen) bzw. dunklem Blau (Männer), weisse Schrift (Wunsch der Gründerin). Übrige Hauptknöpfe bleiben gelb (SPEC).

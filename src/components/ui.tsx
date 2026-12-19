@@ -13,22 +13,25 @@ function useAlign() {
   return isRTL(i18n.language as Language) ? 'right' : 'left';
 }
 
-/** Gelber Hauptknopf (SPEC: Gelb für Hauptbuttons). */
-export function PrimaryButton({ label, onPress, disabled, loading }: { label: string; onPress: () => void; disabled?: boolean; loading?: boolean }) {
+/** Gelber Hauptknopf (SPEC: Gelb für Hauptbuttons). tone="gender": dunkles Pink (Frauen) bzw. dunkles Blau (Männer), weisse Schrift. */
+export function PrimaryButton({ label, onPress, disabled, loading, tone = 'yellow' }: { label: string; onPress: () => void; disabled?: boolean; loading?: boolean; tone?: 'yellow' | 'gender' }) {
   const { theme } = useTheme();
   const inactive = disabled || loading;
+  const female = theme.gender === 'female';
+  const bg = tone === 'gender' ? (female ? brand.roseDeep : brand.navy) : brand.yellow;
+  const fg = tone === 'gender' ? brand.white : female ? brand.roseDeep : brand.navy;
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ disabled: !!inactive, busy: !!loading }}
       disabled={inactive}
       onPress={onPress}
-      style={({ pressed }) => [styles.primary, { backgroundColor: brand.yellow, opacity: inactive ? 0.5 : pressed ? 0.85 : 1 }]}
+      style={({ pressed }) => [styles.primary, { backgroundColor: bg, opacity: inactive ? 0.5 : pressed ? 0.85 : 1 }]}
     >
       {loading ? (
-        <ActivityIndicator color={theme.primaryButton.text} />
+        <ActivityIndicator color={tone === 'gender' ? brand.white : theme.primaryButton.text} />
       ) : (
-        <Text style={[styles.primaryText, { color: theme.gender === 'female' ? brand.roseDeep : brand.navy }]}>{label}</Text>
+        <Text style={[styles.primaryText, { color: fg }]}>{label}</Text>
       )}
     </Pressable>
   );
