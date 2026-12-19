@@ -1072,7 +1072,8 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - **App:** `src/app/gift/index.tsx`, `src/app/gift/redeem.tsx`, `src/lib/gift.ts`, Karte auf der Gold-Seite, «Gold-Geschenk aktiv bis …», 7 Sprachen. Solange die Produkte im Store fehlen: Richtpreise, Knopf «Bald buchbar».
 - **Rechtliches:** Nutzungsbedingungen (Gold-Geschenk) und Datenschutz (Gold-Geschenke) DE/EN.
 - Tests: DB 187/187 (2 neue Gold-Geschenk-Tests), App 624/624 (gift, revenuecat). Fingerprints unverändert (iOS 91086b1 = Build 25, Android 5efdc35 = Build 8) → per OTA.
-- **Gründerin, noch zu tun (Schritt für Schritt):** App Store Connect + Play Console je 2 Einmalkauf-Produkte `ch.unickat.shayra.gift.1m` (CHF 19.90) und `ch.unickat.shayra.gift.3m` (CHF 44.90) (Apple: «Verbrauchbar»); RevenueCat: Produkte importieren, **nicht** an «gold» hängen, neues Angebot «gift» mit beiden; Webseite neu veröffentlichen (für den Link).
+- ✅ 19.12.: Produkte angelegt: App Store Connect (2 × Verbrauchbar, DE/EN/AR, Prüfungs-Screenshot 1290×2796; **noch nicht eingereicht – mit der nächsten App-Version zusammen mit den Abos**), Play Console (2 Einmalprodukte, Kaufoption «standard», abwärtskompatibel, 18+), RevenueCat (4 Produkte importiert, nicht an «gold», Angebot «gift» mit gift_1m/gift_3m). Offen: Testkauf, Webseite neu veröffentlichen.
+- (Plan war:) App Store Connect + Play Console je 2 Einmalkauf-Produkte `ch.unickat.shayra.gift.1m` (CHF 19.90) und `ch.unickat.shayra.gift.3m` (CHF 44.90) (Apple: «Verbrauchbar»); RevenueCat: Produkte importieren, **nicht** an «gold» hängen, neues Angebot «gift» mit beiden; Webseite neu veröffentlichen (für den Link).
 
 ### Sicherheits-Check Gold verschenken
 | Problem | Risiko | Lösung |
