@@ -42,5 +42,11 @@ begin
   update public.private_details set mahr_share = true where user_id = w;
   perform tests.as_admin();
   perform tests.expect_eq((select mahr_share from public.private_details where user_id = w), false, 'fremde Zeile unverändert');
+
+  -- Daten-Export der Frau enthält Mahr und Schalter
+  perform tests.as_user(w);
+  update public.private_details set mahr_share = true where user_id = w;
+  perform tests.expect_eq((public.export_my_data()->'private_details'->>'mahr_shown_after_match')::boolean, true, 'Schalter im Daten-Export');
+  perform tests.as_admin();
   execute 'reset role';
 end $$;
