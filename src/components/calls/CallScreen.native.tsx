@@ -33,6 +33,7 @@ import { supabase } from '@/lib/supabase';
 import { brand, fonts } from '@/theme/tokens';
 
 import { useCallSound } from './callSounds.native';
+import { CallingxModule } from '@stream-io/react-native-callingx';
 import { getVideoClient } from './CallLayer.native';
 import { answeredMaxSeconds, answerOnce } from './videoClient.native';
 import type { CallScreenProps } from './CallScreen';
@@ -54,7 +55,7 @@ function leaveScreen() {
  * Anruf auf dem iPhone. Ob der Anruf läuft, endet oder abgelehnt wurde, sagt unsere
  * eigene Datenbank (Tabelle calls, live); Stream überträgt nur Ton und Bild.
  */
-export function CallScreen({ callId, incoming, kind, name, attached = false }: CallScreenProps) {
+export function CallScreen({ callId, incoming, kind, name, attached = false, systemRings = false }: CallScreenProps) {
   const { t } = useTranslation();
   const client = getVideoClient();
   const [phase, setPhase] = useState<Phase>(incoming && !attached ? 'ringing' : 'connecting');
@@ -70,7 +71,7 @@ export function CallScreen({ callId, incoming, kind, name, attached = false }: C
 
   // Klingelton (Angerufene) bzw. Freiton (Anrufer, erst wenn die Anruf-Tonleitung steht)
   const sound = callSound(phase, incoming);
-  useCallSound(sound === 'ringback' && !call ? null : sound, phase === 'ended');
+  useCallSound((sound === 'ringback' && !call) || (sound === 'ring' && systemRings) ? null : sound, phase === 'ended');
 
   const finish = useCallback(
     async (why: EndReason, opts: { reject?: boolean } = {}) => {
@@ -177,6 +178,33 @@ export function CallScreen({ callId, incoming, kind, name, attached = false }: C
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [callId, attached]);
 
+  // Android: Es klingelt bei uns UND in der Handy-Anzeige. Wird dort angenommen oder abgelehnt,
+  // übernimmt dieser Bildschirm (Gespräch) bzw. schliesst sich.
+  useEffect(() => {
+    if (!incoming || attached || !client || !callId) return;
+    const c = client.call('default', callId, { reuseInstance: true });
+    const sub = c.state.callingState$.subscribe((st) => {
+      if (done.current || callRef.current) return;
+      if (st === CallingState.JOINED) {
+        callRef.current = c;
+        const max = answeredMaxSeconds(callId);
+        if (max !== null) setMaxSeconds(max);
+        setPhase('connecting');
+        void ensureCallPermissions(video).then(async (ok) => {
+          if (!ok) return finish('permission');
+          await c.microphone.enable().catch(() => undefined);
+          if (video) await c.camera.enable().catch(() => undefined);
+        });
+        setCall(c);
+      } else if (st === CallingState.LEFT) {
+        finish('declined');
+      }
+    });
+    return () => sub.unsubscribe();
+    // nur einmal beim Öffnen
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [callId, incoming, attached]);
+
   // Android-Zurück-Taste: soll einen Anruf nicht aus Versehen beenden (dafür gibt es «Auflegen»)
   useEffect(() => {
     if (phase === 'ended') return;
@@ -228,6 +256,15 @@ export function CallScreen({ callId, incoming, kind, name, attached = false }: C
 
   const decline = () => {
     if (client && !callRef.current) callRef.current = client.call('default', callId, { reuseInstance: true });
+    // Android: auch die Handy-Anzeige (Benachrichtigung) sofort beenden
+    if (systemRings) {
+      const cid = callRef.current?.cid;
+      try {
+        if (cid && CallingxModule.isCallTracked(cid)) void CallingxModule.endCallWithReason(cid, 'rejected').catch(() => undefined);
+      } catch {
+        // ohne Anzeige
+      }
+    }
     finish('declined', { reject: true });
   };
 

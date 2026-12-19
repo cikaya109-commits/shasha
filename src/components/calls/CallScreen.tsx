@@ -8,7 +8,10 @@ import type { CallKind } from '@/lib/calls';
 import { brand, fonts } from '@/theme/tokens';
 
 /** attached: schon über die iPhone-Anrufanzeige angenommen (Stream ist bereits beigetreten) */
-export type CallScreenProps = { callId: string; incoming: boolean; kind: CallKind; name: string; attached?: boolean };
+export type CallScreenProps = { callId: string; incoming: boolean; kind: CallKind; name: string; attached?: boolean;
+  /** Android: das Handy klingelt schon selbst (Anrufanzeige) → kein zweiter Klingelton */
+  systemRings?: boolean;
+};
 
 /** Web: Anrufe gibt es nur in der iPhone-App */
 export function CallScreen(_: CallScreenProps) {

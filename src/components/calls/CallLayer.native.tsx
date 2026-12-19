@@ -2,7 +2,7 @@ import { type Call, CallingState, StreamVideo, type StreamVideoClient, useCalls 
 import { CallingxModule } from '@stream-io/react-native-callingx';
 import { router } from 'expo-router';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 
 import { useAuth } from '@/lib/auth';
 
@@ -29,13 +29,27 @@ function shownByIphone(call: Call): boolean {
   }
 }
 
-function openCall(call: Call, attached: boolean) {
+function openCall(call: Call, attached: boolean, systemRings = false) {
   const video = !!call.state.settings?.video?.enabled;
   router.push({
     pathname: '/call/[id]',
-    params: { id: call.id, dir: 'in', kind: video ? 'video' : 'audio', name: call.state.createdBy?.name ?? '', att: attached ? '1' : '0' },
+    params: {
+      id: call.id,
+      dir: 'in',
+      kind: video ? 'video' : 'audio',
+      name: call.state.createdBy?.name ?? '',
+      att: attached ? '1' : '0',
+      sys: systemRings ? '1' : '0',
+    },
   });
 }
+
+/**
+ * Android: Die Handy-Anzeige (Benachrichtigung) klingelt. Ist die App offen oder wurde sie durch den
+ * Anruf geöffnet (gesperrter Bildschirm, Vollbild), zeigen wir zusätzlich unseren Bildschirm mit
+ * Annehmen/Ablehnen – sonst gäbe es in der App keinen Knopf zum Annehmen.
+ */
+const ANDROID_IN_APP = Platform.OS === 'android';
 
 function IncomingWatcher() {
   const calls = useCalls();
@@ -46,17 +60,25 @@ function IncomingWatcher() {
     for (const call of calls) {
       if (!call.ringing || call.isCreatedByMe || watched.current.has(call.id)) continue;
       let timer: ReturnType<typeof setTimeout> | null = null;
-      const open = (attached: boolean) => {
+      const open = (attached: boolean, systemRings = false) => {
         if (opened.current.has(call.id)) return;
         opened.current.add(call.id);
-        openCall(call, attached);
+        openCall(call, attached, systemRings);
       };
+      // Android: klingelt es in der Handy-Anzeige und die App ist (jetzt) offen → unser Bildschirm dazu
+      const openOnAndroid = () => {
+        if (ANDROID_IN_APP && AppState.currentState === 'active' && call.state.callingState === CallingState.RINGING && shownByIphone(call)) {
+          open(false, true);
+        }
+      };
+      const appSub = ANDROID_IN_APP ? AppState.addEventListener('change', (s) => s === 'active' && openOnAndroid()) : null;
       const sub = call.state.callingState$.subscribe((st) => {
         if (st === CallingState.JOINING || st === CallingState.JOINED) {
           // auf der iPhone-Anzeige angenommen → unser Bildschirm übernimmt
           if (timer) clearTimeout(timer);
           if (shownByIphone(call)) open(true);
         } else if (st === CallingState.RINGING && !timer) {
+          openOnAndroid();
           timer = setTimeout(() => {
             if (call.state.callingState === CallingState.RINGING && !shownByIphone(call)) open(false);
           }, CALLKIT_GRACE_MS);
@@ -67,6 +89,7 @@ function IncomingWatcher() {
       watched.current.set(call.id, () => {
         if (timer) clearTimeout(timer);
         sub.unsubscribe();
+        appSub?.remove();
       });
     }
   }, [calls]);
