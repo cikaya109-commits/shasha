@@ -1244,7 +1244,7 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Bisherige Anzeige «Profil vollständig» (8 gleiche Schritte, 1 Tipp) ersetzt durch «Profil-Stärke»: Pflichtangaben 40 %, alle Werte-Fragen 15 %, 2. Foto 10 %, ideale/r Partner/in 10 %, Verifizierung 10 %, 3. Foto 5 %, «Über mich» ab 150 Zeichen 5 %, Tazkiya 5 %. Gewicht, Einkommen, Kopftuch zählen bewusst nicht.
 - Unter der Profil-Karte höchstens 3 Tipps mit dem meisten Gewinn («+10 %»), tippen führt direkt hin (Fotos/Texte: Profil-Assistent direkt im richtigen Schritt). Bei 100 %: «Dein Profil ist vollständig ✨».
 - Nur für die Person selbst sichtbar, kein Einfluss auf die Vorschläge, keine Mitteilungen. Nur App (src/lib/completion.ts), kein Server.
-- Tests: Jest 669/669, tsc sauber, Fingerprints unverändert → nur OTA.
+- Tests: Jest 669/669, tsc sauber, Fingerprints unverändert → nur OTA. Auf dem iPhone getestet (Karim 65 % → 2. Foto über den Tipp → 75 %). Karims 2. Foto ist KI-generiert.
 
 ### Sicherheits-Check Profil-Stärke
 | Problem | Risiko | Lösung |
