@@ -647,6 +647,8 @@
     "deniedHint": "Notifications are not allowed on this phone. Please turn them on for shayra in your phone settings.",
     "previewTitle": "Show preview",
     "previewHint": "The name and the start of the message appear in the notification – also on the lock screen. When off, it only says “New message on shayra”.",
+    "dailyTitle": "Daily reminder",
+    "dailyHint": "At 7 pm: “Your suggestions for today are here” – only if you have not opened the app that day. No names or photos.",
     "promptTitle": "Don't miss anything?",
     "promptText": "shayra can let you know when someone returns your interest or writes to you. Without message text – nobody can read along on your lock screen.",
     "enable": "Turn on notifications",

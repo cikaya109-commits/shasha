@@ -647,6 +647,8 @@
     "deniedHint": "Les notifications ne sont pas autorisées sur ce téléphone. Active-les pour shayra dans les réglages du téléphone.",
     "previewTitle": "Afficher un aperçu",
     "previewHint": "Le prénom et le début du message apparaissent dans la notification – aussi sur l'écran verrouillé. Désactivé, seul « Nouveau message sur shayra » s'affiche.",
+    "dailyTitle": "Rappel quotidien",
+    "dailyHint": "À 19 h : « Tes suggestions du jour sont là » – seulement si tu n'as pas encore ouvert l'application ce jour-là. Sans noms ni photos.",
     "promptTitle": "Ne rien manquer ?",
     "promptText": "shayra peut te prévenir quand quelqu'un te rend ton intérêt ou t'écrit. Sans le texte du message – personne ne lit sur ton écran verrouillé.",
     "enable": "Activer les notifications",

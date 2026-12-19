@@ -647,6 +647,8 @@
     "deniedHint": "Notifikasi tidak diizinkan di ponsel ini. Aktifkan untuk shayra di pengaturan ponsel.",
     "previewTitle": "Tampilkan pratinjau",
     "previewHint": "Nama dan awal pesan muncul di notifikasi – juga di layar kunci. Jika dimatikan, hanya tertulis «Pesan baru di shayra».",
+    "dailyTitle": "Pengingat harian",
+    "dailyHint": "Pukul 19.00: «Saran untukmu hari ini sudah ada» – hanya jika kamu belum membuka aplikasi hari itu. Tanpa nama dan foto.",
     "promptTitle": "Jangan lewatkan apa pun",
     "promptText": "shayra bisa memberi tahu saat seseorang membalas ketertarikanmu atau mengirim pesan. Tanpa isi pesan – tidak ada yang bisa membaca di layar kuncimu.",
     "enable": "Aktifkan notifikasi",

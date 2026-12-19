@@ -1108,3 +1108,22 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 | Belohnung von der App ausgelöst | Gold ohne Bedingung | Prüfung nur im Server (check_referral nicht aufrufbar, getestet) |
 | Aktivtage | Datensammlung | Nur Datum, nach 60 Tagen gelöscht, nur für den Hinweis |
 - Nachtrag (korrigiert): Nicht die Knöpfe auf der Einladen-Seite (zurückgestellt auf Gelb), sondern die Kachel «Freunde einladen» im Profil ist ausgefüllt: dunkles Pink (Frauen) bzw. dunkles Blau (Männer), weisse Schrift, Symbol und Pfeil.
+
+## 19.12.2026 – Tägliche Erinnerung (Plan von der Gründerin freigegeben)
+- Benachrichtigung «Deine Vorschläge für heute sind da 🌙» (7 Sprachen, ohne Namen/Fotos), Tippen öffnet Entdecken. Auf gesperrtem Handy verlangt das Handy zuerst Face ID/Code.
+- Um 19 Uhr Ortszeit (profiles.timezone), höchstens 1 pro Tag. Nur wenn: Benachrichtigungen + Schalter «Tägliche Erinnerung» an, Gerät angemeldet, Konto aktiv, Profil fertig, nicht pausiert/gelöscht, heute noch nicht in der App, in den letzten 14 Tagen in der App, und offene (nicht gesperrte) Vorschläge da sind.
+- Server: private.app_last_open (letzter Zeitpunkt, von note_app_open), private.daily_reminder_for / daily_reminder_tick (pg_cron «daily-reminder», Minute 3). push_outbox: match_id darf bei «daily» leer sein. Serverfunktion push Version 28.
+- Schalter ohne neue App-Version: daily_reminder_enabled / daily_reminder_hour / daily_reminder_quiet_days.
+- Profil → Schalter «Tägliche Erinnerung» (Standard an). Datenexport: last_app_open. Datenschutz DE/EN.
+- Tests: DB 191/191, Jest 639/639, tsc sauber, Fingerprints unverändert → nur OTA.
+- Vorgemerkt für den nächsten Build (Freigabe der Gründerin): App-Sperre nur nach ≥24 Std. ohne App-Nutzung (Face ID/Fingerabdruck/Handy-Code, gilt auch beim Öffnen über Benachrichtigungen; ohne Handy-Sperre öffnet die App normal; kein Schalter) + Knopf «Code kopieren».
+
+### Sicherheits-Check Tägliche Erinnerung
+| Problem | Risiko | Lösung |
+|---|---|---|
+| Inhalt auf dem Sperrbildschirm | Andere sehen Namen/Fotos | Nur fester Text, nie Name/Text (Serverfunktion verwirft beides, getestet) |
+| Tippen öffnet die App | Fremde gelangen in die App | Gesperrtes Handy verlangt zuerst Entsperren; App-Sperre nach 24 Std. folgt mit nächstem Build |
+| Gefälschte Aufträge an die Serverfunktion | Spam an Mitglieder | Nur mit geheimem Passwort aus dem Vault; App kann nichts auslösen (getestet) |
+| Ziel-Link manipuliert | App öffnet fremde Seite | App erlaubt nur /discover, /chat/ID, /match/ID (getestet) |
+| Zu viele Nachrichten | Nervt, Abmeldungen | Max. 1 pro Tag, nur ohne heutigen Besuch, Stopp nach 14 Tagen, eigener Schalter, Notschalter |
+| Neue Daten | Datensammlung | Nur letzter Öffnungs-Zeitpunkt; im Export und Datenschutz erklärt |

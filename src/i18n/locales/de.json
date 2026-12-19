@@ -647,6 +647,8 @@
     "deniedHint": "Benachrichtigungen sind auf diesem Handy nicht erlaubt. Bitte in den Handy-Einstellungen bei shayra einschalten.",
     "previewTitle": "Vorschau anzeigen",
     "previewHint": "Name und Anfang der Nachricht erscheinen in der Benachrichtigung – auch auf dem Sperrbildschirm. Ausgeschaltet steht dort nur «Neue Nachricht auf shayra».",
+    "dailyTitle": "Tägliche Erinnerung",
+    "dailyHint": "Um 19 Uhr: «Deine Vorschläge für heute sind da» – nur wenn du an dem Tag noch nicht in der App warst. Ohne Namen und Fotos.",
     "promptTitle": "Nichts verpassen?",
     "promptText": "shayra kann dir Bescheid geben, wenn jemand Interesse zurückgibt oder dir schreibt. Ohne Nachrichtentext – niemand liest auf deinem Sperrbildschirm mit.",
     "enable": "Benachrichtigungen einschalten",

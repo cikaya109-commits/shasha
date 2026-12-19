@@ -24,6 +24,7 @@ export const pushSupported = Platform.OS === 'ios' || Platform.OS === 'android';
 /** Nur bekannte Ziele in der App öffnen (Chat oder Match), nichts anderes. */
 export function safePushUrl(url: unknown): string | null {
   if (typeof url !== 'string') return null;
+  if (url === '/discover') return url; // tägliche Erinnerung
   return new RegExp(`^/(chat|match)/${UUID}$`, 'i').test(url) ? url : null;
 }
 

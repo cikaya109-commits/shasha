@@ -140,3 +140,32 @@ describe('Android-Kanal', () => {
     expect(src).toContain(`channelId: '${PUSH_CHANNEL}'`);
   });
 });
+
+describe('Push: tägliche Erinnerung', () => {
+  it('nur ohne Gespräch, nie mit Name oder Text', () => {
+    expect(parseJob({ recipient: R, match: null, kind: 'daily', name: 'Omar', text: 'Hallo' })).toEqual({ recipient: R, match: null, kind: 'daily', name: null, text: null });
+    expect(parseJob({ recipient: R, kind: 'daily' })).toEqual({ recipient: R, match: null, kind: 'daily', name: null, text: null });
+    expect(parseJob({ recipient: R, match: M, kind: 'daily' })).toBeNull();
+    expect(parseJob({ recipient: R, match: null, kind: 'message' })).toBeNull();
+  });
+  it('öffnet Entdecken, Text in allen Sprachen ohne Namen', () => {
+    for (const l of ['de', 'en', 'fr', 'tr', 'ar', 'ur', 'id'] as const) {
+      const n = buildNotification({ recipient: R, match: null, kind: 'daily', name: null, text: null }, l);
+      expect(n).toEqual({ title: 'shayra.', body: TEXTS[l].daily, url: '/discover' });
+      expect(TEXTS[l].daily.length).toBeGreaterThan(5);
+    }
+  });
+  it('App öffnet /discover, sonst nichts Neues', () => {
+    expect(safePushUrl('/discover')).toBe('/discover');
+    expect(safePushUrl('/discover/x')).toBeNull();
+    expect(safePushUrl('/gold')).toBeNull();
+  });
+  it('Schalter-Texte in allen Sprachen', () => {
+    for (const l of ['de', 'en', 'fr', 'tr', 'ar', 'ur', 'id']) {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const loc = require(`../src/i18n/locales/${l}.json`);
+      expect(loc.push.dailyTitle).toBeTruthy();
+      expect(loc.push.dailyHint).toBeTruthy();
+    }
+  });
+});

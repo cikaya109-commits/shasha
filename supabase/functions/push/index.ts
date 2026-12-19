@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
       sound: 'default',
       priority: 'high',
       channelId: 'messages',
-      threadId: job.match,
+      threadId: job.match ?? 'daily',
       ...(badge === null ? {} : { badge }),
     };
   });

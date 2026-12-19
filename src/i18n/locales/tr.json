@@ -647,6 +647,8 @@
     "deniedHint": "Bu telefonda bildirimlere izin verilmiyor. Lütfen telefon ayarlarından shayra için aç.",
     "previewTitle": "Önizleme göster",
     "previewHint": "Ad ve mesajın başı bildirimde görünür – kilit ekranında da. Kapalıyken yalnızca «shayra'da yeni mesaj» yazar.",
+    "dailyTitle": "Günlük hatırlatma",
+    "dailyHint": "Saat 19:00'da: «Bugünkü önerilerin hazır» – yalnızca o gün uygulamayı henüz açmadıysan. İsim ve fotoğraf olmadan.",
     "promptTitle": "Hiçbir şeyi kaçırma",
     "promptText": "Biri ilgine karşılık verdiğinde ya da sana yazdığında shayra sana haber verebilir. Mesaj metni olmadan – kilit ekranında kimse okuyamaz.",
     "enable": "Bildirimleri aç",

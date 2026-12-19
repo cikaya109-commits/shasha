@@ -87,15 +87,16 @@ export default function Profile() {
     setSavingCalls(false);
   };
   // Benachrichtigungen: Schalter im Profil (gilt für alle Geräte). Einschalten fragt bei Bedarf das Handy.
-  const [push, setPush] = useState<{ enabled?: boolean; preview?: boolean }>({});
+  const [push, setPush] = useState<{ enabled?: boolean; preview?: boolean; daily?: boolean }>({});
   const [savingPush, setSavingPush] = useState(false);
   const [pushDenied, setPushDenied] = useState(false);
   const pushOn = push.enabled ?? profile?.push_enabled ?? true;
   const previewOn = push.preview ?? profile?.push_preview ?? false;
-  const savePush = async (patch: { push_enabled?: boolean; push_preview?: boolean }) => {
+  const dailyOn = push.daily ?? profile?.daily_reminder ?? true;
+  const savePush = async (patch: { push_enabled?: boolean; push_preview?: boolean; daily_reminder?: boolean }) => {
     if (!profile) return;
     setSavingPush(true);
-    setPush((p) => ({ enabled: patch.push_enabled ?? p.enabled, preview: patch.push_preview ?? p.preview }));
+    setPush((p) => ({ enabled: patch.push_enabled ?? p.enabled, preview: patch.push_preview ?? p.preview, daily: patch.daily_reminder ?? p.daily }));
     const ok = (await saveProfile(profile.id, profile.gender, patch)) === 'ok';
     if (!ok) setPush({});
     else await refreshProfile();
@@ -264,6 +265,14 @@ export default function Profile() {
               hint={t('push.previewHint')}
               value={pushOn && previewOn}
               onChange={(v) => savePush({ push_preview: v })}
+              disabled={savingPush || !pushOn}
+            />
+            <SwitchRow
+              grouped
+              title={t('push.dailyTitle')}
+              hint={t('push.dailyHint')}
+              value={pushOn && dailyOn}
+              onChange={(v) => savePush({ daily_reminder: v })}
               disabled={savingPush || !pushOn}
             />
           </>
