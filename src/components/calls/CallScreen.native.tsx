@@ -35,6 +35,7 @@ import { brand, fonts } from '@/theme/tokens';
 import { useCallSound } from './callSounds.native';
 import { CallingxModule } from '@stream-io/react-native-callingx';
 import { getVideoClient } from './CallLayer.native';
+import { lockscreenCallEnded, lockscreenCallStarted } from './lockscreenGuard.native';
 import { answeredMaxSeconds, answerOnce } from './videoClient.native';
 import type { CallScreenProps } from './CallScreen';
 
@@ -93,9 +94,11 @@ export function CallScreen({ callId, incoming, kind, name, attached = false, sys
       await endCall(callId);
       setTimeout(() => {
         if (mounted.current) leaveScreen();
+        // Android: Anruf vorbei → nicht mehr über dem Sperrbildschirm (gesperrt → zurück zur PIN)
+        lockscreenCallEnded(`screen:${callId}`, systemRings);
       }, why === 'ended' ? 900 : 1800);
     },
-    [callId, incoming],
+    [callId, incoming, systemRings],
   );
 
   // Unsere Datenbank sagt, wenn die andere Seite auflegt, ablehnt oder nicht abnimmt.
@@ -218,6 +221,11 @@ export function CallScreen({ callId, incoming, kind, name, attached = false, sys
     const timer = setTimeout(() => finish('noAnswer'), (RING_SECONDS + 5) * 1000);
     return () => clearTimeout(timer);
   }, [phase, finish]);
+
+  // Android: während dieses Anrufs darf die App über dem Sperrbildschirm erscheinen
+  useEffect(() => {
+    lockscreenCallStarted(`screen:${callId}`);
+  }, [callId]);
 
   // Fenster geschlossen (z. B. Wischen zurück): sauber auflegen
   useEffect(

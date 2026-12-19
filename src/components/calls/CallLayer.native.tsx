@@ -6,6 +6,7 @@ import { AppState, Platform } from 'react-native';
 
 import { useAuth } from '@/lib/auth';
 
+import { lockscreenCallEnded, lockscreenCallStarted, lockscreenClearIfIdle } from './lockscreenGuard.native';
 import { connectVideoClient, disconnectVideoClient, getVideoClient } from './videoClient.native';
 
 /**
@@ -78,16 +79,20 @@ function IncomingWatcher() {
           if (timer) clearTimeout(timer);
           if (shownByIphone(call)) open(true);
         } else if (st === CallingState.RINGING && !timer) {
+          // Android: nur jetzt (Anruf klingelt) darf die App über dem Sperrbildschirm erscheinen
+          lockscreenCallStarted(`ring:${call.cid}`);
           openOnAndroid();
           timer = setTimeout(() => {
             if (call.state.callingState === CallingState.RINGING && !shownByIphone(call)) open(false);
           }, CALLKIT_GRACE_MS);
         } else if (st === CallingState.LEFT || st === CallingState.IDLE) {
           if (timer) clearTimeout(timer);
+          lockscreenCallEnded(`ring:${call.cid}`);
         }
       });
       watched.current.set(call.id, () => {
         if (timer) clearTimeout(timer);
+        lockscreenCallEnded(`ring:${call.cid}`);
         sub.unsubscribe();
         appSub?.remove();
       });
@@ -122,6 +127,8 @@ export function CallLayer({ children }: { children: ReactNode }) {
     // Neues Match o. Ä.: beim Zurückkehren in die App erneut versuchen
     const sub = AppState.addEventListener('change', (s) => {
       if (s === 'active') connect();
+      // Android: Bildschirm aus / App weg und kein Anruf → beim Einschalten kommt der Sperrbildschirm (PIN)
+      else if (s === 'background') lockscreenClearIfIdle();
     });
     return () => {
       cancelled = true;
