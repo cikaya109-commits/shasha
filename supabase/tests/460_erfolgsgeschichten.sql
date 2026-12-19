@@ -12,6 +12,7 @@ declare a  uuid := tests.complete_user('41791004601', 'male');
         adm uuid := gen_random_uuid();
 begin
   perform tests.as_admin();
+  delete from private.success_stories;   -- vorhandene (Test-)Geschichten nur innerhalb dieses Tests ausblenden
   insert into private.admin_emails (email) values ('admin-story@example.com');
   insert into auth.users (id, email, email_confirmed_at, aud, role) values (adm, 'admin-story@example.com', now(), 'authenticated', 'authenticated');
   update public.profiles set first_name = 'Karim' where id = a;

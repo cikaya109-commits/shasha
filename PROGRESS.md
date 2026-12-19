@@ -1252,3 +1252,15 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 | Druck, sensible Angaben zu machen | Privatsphäre | Gewicht, Einkommen, Kopftuch zählen nicht |
 | Andere sehen die Zahl | Bewertung von Menschen | Nur auf der eigenen Profilseite, kein Server-Feld |
 | Einfluss auf Vorschläge | Unfaire Reihenfolge | Rein in der App berechnet, keine Änderung an der Reihenfolge |
+
+## 19.12.2026 – Vertrauens-Bonus bei den Vorschlägen (von der Gründerin freigegeben)
+- Verifizierte Profile (Ausweis + Selfie) bekommen in der Vorschlags-Reihenfolge +10 Punkte (Werte-Match 0–100 bleibt das Wichtigste, Zufall 0–20, neu +10). Kein Bonus für Gold, Fotos oder Profil-Stärke.
+- app_config «verified_bonus» (10; 0 = aus). Migration 20270101190000_vertrauens_bonus.sql (live), Test 470. Nur Server, kein App-Update.
+- Test 460 blendet vorhandene Geschichten nur im Test aus (Tests laufen auf der echten Datenbank mit Rollback).
+- Tests: DB 199/199.
+
+### Sicherheits-Check Vertrauens-Bonus
+| Problem | Risiko | Lösung |
+|---|---|---|
+| Bezahlter Vorteil | Unseriös | Bonus nur für Verifizierung, nie für Gold (getestet) |
+| Bonus zu stark | Schlechte Vorschläge | Klein (+10), Werte-Match zählt mehr; ohne Update änderbar/abschaltbar |
