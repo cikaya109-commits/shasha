@@ -660,7 +660,9 @@
     "channel": "Nachrichten und Matches",
     "callChannel": "Anrufe",
     "eidTitle": "Eid-Grüsse",
-    "eidHint": "Am ersten Eid-Tag am Morgen ein Gruss von shayra."
+    "eidHint": "Am ersten Eid-Tag am Morgen ein Gruss von shayra.",
+    "comebackTitle": "Erinnerung nach längerer Pause",
+    "comebackHint": "Warst du 14 Tage nicht in der App, erinnern wir dich höchstens einmal im Monat an neue Vorschläge. Ohne Namen und Fotos."
   },
   "tazkiya": {
     "relations": {

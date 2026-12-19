@@ -660,7 +660,9 @@
     "channel": "Mesajlar ve eşleşmeler",
     "callChannel": "Aramalar",
     "eidTitle": "Bayram tebriği",
-    "eidHint": "Bayramın ilk günü sabah shayra.'dan bir tebrik."
+    "eidHint": "Bayramın ilk günü sabah shayra.'dan bir tebrik.",
+    "comebackTitle": "Uzun aradan sonra hatırlatma",
+    "comebackHint": "14 gün uygulamaya girmediysen, yeni önerileri ayda en fazla bir kez hatırlatırız. İsim ve fotoğraf olmadan."
   },
   "tazkiya": {
     "relations": {

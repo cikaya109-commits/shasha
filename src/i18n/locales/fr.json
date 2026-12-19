@@ -660,7 +660,9 @@
     "channel": "Messages et matchs",
     "callChannel": "Appels",
     "eidTitle": "Vœux de l'Aïd",
-    "eidHint": "Un message de shayra. le matin du premier jour de l'Aïd."
+    "eidHint": "Un message de shayra. le matin du premier jour de l'Aïd.",
+    "comebackTitle": "Rappel après une longue absence",
+    "comebackHint": "Si tu n’as pas ouvert l’app depuis 14 jours, nous te rappelons les nouvelles suggestions au plus une fois par mois. Sans noms ni photos."
   },
   "tazkiya": {
     "relations": {

@@ -217,3 +217,13 @@ describe('Push: Erfolgsgeschichte', () => {
     expect(safePushUrl(`/story/${M}`)).toBe(`/story/${M}`);
   });
 });
+
+describe('Push: Zurückholen', () => {
+  it('ohne Namen und Gespräch, öffnet Entdecken', () => {
+    for (const l of ['de', 'en', 'fr', 'tr', 'ar', 'ur', 'id'] as const) {
+      expect(buildNotification({ recipient: R, match: null, kind: 'comeback', name: null, text: null }, l)).toEqual({ title: 'shayra.', body: TEXTS[l].comeback, url: '/discover' });
+    }
+    expect(parseJob({ recipient: R, match: M, kind: 'comeback' })).toBeNull();
+    expect(parseJob({ recipient: R, match: null, kind: 'comeback', name: 'Omar' })?.name).toBeNull();
+  });
+});

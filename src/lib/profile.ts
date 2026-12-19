@@ -44,6 +44,7 @@ export type Profile = {
   /** Tägliche Erinnerung «Deine Vorschläge für heute sind da» (Standard an) */
   daily_reminder?: boolean;
   eid_greeting?: boolean;
+  comeback_reminder?: boolean;
   /** Selbst gewählte Pause: unsichtbar für alle, keine neuen Vorschläge, Chats bleiben */
   is_paused: boolean;
   /** Löschung beantragt (null = normal) */
@@ -118,7 +119,7 @@ export function cleanForGender(patch: ProfilePatch, gender: Gender): ProfilePatc
 }
 
 const COLUMNS =
-  'id, gender, first_name, nationality, country, city, city_id, job, education, height_cm, weight_kg, marital_status, children, marriage_timing, relocate, languages, about, ideal_partner, cover, income_range, show_photos_unblurred, read_receipts, calls_allowed, push_enabled, push_preview, daily_reminder, eid_greeting, is_paused, deletion_requested_at, last_chance, last_chance_seen_at, review_paused_at, verified_level';
+  'id, gender, first_name, nationality, country, city, city_id, job, education, height_cm, weight_kg, marital_status, children, marriage_timing, relocate, languages, about, ideal_partner, cover, income_range, show_photos_unblurred, read_receipts, calls_allowed, push_enabled, push_preview, daily_reminder, eid_greeting, comeback_reminder, is_paused, deletion_requested_at, last_chance, last_chance_seen_at, review_paused_at, verified_level';
 
 export async function loadMyProfile(userId: string): Promise<Profile | null> {
   if (!supabase) return null;

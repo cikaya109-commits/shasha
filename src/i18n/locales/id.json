@@ -660,7 +660,9 @@
     "channel": "Pesan dan match",
     "callChannel": "Panggilan",
     "eidTitle": "Ucapan Hari Raya",
-    "eidHint": "Ucapan dari shayra. pada pagi hari pertama Hari Raya."
+    "eidHint": "Ucapan dari shayra. pada pagi hari pertama Hari Raya.",
+    "comebackTitle": "Pengingat setelah lama tidak aktif",
+    "comebackHint": "Jika kamu tidak membuka aplikasi selama 14 hari, kami mengingatkanmu tentang saran baru paling banyak sebulan sekali. Tanpa nama dan foto."
   },
   "tazkiya": {
     "relations": {

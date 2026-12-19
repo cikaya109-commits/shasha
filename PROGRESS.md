@@ -1264,3 +1264,17 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 |---|---|---|
 | Bezahlter Vorteil | Unseriös | Bonus nur für Verifizierung, nie für Gold (getestet) |
 | Bonus zu stark | Schlechte Vorschläge | Klein (+10), Werte-Match zählt mehr; ohne Update änderbar/abschaltbar |
+
+## 19.12.2026 – Zurückholen (von der Gründerin freigegeben)
+- Wer 14 Tage oder länger nicht in der App war, bekommt um 19 Uhr Ortszeit «Schön, dass es dich gibt 🌙 Es warten neue Vorschläge auf dich» (öffnet Entdecken). Höchstens 1 pro 30 Tage, nach 90 Tagen ohne Besuch nie mehr (max. 3), nur mit offenen Vorschlägen, nicht bei Pause/Sperre/Löschung. Ohne Namen/Fotos.
+- Schalter Profil → «Erinnerung nach längerer Pause» (profiles.comeback_reminder), Notschalter comeback_enabled, Tage in app_config (comeback_after_days/every_days/stop_days). Cron 'comeback' '11 * * * *'. Push-Funktion Version 33.
+- Datenschutz DE/EN ergänzt. Entscheid: Rechtstexte gehen erst kurz vor der Veröffentlichung gesammelt an den Anwalt.
+- Tests: DB 200/200, Jest 670/670, tsc sauber, Fingerprints unverändert → nur OTA.
+
+### Sicherheits-Check Zurückholen
+| Problem | Risiko | Lösung |
+|---|---|---|
+| Zu viele Mitteilungen | Belästigung, Abmeldung | Max. 1 pro 30 Tage, max. 3 insgesamt, abschaltbar, Notschalter (getestet) |
+| Leeres Versprechen | Vertrauen | Nur wenn es wirklich offene Vorschläge gibt (getestet) |
+| Name auf Sperrbildschirm | Privatsphäre | Ohne Name/Gespräch (Server + Push-Funktion, getestet) |
+| Pausierte/gesperrte Konten | Ungewollter Kontakt | Ausgeschlossen (getestet) |

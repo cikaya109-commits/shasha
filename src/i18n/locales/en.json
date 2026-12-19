@@ -660,7 +660,9 @@
     "channel": "Messages and matches",
     "callChannel": "Calls",
     "eidTitle": "Eid greetings",
-    "eidHint": "A greeting from shayra. on the morning of the first day of Eid."
+    "eidHint": "A greeting from shayra. on the morning of the first day of Eid.",
+    "comebackTitle": "Reminder after a longer break",
+    "comebackHint": "If you haven't opened the app for 14 days, we remind you of new suggestions at most once a month. No names or photos."
   },
   "tazkiya": {
     "relations": {
