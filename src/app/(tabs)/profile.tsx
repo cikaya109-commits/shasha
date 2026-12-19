@@ -5,7 +5,7 @@ import { Text } from '@/components/AppText';
 import { useTranslation } from 'react-i18next';
 
 import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
-import { AwardIcon, ChevronIcon, EyeIcon, FamilyIcon, HeartIcon, ShieldIcon } from '@/components/icons';
+import { AwardIcon, ChevronIcon, EyeIcon, FamilyIcon, HeartIcon, InviteIcon, ShieldIcon } from '@/components/icons';
 import { ErrorText, LinkButton, SwitchGroup, SwitchRow } from '@/components/ui';
 import { isRTL, LANGUAGE_NAMES, LANGUAGES, type Language } from '@/i18n/languages';
 import { completion } from '@/lib/completion';
@@ -313,6 +313,7 @@ export default function Profile() {
         {tile('endorse', <FamilyIcon color={app.accent} size={20} />, t('profile.tileEndorse'), () => router.push('/endorsements'))}
         {tile('verify', <ShieldIcon color={app.accent} size={20} />, t('profile.tileVerify'), () => router.push('/verify'))}
         {tile('gold', <AwardIcon color={brand.gold} size={20} />, t('profile.tileGold'), () => router.push('/gold'))}
+        {tile('invite', <InviteIcon color={app.accent} size={20} />, t('profile.tileInvite'), () => router.push('/invite'))}
       </View>
 
       {/* Rechtliches, Daten und Konto stehen auf der Startseite – hier nur der Weg dorthin */}

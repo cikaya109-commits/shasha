@@ -282,6 +282,7 @@
     "tileEndorse": "Rekomendasi",
     "tileVerify": "Verifikasi",
     "tileGold": "shayra. Gold",
+    "tileInvite": "Undang teman",
     "tips": {
       "photo": "Tips: Unggah foto – tanpa foto kamu jarang disarankan.",
       "photos3": "Tips: Dengan 3 foto kamu mendapat jauh lebih banyak minat.",
@@ -873,6 +874,40 @@
       "gift_test_only": "Kode ini dari pembelian uji coba dan hanya berlaku untuk akun uji.",
       "too_many_attempts": "Terlalu banyak percobaan. Silakan tunggu satu jam.",
       "generic": "Itu tidak berhasil. Silakan coba lagi."
+    }
+  },
+  "invite": {
+    "title": "Undang teman",
+    "intro": "Undang teman-temanmu ke shayra. Untuk setiap orang baru yang melengkapi profilnya dan memiliki foto yang disetujui, kamu mendapat {{days}} hari shayra. Gold sebagai hadiah – maksimal {{max}} kali setahun.",
+    "yourCode": "Kode undanganmu",
+    "share": "Bagikan kode",
+    "shareText": "Assalamu'alaikum! Saya memakai shayra. – aplikasi untuk mencari pasangan hidup dengan serius. Unduh dan setelah mendaftar, masukkan kode saya di Profil → Undang teman: {{code}}\n{{link}}",
+    "count": "Hadiah dalam 12 bulan terakhir: {{n}} dari {{max}}",
+    "rules": "Hanya nomor telepon baru yang dihitung. Orang yang diundang memasukkan kode dalam 7 hari setelah mendaftar dan tidak mendapat apa pun untuk itu. Kamu hanya melihat jumlahnya, bukan nama.",
+    "wereInvited": "Apakah seseorang mengundangmu?",
+    "enterIntro": "Masukkan kode orang yang merekomendasikan shayra. kepadamu (hanya dalam 7 hari setelah mendaftar). Kamu tidak mendapat apa pun – ini ucapan terima kasih untuk orang tersebut.",
+    "codeLabel": "Kode orang yang mengundangmu",
+    "confirm": "Konfirmasi kode",
+    "thanks": "Terima kasih! Kode sudah disimpan.",
+    "wasInvited": "Kamu diundang. Senang kamu bergabung.",
+    "nudgeTitle": "Kamu suka shayra.?",
+    "nudgeText": "Kalau begitu, undang teman-temanmu. Untuk setiap orang baru dengan profil lengkap, kamu mendapat 7 hari shayra. Gold sebagai hadiah.",
+    "later": "Nanti",
+    "webTitle": "Undangan ke shayra.",
+    "webIntro": "Seseorang mengundangmu ke shayra. – aplikasi untuk mencari pasangan hidup dengan serius. Ini kode undangannya:",
+    "webSteps": "1. Unduh shayra. dari App Store atau Google Play.\n2. Daftar dengan nomor teleponmu dan lengkapi profilmu.\n3. Dalam 7 hari, masukkan kode di Profil → Undang teman.",
+    "openApp": "Buka di aplikasi",
+    "signInFirst": "Daftar dulu dan lengkapi profilmu. Setelah itu, masukkan kode di Profil → Undang teman (dalam 7 hari).",
+    "toStart": "Ke pendaftaran",
+    "errors": {
+      "invite_off": "Undangan sedang dinonaktifkan.",
+      "invite_invalid": "Kode ini tidak ada. Silakan periksa kembali.",
+      "invite_own": "Kamu tidak bisa memakai kode ini.",
+      "invite_already": "Kamu sudah memasukkan kode.",
+      "invite_too_late": "Kode hanya bisa dimasukkan dalam 7 hari setelah mendaftar.",
+      "invite_not_new": "Nomor telepon ini sudah pernah terdaftar di shayra. Kode hanya berlaku untuk nomor baru.",
+      "too_many_attempts": "Terlalu banyak percobaan. Silakan coba lagi dalam satu jam.",
+      "generic": "Tidak berhasil. Silakan coba lagi nanti."
     }
   },
   "ghost": {

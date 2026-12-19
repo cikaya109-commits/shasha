@@ -3,6 +3,7 @@ import { Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
 
 import { ChatIcon, CompassIcon, PersonIcon } from '@/components/icons';
+import { InviteNudge } from '@/components/InviteNudge';
 import { PushPrompt } from '@/components/PushPrompt';
 import { useAuth } from '@/lib/auth';
 import { badgeLabel } from '@/lib/inbox';
@@ -31,6 +32,7 @@ export default function TabsLayout() {
   return (
     <>
       <PushPrompt />
+      <InviteNudge />
       <Tabs
         screenOptions={{
           headerShown: false,

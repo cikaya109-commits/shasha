@@ -201,3 +201,11 @@ export const SpeakerIcon = (p: IconProps) => (
     <Path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
   </Base>
 );
+
+/** Person mit Plus (Freunde einladen) */
+export const InviteIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Circle cx="10" cy="8" r="4" />
+    <Path d="M3 21c0-3.9 3.1-7 7-7 1.6 0 3 .5 4.2 1.4M19 14v6M16 17h6" />
+  </Base>
+);

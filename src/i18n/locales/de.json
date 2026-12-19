@@ -282,6 +282,7 @@
     "tileEndorse": "Empfehlungen",
     "tileVerify": "Verifizierung",
     "tileGold": "shayra. Gold",
+    "tileInvite": "Freunde einladen",
     "tips": {
       "photo": "Tipp: Lade ein Foto hoch – ohne Foto wirst du kaum vorgeschlagen.",
       "photos3": "Tipp: Mit 3 Fotos bekommst du deutlich mehr Interesse.",
@@ -873,6 +874,40 @@
       "gift_test_only": "Dieser Code stammt aus einem Testkauf und gilt nur für Testkonten.",
       "too_many_attempts": "Zu viele Versuche. Bitte warte eine Stunde.",
       "generic": "Das hat nicht geklappt. Bitte versuche es noch einmal."
+    }
+  },
+  "invite": {
+    "title": "Freunde einladen",
+    "intro": "Lade Freundinnen und Freunde zu shayra. ein. Für jede neue Person, die ihr Profil fertig ausfüllt und ein freigegebenes Foto hat, bekommst du {{days}} Tage shayra. Gold geschenkt – höchstens {{max}}-mal im Jahr.",
+    "yourCode": "Dein Einladungs-Code",
+    "share": "Code teilen",
+    "shareText": "Assalamu alaikum! Ich nutze shayra. – die App für die ernsthafte Suche nach einem Ehepartner. Lade sie herunter und gib nach der Anmeldung unter Profil → Freunde einladen meinen Code ein: {{code}}\n{{link}}",
+    "count": "Belohnungen in den letzten 12 Monaten: {{n}} von {{max}}",
+    "rules": "Es zählen nur neue Handynummern. Die eingeladene Person gibt den Code in den ersten 7 Tagen nach der Anmeldung ein und bekommt dafür nichts freigeschaltet. Du siehst nur die Anzahl, keine Namen.",
+    "wereInvited": "Hat dich jemand eingeladen?",
+    "enterIntro": "Gib hier den Code der Person ein, die dir shayra. empfohlen hat (nur in den ersten 7 Tagen nach deiner Anmeldung). Du bekommst dafür nichts – es ist ein Dankeschön an diese Person.",
+    "codeLabel": "Code der einladenden Person",
+    "confirm": "Code bestätigen",
+    "thanks": "Danke! Der Code ist gespeichert.",
+    "wasInvited": "Du wurdest eingeladen. Schön, dass du dabei bist.",
+    "nudgeTitle": "Gefällt dir shayra.?",
+    "nudgeText": "Dann lade Freundinnen und Freunde ein. Für jede neue Person mit fertigem Profil bekommst du 7 Tage shayra. Gold geschenkt.",
+    "later": "Später",
+    "webTitle": "Einladung zu shayra.",
+    "webIntro": "Jemand lädt dich zu shayra. ein – der App für die ernsthafte Suche nach einem Ehepartner. Das ist der Einladungs-Code:",
+    "webSteps": "1. Lade shayra. im App Store oder bei Google Play herunter.\n2. Melde dich mit deiner Handynummer an und fülle dein Profil aus.\n3. Gib den Code in den ersten 7 Tagen unter Profil → Freunde einladen ein.",
+    "openApp": "In der App öffnen",
+    "signInFirst": "Melde dich zuerst an und fülle dein Profil aus. Danach gibst du den Code unter Profil → Freunde einladen ein (in den ersten 7 Tagen).",
+    "toStart": "Zur Anmeldung",
+    "errors": {
+      "invite_off": "Einladungen sind gerade ausgeschaltet.",
+      "invite_invalid": "Diesen Code gibt es nicht. Bitte prüfe ihn.",
+      "invite_own": "Diesen Code kannst du nicht verwenden.",
+      "invite_already": "Du hast schon einen Code eingegeben.",
+      "invite_too_late": "Den Code kann man nur in den ersten 7 Tagen nach der Anmeldung eingeben.",
+      "invite_not_new": "Diese Handynummer war schon einmal bei shayra. Ein Code zählt nur für neue Nummern.",
+      "too_many_attempts": "Zu viele Versuche. Bitte versuche es in einer Stunde wieder.",
+      "generic": "Das hat nicht geklappt. Bitte versuche es später nochmals."
     }
   },
   "ghost": {

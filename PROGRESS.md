@@ -1087,3 +1087,23 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 | Code im Daten-Export | Export-Datei könnte offene Codes verraten | Export enthält Geschenke ohne Codes. |
 - 19.12.: Testkauf auf Android (Jenna, Lizenztester) ✔ → Code auf dem Server (play_store, Testkauf), Einlösen ✔. Danach verbessert (OTA veröffentlicht): eingefügte ganze Nachricht → nur der Code im Feld; Gold-Seite trennt «Gold verschenken» (Karte mit Knopf) und «Hast du selbst einen Geschenk-Code bekommen? → Geschenk einlösen»; keine Querverweise mehr auf den beiden Seiten. Vorgemerkt für den nächsten Build: Knopf «Code kopieren» (braucht expo-clipboard). ✅ Webseite neu veröffentlicht (19.12., shasha.expo.app, Link …/gift/redeem).
 - Vor dem Start (nach Apple-Vertrag für bezahlte Apps / zweites Geschäftskonto): auf dem iPhone (TestFlight, Sandbox-Konto) Gold-Abo **und** Gold-Geschenk testweise kaufen; bis dahin zeigt das iPhone bei beiden «Bald buchbar» (gewollt).
+
+## 19.12.2026 – Freunde einladen (Plan von der Gründerin freigegeben)
+- Jede Person hat einen eigenen Code (XXXX-XXXX) unter Profil → «Freunde einladen», mit Teilen-Knopf und Link …/invite#CODE (Webseite zeigt Code + Schritte, noindex).
+- Belohnt wird nur, wer einlädt: 7 Tage Gold (hinten angehängt), sobald die neue Person ein fertiges Profil und ein freigegebenes Foto hat. Höchstens 5 in 12 Monaten (danach «capped», ohne Belohnung). Die eingeladene Person bekommt nichts (Apple-Regel 3.2.2).
+- Code-Eingabe nur in den ersten 7 Tagen nach Anmeldung, nur einmal, nur neue Handynummern (Fingerabdruck jeder Nummer bleibt gespeichert, auch nach Löschen). Selbst/gegenseitig einladen geht nicht.
+- Hinweis-Fenster «Gefällt dir shayra.?»: frühestens 7 Tage nach Anmeldung, an mind. 3 Tagen aktiv, ohne Gold/Abo, noch nie erfolgreich eingeladen; höchstens 2-mal (zweites Mal ≥14 Tage später); nach «Freunde einladen» nie wieder. Keine Push.
+- Schalter ohne neue App-Version: app_config invite_enabled / invite_reward_days / invite_max_per_year.
+- Stündlich (referral-tick): offene Einladungen nachprüfen, nach 60 Tagen verfallen, Aktivtage älter als 60 Tage löschen.
+- Datenexport ergänzt (Code, Anzahl, eingeladen worden, Aktivtage, Hinweis). AGB + Datenschutz DE/EN ergänzt. 7 Sprachen.
+- Tests: DB 190/190, Jest 635/635, tsc sauber. Fingerprints unverändert (iOS 91086b…, Android 5efdc3…) → nur OTA + Webseite.
+
+### Sicherheits-Check Freunde einladen
+| Problem | Risiko | Lösung |
+|---|---|---|
+| Codes erraten | Fremde Codes durchprobieren | 10 Versuche/Stunde; Fehler kommen als Antwort zurück, damit der Zähler nicht zurückgedreht wird (getestet) |
+| Scheinkonten für Gratis-Gold | Missbrauch | Nur neue, bestätigte Handynummern; Belohnung erst nach fertigem Profil + von uns freigegebenem Foto; max. 5/Jahr; AGB: Missbrauch → Verlust/Sperre |
+| Konto löschen und neu anmelden | Gleiche Nummer zählt doppelt | Nicht umkehrbarer Fingerabdruck der Nummer bleibt (Datenschutz erklärt das) |
+| Wer hat mich eingeladen / wen habe ich eingeladen | Privatsphäre | App zeigt nur Anzahl, keine Namen; Tabellen nur für den Server (getestet) |
+| Belohnung von der App ausgelöst | Gold ohne Bedingung | Prüfung nur im Server (check_referral nicht aufrufbar, getestet) |
+| Aktivtage | Datensammlung | Nur Datum, nach 60 Tagen gelöscht, nur für den Hinweis |

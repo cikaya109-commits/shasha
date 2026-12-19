@@ -282,6 +282,7 @@
     "tileEndorse": "Endorsements",
     "tileVerify": "Verification",
     "tileGold": "shayra. Gold",
+    "tileInvite": "Invite friends",
     "tips": {
       "photo": "Tip: Upload a photo – without one you will rarely be suggested.",
       "photos3": "Tip: With 3 photos you get much more interest.",
@@ -873,6 +874,40 @@
       "gift_test_only": "This code comes from a test purchase and only works for test accounts.",
       "too_many_attempts": "Too many attempts. Please wait an hour.",
       "generic": "That didn't work. Please try again."
+    }
+  },
+  "invite": {
+    "title": "Invite friends",
+    "intro": "Invite your friends to shayra. For every new person who completes their profile and has an approved photo, you get {{days}} days of shayra. Gold as a gift – up to {{max}} times a year.",
+    "yourCode": "Your invite code",
+    "share": "Share code",
+    "shareText": "Assalamu alaikum! I use shayra. – the app for a serious search for a spouse. Download it and, after signing up, enter my code under Profile → Invite friends: {{code}}\n{{link}}",
+    "count": "Rewards in the last 12 months: {{n}} of {{max}}",
+    "rules": "Only new phone numbers count. The invited person enters the code within 7 days of signing up and gets nothing unlocked for it. You only see the number, never names.",
+    "wereInvited": "Did someone invite you?",
+    "enterIntro": "Enter the code of the person who recommended shayra. to you (only within 7 days of signing up). You get nothing for it – it is a thank-you to that person.",
+    "codeLabel": "Code of the person who invited you",
+    "confirm": "Confirm code",
+    "thanks": "Thank you! The code has been saved.",
+    "wasInvited": "You were invited. We're glad you're here.",
+    "nudgeTitle": "Do you like shayra.?",
+    "nudgeText": "Then invite your friends. For every new person with a completed profile, you get 7 days of shayra. Gold as a gift.",
+    "later": "Later",
+    "webTitle": "Invitation to shayra.",
+    "webIntro": "Someone is inviting you to shayra. – the app for a serious search for a spouse. This is the invite code:",
+    "webSteps": "1. Download shayra. from the App Store or Google Play.\n2. Sign up with your phone number and complete your profile.\n3. Within 7 days, enter the code under Profile → Invite friends.",
+    "openApp": "Open in the app",
+    "signInFirst": "Please sign up first and complete your profile. Then enter the code under Profile → Invite friends (within 7 days).",
+    "toStart": "Go to sign-up",
+    "errors": {
+      "invite_off": "Invitations are switched off at the moment.",
+      "invite_invalid": "This code does not exist. Please check it.",
+      "invite_own": "You cannot use this code.",
+      "invite_already": "You have already entered a code.",
+      "invite_too_late": "The code can only be entered within 7 days of signing up.",
+      "invite_not_new": "This phone number has been on shayra. before. A code only counts for new numbers.",
+      "too_many_attempts": "Too many attempts. Please try again in an hour.",
+      "generic": "That did not work. Please try again later."
     }
   },
   "ghost": {

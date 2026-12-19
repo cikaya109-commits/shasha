@@ -282,6 +282,7 @@
     "tileEndorse": "Recommandations",
     "tileVerify": "Vérification",
     "tileGold": "shayra. Gold",
+    "tileInvite": "Inviter des amis",
     "tips": {
       "photo": "Astuce : ajoute une photo – sans photo, tu seras rarement proposé·e.",
       "photos3": "Astuce : avec 3 photos, tu reçois beaucoup plus d'intérêt.",
@@ -873,6 +874,40 @@
       "gift_test_only": "Ce code provient d'un achat test et ne vaut que pour les comptes test.",
       "too_many_attempts": "Trop d'essais. Attends une heure.",
       "generic": "Ça n'a pas marché. Réessaie."
+    }
+  },
+  "invite": {
+    "title": "Inviter des amis",
+    "intro": "Invite tes amies et amis sur shayra. Pour chaque nouvelle personne qui complète son profil et a une photo validée, tu reçois {{days}} jours de shayra. Gold en cadeau – jusqu'à {{max}} fois par an.",
+    "yourCode": "Ton code d'invitation",
+    "share": "Partager le code",
+    "shareText": "Assalamu alaikum ! J'utilise shayra. – l'application pour une recherche sérieuse d'un conjoint. Télécharge-la et, après l'inscription, saisis mon code sous Profil → Inviter des amis : {{code}}\n{{link}}",
+    "count": "Récompenses des 12 derniers mois : {{n}} sur {{max}}",
+    "rules": "Seuls les nouveaux numéros de téléphone comptent. La personne invitée saisit le code dans les 7 jours suivant son inscription et ne reçoit rien en échange. Tu vois seulement le nombre, jamais de noms.",
+    "wereInvited": "Quelqu'un t'a invité(e) ?",
+    "enterIntro": "Saisis ici le code de la personne qui t'a recommandé shayra. (uniquement dans les 7 jours suivant ton inscription). Tu ne reçois rien en échange – c'est un remerciement pour cette personne.",
+    "codeLabel": "Code de la personne qui t'a invité(e)",
+    "confirm": "Confirmer le code",
+    "thanks": "Merci ! Le code est enregistré.",
+    "wasInvited": "Tu as été invité(e). Nous sommes heureux de t'accueillir.",
+    "nudgeTitle": "Tu aimes shayra. ?",
+    "nudgeText": "Alors invite tes amies et amis. Pour chaque nouvelle personne avec un profil complet, tu reçois 7 jours de shayra. Gold en cadeau.",
+    "later": "Plus tard",
+    "webTitle": "Invitation à shayra.",
+    "webIntro": "Quelqu'un t'invite sur shayra. – l'application pour une recherche sérieuse d'un conjoint. Voici le code d'invitation :",
+    "webSteps": "1. Télécharge shayra. sur l'App Store ou Google Play.\n2. Inscris-toi avec ton numéro de téléphone et complète ton profil.\n3. Dans les 7 jours, saisis le code sous Profil → Inviter des amis.",
+    "openApp": "Ouvrir dans l'application",
+    "signInFirst": "Inscris-toi d'abord et complète ton profil. Ensuite, saisis le code sous Profil → Inviter des amis (dans les 7 jours).",
+    "toStart": "Vers l'inscription",
+    "errors": {
+      "invite_off": "Les invitations sont désactivées pour le moment.",
+      "invite_invalid": "Ce code n'existe pas. Vérifie-le, s'il te plaît.",
+      "invite_own": "Tu ne peux pas utiliser ce code.",
+      "invite_already": "Tu as déjà saisi un code.",
+      "invite_too_late": "Le code ne peut être saisi que dans les 7 jours suivant l'inscription.",
+      "invite_not_new": "Ce numéro de téléphone a déjà été utilisé sur shayra. Un code ne compte que pour les nouveaux numéros.",
+      "too_many_attempts": "Trop de tentatives. Réessaie dans une heure.",
+      "generic": "Cela n'a pas fonctionné. Réessaie plus tard."
     }
   },
   "ghost": {

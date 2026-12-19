@@ -282,6 +282,7 @@
     "tileEndorse": "Tavsiyeler",
     "tileVerify": "Doğrulama",
     "tileGold": "shayra. Gold",
+    "tileInvite": "Arkadaşlarını davet et",
     "tips": {
       "photo": "İpucu: Bir fotoğraf yükle – fotoğrafsız nadiren önerilirsin.",
       "photos3": "İpucu: 3 fotoğrafla çok daha fazla ilgi görürsün.",
@@ -873,6 +874,40 @@
       "gift_test_only": "Bu kod bir test satın almasından geliyor ve yalnızca test hesapları için geçerli.",
       "too_many_attempts": "Çok fazla deneme. Lütfen bir saat bekle.",
       "generic": "Olmadı. Lütfen tekrar dene."
+    }
+  },
+  "invite": {
+    "title": "Arkadaşlarını davet et",
+    "intro": "Arkadaşlarını shayra.'ya davet et. Profilini tamamlayan ve onaylı bir fotoğrafı olan her yeni kişi için {{days}} gün shayra. Gold hediye kazanırsın – yılda en fazla {{max}} kez.",
+    "yourCode": "Davet kodun",
+    "share": "Kodu paylaş",
+    "shareText": "Selamün aleyküm! shayra. kullanıyorum – ciddi bir eş arayışı için uygulama. İndir ve kayıttan sonra Profil → Arkadaşlarını davet et bölümüne kodumu gir: {{code}}\n{{link}}",
+    "count": "Son 12 aydaki ödüller: {{max}} üzerinden {{n}}",
+    "rules": "Yalnızca yeni telefon numaraları sayılır. Davet edilen kişi kodu kayıttan sonraki 7 gün içinde girer ve bunun için hiçbir şey kazanmaz. Sadece sayıyı görürsün, isimleri değil.",
+    "wereInvited": "Seni biri davet etti mi?",
+    "enterIntro": "shayra.'yı sana öneren kişinin kodunu buraya gir (yalnızca kayıttan sonraki 7 gün içinde). Bunun için hiçbir şey almazsın – bu, o kişiye bir teşekkürdür.",
+    "codeLabel": "Seni davet eden kişinin kodu",
+    "confirm": "Kodu onayla",
+    "thanks": "Teşekkürler! Kod kaydedildi.",
+    "wasInvited": "Davet edildin. Aramızda olmana sevindik.",
+    "nudgeTitle": "shayra.'yı beğendin mi?",
+    "nudgeText": "O zaman arkadaşlarını davet et. Profilini tamamlayan her yeni kişi için 7 gün shayra. Gold hediye kazanırsın.",
+    "later": "Sonra",
+    "webTitle": "shayra. daveti",
+    "webIntro": "Biri seni shayra.'ya davet ediyor – ciddi bir eş arayışı için uygulama. Davet kodu:",
+    "webSteps": "1. shayra.'yı App Store'dan veya Google Play'den indir.\n2. Telefon numaranla kaydol ve profilini tamamla.\n3. 7 gün içinde kodu Profil → Arkadaşlarını davet et bölümüne gir.",
+    "openApp": "Uygulamada aç",
+    "signInFirst": "Önce kaydol ve profilini tamamla. Sonra kodu Profil → Arkadaşlarını davet et bölümüne gir (7 gün içinde).",
+    "toStart": "Kayda git",
+    "errors": {
+      "invite_off": "Davetler şu anda kapalı.",
+      "invite_invalid": "Bu kod mevcut değil. Lütfen kontrol et.",
+      "invite_own": "Bu kodu kullanamazsın.",
+      "invite_already": "Zaten bir kod girdin.",
+      "invite_too_late": "Kod yalnızca kayıttan sonraki 7 gün içinde girilebilir.",
+      "invite_not_new": "Bu telefon numarası daha önce shayra.'da kullanıldı. Kod yalnızca yeni numaralar için geçerlidir.",
+      "too_many_attempts": "Çok fazla deneme. Lütfen bir saat sonra tekrar dene.",
+      "generic": "Bu işe yaramadı. Lütfen daha sonra tekrar dene."
     }
   },
   "ghost": {
