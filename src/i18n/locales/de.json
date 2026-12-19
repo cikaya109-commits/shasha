@@ -1453,5 +1453,40 @@
       "too_many_attempts": "Zu viele Versuche. Bitte morgen nochmal.",
       "generic": "Das hat nicht geklappt. Bitte nochmal versuchen."
     }
+  },
+  "companion": {
+    "switchTitle": "Hinweise im Chat",
+    "switchHint": "Kleine Tipps je nach Phase eures Kennenlernens. Ohne Mitteilungen aufs Handy.",
+    "later": "Später",
+    "ok": "Verstanden",
+    "starter": {
+      "title": "Eine Frage für euer Gespräch",
+      "text": "Ihr schreibt euch schon ein paar Tage. Eine neue Frage bringt oft schöne Antworten.",
+      "action": "Frage nehmen"
+    },
+    "wali": {
+      "title": "Möchtest du deinen Wali dabeihaben?",
+      "text": "Dein Wali kann eure Gespräche lesen, ohne zu schreiben. Das gibt Sicherheit und zeigt, dass es dir ernst ist.",
+      "action": "Wali einladen"
+    },
+    "call": {
+      "title": "Zeit für einen ersten Anruf?",
+      "text": "Eine Stimme sagt oft mehr als viele Nachrichten. Ruf {{name}} direkt hier an, ohne deine Nummer zu zeigen.",
+      "action": "Anrufen"
+    },
+    "nikah": {
+      "title": "Fragen vor der Nikah",
+      "text": "Ihr kennt euch jetzt zwei Wochen. Die wichtigen Themen in Ruhe zu besprechen hilft euch bei eurer Entscheidung.",
+      "action": "Fragen ansehen"
+    },
+    "family": {
+      "title": "Ein Treffen mit der Familie",
+      "text": "Wenn ihr euch treffen möchtet: am besten an einem öffentlichen Ort und mit Familie oder Wali. Sag jemandem Bescheid, wo du bist, und teile keine Adresse zu früh."
+    },
+    "story": {
+      "title": "Habt ihr euch gefunden?",
+      "text": "Wenn aus euch etwas geworden ist, könnt ihr anderen Mut machen. Eure Geschichte erscheint nur, wenn ihr beide zustimmt.",
+      "action": "Geschichte teilen"
+    }
   }
 }

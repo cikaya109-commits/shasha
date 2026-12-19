@@ -1453,5 +1453,40 @@
       "too_many_attempts": "Çok fazla deneme. Lütfen yarın tekrar dene.",
       "generic": "Olmadı. Lütfen tekrar dene."
     }
+  },
+  "companion": {
+    "switchTitle": "Sohbette ipuçları",
+    "switchHint": "Tanışmanızın aşamasına göre küçük ipuçları. Telefona bildirim gelmez.",
+    "later": "Sonra",
+    "ok": "Anladım",
+    "starter": {
+      "title": "Sohbetiniz için bir soru",
+      "text": "Birkaç gündür yazışıyorsunuz. Yeni bir soru çoğu zaman güzel cevaplar getirir.",
+      "action": "Soruyu al"
+    },
+    "wali": {
+      "title": "Velinin yanında olmasını ister misin?",
+      "text": "Velin yazmadan sohbetlerini okuyabilir. Bu güven verir ve ciddi olduğunu gösterir.",
+      "action": "Veliyi davet et"
+    },
+    "call": {
+      "title": "İlk arama zamanı mı?",
+      "text": "Bir ses çoğu zaman birçok mesajdan fazlasını anlatır. {{name}} ile numaranı göstermeden doğrudan buradan konuş.",
+      "action": "Ara"
+    },
+    "nikah": {
+      "title": "Nikahtan önce sorular",
+      "text": "İki haftadır tanışıyorsunuz. Önemli konuları sakince konuşmak karar vermenize yardımcı olur.",
+      "action": "Sorulara bak"
+    },
+    "family": {
+      "title": "Aileyle bir buluşma",
+      "text": "Buluşmak isterseniz: en iyisi halka açık bir yerde, aile veya veli ile. Nerede olduğunu birine söyle ve adresini çok erken paylaşma."
+    },
+    "story": {
+      "title": "Birbirinizi buldunuz mu?",
+      "text": "Aranızda güzel bir şey olduysa başkalarına umut verebilirsiniz. Hikâyeniz yalnızca ikiniz de onaylarsanız görünür.",
+      "action": "Hikâyeyi paylaş"
+    }
   }
 }

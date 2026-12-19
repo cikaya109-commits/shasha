@@ -1283,3 +1283,18 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Hauptfunktion «Sonstiger» (ehrlich: Partnersuche, Anrufe nur Zusatz), Vorab-Gewährung nein → auf neueren Android-Handys erscheint ein Anruf bei gesperrtem Bildschirm als Mitteilung mit Klingeln statt Vollbild. Gespeichert.
 - «App zur Überprüfung senden» ist noch grau: erst die Schritte für die erste Veröffentlichung im Play-Dashboard erledigen («Release erstellen und veröffentlichen»). → Vor dem Start, zusammen mit allen Angaben (Store-Einträge DE/EN/AR, Einstufung, Zielgruppe 18+, Datenschutz, Werbung, Datensicherheit, Händlerstatus, Kategorie Dating).
 - Dashboard (20.12.): kein Pflicht-Test mit 12 Testern nötig. Offen nur: Länder/Regionen auswählen, Produktions-Release erstellen → Vorschau → zur Überprüfung senden → veröffentlichen.
+
+## 20.12.2026 – Begleitung im Chat (von der Gründerin freigegeben)
+- Höchstens eine kleine ruhige Karte im Chat, passend zum Alter des Matches; jeder Schritt hat ein Zeitfenster (nicht nachgeholt):
+  Tag 3 Gesprächsfrage (mind. 3 Nachrichten, «Frage nehmen» setzt sie ins Textfeld) · Tag 7 Wali einladen (nur Frau, ohne aktiven Wali) · Tag 10 Anrufen (beide erlauben Anrufe, noch kein Gespräch) · Tag 14 Fragen vor der Nikah · Tag 21 Treffen mit Familie an öffentlichem Ort + Sicherheitstipp (nur «Verstanden») · Tag 30 Erfolgsgeschichte (nur ohne bestehende).
+- Ab Tag 7 nur, wenn beide in den letzten 7 Tagen geschrieben haben. «Ansehen»/«Später» blendet die Karte für immer aus (pro Person). Nie gleichzeitig mit den Sicherheits-Tipps. Keine Handy-Mitteilungen.
+- Server: get_companion_step / dismiss_companion_step, private.companion_seen (nur Schritt + Zeit), Schalter Profil → «Hinweise im Chat» (profiles.companion_hints), Notschalter companion_enabled. Datenauskunft enthält «companion_hints_seen». Texte 7 Sprachen, Datenschutz DE/EN.
+- Tests: DB 201/201, Jest 675/675, tsc sauber, Fingerprints unverändert → nur OTA. Testdaten: Match Karim↔Elif auf 14 Tage zurückgesetzt + 1 Demo-Nachricht von Elif (wird mit den Testdaten gelöscht).
+
+### Sicherheits-Check Begleitung
+| Problem | Risiko | Lösung |
+|---|---|---|
+| Server liest Chats | Privatsphäre | Nur Anzahl/Zeitpunkt der Nachrichten, nie Inhalte; gespeichert nur gesehene Schritte |
+| Fremde fragen Hinweise ab | Rückschlüsse auf Matches | Nur Beteiligte, nur angemeldet, Tabelle privat (getestet) |
+| Zu aufdringlich | Nutzer genervt | Max. 1 Karte, jede nur einmal, abschaltbar, Notschalter (getestet) |
+| Treffen-Tipp falsch verstanden | Sicherheit | Öffentlicher Ort, Familie/Wali, Adresse nicht zu früh teilen |

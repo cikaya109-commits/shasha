@@ -1453,5 +1453,40 @@
       "too_many_attempts": "Terlalu banyak percobaan. Silakan coba lagi besok.",
       "generic": "Tidak berhasil. Silakan coba lagi."
     }
+  },
+  "companion": {
+    "switchTitle": "Tips di chat",
+    "switchHint": "Tips kecil sesuai tahap perkenalan kalian. Tanpa notifikasi di ponsel.",
+    "later": "Nanti",
+    "ok": "Mengerti",
+    "starter": {
+      "title": "Satu pertanyaan untuk obrolan kalian",
+      "text": "Kalian sudah saling menulis beberapa hari. Pertanyaan baru sering membawa jawaban yang indah.",
+      "action": "Pakai pertanyaan"
+    },
+    "wali": {
+      "title": "Ingin walimu ikut serta?",
+      "text": "Walimu dapat membaca percakapanmu tanpa menulis. Ini memberi rasa aman dan menunjukkan kesungguhanmu.",
+      "action": "Undang wali"
+    },
+    "call": {
+      "title": "Saatnya panggilan pertama?",
+      "text": "Suara sering berkata lebih banyak daripada banyak pesan. Telepon {{name}} langsung di sini tanpa menunjukkan nomormu.",
+      "action": "Telepon"
+    },
+    "nikah": {
+      "title": "Pertanyaan sebelum nikah",
+      "text": "Kalian sudah saling kenal dua minggu. Membicarakan hal-hal penting dengan tenang membantu kalian memutuskan.",
+      "action": "Lihat pertanyaan"
+    },
+    "family": {
+      "title": "Bertemu bersama keluarga",
+      "text": "Jika ingin bertemu: sebaiknya di tempat umum dan bersama keluarga atau wali. Beri tahu seseorang di mana kamu berada, dan jangan bagikan alamat terlalu cepat."
+    },
+    "story": {
+      "title": "Sudah menemukan satu sama lain?",
+      "text": "Jika sesuatu yang indah terjadi, kalian bisa memberi harapan bagi orang lain. Kisah kalian hanya tampil jika kalian berdua setuju.",
+      "action": "Bagikan kisah"
+    }
   }
 }

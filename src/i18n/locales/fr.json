@@ -1453,5 +1453,40 @@
       "too_many_attempts": "Trop de tentatives. Réessaie demain.",
       "generic": "Cela n’a pas fonctionné. Réessaie."
     }
+  },
+  "companion": {
+    "switchTitle": "Conseils dans le chat",
+    "switchHint": "De petits conseils selon l’étape de votre rencontre. Sans notification sur le téléphone.",
+    "later": "Plus tard",
+    "ok": "Compris",
+    "starter": {
+      "title": "Une question pour votre conversation",
+      "text": "Vous vous écrivez depuis quelques jours. Une nouvelle question apporte souvent de belles réponses.",
+      "action": "Prendre la question"
+    },
+    "wali": {
+      "title": "Veux-tu que ton wali soit présent ?",
+      "text": "Ton wali peut lire vos conversations sans écrire. Cela rassure et montre que tu es sérieuse.",
+      "action": "Inviter le wali"
+    },
+    "call": {
+      "title": "Le moment d’un premier appel ?",
+      "text": "Une voix en dit souvent plus que beaucoup de messages. Appelle {{name}} directement ici, sans montrer ton numéro.",
+      "action": "Appeler"
+    },
+    "nikah": {
+      "title": "Questions avant le nikah",
+      "text": "Vous vous connaissez depuis deux semaines. Parler calmement des sujets importants vous aide à décider.",
+      "action": "Voir les questions"
+    },
+    "family": {
+      "title": "Une rencontre avec la famille",
+      "text": "Si vous voulez vous rencontrer : de préférence dans un lieu public et avec la famille ou le wali. Dis à quelqu’un où tu es et ne partage pas ton adresse trop tôt."
+    },
+    "story": {
+      "title": "Vous vous êtes trouvés ?",
+      "text": "Si quelque chose de beau en est né, vous pouvez donner de l’espoir aux autres. Votre histoire n’apparaît que si vous êtes d’accord tous les deux.",
+      "action": "Partager l’histoire"
+    }
   }
 }

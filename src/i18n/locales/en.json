@@ -1453,5 +1453,40 @@
       "too_many_attempts": "Too many attempts. Please try again tomorrow.",
       "generic": "That didn't work. Please try again."
     }
+  },
+  "companion": {
+    "switchTitle": "Tips in chat",
+    "switchHint": "Small tips for each stage of getting to know each other. No notifications on your phone.",
+    "later": "Later",
+    "ok": "Got it",
+    "starter": {
+      "title": "A question for your conversation",
+      "text": "You have been writing for a few days. A new question often brings lovely answers.",
+      "action": "Use question"
+    },
+    "wali": {
+      "title": "Would you like your wali to join?",
+      "text": "Your wali can read your conversations without writing. It gives safety and shows that you are serious.",
+      "action": "Invite wali"
+    },
+    "call": {
+      "title": "Time for a first call?",
+      "text": "A voice often says more than many messages. Call {{name}} right here without showing your number.",
+      "action": "Call"
+    },
+    "nikah": {
+      "title": "Questions before nikah",
+      "text": "You have known each other for two weeks. Talking calmly about the important topics helps you decide.",
+      "action": "See questions"
+    },
+    "family": {
+      "title": "Meeting with family",
+      "text": "If you want to meet: best in a public place and with family or your wali. Tell someone where you are, and do not share your address too early."
+    },
+    "story": {
+      "title": "Have you found each other?",
+      "text": "If something beautiful came of it, you can give others hope. Your story only appears if you both agree.",
+      "action": "Share story"
+    }
   }
 }

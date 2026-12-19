@@ -35,6 +35,8 @@ import { useFeatures } from '@/lib/features';
 import { bothDone, loadNikah } from '@/lib/nikah';
 import { loadScreenshotEvents, useCaptureBlock, useScreenshotNotice, type ScreenshotEvent } from '@/lib/screenshots';
 import { pickStarters } from '@/lib/starters';
+import { companionAction, type CompanionStep, dismissCompanionStep, loadCompanionStep } from '@/lib/companion';
+import { CompanionCard } from '@/components/CompanionCard';
 import {
   dayKey,
   getPartnerRead,
@@ -410,6 +412,18 @@ export default function Chat() {
       if (features.nikah_guide && matchId) loadNikah(matchId).then((st) => setNikahDone(st ? bothDone(st) : null));
     }, [features.nikah_guide, matchId]),
   );
+  // Begleitung: höchstens eine ruhige Karte (Server entscheidet, welche)
+  const [companion, setCompanion] = useState<CompanionStep | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      if (!matchId) return;
+      let alive = true;
+      loadCompanionStep(matchId).then((s) => alive && setCompanion(s));
+      return () => {
+        alive = false;
+      };
+    }, [matchId]),
+  );
 
   if (loading) return null;
   if (!registered) return <Redirect href="/" />;
@@ -525,6 +539,36 @@ export default function Chat() {
   const dateText = (iso: string) => new Date(iso).toLocaleDateString(lang, { day: 'numeric', month: 'long' });
   const left = MESSAGE_MAX - draft.length;
 
+  // Begleitung: nicht gleichzeitig mit den Sicherheits-Tipps; Schritte ohne passende Funktion auslassen
+  const companionShown =
+    companion && canWrite && !showTips &&
+    !(companion === 'call' && !CALLS_SUPPORTED) && !(companion === 'nikah' && !features.nikah_guide);
+  const closeCompanion = (step: CompanionStep) => {
+    setCompanion(null);
+    dismissCompanionStep(matchId, step);
+  };
+  const openCompanion = (step: CompanionStep) => {
+    const action = companionAction(step);
+    closeCompanion(step);
+    if (action.kind === 'draft') {
+      const k = starters[starters.length - 1];
+      if (k) setDraft(t(`chat.starters.${k}`, ctx).slice(0, MESSAGE_MAX));
+    } else if (action.kind === 'call') call('audio');
+    else if (action.kind === 'route') {
+      if (action.pathname === '/guardians') router.push('/guardians');
+      else router.push({ pathname: action.pathname, params: { id: matchId } });
+    }
+  };
+  const companionCard =
+    companionShown && companion ? (
+      <CompanionCard
+        step={companion}
+        name={match?.first_name ?? ''}
+        onOpen={companionAction(companion).kind === 'none' ? null : () => openCompanion(companion)}
+        onLater={() => closeCompanion(companion)}
+      />
+    ) : null;
+
   return (
     <View style={[styles.root, { direction: rtl ? 'rtl' : 'ltr' }]}>
       <StatusBar style="dark" />
@@ -610,6 +654,7 @@ export default function Chat() {
                   </Pressable>
                 </View>
               ) : null}
+              {companionCard}
               {partnerTyping && canWrite ? (
                 <TypingBubble
                   label={t('chat.typing', { ...aboutOther(gender), name: match?.first_name ?? '' })}
