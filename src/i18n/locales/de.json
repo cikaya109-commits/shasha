@@ -277,7 +277,7 @@
     "goldBanner": "Sieh, wer Interesse zeigt, und nutze alle Filter",
     "goldActive": "Gold ist aktiv – danke!",
     "notVerified": "Noch nicht verifiziert",
-    "complete": "Profil vollständig",
+    "complete": "Profil-Stärke",
     "protectTitle": "Fotos schützen",
     "protectHint": "Fotos erst nach gegenseitigem Interesse scharf zeigen",
     "language": "Sprache",
@@ -287,17 +287,18 @@
     "tileGold": "shayra. Gold",
     "tileInvite": "Freunde einladen",
     "tips": {
-      "photo": "Tipp: Lade ein Foto hoch – ohne Foto wirst du kaum vorgeschlagen.",
-      "photos3": "Tipp: Mit 3 Fotos bekommst du deutlich mehr Interesse.",
-      "about": "Tipp: Schreib ein paar Sätze über dich.",
-      "ideal": "Tipp: Beschreibe, wen du suchst.",
-      "values3": "Tipp: Beantworte 3 Werte-Fragen – Profile mit Werte-Match erhalten deutlich mehr Interesse.",
-      "valuesAll": "Tipp: Beantworte alle Werte-Fragen für einen genaueren Werte-Match.",
-      "verified": "Tipp: Verifiziere dich mit Ausweis und Selfie – das schafft Vertrauen.",
-      "endorsement": "Tipp: Bitte eine Vertrauensperson um eine Empfehlung (Tazkiya)."
+      "values": "Beantworte alle Werte-Fragen – für einen genauen Werte-Match.",
+      "photo2": "Füge ein zweites Foto hinzu.",
+      "ideal": "Beschreibe, wen du suchst.",
+      "verified": "Verifiziere dich mit Ausweis und Selfie – das schafft Vertrauen.",
+      "photo3": "Füge ein drittes Foto hinzu.",
+      "aboutLong": "Erzähl etwas mehr über dich (ab 150 Zeichen).",
+      "endorsement": "Bitte eine Vertrauensperson um eine Empfehlung (Tazkiya)."
     },
     "legalAndAccount": "Rechtliches, Daten & Konto",
-    "legalAndAccountHint": "Datenschutz, Glaubensangaben, deine Daten und Konto löschen findest du auf der Startseite."
+    "legalAndAccountHint": "Datenschutz, Glaubensangaben, deine Daten und Konto löschen findest du auf der Startseite.",
+    "strengthTips": "So wird dein Profil stärker",
+    "strengthDone": "Dein Profil ist vollständig ✨"
   },
   "meta": {
     "locale": "de-CH"

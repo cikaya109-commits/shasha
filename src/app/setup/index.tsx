@@ -1,4 +1,4 @@
-import { Redirect, router } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/AppText';
@@ -66,7 +66,12 @@ function Wizard({ profile }: { profile: Profile }) {
   const ctx = aboutMe(g);
   const lang = i18n.language;
 
-  const [step, setStep] = useState(1);
+  // Aus einem Tipp der Profil-Stärke direkt zum passenden Schritt (nur beim Bearbeiten)
+  const { step: startStep } = useLocalSearchParams<{ step?: string }>();
+  const [step, setStep] = useState(() => {
+    const n = Number(startStep);
+    return complete && Number.isInteger(n) && n >= 1 && n <= STEPS ? n : 1;
+  });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [picker, setPicker] = useState<'nationality' | 'country' | 'city' | null>(null);

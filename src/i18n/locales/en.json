@@ -277,7 +277,7 @@
     "goldBanner": "See who is interested and use all filters",
     "goldActive": "Gold is active – thank you!",
     "notVerified": "Not verified yet",
-    "complete": "Profile complete",
+    "complete": "Profile strength",
     "protectTitle": "Protect photos",
     "protectHint": "Show photos clearly only after mutual interest",
     "language": "Language",
@@ -287,17 +287,18 @@
     "tileGold": "shayra. Gold",
     "tileInvite": "Invite friends",
     "tips": {
-      "photo": "Tip: Upload a photo – without one you will rarely be suggested.",
-      "photos3": "Tip: With 3 photos you get much more interest.",
-      "about": "Tip: Write a few sentences about yourself.",
-      "ideal": "Tip: Describe who you are looking for.",
-      "values3": "Tip: Answer 3 values questions – profiles with a values match get much more interest.",
-      "valuesAll": "Tip: Answer all values questions for a more accurate match.",
-      "verified": "Tip: Verify yourself with ID and selfie – it builds trust.",
-      "endorsement": "Tip: Ask someone you trust for an endorsement (Tazkiya)."
+      "values": "Answer all values questions – for an accurate values match.",
+      "photo2": "Add a second photo.",
+      "ideal": "Describe who you are looking for.",
+      "verified": "Verify yourself with ID and selfie – it builds trust.",
+      "photo3": "Add a third photo.",
+      "aboutLong": "Tell a little more about yourself (150+ characters).",
+      "endorsement": "Ask a trusted person for an endorsement (Tazkiya)."
     },
     "legalAndAccount": "Legal, data & account",
-    "legalAndAccountHint": "Privacy, faith information, your data and account deletion are on the start page."
+    "legalAndAccountHint": "Privacy, faith information, your data and account deletion are on the start page.",
+    "strengthTips": "How to make your profile stronger",
+    "strengthDone": "Your profile is complete ✨"
   },
   "meta": {
     "locale": "en"

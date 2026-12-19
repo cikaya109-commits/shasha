@@ -8,7 +8,7 @@ import { AppScreen, PlaceholderCard } from '@/components/AppScreen';
 import { AwardIcon, ChevronIcon, EyeIcon, FamilyIcon, HeartIcon, InviteIcon, ShieldIcon } from '@/components/icons';
 import { ErrorText, LinkButton, SwitchGroup, SwitchRow } from '@/components/ui';
 import { isRTL, LANGUAGE_NAMES, LANGUAGES, type Language } from '@/i18n/languages';
-import { completion } from '@/lib/completion';
+import { completion, COMPLETION_WEIGHTS, STEP_TARGET } from '@/lib/completion';
 import { loadPhotoLinks } from '@/lib/photos';
 import { useEndorsements } from '@/lib/tazkiya';
 import { useAuth } from '@/lib/auth';
@@ -26,7 +26,7 @@ import { brand, fonts } from '@/theme/tokens';
 export default function Profile() {
   const { t, i18n } = useTranslation();
   const { theme } = useTheme();
-  const { profile, refreshProfile } = useAuth();
+  const { profile, refreshProfile, complete } = useAuth();
   const [answered, setAnswered] = useState<number | null>(null);
   const [unblurred, setUnblurred] = useState<boolean | null>(null);
   const [savingUnblur, setSavingUnblur] = useState(false);
@@ -140,6 +140,7 @@ export default function Profile() {
   const rtl = isRTL(lang);
   const app = theme.app;
   const score = completion({
+    complete,
     photoCount: profile?.photo_count ?? 0,
     about: profile?.about ?? null,
     idealPartner: profile?.ideal_partner ?? null,
@@ -223,9 +224,27 @@ export default function Profile() {
         <View style={[styles.progressTrack, { backgroundColor: app.border }]}>
           <View style={[styles.progressFill, { width: `${score.percent}%`, backgroundColor: app.accent }]} />
         </View>
-        {score.next ? <Text style={[styles.rowHint, { color: app.textMuted }]}>{t(`profile.tips.${score.next}`)}</Text> : null}
+        {score.tips.length === 0 ? <Text style={[styles.rowHint, { color: app.textMuted }]}>{t('profile.strengthDone')}</Text> : null}
         <Text style={[styles.previewLink, { color: app.accent }]}>{t('preview.open')}</Text>
       </Pressable>
+
+      {/* Profil-Stärke: höchstens 3 Tipps mit dem meisten Gewinn (nur für mich sichtbar) */}
+      {score.tips.length > 0 ? (
+        <View style={[styles.tips, { borderColor: app.border, backgroundColor: app.surface }]}>
+          <Text style={[styles.tipsTitle, { color: app.text }]}>{t('profile.strengthTips')}</Text>
+          {score.tips.map((step, i) => (
+            <Pressable
+              key={step}
+              accessibilityRole="button"
+              onPress={() => router.push(STEP_TARGET[step] as never)}
+              style={({ pressed }) => [styles.tipRow, i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: app.border }, { opacity: pressed ? 0.6 : 1 }]}
+            >
+              <Text style={[styles.tipText, { color: app.text }]}>{t(`profile.tips.${step}`)}</Text>
+              <Text style={[styles.tipGain, { color: brand.gold }]}>{`+${COMPLETION_WEIGHTS[step]} %`}</Text>
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
 
       <Pressable
         accessibilityRole="button"
@@ -376,6 +395,11 @@ const styles = StyleSheet.create({
   progressTrack: { height: 8, borderRadius: 4, overflow: 'hidden' },
   progressFill: { height: 8, borderRadius: 4 },
   previewLink: { fontFamily: fonts.bodySemiBold, fontSize: 14 },
+  tips: { borderWidth: 1, borderRadius: 18, paddingHorizontal: 16, paddingVertical: 6 },
+  tipsTitle: { fontFamily: fonts.bodySemiBold, fontSize: 15, paddingTop: 10, paddingBottom: 4 },
+  tipRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
+  tipText: { flex: 1, fontFamily: fonts.body, fontSize: 14, lineHeight: 20 },
+  tipGain: { fontFamily: fonts.bodySemiBold, fontSize: 14 },
   langRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   langChip: { borderWidth: 1, borderRadius: 999, paddingVertical: 6, paddingHorizontal: 8, minWidth: 38, alignItems: 'center' },
   langText: { fontFamily: fonts.bodySemiBold, fontSize: 13 },

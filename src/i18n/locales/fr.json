@@ -277,7 +277,7 @@
     "goldBanner": "Vois qui s'intéresse à toi et utilise tous les filtres",
     "goldActive": "Gold est actif – merci !",
     "notVerified": "Pas encore vérifié",
-    "complete": "Profil complet",
+    "complete": "Force du profil",
     "protectTitle": "Protéger les photos",
     "protectHint": "Photos nettes seulement après un intérêt mutuel",
     "language": "Langue",
@@ -287,17 +287,18 @@
     "tileGold": "shayra. Gold",
     "tileInvite": "Inviter des amis",
     "tips": {
-      "photo": "Astuce : ajoute une photo – sans photo, tu seras rarement proposé·e.",
-      "photos3": "Astuce : avec 3 photos, tu reçois beaucoup plus d'intérêt.",
-      "about": "Astuce : écris quelques phrases sur toi.",
-      "ideal": "Astuce : décris qui tu cherches.",
-      "values3": "Astuce : réponds à 3 questions sur les valeurs – ces profils reçoivent beaucoup plus d'intérêt.",
-      "valuesAll": "Astuce : réponds à toutes les questions pour un résultat plus précis.",
-      "verified": "Astuce : vérifie-toi avec pièce d'identité et selfie – cela inspire confiance.",
-      "endorsement": "Astuce : demande une recommandation à une personne de confiance (Tazkiya)."
+      "values": "Réponds à toutes les questions sur les valeurs – pour une compatibilité précise.",
+      "photo2": "Ajoute une deuxième photo.",
+      "ideal": "Décris la personne que tu cherches.",
+      "verified": "Vérifie ton identité avec une pièce d’identité et un selfie – cela inspire confiance.",
+      "photo3": "Ajoute une troisième photo.",
+      "aboutLong": "Parle un peu plus de toi (150 caractères ou plus).",
+      "endorsement": "Demande une recommandation (Tazkiya) à une personne de confiance."
     },
     "legalAndAccount": "Mentions légales, données et compte",
-    "legalAndAccountHint": "Confidentialité, informations religieuses, tes données et la suppression du compte se trouvent sur la page d’accueil."
+    "legalAndAccountHint": "Confidentialité, informations religieuses, tes données et la suppression du compte se trouvent sur la page d’accueil.",
+    "strengthTips": "Pour renforcer ton profil",
+    "strengthDone": "Ton profil est complet ✨"
   },
   "meta": {
     "locale": "fr"

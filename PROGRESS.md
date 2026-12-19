@@ -1239,3 +1239,16 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 
 ## 19.12.2026 – Entscheid: keine App-Sperre
 - Die Gründerin hat entschieden: keine App-Sperre (Face ID / Code nach 24h). «Code kopieren» (braucht expo-clipboard → neuer Build) ggf. später mit einem ohnehin nötigen Build.
+
+## 19.12.2026 – Profil-Stärke (von der Gründerin freigegeben)
+- Bisherige Anzeige «Profil vollständig» (8 gleiche Schritte, 1 Tipp) ersetzt durch «Profil-Stärke»: Pflichtangaben 40 %, alle Werte-Fragen 15 %, 2. Foto 10 %, ideale/r Partner/in 10 %, Verifizierung 10 %, 3. Foto 5 %, «Über mich» ab 150 Zeichen 5 %, Tazkiya 5 %. Gewicht, Einkommen, Kopftuch zählen bewusst nicht.
+- Unter der Profil-Karte höchstens 3 Tipps mit dem meisten Gewinn («+10 %»), tippen führt direkt hin (Fotos/Texte: Profil-Assistent direkt im richtigen Schritt). Bei 100 %: «Dein Profil ist vollständig ✨».
+- Nur für die Person selbst sichtbar, kein Einfluss auf die Vorschläge, keine Mitteilungen. Nur App (src/lib/completion.ts), kein Server.
+- Tests: Jest 669/669, tsc sauber, Fingerprints unverändert → nur OTA.
+
+### Sicherheits-Check Profil-Stärke
+| Problem | Risiko | Lösung |
+|---|---|---|
+| Druck, sensible Angaben zu machen | Privatsphäre | Gewicht, Einkommen, Kopftuch zählen nicht |
+| Andere sehen die Zahl | Bewertung von Menschen | Nur auf der eigenen Profilseite, kein Server-Feld |
+| Einfluss auf Vorschläge | Unfaire Reihenfolge | Rein in der App berechnet, keine Änderung an der Reihenfolge |

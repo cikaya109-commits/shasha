@@ -1,8 +1,10 @@
 /**
- * «Profil vollständig X %» und der nächste Tipp (Profil-Karte, Design-Etappe D2).
- * Jeder Punkt zählt gleich viel; der Tipp nennt den ersten fehlenden Punkt.
+ * Profil-Stärke (nur für mich sichtbar, ändert die Vorschläge nicht).
+ * Pflichtangaben zählen 40 %, dazu gewichtete Extras. Tipps: die (höchstens 3) fehlenden Punkte mit dem meisten Gewinn.
+ * Gewicht, Einkommen und Kopftuch zählen bewusst nicht.
  */
 export type CompletionInput = {
+  complete: boolean;
   photoCount: number;
   about: string | null;
   idealPartner: string | null;
@@ -12,24 +14,50 @@ export type CompletionInput = {
   endorsements: number;
 };
 
-export const COMPLETION_STEPS = ['photo', 'photos3', 'about', 'ideal', 'values3', 'valuesAll', 'verified', 'endorsement'] as const;
-export type CompletionStep = (typeof COMPLETION_STEPS)[number];
+export const BASE_WEIGHT = 40;
+export const ABOUT_LONG = 150;
+/** Reihenfolge = Reihenfolge der Tipps bei gleichem Gewicht */
+export const COMPLETION_WEIGHTS = {
+  values: 15,
+  photo2: 10,
+  ideal: 10,
+  verified: 10,
+  photo3: 5,
+  aboutLong: 5,
+  endorsement: 5,
+} as const;
+export type CompletionStep = keyof typeof COMPLETION_WEIGHTS;
+export const COMPLETION_STEPS = Object.keys(COMPLETION_WEIGHTS) as CompletionStep[];
 
-const filled = (s: string | null) => !!s && s.trim().length > 0;
+/** Wohin ein Tipp führt */
+export const STEP_TARGET: Record<CompletionStep, { pathname: string; params?: Record<string, string> }> = {
+  values: { pathname: '/values', params: { from: 'profile' } },
+  photo2: { pathname: '/setup', params: { step: '6' } },
+  photo3: { pathname: '/setup', params: { step: '6' } },
+  ideal: { pathname: '/setup', params: { step: '5' } },
+  aboutLong: { pathname: '/setup', params: { step: '5' } },
+  verified: { pathname: '/verify' },
+  endorsement: { pathname: '/endorsements' },
+};
 
-export function completion(i: CompletionInput): { percent: number; next: CompletionStep | null } {
+const len = (s: string | null) => (s ?? '').trim().length;
+
+export function completion(i: CompletionInput): { percent: number; tips: CompletionStep[] } {
   const done: Record<CompletionStep, boolean> = {
-    photo: i.photoCount >= 1,
-    photos3: i.photoCount >= 3,
-    about: filled(i.about),
-    ideal: filled(i.idealPartner),
-    values3: i.answered >= 3,
-    valuesAll: i.totalQuestions > 0 && i.answered >= i.totalQuestions,
+    values: i.totalQuestions > 0 && i.answered >= i.totalQuestions,
+    photo2: i.photoCount >= 2,
+    photo3: i.photoCount >= 3,
+    ideal: len(i.idealPartner) > 0,
+    aboutLong: len(i.about) >= ABOUT_LONG,
     verified: i.verified,
     endorsement: i.endorsements >= 1,
   };
-  const count = COMPLETION_STEPS.filter((s) => done[s]).length;
-  return { percent: Math.round((count / COMPLETION_STEPS.length) * 100), next: COMPLETION_STEPS.find((s) => !done[s]) ?? null };
+  const extra = COMPLETION_STEPS.filter((s) => done[s]).reduce((sum, s) => sum + COMPLETION_WEIGHTS[s], 0);
+  const percent = (i.complete ? BASE_WEIGHT : 0) + extra;
+  const tips = COMPLETION_STEPS.filter((s) => !done[s])
+    .sort((a, b) => COMPLETION_WEIGHTS[b] - COMPLETION_WEIGHTS[a])
+    .slice(0, 3);
+  return { percent, tips };
 }
 
 /** Alter in ganzen Jahren aus JJJJ-MM-TT. */

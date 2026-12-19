@@ -277,7 +277,7 @@
     "goldBanner": "Kimin ilgilendiğini gör ve tüm filtreleri kullan",
     "goldActive": "Gold aktif – teşekkürler!",
     "notVerified": "Henüz doğrulanmadı",
-    "complete": "Profil tamamlandı",
+    "complete": "Profil gücü",
     "protectTitle": "Fotoğrafları koru",
     "protectHint": "Fotoğrafları yalnızca karşılıklı ilgiden sonra net göster",
     "language": "Dil",
@@ -287,17 +287,18 @@
     "tileGold": "shayra. Gold",
     "tileInvite": "Arkadaşlarını davet et",
     "tips": {
-      "photo": "İpucu: Bir fotoğraf yükle – fotoğrafsız nadiren önerilirsin.",
-      "photos3": "İpucu: 3 fotoğrafla çok daha fazla ilgi görürsün.",
-      "about": "İpucu: Kendin hakkında birkaç cümle yaz.",
-      "ideal": "İpucu: Kimi aradığını anlat.",
-      "values3": "İpucu: 3 değer sorusunu yanıtla – bu profiller çok daha fazla ilgi görür.",
-      "valuesAll": "İpucu: Daha doğru bir eşleşme için tüm soruları yanıtla.",
-      "verified": "İpucu: Kimlik ve selfie ile doğrulan – bu güven verir.",
-      "endorsement": "İpucu: Güvendiğin birinden tavsiye iste (Tazkiya)."
+      "values": "Tüm değer sorularını yanıtla – daha doğru bir değer uyumu için.",
+      "photo2": "İkinci bir fotoğraf ekle.",
+      "ideal": "Kimi aradığını anlat.",
+      "verified": "Kimlik ve selfie ile doğrulan – bu güven verir.",
+      "photo3": "Üçüncü bir fotoğraf ekle.",
+      "aboutLong": "Kendinden biraz daha bahset (150 karakterden fazla).",
+      "endorsement": "Güvendiğin birinden tavsiye (Tazkiya) iste."
     },
     "legalAndAccount": "Yasal bilgiler, veriler ve hesap",
-    "legalAndAccountHint": "Gizlilik, inanç bilgileri, verilerin ve hesap silme başlangıç sayfasında."
+    "legalAndAccountHint": "Gizlilik, inanç bilgileri, verilerin ve hesap silme başlangıç sayfasında.",
+    "strengthTips": "Profilini güçlendirmek için",
+    "strengthDone": "Profilin tamamlandı ✨"
   },
   "meta": {
     "locale": "tr"
