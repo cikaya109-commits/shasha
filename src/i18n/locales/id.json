@@ -793,6 +793,27 @@
     "fullToMatches": "Percakapanku",
     "fullCancel": "Batal"
   },
+  "resume": {
+    "ask": "Lanjutkan percakapan",
+    "askHint_female": "Bisa sampai {{date}}, hanya sekali. {{name}} harus setuju.",
+    "askHint_male": "Bisa sampai {{date}}, hanya sekali. {{name}} harus setuju.",
+    "pendingMine_female": "Permintaan terkirim. Jika {{name}} setuju, percakapan kalian berlanjut.",
+    "pendingMine_male": "Permintaan terkirim. Jika {{name}} setuju, percakapan kalian berlanjut.",
+    "declined": "Permintaan tidak diterima.",
+    "forMe_female": "{{name}} ingin melanjutkan percakapan kalian.",
+    "forMe_male": "{{name}} ingin melanjutkan percakapan kalian.",
+    "yes": "Ya, dengan senang hati",
+    "no": "Tidak, terima kasih",
+    "errors": {
+      "resume_expired": "Sayangnya 3 hari sudah lewat.",
+      "resume_used": "Percakapan ini sudah pernah dilanjutkan sekali.",
+      "other_full": "{{name}} sedang memiliki jumlah percakapan maksimal. Coba lagi nanti.",
+      "not_available": "Sayangnya ini sudah tidak memungkinkan.",
+      "focus_full": "Kamu sudah mencapai jumlah percakapan maksimal.",
+      "generic": "Tidak berhasil. Silakan coba lagi."
+    },
+    "listHint": "Ingin melanjutkan percakapan"
+  },
   "gold": {
     "title": "shayra. Gold",
     "badge": "Kamu punya Gold",

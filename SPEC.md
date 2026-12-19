@@ -253,6 +253,7 @@ Preise werden in App Store Connect und Google Play pro Land hinterlegt; RevenueC
 - Wer schon 3 aktive Gespräche hat, kann kein neues Interesse zeigen (auch nicht mit Nachricht): Die App zeigt vorher den Hinweis «Beende zuerst ein Gespräch freundlich». Kein Kauf von mehr Plätzen (Entscheid der Gründerin 19.12.2026: seriös bleiben).
 - Ein Match zählt als aktives Gespräch, sobald er entsteht. Hat die andere Person beim Match schon 3 aktive Gespräche, bleibt er «wartend», bis ein Platz frei wird; beide sehen das. Wartende Gespräche zählen nicht in der Zahl am Tab.
 - Ein Platz wird frei, wenn ein Gespräch freundlich beendet wird (Standardnachricht: «Danke für das Gespräch. Ich wünsche dir von Herzen alles Gute bei deiner Suche.») oder wenn 14 Tage niemand geschrieben hat (vorher Erinnerung).
+- Gespräch wieder aufnehmen: nur nach «freundlich beenden», nur die Person, die beendet hat, darf fragen; innerhalb von 3 Tagen; nur einmal pro Gespräch; die andere Person muss zustimmen («Ja, gerne» / «Nein, danke»); beide brauchen einen freien Platz. Nach 14 Tagen Stille beendete Gespräche kann man nicht wieder aufnehmen (Entscheid der Gründerin 19.12.2026).
 - Die Zahl 3 steht in app\_config und lässt sich ohne neue App-Version ändern.
 
 ### Benachrichtigungen

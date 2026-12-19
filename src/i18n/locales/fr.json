@@ -793,6 +793,27 @@
     "fullToMatches": "Mes conversations",
     "fullCancel": "Annuler"
   },
+  "resume": {
+    "ask": "Reprendre la conversation",
+    "askHint_female": "Possible jusqu'au {{date}}, une seule fois. {{name}} doit accepter.",
+    "askHint_male": "Possible jusqu'au {{date}}, une seule fois. {{name}} doit accepter.",
+    "pendingMine_female": "Demande envoyée. Si {{name}} accepte, votre conversation continue.",
+    "pendingMine_male": "Demande envoyée. Si {{name}} accepte, votre conversation continue.",
+    "declined": "La demande n'a pas été acceptée.",
+    "forMe_female": "{{name}} souhaite reprendre votre conversation.",
+    "forMe_male": "{{name}} souhaite reprendre votre conversation.",
+    "yes": "Oui, avec plaisir",
+    "no": "Non, merci",
+    "errors": {
+      "resume_expired": "Les 3 jours sont malheureusement passés.",
+      "resume_used": "Cette conversation a déjà été reprise une fois.",
+      "other_full": "{{name}} a déjà le nombre maximal de conversations. Réessaie plus tard.",
+      "not_available": "Ce n'est malheureusement plus possible.",
+      "focus_full": "Tu as déjà le nombre maximal de conversations.",
+      "generic": "Cela n'a pas fonctionné. Réessaie."
+    },
+    "listHint": "Souhaite reprendre la conversation"
+  },
   "gold": {
     "title": "shayra. Gold",
     "badge": "Tu as Gold",

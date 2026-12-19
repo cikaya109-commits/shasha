@@ -63,3 +63,14 @@ describe('Fokus-Regel beim Interesse', () => {
     }
   });
 });
+
+describe('Gespräch wieder aufnehmen', () => {
+  it('erkennt Server-Fehler', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { resumeErrorOf } = require('../src/lib/matches');
+    expect(resumeErrorOf('resume_expired')).toBe('resume_expired');
+    expect(resumeErrorOf('other_full')).toBe('other_full');
+    expect(resumeErrorOf('focus_full')).toBe('focus_full');
+    expect(resumeErrorOf(undefined)).toBe('generic');
+  });
+});

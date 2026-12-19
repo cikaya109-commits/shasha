@@ -118,3 +118,35 @@ export async function endConversation(matchId: string): Promise<boolean> {
   const { error } = await supabase.rpc('end_conversation', { p_match: matchId });
   return !error;
 }
+
+/** Gespräch wieder aufnehmen (nur nach freundlichem Beenden, 3 Tage, einmal, andere Person stimmt zu) */
+export type ResumeStatus = { can_request: boolean; pending_mine: boolean; pending_for_me: boolean; declined: boolean; until: string | null };
+export type ResumeError = 'not_available' | 'resume_expired' | 'resume_used' | 'focus_full' | 'other_full' | 'generic';
+
+export function resumeErrorOf(v: unknown): ResumeError {
+  const m = typeof v === 'string' ? v : '';
+  for (const e of ['not_available', 'resume_expired', 'resume_used', 'focus_full', 'other_full'] as const) if (m.includes(e)) return e;
+  return 'generic';
+}
+
+export async function loadResumeStatus(matchId: string): Promise<ResumeStatus | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('get_resume_status', { p_match: matchId });
+  return error || !data ? null : (data as ResumeStatus);
+}
+
+export async function requestResume(matchId: string): Promise<{ ok: true } | { ok: false; error: ResumeError }> {
+  if (!supabase) return { ok: false, error: 'generic' };
+  const { data, error } = await supabase.rpc('request_resume', { p_match: matchId });
+  if (error) return { ok: false, error: resumeErrorOf(error.message) };
+  const d = (data ?? {}) as { ok?: boolean; error?: string };
+  return d.ok ? { ok: true } : { ok: false, error: resumeErrorOf(d.error) };
+}
+
+export async function answerResume(matchId: string, accept: boolean): Promise<{ ok: true; accepted: boolean } | { ok: false; error: ResumeError }> {
+  if (!supabase) return { ok: false, error: 'generic' };
+  const { data, error } = await supabase.rpc('answer_resume', { p_match: matchId, p_accept: accept });
+  if (error) return { ok: false, error: resumeErrorOf(error.message) };
+  const d = (data ?? {}) as { ok?: boolean; accepted?: boolean; error?: string };
+  return d.ok ? { ok: true, accepted: !!d.accepted } : { ok: false, error: resumeErrorOf(d.error) };
+}

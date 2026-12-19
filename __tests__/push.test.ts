@@ -185,3 +185,13 @@ describe('Push: Interesse mit Nachricht', () => {
     expect(safePushUrl('/admirers/x')).toBeNull();
   });
 });
+
+describe('Push: Gespräch wieder aufnehmen', () => {
+  it('öffnet den Chat, Name nur mit Vorschau', () => {
+    for (const l of ['de', 'en', 'fr', 'tr', 'ar', 'ur', 'id'] as const) {
+      expect(buildNotification({ recipient: R, match: M, kind: 'resume', name: null, text: null }, l)).toEqual({ title: 'shayra.', body: TEXTS[l].focus.resume[0], url: `/chat/${M}` });
+      expect(buildNotification({ recipient: R, match: M, kind: 'resume', name: 'Omar', text: null }, l).body).toContain('Omar');
+    }
+    expect(parseJob({ recipient: R, match: null, kind: 'resume' })).toBeNull();
+  });
+});

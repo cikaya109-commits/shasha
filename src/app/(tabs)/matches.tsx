@@ -11,7 +11,7 @@ import { AwardIcon, GoldIcon, LockIcon, PersonIcon, VerifiedIcon } from '@/compo
 import { LinkButton } from '@/components/ui';
 import { aboutMe, aboutOther } from '@/i18n/gender';
 import { isRTL, type Language } from '@/i18n/languages';
-import { activeCount, DEFAULT_FOCUS_MAX, isFreshMatch, loadFocusMax, loadMatches, silenceDaysLeft, type Match } from '@/lib/matches';
+import { activeCount, DEFAULT_FOCUS_MAX, isFreshMatch, loadFocusMax, loadMatches, loadResumeStatus, silenceDaysLeft, type Match } from '@/lib/matches';
 import { loadAdmirerCount } from '@/lib/discover';
 import { loadPlan } from '@/lib/gold';
 import { loadUnseenNoteCount } from '@/lib/notes';
@@ -37,6 +37,7 @@ export default function Matches() {
   const [admirers, setAdmirers] = useState<number | null>(null);
   const [gold, setGold] = useState(false);
   const [newNotes, setNewNotes] = useState(0);
+  const [resumeAsks, setResumeAsks] = useState<Set<string>>(new Set());
   const load = useCallback(async () => {
     setError(false);
     loadAdmirerCount().then(setAdmirers);
@@ -49,6 +50,11 @@ export default function Matches() {
       return;
     }
     setList(res.matches);
+    // Beendete Gespräche: Will die andere Person wieder aufnehmen? (wenige, höchstens 7 Tage sichtbar)
+    const endedByOther = res.matches.filter((m) => m.status === 'ended' && m.end_reason === 'friendly' && !m.ended_by_me);
+    Promise.all(endedByOther.map((m) => loadResumeStatus(m.match_id).then((st) => (st?.pending_for_me ? m.match_id : null)))).then((ids) =>
+      setResumeAsks(new Set(ids.filter((x): x is string => !!x))),
+    );
     const owners = res.matches.map((m) => m.id).slice(0, 30);
     if (owners.length === 0) return;
     const links = await loadPhotoLinks(owners);
@@ -174,6 +180,8 @@ export default function Matches() {
                   </View>
                   {m.status === 'waiting' ? (
                     <Text style={[styles.meta, { color: app.accent, textAlign: align }]}>{t('matches.waiting')}</Text>
+                  ) : resumeAsks.has(m.match_id) ? (
+                    <Text numberOfLines={2} style={[styles.meta, { color: app.accent, fontFamily: fonts.bodySemiBold, textAlign: align }]}>{t('resume.listHint')}</Text>
                   ) : (
                     <Text
                       numberOfLines={1}

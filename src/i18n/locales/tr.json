@@ -793,6 +793,27 @@
     "fullToMatches": "Sohbetlerim",
     "fullCancel": "Vazgeç"
   },
+  "resume": {
+    "ask": "Sohbeti yeniden başlat",
+    "askHint_female": "{{date}} tarihine kadar, yalnızca bir kez mümkün. {{name}} onaylamalı.",
+    "askHint_male": "{{date}} tarihine kadar, yalnızca bir kez mümkün. {{name}} onaylamalı.",
+    "pendingMine_female": "İstek gönderildi. {{name}} onaylarsa sohbetiniz devam eder.",
+    "pendingMine_male": "İstek gönderildi. {{name}} onaylarsa sohbetiniz devam eder.",
+    "declined": "İstek kabul edilmedi.",
+    "forMe_female": "{{name}} sohbetinizi yeniden başlatmak istiyor.",
+    "forMe_male": "{{name}} sohbetinizi yeniden başlatmak istiyor.",
+    "yes": "Evet, memnuniyetle",
+    "no": "Hayır, teşekkürler",
+    "errors": {
+      "resume_expired": "Maalesef 3 gün doldu.",
+      "resume_used": "Bu sohbet zaten bir kez yeniden başlatıldı.",
+      "other_full": "{{name}} şu anda en fazla sayıda sohbete sahip. Lütfen daha sonra tekrar dene.",
+      "not_available": "Maalesef bu artık mümkün değil.",
+      "focus_full": "Zaten en fazla sayıda sohbetin var.",
+      "generic": "Olmadı. Lütfen tekrar dene."
+    },
+    "listHint": "Sohbeti yeniden başlatmak istiyor"
+  },
   "gold": {
     "title": "shayra. Gold",
     "badge": "Gold üyesisin",

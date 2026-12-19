@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { PlaceholderCard } from '@/components/AppScreen';
 import { Background } from '@/components/Background';
 import { BlockDialog } from '@/components/BlockDialog';
+import { ResumeBox } from '@/components/ResumeBox';
 import { EndConversationDialog } from '@/components/EndConversationDialog';
 import { CommonGroundCard } from '@/components/CommonGround';
 import { GoldIcon, PhoneIcon, ShieldIcon, VideoIcon } from '@/components/icons';
@@ -743,6 +744,7 @@ export default function Chat() {
                 date: until ? dateText(until.toISOString()) : '',
               })}
             </Text>
+            {ended !== 'silence' ? <ResumeBox matchId={matchId} name={match.first_name} ctx={aboutOther(gender)} onResumed={load} /> : null}
           </SafeAreaView>
         ) : null}
       </KeyboardAvoidingView>

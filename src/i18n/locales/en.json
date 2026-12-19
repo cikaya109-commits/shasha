@@ -793,6 +793,27 @@
     "fullToMatches": "My conversations",
     "fullCancel": "Cancel"
   },
+  "resume": {
+    "ask": "Resume conversation",
+    "askHint_female": "Possible until {{date}}, only once. {{name}} needs to agree.",
+    "askHint_male": "Possible until {{date}}, only once. {{name}} needs to agree.",
+    "pendingMine_female": "Request sent. If {{name}} agrees, your conversation continues.",
+    "pendingMine_male": "Request sent. If {{name}} agrees, your conversation continues.",
+    "declined": "The request was not accepted.",
+    "forMe_female": "{{name}} would like to resume your conversation.",
+    "forMe_male": "{{name}} would like to resume your conversation.",
+    "yes": "Yes, gladly",
+    "no": "No, thank you",
+    "errors": {
+      "resume_expired": "Unfortunately the 3 days are over.",
+      "resume_used": "This conversation has already been resumed once.",
+      "other_full": "{{name}} already has the maximum number of conversations. Please try again later.",
+      "not_available": "Unfortunately this is no longer possible.",
+      "focus_full": "You already have the maximum number of conversations.",
+      "generic": "That didn't work. Please try again."
+    },
+    "listHint": "Would like to resume the conversation"
+  },
   "gold": {
     "title": "shayra. Gold",
     "badge": "You have Gold",

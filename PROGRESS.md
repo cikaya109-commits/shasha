@@ -1181,3 +1181,19 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 | App umgehen (Server direkt aufrufen) | Mehr als 3 Gespräche | Regel im Server (express_interest, express_interest_with_note), getestet |
 | Guthaben weg bei Ablehnung | Kunde verliert Geld | Prüfung vor dem Abziehen; Test «Guthaben unverändert» |
 | Alte App-Version kennt «focus_full» nicht | Nur allgemeine Fehlermeldung | Kein Schaden; OTA bringt das Fenster |
+
+## 19.12.2026 – Gespräch wieder aufnehmen (von der Gründerin freigegeben)
+- Regeln: nur nach freundlichem Beenden, nur wer beendet hat fragt, 3 Tage (resume_days), einmal pro Gespräch, andere Person stimmt zu, beide brauchen freien Platz. Stille-Ende (14 Tage) bleibt und ist nicht wieder aufnehmbar. Beendete Gespräche weiterhin 7 Tage sichtbar.
+- Server: private.match_resumes; get_resume_status, request_resume, answer_resume (Fehler als Antwort: resume_expired, resume_used, focus_full, other_full, not_available). Ja → Gespräch wieder aktiv, alte Nachrichten bleiben, Fragende bekommt «Gespräch offen». Offene Anfrage zählt in grüner/roter Zahl. Datenexport ergänzt.
+- Push-Funktion Version 30: Art «resume» (Name nur mit Vorschau), öffnet den Chat.
+- App: im beendeten Chat Knopf «Gespräch wieder aufnehmen» bzw. «Ja, gerne / Nein, danke»; Matches-Liste zeigt «Möchte das Gespräch wieder aufnehmen». 7 Sprachen (Arabisch mit er/sie).
+- Tests: DB 196/196, Jest 657/657, tsc sauber, Fingerprints unverändert → nur OTA.
+
+### Sicherheits-Check Gespräch wieder aufnehmen
+| Problem | Risiko | Lösung |
+|---|---|---|
+| Wer verlassen wurde, drängt | Belästigung | Nur wer beendet hat, darf fragen; nur einmal; nur 3 Tage (getestet) |
+| Gespräch ohne Zustimmung wieder offen | Belästigung | Nur die andere Person kann zustimmen (getestet) |
+| Fokus-Regel umgehen | mehr als 3 Gespräche | Beim Fragen und beim Ja wird bei beiden geprüft (getestet) |
+| Blockiert/gesperrt | Kontakt trotz Blockierung | Blockierung oder gesperrtes Konto → nicht möglich |
+| Fremde sehen Anfragen | Privatsphäre | Nur die beiden Personen; Tabelle für die App gesperrt (getestet) |

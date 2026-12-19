@@ -793,6 +793,27 @@
     "fullToMatches": "Meine Gespräche",
     "fullCancel": "Abbrechen"
   },
+  "resume": {
+    "ask": "Gespräch wieder aufnehmen",
+    "askHint_female": "Möglich bis {{date}}, nur einmal. {{name}} muss zustimmen.",
+    "askHint_male": "Möglich bis {{date}}, nur einmal. {{name}} muss zustimmen.",
+    "pendingMine_female": "Anfrage gesendet. Wenn {{name}} zustimmt, geht euer Gespräch weiter.",
+    "pendingMine_male": "Anfrage gesendet. Wenn {{name}} zustimmt, geht euer Gespräch weiter.",
+    "declined": "Die Anfrage wurde nicht angenommen.",
+    "forMe_female": "{{name}} möchte euer Gespräch wieder aufnehmen.",
+    "forMe_male": "{{name}} möchte euer Gespräch wieder aufnehmen.",
+    "yes": "Ja, gerne",
+    "no": "Nein, danke",
+    "errors": {
+      "resume_expired": "Die 3 Tage sind leider vorbei.",
+      "resume_used": "Dieses Gespräch wurde schon einmal wieder aufgenommen.",
+      "other_full": "{{name}} führt gerade schon alle möglichen Gespräche. Versuche es später nochmals.",
+      "not_available": "Das ist leider nicht mehr möglich.",
+      "focus_full": "Du führst schon alle möglichen Gespräche.",
+      "generic": "Das hat nicht geklappt. Bitte versuche es nochmals."
+    },
+    "listHint": "Möchte das Gespräch wieder aufnehmen"
+  },
   "gold": {
     "title": "shayra. Gold",
     "badge": "Du hast Gold",
