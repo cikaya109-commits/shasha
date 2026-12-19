@@ -4,7 +4,7 @@
 // bei RevenueCat abgefragt und dann über apply_subscription / clear_subscription gespeichert.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-import { pickKey, planFrom, RC_API, sameSecret, userIdsOf } from './logic.ts';
+import { giftsFrom, pickKey, planFrom, RC_API, refundedGiftOf, sameSecret, userIdsOf } from './logic.ts';
 
 const url = Deno.env.get('SUPABASE_URL')!;
 const serviceKey = pickKey(Deno.env.get('SUPABASE_SECRET_KEYS'), Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'))!;
@@ -23,7 +23,24 @@ async function refresh(userId: string): Promise<'gold' | 'none' | 'unknown_user'
     console.error('revenuecat api', res.status);
     return 'error';
   }
-  const plan = planFrom(await res.json().catch(() => null));
+  const body = await res.json().catch(() => null);
+  // Gekaufte Gold-Geschenke → Codes (gleicher Kauf → gleicher Code)
+  for (const g of giftsFrom(body)) {
+    const { error } = await admin.rpc('record_gift_purchase', {
+      p_buyer: userId,
+      p_transaction: g.transactionId,
+      p_product: g.product,
+      p_store: g.store,
+      p_sandbox: g.sandbox,
+      p_purchased_at: g.purchasedAt,
+    });
+    if (error) {
+      if (error.message.includes('unknown_user')) return 'unknown_user';
+      console.error('gift', error.message);
+      return 'error';
+    }
+  }
+  const plan = planFrom(body);
   if (!plan) {
     const { error } = await admin.rpc('clear_subscription', { p_user: userId });
     if (error) console.error('clear', error.message);
@@ -71,6 +88,15 @@ Deno.serve(async (req) => {
   if (!rcKey) {
     console.error('REVENUECAT_SECRET_KEY fehlt');
     return json({ error: 'not_configured' }, 503);
+  }
+  // Geschenk zurückerstattet → noch nicht eingelöster Code wird ungültig
+  const refunded = refundedGiftOf(body);
+  if (refunded) {
+    const { error } = await admin.rpc('void_gift', { p_transaction: refunded });
+    if (error) {
+      console.error('void', error.message);
+      return json({ error: 'retry' }, 500);
+    }
   }
   const ids = userIdsOf(body);
   if (ids.length === 0) return json({ ok: true, users: 0 }); // z. B. Testmeldung aus dem Dashboard

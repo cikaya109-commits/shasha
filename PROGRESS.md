@@ -1064,3 +1064,23 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - ✅ 19.12.: Android Build 8 (mit `modules/call-lockscreen`) bei EAS fehlerfrei gebaut und in den internen Test geladen («hat geklappt»). Beide Tests von der Gründerin bestätigt: gesperrt anrufen → nach Auflegen PIN ✔; App offen sperren → PIN ✔. **Sicherheitslücke Sperrbildschirm erledigt.**
 - 19.12.: Gold-Seite (Richtpreis-Hinweis und Abo-Verlängerung) und «Konto löschen» nennen auf Android «Google Play Store» statt «App Store»; Kündigungs-Hinweis für Android (Play Store → Zahlungen und Abos → Abos), 7 Sprachen. Per OTA (Fingerprints: iOS 91086b1 = Build 25, Android 5efdc35 = Build 8). tsc sauber, jest 612/612. Von der Gründerin auf Android bestätigt ✔.
 - 19.12.: Daten-Export enthält jetzt auch den Mahr-Schalter (`private_details.mahr_shown_after_match`). Migration `20261231230000_export_mahr_freigabe.sql` auf dem Server eingespielt; Test in `370_mahr_freigabe.sql`. DB-Tests 185/185. Kein App-Update nötig.
+
+## 19.12.2026 – Gold verschenken (Plan von der Gründerin freigegeben)
+- **Ablauf:** Gold-Seite → «Gold verschenken» → 1 oder 3 Monate kaufen (Einmalkauf, kein Abo) → Code (ABCD-EFGH-JKMN) teilen. Einlösen: Gold-Seite → «Geschenk einlösen», App-Link `shayra://gift/redeem?code=…` oder Web-Link `https://shasha.expo.app/gift/redeem#CODE` (Webseite zeigt Code + Weg in die App). Geschenk-Gold wird hinten angehängt (nach laufendem Geschenk und laufendem Abo).
+- **Server:** `20270101100000_gold_geschenk.sql`: `private.gold_gifts` (Code, Kauf-Nr. eindeutig, 12 Monate gültig), `private.gift_gold` (bis wann). Gold = Abo gilt ODER Geschenk läuft (`private.gold_now`, `refresh_gold`; apply/clear_subscription, stündliche Prüfung, get_plan mit Status «gift»). `record_gift_purchase` / `void_gift` nur Server, `get_my_gifts`, `redeem_gift` (10 Versuche/Stunde). Daten-Export ergänzt (`20270101100100`, ohne Codes). Beide Migrationen eingespielt; Kontrolle: Gold-Stand aller Profile unverändert.
+- **revenuecat** (Version 20): liest gekaufte Geschenke aus `non_subscriptions` → Code (gleicher Kauf = gleicher Code); Rückerstattung (CANCELLATION) → offener Code ungültig; Geschenk-Produkt an «gold» gehängt gibt der Käuferin trotzdem kein Gold.
+- **App:** `src/app/gift/index.tsx`, `src/app/gift/redeem.tsx`, `src/lib/gift.ts`, Karte auf der Gold-Seite, «Gold-Geschenk aktiv bis …», 7 Sprachen. Solange die Produkte im Store fehlen: Richtpreise, Knopf «Bald buchbar».
+- **Rechtliches:** Nutzungsbedingungen (Gold-Geschenk) und Datenschutz (Gold-Geschenke) DE/EN.
+- Tests: DB 187/187 (2 neue Gold-Geschenk-Tests), App 624/624 (gift, revenuecat). Fingerprints unverändert (iOS 91086b1 = Build 25, Android 5efdc35 = Build 8) → per OTA.
+- **Gründerin, noch zu tun (Schritt für Schritt):** App Store Connect + Play Console je 2 Einmalkauf-Produkte `ch.unickat.shayra.gift.1m` (CHF 19.90) und `ch.unickat.shayra.gift.3m` (CHF 44.90) (Apple: «Verbrauchbar»); RevenueCat: Produkte importieren, **nicht** an «gold» hängen, neues Angebot «gift» mit beiden; Webseite neu veröffentlichen (für den Link).
+
+### Sicherheits-Check Gold verschenken
+| Problem | Risiko | Lösung |
+|---|---|---|
+| Codes erraten | Gold ohne Bezahlen | 12 Zeichen aus 32 (≈10¹⁸ Möglichkeiten), 10 Versuche pro Stunde. **Beim Test gefunden und behoben:** Falsche Codes wurden als Datenbankfehler gemeldet → Versuchszähler wurde mit zurückgesetzt (unbegrenzt raten). Jetzt: Antwort `{"error": …}` ohne Abbruch, Zähler bleibt. Test «11. Versuch gesperrt». |
+| App erzeugt eigene Codes | Gold ohne Bezahlen | Codes nur über `record_gift_purchase` (nur Server), nur nach Abfrage bei RevenueCat (Meldung wird nicht geglaubt). |
+| Testkäufe (TestFlight/Lizenztester) | Gratis-Gold für echte Konten | Testkauf-Codes nur für Testkonten einlösbar. |
+| Rückerstattung nach dem Teilen | Gold ohne Bezahlen | Offener Code wird ungültig; schon eingelöst bleibt (Regel von Apple/Google). |
+| Code im Link | Code in Server-Protokollen | Code steht nach «#» (wird nicht an Server geschickt); Webseite noindex. |
+| Druck/Belästigung durch Geschenke an Matches | Passt nicht zu shayra. | Bewusst kein Verschenken im Chat. Käufer sieht nicht, wer eingelöst hat; Beschenkte sieht nicht, wer bezahlt hat. |
+| Code im Daten-Export | Export-Datei könnte offene Codes verraten | Export enthält Geschenke ohne Codes. |

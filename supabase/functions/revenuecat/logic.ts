@@ -56,6 +56,8 @@ export function planFrom(subscriberResponse: unknown, now: number = Date.now()):
   const s = ((subscriberResponse ?? {}) as { subscriber?: { entitlements?: Record<string, RcEnt>; subscriptions?: Record<string, RcSub> } }).subscriber;
   const ent = s?.entitlements?.[ENTITLEMENT];
   if (!ent || !ent.product_identifier) return null;
+  // Falsch eingerichtet (Geschenk an «gold» gehängt): Käufer bekommt dadurch KEIN Gold
+  if ((GIFT_PRODUCTS as readonly string[]).includes(ent.product_identifier)) return null;
   const end = Math.max(...[time(ent.expires_date), time(ent.grace_period_expires_date)].filter(Number.isFinite), -Infinity);
   const lifetime = ent.expires_date === null || ent.expires_date === undefined;
   if (!lifetime && !(end > now)) return null;
@@ -93,4 +95,43 @@ export function pickKey(jsonKeys: string | undefined, legacy: string | undefined
     }
   }
   return legacy;
+}
+
+/** Gold-Geschenke (Einmalkäufe, kein Abo). Müssen in RevenueCat OHNE die Berechtigung «gold» sein. */
+export const GIFT_PRODUCTS = ['ch.unickat.shayra.gift.1m', 'ch.unickat.shayra.gift.3m'] as const;
+export type GiftPurchase = { transactionId: string; product: string; store: Store; sandbox: boolean; purchasedAt: string | null };
+
+type RcNonSub = { id?: string; store_transaction_id?: string; purchase_date?: string; store?: string; is_sandbox?: boolean };
+
+/** Alle gekauften Geschenke aus der Antwort von RevenueCat (höchstens 50) */
+export function giftsFrom(subscriberResponse: unknown): GiftPurchase[] {
+  const ns = ((subscriberResponse ?? {}) as { subscriber?: { non_subscriptions?: Record<string, RcNonSub[]> } }).subscriber?.non_subscriptions;
+  if (!ns || typeof ns !== 'object') return [];
+  const out: GiftPurchase[] = [];
+  for (const product of GIFT_PRODUCTS) {
+    const list = ns[product];
+    if (!Array.isArray(list)) continue;
+    for (const p of list) {
+      const tx = (typeof p?.store_transaction_id === 'string' && p.store_transaction_id) || (typeof p?.id === 'string' && p.id) || '';
+      if (!tx || tx.length > 200) continue;
+      const when = typeof p.purchase_date === 'string' && Number.isFinite(Date.parse(p.purchase_date)) ? new Date(p.purchase_date).toISOString() : null;
+      out.push({
+        transactionId: tx,
+        product,
+        store: p.store === 'app_store' ? 'app_store' : p.store === 'play_store' ? 'play_store' : 'test',
+        sandbox: p.is_sandbox === true,
+        purchasedAt: when,
+      });
+    }
+  }
+  return out.slice(0, 50);
+}
+
+/** Rückerstattung eines Geschenks? (Meldung von RevenueCat) → Kauf-Nummer, sonst null */
+export function refundedGiftOf(body: unknown): string | null {
+  const e = ((body ?? {}) as { event?: Record<string, unknown> }).event;
+  if (!e || e.type !== 'CANCELLATION') return null;
+  if (!GIFT_PRODUCTS.includes(e.product_id as (typeof GIFT_PRODUCTS)[number])) return null;
+  const tx = e.transaction_id ?? e.original_transaction_id;
+  return typeof tx === 'string' && tx.length > 0 && tx.length <= 200 ? tx : null;
 }

@@ -40,6 +40,17 @@ export async function loadPackages(userId: string): Promise<StorePackage[] | nul
   }
 }
 
+/** Pakete eines bestimmten Angebots (z. B. «gift» für Gold-Geschenke) */
+export async function loadOfferingPackages(userId: string, offering: string): Promise<StorePackage[] | null> {
+  try {
+    if (!(await ready(userId))) return null;
+    const offerings = await Purchases.getOfferings();
+    return offerings.all[offering]?.availablePackages ?? [];
+  } catch {
+    return null;
+  }
+}
+
 export type BuyResult = 'ok' | 'cancelled' | 'pending' | 'error';
 
 export async function buy(userId: string, pkg: StorePackage): Promise<BuyResult> {

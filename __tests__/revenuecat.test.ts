@@ -76,3 +76,36 @@ describe('RevenueCat: Stand bestimmen', () => {
     expect(planFrom(resp({ expires_date: iso(NOW + day) }, { store: 'promotional' }), NOW)?.store).toBe('test');
   });
 });
+
+describe('Gold-Geschenke', () => {
+  const { giftsFrom, refundedGiftOf } = require('../supabase/functions/revenuecat/logic') as typeof import('../supabase/functions/revenuecat/logic');
+
+  it('liest gekaufte Geschenke (und nur Geschenke)', () => {
+    const r = giftsFrom({
+      subscriber: {
+        non_subscriptions: {
+          'ch.unickat.shayra.gift.1m': [{ id: 'rc1', store_transaction_id: '2000001', purchase_date: '2026-12-19T10:00:00Z', store: 'app_store', is_sandbox: true }],
+          'ch.unickat.shayra.gift.3m': [{ id: 'rc2', store: 'play_store' }],
+          'etwas.anderes': [{ id: 'rc3', store_transaction_id: '9' }],
+        },
+      },
+    });
+    expect(r).toEqual([
+      { transactionId: '2000001', product: 'ch.unickat.shayra.gift.1m', store: 'app_store', sandbox: true, purchasedAt: '2026-12-19T10:00:00.000Z' },
+      { transactionId: 'rc2', product: 'ch.unickat.shayra.gift.3m', store: 'play_store', sandbox: false, purchasedAt: null },
+    ]);
+    expect(giftsFrom(null)).toEqual([]);
+    expect(giftsFrom({ subscriber: { non_subscriptions: { 'ch.unickat.shayra.gift.1m': [{}] } } })).toEqual([]);
+  });
+
+  it('Geschenk an «gold» gehängt gibt der Käuferin kein Gold', () => {
+    expect(planFrom({ subscriber: { entitlements: { gold: { product_identifier: 'ch.unickat.shayra.gift.1m', expires_date: null } } } }, NOW)).toBeNull();
+  });
+
+  it('erkennt Rückerstattung eines Geschenks', () => {
+    expect(refundedGiftOf({ event: { type: 'CANCELLATION', product_id: 'ch.unickat.shayra.gift.3m', transaction_id: 'GPA.1' } })).toBe('GPA.1');
+    expect(refundedGiftOf({ event: { type: 'CANCELLATION', product_id: 'ch.unickat.shayra.gold.1m', transaction_id: 'x' } })).toBeNull();
+    expect(refundedGiftOf({ event: { type: 'NON_RENEWING_PURCHASE', product_id: 'ch.unickat.shayra.gift.1m', transaction_id: 'x' } })).toBeNull();
+    expect(refundedGiftOf(null)).toBeNull();
+  });
+});

@@ -7,7 +7,7 @@ import { supabase, supabaseAnonKey, supabaseUrl } from './supabase';
 export type Plan = {
   is_gold: boolean;
   gold_until: string | null;
-  gold_status: 'trial' | 'active' | 'grace' | 'cancelled' | 'expired' | null;
+  gold_status: 'trial' | 'active' | 'grace' | 'cancelled' | 'expired' | 'gift' | null;
   will_renew: boolean;
   store: 'app_store' | 'play_store' | 'test' | null;
   is_ghost: boolean;

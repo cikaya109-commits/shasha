@@ -104,7 +104,7 @@ export default function Gold() {
   const monthly = packages?.find((p) => p.packageType === 'MONTHLY')?.product.price;
   const chosen = packages?.find((p) => p.identifier === selected);
   const chosenTrial = chosen ? trialDays(chosen.product.introPrice) : null;
-  const statusKey = plan?.gold_status === 'trial' ? 'activeTrial' : plan?.gold_status === 'cancelled' ? 'activeCancelled' : plan?.gold_status === 'grace' ? 'activeGrace' : 'active';
+  const statusKey = plan?.gold_status === 'trial' ? 'activeTrial' : plan?.gold_status === 'cancelled' ? 'activeCancelled' : plan?.gold_status === 'grace' ? 'activeGrace' : plan?.gold_status === 'gift' ? 'activeGift' : 'active';
   const card = [styles.card, { backgroundColor: app.surface, borderColor: app.border }];
 
   return (
@@ -136,7 +136,7 @@ export default function Gold() {
           <View style={[styles.card, styles.goldCard, { backgroundColor: app.surface }]}>
             <Text style={[styles.goldBadge, { textAlign: align }]}>{t('gold.badge')}</Text>
             <Text style={[styles.body, { color: app.text, textAlign: align }]}>{t(`gold.${statusKey}`, { date: date(plan.gold_until) })}</Text>
-            {Platform.OS !== 'web' && plan.store !== 'test' ? <LinkButton label={t('gold.manage')} onPress={manageSubscription} /> : null}
+            {Platform.OS !== 'web' && plan.store && plan.store !== 'test' ? <LinkButton label={t('gold.manage')} onPress={manageSubscription} /> : null}
           </View>
         ) : (
           <Text style={[styles.intro, { color: app.text, textAlign: align }]}>{t('gold.intro')}</Text>
@@ -251,6 +251,16 @@ export default function Gold() {
         ) : null}
 
         {Platform.OS !== 'web' && STORE_AVAILABLE ? <LinkButton label={t('gold.restore')} onPress={onRestore} disabled={!!busy} /> : null}
+
+        {/* Gold verschenken / Geschenk einlösen */}
+        <View style={card}>
+          <Text style={[styles.goldBadge, { textAlign: align }]}>{t('gift.cardTitle')}</Text>
+          <Text style={[styles.body, { color: app.text, textAlign: align }]}>{t('gift.cardText')}</Text>
+          <View style={styles.links}>
+            <LinkButton label={t('gift.title')} onPress={() => router.push('/gift')} />
+            <LinkButton label={t('gift.redeemTitle')} onPress={() => router.push('/gift/redeem')} />
+          </View>
+        </View>
         <Text style={[styles.hint, { color: app.textMuted, textAlign: align }]}>{t('gold.autoRenew', { store: STORE_NAME })}</Text>
         <View style={styles.links}>
           <LinkButton label={t('legal.termsTitle')} onPress={() => router.push('/legal/terms')} />
