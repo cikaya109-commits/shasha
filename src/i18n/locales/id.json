@@ -826,7 +826,7 @@
       "restoreNone": "Kami tidak menemukan langganan aktif."
     },
     "restore": "Pulihkan pembelian",
-    "autoRenew": "Langganan diperpanjang otomatis kecuali kamu membatalkannya paling lambat 24 jam sebelum berakhir. Pembayaran dan pembatalan melalui app store-mu.",
+    "autoRenew": "Langganan diperpanjang otomatis kecuali kamu membatalkannya paling lambat 24 jam sebelum berakhir. Pembayaran dan pembatalan melalui {{store}}.",
     "profileRow": "shayra. Gold",
     "profileHint": "Lebih banyak saran, lihat siapa yang tertarik, filter lanjutan.",
     "soonButton": "Segera tersedia",

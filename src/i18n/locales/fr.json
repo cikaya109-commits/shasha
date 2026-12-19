@@ -826,7 +826,7 @@
       "restoreNone": "Nous n'avons trouvé aucun abonnement actif."
     },
     "restore": "Restaurer les achats",
-    "autoRenew": "L'abonnement se renouvelle automatiquement si tu ne le résilies pas au moins 24 heures avant la fin. Le paiement et la résiliation passent par ton app store.",
+    "autoRenew": "L'abonnement se renouvelle automatiquement si tu ne le résilies pas au moins 24 heures avant la fin. Le paiement et la résiliation passent par {{store}}.",
     "profileRow": "shayra. Gold",
     "profileHint": "Plus de suggestions, voir qui est intéressé, filtres avancés.",
     "soonButton": "Bientôt disponible",

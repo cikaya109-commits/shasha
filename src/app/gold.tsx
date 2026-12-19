@@ -23,6 +23,9 @@ import { brand, fonts } from '@/theme/tokens';
 
 type Notice = 'thanks' | 'waiting' | 'pending' | 'error' | 'restored' | 'restoreNone' | null;
 
+/** Name des Stores, über den bezahlt und gekündigt wird */
+const STORE_NAME = Platform.OS === 'android' ? 'Google Play Store' : 'App Store';
+
 export default function Gold() {
   const { t, i18n } = useTranslation();
   const { theme } = useTheme();
@@ -193,7 +196,7 @@ export default function Gold() {
               );
             })}
             <PrimaryButton label={Platform.OS === 'web' ? t('gold.buy') : t('gold.soonButton')} onPress={() => undefined} disabled />
-            <Text style={[styles.hint, { color: app.textMuted, textAlign: align }]}>{Platform.OS === 'web' ? t('gold.webOnly') : t('gold.guideHint', { store: Platform.OS === 'android' ? 'Google Play Store' : 'App Store' })}</Text>
+            <Text style={[styles.hint, { color: app.textMuted, textAlign: align }]}>{Platform.OS === 'web' ? t('gold.webOnly') : t('gold.guideHint', { store: STORE_NAME })}</Text>
           </>
         ) : (
           <>
@@ -248,7 +251,7 @@ export default function Gold() {
         ) : null}
 
         {Platform.OS !== 'web' && STORE_AVAILABLE ? <LinkButton label={t('gold.restore')} onPress={onRestore} disabled={!!busy} /> : null}
-        <Text style={[styles.hint, { color: app.textMuted, textAlign: align }]}>{t('gold.autoRenew')}</Text>
+        <Text style={[styles.hint, { color: app.textMuted, textAlign: align }]}>{t('gold.autoRenew', { store: STORE_NAME })}</Text>
         <View style={styles.links}>
           <LinkButton label={t('legal.termsTitle')} onPress={() => router.push('/legal/terms')} />
           <LinkButton label={t('legal.privacyTitle')} onPress={() => router.push('/legal/privacy')} />

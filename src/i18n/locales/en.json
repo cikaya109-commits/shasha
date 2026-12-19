@@ -826,7 +826,7 @@
       "restoreNone": "We found no active subscription."
     },
     "restore": "Restore purchases",
-    "autoRenew": "The subscription renews automatically unless you cancel it at least 24 hours before it ends. Payment and cancellation go through your app store.",
+    "autoRenew": "The subscription renews automatically unless you cancel it at least 24 hours before it ends. Payment and cancellation go through the {{store}}.",
     "profileRow": "shayra. Gold",
     "profileHint": "More suggestions, see who's interested, advanced filters.",
     "soonButton": "Available soon",

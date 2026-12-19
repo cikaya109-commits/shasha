@@ -826,7 +826,7 @@
       "restoreNone": "Wir haben kein aktives Abo gefunden."
     },
     "restore": "Käufe wiederherstellen",
-    "autoRenew": "Das Abo verlängert sich automatisch, wenn du es nicht spätestens 24 Stunden vor Ablauf kündigst. Bezahlt und gekündigt wird über deinen App Store.",
+    "autoRenew": "Das Abo verlängert sich automatisch, wenn du es nicht spätestens 24 Stunden vor Ablauf kündigst. Bezahlt und gekündigt wird über den {{store}}.",
     "profileRow": "shayra. Gold",
     "profileHint": "Mehr Vorschläge, sehen wer Interesse hat, erweiterte Filter.",
     "soonButton": "Bald buchbar",
