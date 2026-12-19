@@ -195,3 +195,13 @@ describe('Push: Gespräch wieder aufnehmen', () => {
     expect(parseJob({ recipient: R, match: null, kind: 'resume' })).toBeNull();
   });
 });
+
+describe('Push: Eid-Gruss', () => {
+  it('ohne Gespräch, Name, Text; öffnet Entdecken; 7 Sprachen', () => {
+    expect(parseJob({ recipient: R, match: null, kind: 'eid', name: 'Omar', text: 'x' })).toEqual({ recipient: R, match: null, kind: 'eid', name: null, text: null });
+    expect(parseJob({ recipient: R, match: M, kind: 'eid' })).toBeNull();
+    for (const l of ['de', 'en', 'fr', 'tr', 'ar', 'ur', 'id'] as const) {
+      expect(buildNotification({ recipient: R, match: null, kind: 'eid', name: null, text: null }, l)).toEqual({ title: 'shayra.', body: TEXTS[l].eid, url: '/discover' });
+    }
+  });
+});

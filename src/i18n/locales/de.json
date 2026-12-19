@@ -657,7 +657,9 @@
     "enable": "Benachrichtigungen einschalten",
     "later": "Später",
     "channel": "Nachrichten und Matches",
-    "callChannel": "Anrufe"
+    "callChannel": "Anrufe",
+    "eidTitle": "Eid-Grüsse",
+    "eidHint": "Am ersten Eid-Tag am Morgen ein Gruss von shayra."
   },
   "tazkiya": {
     "relations": {
@@ -813,6 +815,22 @@
       "generic": "Das hat nicht geklappt. Bitte versuche es nochmals."
     },
     "listHint": "Möchte das Gespräch wieder aufnehmen"
+  },
+  "festive": {
+    "ramadan": {
+      "title": "Ramadan Mubarak 🌙",
+      "text": "Möge dieser Monat dir Frieden, Geduld und Segen bringen. Das ganze shayra.-Team wünscht dir einen gesegneten Ramadan."
+    },
+    "eid_fitr": {
+      "title": "Eid Mubarak 🌙✨",
+      "text": "Das ganze shayra.-Team wünscht dir und deiner Familie ein gesegnetes Eid al-Fitr."
+    },
+    "eid_adha": {
+      "title": "Eid al-Adha Mubarak 🌙✨",
+      "text": "Das ganze shayra.-Team wünscht dir und deiner Familie ein gesegnetes Opferfest."
+    },
+    "giftTitle": "🎁 Gold zu Eid verschenken",
+    "giftText": "Eine schöne Geste zum Fest: Schenke einem Menschen, der ernsthaft sucht, shayra. Gold."
   },
   "gold": {
     "title": "shayra. Gold",

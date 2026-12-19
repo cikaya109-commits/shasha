@@ -8,7 +8,7 @@ import { contactKind } from '@/lib/contact';
 import { useTheme } from '@/theme/ThemeContext';
 import { brand, fonts } from '@/theme/tokens';
 
-function useAlign() {
+export function useAlign() {
   const { i18n } = useTranslation();
   return isRTL(i18n.language as Language) ? 'right' : 'left';
 }

@@ -1197,3 +1197,19 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 | Fokus-Regel umgehen | mehr als 3 Gespräche | Beim Fragen und beim Ja wird bei beiden geprüft (getestet) |
 | Blockiert/gesperrt | Kontakt trotz Blockierung | Blockierung oder gesperrtes Konto → nicht möglich |
 | Fremde sehen Anfragen | Privatsphäre | Nur die beiden Personen; Tabelle für die App gesperrt (getestet) |
+
+## 19.12.2026 – Ramadan und Eid (Plan von der Gründerin freigegeben)
+- Zeiträume in app_config «festive_periods» (2027: Ramadan 8.2.–9.3., Eid al-Fitr 10.–12.3., Eid al-Adha 16.–18.5.) → bei anderer Mondsichtung nur auf dem Server ändern.
+- App: Karte in «Entdecken» (Ramadan Mubarak / Eid Mubarak / Eid al-Adha Mubarak); Gold-Seite: «🎁 Gold zu Eid verschenken» während Ramadan und Eid. 7 Sprachen.
+- Eid-Mitteilung am ersten Eid-Tag um 9 Uhr Ortszeit (eid_greeting_hour), einmal pro Fest, ohne Name; Schalter Profil → «Eid-Grüsse» (profiles.eid_greeting); Notschalter eid_greeting_enabled. Cron 'eid-greeting' '7 * * * *'. Push-Funktion Version 31.
+- Testkonten: private.festive_overrides (Art, erster Tag, bis) zum Vorspielen.
+- Datenschutz DE/EN ergänzt. Rabatt auf Gold: später.
+- Tests: DB 197/197, Jest 660/660, tsc sauber, Fingerprints unverändert → nur OTA.
+
+### Sicherheits-Check Ramadan und Eid
+| Problem | Risiko | Lösung |
+|---|---|---|
+| Viele Mitteilungen | Störung | Höchstens 1 pro Fest, nur 1. Tag 9 Uhr, abschaltbar, Notschalter (getestet) |
+| Name auf Sperrbildschirm | Privatsphäre | Mitteilung ohne Name/Text (Server + Push-Funktion erzwingen, getestet) |
+| Vorspielen durch normale Nutzer | Falsche Anzeige | Nur Testkonten (is_tester), Tabelle für die App gesperrt (getestet) |
+| Falsches Datum (Mondsichtung) | Gruss am falschen Tag | Datum in app_config, ohne App-Update änderbar |

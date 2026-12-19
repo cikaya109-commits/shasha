@@ -5,7 +5,7 @@
  */
 import { Redirect, router, useFocusEffect } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/AppText';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -18,6 +18,7 @@ import { isRTL, type Language } from '@/i18n/languages';
 import { useAuth } from '@/lib/auth';
 import { compareRows, formatMoney, guidePlans, loadDailyLimits, loadPlan, monthsOf, savingsPercent, sortPackages, syncPlan, trialDays, type Duration, type Plan } from '@/lib/gold';
 import { buy, loadPackages, manageSubscription, restore, STORE_AVAILABLE, type StorePackage } from '@/lib/purchases';
+import { loadFestive, type Festive } from '@/lib/festive';
 import { useTheme } from '@/theme/ThemeContext';
 import { brand, fonts } from '@/theme/tokens';
 
@@ -42,6 +43,11 @@ export default function Gold() {
   const [busy, setBusy] = useState<'buy' | 'restore' | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
   const [guideSel, setGuideSel] = useState<Duration>('MONTHLY');
+  /** Ramadan / Eid: «Gold zu Eid verschenken» */
+  const [festive, setFestive] = useState<Festive | null>(null);
+  useEffect(() => {
+    loadFestive().then(setFestive);
+  }, []);
 
   const load = useCallback(async () => {
     if (!profile) return;
@@ -254,8 +260,8 @@ export default function Gold() {
 
         {/* Gold verschenken (für andere) */}
         <View style={card}>
-          <Text style={[styles.goldBadge, { textAlign: align }]}>{t('gift.cardTitle')}</Text>
-          <Text style={[styles.body, { color: app.text, textAlign: align }]}>{t('gift.cardText')}</Text>
+          <Text style={[styles.goldBadge, { textAlign: align }]}>{t(festive ? 'festive.giftTitle' : 'gift.cardTitle')}</Text>
+          <Text style={[styles.body, { color: app.text, textAlign: align }]}>{t(festive ? 'festive.giftText' : 'gift.cardText')}</Text>
           <PrimaryButton label={t('gift.title')} onPress={() => router.push('/gift')} />
         </View>
 

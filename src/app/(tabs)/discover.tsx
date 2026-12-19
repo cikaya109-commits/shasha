@@ -43,6 +43,8 @@ import { isRTL, type Language } from '@/i18n/languages';
 import { loadPhotoLinks } from '@/lib/photos';
 import { loadFocusStatus } from '@/lib/matches';
 import { FocusFullDialog } from '@/components/FocusFullDialog';
+import { FestiveCard } from '@/components/FestiveCard';
+import { loadFestive, type Festive } from '@/lib/festive';
 import { useTheme } from '@/theme/ThemeContext';
 import { fonts } from '@/theme/tokens';
 
@@ -72,6 +74,11 @@ export default function Discover() {
   const [noteFor, setNoteFor] = useState<{ id: string; name: string } | null>(null);
   /** Fokus-Regel: alle Gespräche belegt → Hinweis (Zahl = Höchstzahl) */
   const [focusFull, setFocusFull] = useState<number | null>(null);
+  /** Ramadan / Eid: Karte oben (Zeitraum vom Server) */
+  const [festive, setFestive] = useState<Festive | null>(null);
+  useEffect(() => {
+    loadFestive().then(setFestive);
+  }, []);
   const showFocusFull = async () => setFocusFull((await loadFocusStatus())?.max ?? 3);
   const openNote = async (who: { id: string; name: string }) => {
     const f = await loadFocusStatus();
@@ -364,6 +371,7 @@ export default function Discover() {
         <>
           {focused ? null : (
           <>
+          {festive ? <FestiveCard kind={festive} /> : null}
           {/* Wort zur Ehe: wechselt alle 3 Tage */}
           <View style={[styles.quote, { backgroundColor: QUOTE_TINT[gender].bg, borderColor: QUOTE_TINT[gender].border }]}>
             <Text style={[styles.quoteTitle, { color: app.accent, textAlign: align }]}>{t('quotes.title')}</Text>

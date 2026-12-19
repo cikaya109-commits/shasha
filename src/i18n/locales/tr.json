@@ -657,7 +657,9 @@
     "enable": "Bildirimleri aç",
     "later": "Sonra",
     "channel": "Mesajlar ve eşleşmeler",
-    "callChannel": "Aramalar"
+    "callChannel": "Aramalar",
+    "eidTitle": "Bayram tebriği",
+    "eidHint": "Bayramın ilk günü sabah shayra.'dan bir tebrik."
   },
   "tazkiya": {
     "relations": {
@@ -813,6 +815,22 @@
       "generic": "Olmadı. Lütfen tekrar dene."
     },
     "listHint": "Sohbeti yeniden başlatmak istiyor"
+  },
+  "festive": {
+    "ramadan": {
+      "title": "Ramazan Mübarek 🌙",
+      "text": "Bu ay sana huzur, sabır ve bereket getirsin. Tüm shayra. ekibi hayırlı Ramazanlar diler."
+    },
+    "eid_fitr": {
+      "title": "Bayramın mübarek olsun 🌙✨",
+      "text": "Tüm shayra. ekibi sana ve ailene hayırlı Ramazan Bayramları diler."
+    },
+    "eid_adha": {
+      "title": "Kurban Bayramın mübarek olsun 🌙✨",
+      "text": "Tüm shayra. ekibi sana ve ailene hayırlı Kurban Bayramları diler."
+    },
+    "giftTitle": "🎁 Bayramda Gold hediye et",
+    "giftText": "Bayram için güzel bir jest: Ciddi şekilde arayan birine shayra. Gold hediye et."
   },
   "gold": {
     "title": "shayra. Gold",

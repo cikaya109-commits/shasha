@@ -657,7 +657,9 @@
     "enable": "Aktifkan notifikasi",
     "later": "Nanti",
     "channel": "Pesan dan match",
-    "callChannel": "Panggilan"
+    "callChannel": "Panggilan",
+    "eidTitle": "Ucapan Hari Raya",
+    "eidHint": "Ucapan dari shayra. pada pagi hari pertama Hari Raya."
   },
   "tazkiya": {
     "relations": {
@@ -813,6 +815,22 @@
       "generic": "Tidak berhasil. Silakan coba lagi."
     },
     "listHint": "Ingin melanjutkan percakapan"
+  },
+  "festive": {
+    "ramadan": {
+      "title": "Ramadan Mubarak 🌙",
+      "text": "Semoga bulan ini membawa kedamaian, kesabaran, dan berkah untukmu. Seluruh tim shayra. mengucapkan selamat menunaikan ibadah puasa."
+    },
+    "eid_fitr": {
+      "title": "Selamat Idulfitri 🌙✨",
+      "text": "Seluruh tim shayra. mengucapkan selamat Idulfitri yang penuh berkah untukmu dan keluarga."
+    },
+    "eid_adha": {
+      "title": "Selamat Iduladha 🌙✨",
+      "text": "Seluruh tim shayra. mengucapkan selamat Iduladha yang penuh berkah untukmu dan keluarga."
+    },
+    "giftTitle": "🎁 Hadiahkan Gold di Hari Raya",
+    "giftText": "Hadiah indah di hari raya: berikan shayra. Gold kepada seseorang yang serius mencari."
   },
   "gold": {
     "title": "shayra. Gold",

@@ -87,16 +87,17 @@ export default function Profile() {
     setSavingCalls(false);
   };
   // Benachrichtigungen: Schalter im Profil (gilt für alle Geräte). Einschalten fragt bei Bedarf das Handy.
-  const [push, setPush] = useState<{ enabled?: boolean; preview?: boolean; daily?: boolean }>({});
+  const [push, setPush] = useState<{ enabled?: boolean; preview?: boolean; daily?: boolean; eid?: boolean }>({});
   const [savingPush, setSavingPush] = useState(false);
   const [pushDenied, setPushDenied] = useState(false);
   const pushOn = push.enabled ?? profile?.push_enabled ?? true;
   const previewOn = push.preview ?? profile?.push_preview ?? false;
   const dailyOn = push.daily ?? profile?.daily_reminder ?? true;
-  const savePush = async (patch: { push_enabled?: boolean; push_preview?: boolean; daily_reminder?: boolean }) => {
+  const eidOn = push.eid ?? profile?.eid_greeting ?? true;
+  const savePush = async (patch: { push_enabled?: boolean; push_preview?: boolean; daily_reminder?: boolean; eid_greeting?: boolean }) => {
     if (!profile) return;
     setSavingPush(true);
-    setPush((p) => ({ enabled: patch.push_enabled ?? p.enabled, preview: patch.push_preview ?? p.preview, daily: patch.daily_reminder ?? p.daily }));
+    setPush((p) => ({ enabled: patch.push_enabled ?? p.enabled, preview: patch.push_preview ?? p.preview, daily: patch.daily_reminder ?? p.daily, eid: patch.eid_greeting ?? p.eid }));
     const ok = (await saveProfile(profile.id, profile.gender, patch)) === 'ok';
     if (!ok) setPush({});
     else await refreshProfile();
@@ -273,6 +274,14 @@ export default function Profile() {
               hint={t('push.dailyHint')}
               value={pushOn && dailyOn}
               onChange={(v) => savePush({ daily_reminder: v })}
+              disabled={savingPush || !pushOn}
+            />
+            <SwitchRow
+              grouped
+              title={t('push.eidTitle')}
+              hint={t('push.eidHint')}
+              value={pushOn && eidOn}
+              onChange={(v) => savePush({ eid_greeting: v })}
               disabled={savingPush || !pushOn}
             />
           </>

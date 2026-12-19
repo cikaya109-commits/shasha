@@ -5,7 +5,7 @@
 export const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
 export const LANGUAGES = ['de', 'en', 'fr', 'tr', 'ar', 'ur', 'id'] as const;
 export type Lang = (typeof LANGUAGES)[number];
-export const KINDS = ['message', 'voice', 'match', 'open', 'reminder', 'ended', 'silence', 'daily', 'note', 'resume'] as const;
+export const KINDS = ['message', 'voice', 'match', 'open', 'reminder', 'ended', 'silence', 'daily', 'note', 'resume', 'eid'] as const;
 export type Kind = (typeof KINDS)[number];
 /** Hinweise der Fokus-Regel: kommen immer von shayra (Titel), nie mit Nachrichtentext */
 type FocusKind = 'open' | 'reminder' | 'ended' | 'silence' | 'resume';
@@ -22,7 +22,7 @@ export function parseJob(body: unknown): PushJob | null {
   if (!(KINDS as readonly unknown[]).includes(b.kind)) return null;
   // Tägliche Erinnerung: nie mit Gespräch, Name oder Text
   // Interesse mit Nachricht: ebenfalls nie mit Gespräch, Name oder Text
-  if (b.kind === 'daily' || b.kind === 'note') return b.match == null ? { recipient: b.recipient, match: null, kind: b.kind, name: null, text: null } : null;
+  if (b.kind === 'daily' || b.kind === 'note' || b.kind === 'eid') return b.match == null ? { recipient: b.recipient, match: null, kind: b.kind, name: null, text: null } : null;
   if (typeof b.match !== 'string' || !UUID.test(b.match)) return null;
   const str = (v: unknown, max: number) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null);
   return { recipient: b.recipient, match: b.match, kind: b.kind as Kind, name: str(b.name, 40), text: str(b.text, 80) };
@@ -33,6 +33,8 @@ type Texts = {
   daily: string;
   /** Interesse mit Nachricht (ohne Namen, ohne Text) */
   note: string;
+  /** Eid-Gruss (ohne Namen) */
+  eid: string;
   message: string; match: string; voice: string; hidden: string; matchWith: string;
   /** Fokus-Regel: [ohne Namen, mit {name}] */
   focus: Record<FocusKind, [string, string]>;
@@ -40,19 +42,19 @@ type Texts = {
 
 /** Ohne Vorschau steht nie ein Name oder Text auf dem Sperrbildschirm. */
 export const TEXTS: Record<Lang, Texts> = {
-  de: { note: 'Jemand hat dir eine Nachricht mit Interesse geschickt ✉️', daily: 'Deine Vorschläge für heute sind da 🌙', message: 'Neue Nachricht auf shayra', match: 'Neues gegenseitiges Interesse auf shayra', voice: 'Sprachnachricht', hidden: 'Neue Nachricht', matchWith: 'Gegenseitiges Interesse mit {name}',
+  de: { eid: 'Eid Mubarak! 🌙 Das ganze shayra.-Team wünscht dir und deiner Familie ein gesegnetes Fest.', note: 'Jemand hat dir eine Nachricht mit Interesse geschickt ✉️', daily: 'Deine Vorschläge für heute sind da 🌙', message: 'Neue Nachricht auf shayra', match: 'Neues gegenseitiges Interesse auf shayra', voice: 'Sprachnachricht', hidden: 'Neue Nachricht', matchWith: 'Gegenseitiges Interesse mit {name}',
     focus: { open: ["Ein wartendes Gespräch ist jetzt offen", "Dein Gespräch mit {name} ist jetzt offen"], reminder: ["Ein Gespräch endet bald, wenn niemand schreibt", "Dein Gespräch mit {name} endet bald, wenn niemand schreibt"], ended: ["Ein Gespräch wurde freundlich beendet", "{name} hat das Gespräch freundlich beendet"], silence: ["Ein Gespräch wurde nach längerer Stille beendet", "Dein Gespräch mit {name} wurde nach längerer Stille beendet"], resume: ['Jemand möchte ein Gespräch wieder aufnehmen', '{name} möchte das Gespräch wieder aufnehmen'] } },
-  en: { note: 'Someone sent you a message with their interest ✉️', daily: 'Your suggestions for today are here 🌙', message: 'New message on shayra', match: 'New mutual interest on shayra', voice: 'Voice message', hidden: 'New message', matchWith: 'Mutual interest with {name}',
+  en: { eid: 'Eid Mubarak! 🌙 The whole shayra. team wishes you and your family a blessed Eid.', note: 'Someone sent you a message with their interest ✉️', daily: 'Your suggestions for today are here 🌙', message: 'New message on shayra', match: 'New mutual interest on shayra', voice: 'Voice message', hidden: 'New message', matchWith: 'Mutual interest with {name}',
     focus: { open: ["A waiting conversation is now open", "Your conversation with {name} is now open"], reminder: ["A conversation will end soon if nobody writes", "Your conversation with {name} will end soon if nobody writes"], ended: ["A conversation was ended kindly", "{name} has kindly ended the conversation"], silence: ["A conversation ended after a long silence", "Your conversation with {name} ended after a long silence"], resume: ['Someone would like to resume a conversation', '{name} would like to resume your conversation'] } },
-  fr: { note: "Quelqu'un t'a envoyé un message avec son intérêt ✉️", daily: 'Tes suggestions du jour sont là 🌙', message: 'Nouveau message sur shayra', match: 'Nouvel intérêt réciproque sur shayra', voice: 'Message vocal', hidden: 'Nouveau message', matchWith: 'Intérêt réciproque avec {name}',
+  fr: { eid: "Aïd Moubarak ! 🌙 Toute l'équipe shayra. te souhaite, à toi et à ta famille, une fête bénie.", note: "Quelqu'un t'a envoyé un message avec son intérêt ✉️", daily: 'Tes suggestions du jour sont là 🌙', message: 'Nouveau message sur shayra', match: 'Nouvel intérêt réciproque sur shayra', voice: 'Message vocal', hidden: 'Nouveau message', matchWith: 'Intérêt réciproque avec {name}',
     focus: { open: ["Une conversation en attente est maintenant ouverte", "Ta conversation avec {name} est maintenant ouverte"], reminder: ["Une conversation se terminera bientôt si personne n'écrit", "Ta conversation avec {name} se terminera bientôt si personne n'écrit"], ended: ["Une conversation a été terminée avec bienveillance", "{name} a terminé la conversation avec bienveillance"], silence: ["Une conversation s'est terminée après un long silence", "Ta conversation avec {name} s'est terminée après un long silence"], resume: ["Quelqu'un souhaite reprendre une conversation", '{name} souhaite reprendre votre conversation'] } },
-  tr: { note: 'Biri sana ilgisiyle birlikte bir mesaj gönderdi ✉️', daily: 'Bugünkü önerilerin hazır 🌙', message: "shayra'da yeni mesaj", match: "shayra'da yeni karşılıklı ilgi", voice: 'Sesli mesaj', hidden: 'Yeni mesaj', matchWith: '{name} ile karşılıklı ilgi',
+  tr: { eid: 'Bayramın mübarek olsun! 🌙 Tüm shayra. ekibi sana ve ailene hayırlı bayramlar diler.', note: 'Biri sana ilgisiyle birlikte bir mesaj gönderdi ✉️', daily: 'Bugünkü önerilerin hazır 🌙', message: "shayra'da yeni mesaj", match: "shayra'da yeni karşılıklı ilgi", voice: 'Sesli mesaj', hidden: 'Yeni mesaj', matchWith: '{name} ile karşılıklı ilgi',
     focus: { open: ["Bekleyen bir sohbet artık açık", "{name} ile sohbetin artık açık"], reminder: ["Kimse yazmazsa bir sohbet yakında sona erecek", "Kimse yazmazsa {name} ile sohbetin yakında sona erecek"], ended: ["Bir sohbet nazikçe sonlandırıldı", "{name} sohbeti nazikçe sonlandırdı"], silence: ["Bir sohbet uzun bir sessizlikten sonra sona erdi", "{name} ile sohbetin uzun bir sessizlikten sonra sona erdi"], resume: ['Biri bir sohbeti yeniden başlatmak istiyor', '{name} sohbetinizi yeniden başlatmak istiyor'] } },
-  ar: { note: 'أرسل لك أحدهم رسالة مع اهتمامه ✉️', daily: 'اقتراحاتك لليوم وصلت 🌙', message: 'رسالة جديدة على shayra', match: 'اهتمام متبادل جديد على shayra', voice: 'رسالة صوتية', hidden: 'رسالة جديدة', matchWith: 'اهتمام متبادل مع {name}',
+  ar: { eid: 'عيد مبارك! 🌙 يتمنى لك فريق shayra. ولعائلتك عيدًا سعيدًا مباركًا.', note: 'أرسل لك أحدهم رسالة مع اهتمامه ✉️', daily: 'اقتراحاتك لليوم وصلت 🌙', message: 'رسالة جديدة على shayra', match: 'اهتمام متبادل جديد على shayra', voice: 'رسالة صوتية', hidden: 'رسالة جديدة', matchWith: 'اهتمام متبادل مع {name}',
     focus: { open: ["أصبحت محادثة منتظرة مفتوحة الآن", "أصبحت محادثتك مع {name} مفتوحة الآن"], reminder: ["ستنتهي محادثة قريبًا إن لم يكتب أحد", "ستنتهي محادثتك مع {name} قريبًا إن لم يكتب أحد"], ended: ["أُنهيت محادثة بلطف", "انتهت المحادثة مع {name} بلطف"], silence: ["انتهت محادثة بعد صمت طويل", "انتهت محادثتك مع {name} بعد صمت طويل"], resume: ['طلب لاستئناف محادثة', 'طلب من {name} لاستئناف محادثتكما'] } },
-  ur: { note: 'کسی نے دلچسپی کے ساتھ آپ کو ایک پیغام بھیجا ہے ✉️', daily: 'آج کی آپ کی تجاویز آ گئی ہیں 🌙', message: 'shayra پر نیا پیغام', match: 'shayra پر نئی باہمی دلچسپی', voice: 'صوتی پیغام', hidden: 'نیا پیغام', matchWith: '{name} کے ساتھ باہمی دلچسپی',
+  ur: { eid: 'عید مبارک! 🌙 پوری shayra. ٹیم کی طرف سے آپ اور آپ کے خاندان کو بابرکت عید۔', note: 'کسی نے دلچسپی کے ساتھ آپ کو ایک پیغام بھیجا ہے ✉️', daily: 'آج کی آپ کی تجاویز آ گئی ہیں 🌙', message: 'shayra پر نیا پیغام', match: 'shayra پر نئی باہمی دلچسپی', voice: 'صوتی پیغام', hidden: 'نیا پیغام', matchWith: '{name} کے ساتھ باہمی دلچسپی',
     focus: { open: ["ایک منتظر گفتگو اب کھل گئی ہے", "{name} کے ساتھ آپ کی گفتگو اب کھل گئی ہے"], reminder: ["اگر کوئی نہ لکھے تو ایک گفتگو جلد ختم ہو جائے گی", "اگر کوئی نہ لکھے تو {name} کے ساتھ آپ کی گفتگو جلد ختم ہو جائے گی"], ended: ["ایک گفتگو خوش اسلوبی سے ختم کی گئی", "{name} نے گفتگو خوش اسلوبی سے ختم کر دی"], silence: ["ایک گفتگو طویل خاموشی کے بعد ختم ہو گئی", "{name} کے ساتھ آپ کی گفتگو طویل خاموشی کے بعد ختم ہو گئی"], resume: ['کوئی ایک گفتگو دوبارہ شروع کرنا چاہتا ہے', '{name} آپ کی گفتگو دوبارہ شروع کرنا چاہتا ہے'] } },
-  id: { note: 'Seseorang mengirimimu pesan bersama ketertarikannya ✉️', daily: 'Saran untukmu hari ini sudah ada 🌙', message: 'Pesan baru di shayra', match: 'Ketertarikan timbal balik baru di shayra', voice: 'Pesan suara', hidden: 'Pesan baru', matchWith: 'Ketertarikan timbal balik dengan {name}',
+  id: { eid: 'Selamat Hari Raya! 🌙 Seluruh tim shayra. mengucapkan selamat hari raya yang penuh berkah untukmu dan keluarga.', note: 'Seseorang mengirimimu pesan bersama ketertarikannya ✉️', daily: 'Saran untukmu hari ini sudah ada 🌙', message: 'Pesan baru di shayra', match: 'Ketertarikan timbal balik baru di shayra', voice: 'Pesan suara', hidden: 'Pesan baru', matchWith: 'Ketertarikan timbal balik dengan {name}',
     focus: { open: ["Percakapan yang menunggu kini terbuka", "Percakapanmu dengan {name} kini terbuka"], reminder: ["Sebuah percakapan akan segera berakhir jika tidak ada yang menulis", "Percakapanmu dengan {name} akan segera berakhir jika tidak ada yang menulis"], ended: ["Sebuah percakapan diakhiri dengan baik", "{name} mengakhiri percakapan dengan baik"], silence: ["Sebuah percakapan berakhir setelah lama tidak ada kabar", "Percakapanmu dengan {name} berakhir setelah lama tidak ada kabar"], resume: ['Seseorang ingin melanjutkan percakapan', '{name} ingin melanjutkan percakapan kalian'] } },
 };
 
@@ -63,6 +65,7 @@ export function langOf(v: unknown): Lang {
 /** Titel, Text und Ziel in der App für eine Benachrichtigung. */
 export function buildNotification(job: PushJob, lang: Lang): { title: string; body: string; url: string } {
   const t = TEXTS[lang];
+  if (job.kind === 'eid') return { title: 'shayra.', body: t.eid, url: '/discover' };
   if (job.kind === 'note') return { title: 'shayra.', body: t.note, url: '/admirers' };
   if (job.kind === 'daily' || !job.match) return { title: 'shayra.', body: t.daily, url: '/discover' };
   const url = job.kind === 'match' ? `/match/${job.match}` : `/chat/${job.match}`;
