@@ -1305,3 +1305,7 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Videoanruf iPhone (Karim) → Android (Jenna) entsperrt ✔, Android gesperrt («Eingehender Videoanruf», danach wieder PIN) ✔, Android → iPhone gesperrt (CallKit) ✔. Bild und Ton beidseitig.
 - Testkauf Nachrichten-Paket auf Android war schon am 19.12. erfolgreich (2 Käufe play_store, gutgeschrieben). Gold-Abo (18.12.) und Gold-Geschenk (19.12.) ebenfalls schon getestet.
 - → Android ist fertig getestet. Offen nur noch iPhone-Testkäufe (nach Apple-Vertrag).
+
+## 20.12.2026 – Grosser Sicherheits-Check vor dem Start (nur Bericht, nichts geändert)
+- Bericht: `docs/sicherheits-check-start.md`. Datenbank, Speicher, Server-Funktionen, Bezahlen, Verifizierung, SMS, Schlüssel, Git-Verlauf, Sentry, Verwaltung geprüft: in Ordnung.
+- Gefunden (warten auf OK): 1 Test-Nummern mit festem Code (54, bis 31.01.2027) vor dem Start auf 1 Prüfkonto reduzieren · 2 E-Mail-Anmeldung nur für Admin · 3 Website-Adresse localhost → shasha.expo.app · 4 Vorname nach Verifizierung (Entscheid) · 5 npm audit: nicht ausnutzbar, beim nächsten Build aktualisieren · 6 net-Rechte optional · 7 bekannt: iPhone-Klingeln 35 s.
