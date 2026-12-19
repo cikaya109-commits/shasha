@@ -1282,3 +1282,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 ## 20.12.2026 – Play: Erklärung Full-Screen Intent
 - Hauptfunktion «Sonstiger» (ehrlich: Partnersuche, Anrufe nur Zusatz), Vorab-Gewährung nein → auf neueren Android-Handys erscheint ein Anruf bei gesperrtem Bildschirm als Mitteilung mit Klingeln statt Vollbild. Gespeichert.
 - «App zur Überprüfung senden» ist noch grau: erst die Schritte für die erste Veröffentlichung im Play-Dashboard erledigen («Release erstellen und veröffentlichen»). → Vor dem Start, zusammen mit allen Angaben (Store-Einträge DE/EN/AR, Einstufung, Zielgruppe 18+, Datenschutz, Werbung, Datensicherheit, Händlerstatus, Kategorie Dating).
+- Dashboard (20.12.): kein Pflicht-Test mit 12 Testern nötig. Offen nur: Länder/Regionen auswählen, Produktions-Release erstellen → Vorschau → zur Überprüfung senden → veröffentlichen.
