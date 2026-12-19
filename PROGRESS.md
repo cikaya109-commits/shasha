@@ -1149,3 +1149,20 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 | Satz für Fremde sichtbar | Privatsphäre | Nur die Empfängerin sieht ihn (getestet); Verwaltung erst nach Meldung |
 | Missbräuchliche Nachricht | Schaden | Melden wie bisher; Verwaltung sieht Satz und kann ihn ausblenden → Empfängerin sieht ihn nicht mehr |
 | Rückerstattung nach Senden | Gratis-Nutzung | Guthaben wird abgezogen (nicht unter 0) |
+
+## 19.12.2026 – Hinweis bei Nachricht mit Interesse + Chat-Schrift Android (von der Gründerin freigegeben)
+- Wunsch nach dem Test: bei einer neuen Nachricht mit Interesse fehlten grüne Zahl, rote Zahl am App-Symbol und Mitteilung.
+- Neu: Mitteilung «Jemand hat dir eine Nachricht mit Interesse geschickt ✉️» (Art note, ohne Name/Text, öffnet /admirers, höchstens 1 pro 10 Min., nur wenn Mitteilungen an, nicht bei Blockierung). Push-Funktion Version 29.
+- Ungelesene Nachrichten zählen in inbox_count_for → grüne Zahl «Matches» + rote Zahl am App-Symbol. Matches-Karte zeigt «✉️ 1 neue Nachricht für dich», Knopf «Nachricht ansehen». Gelesen beim Öffnen von «Wer hat Interesse gezeigt» (mark_notes_seen).
+- App lädt die Zahl neu, wenn eine Mitteilung bei offener App ankommt.
+- Interesse ohne Nachricht: weiterhin keine Zahl/Mitteilung (bewusst).
+- Fehler behoben: leerer Chat auf Android zeigte die Karten spiegelverkehrt (Android dreht umgekehrte Listen in beide Richtungen).
+- Tests: DB 194/194, Jest 651/651, tsc sauber, Fingerprints unverändert → nur OTA.
+
+### Sicherheits-Check Hinweis bei Nachricht
+| Problem | Risiko | Lösung |
+|---|---|---|
+| Name/Satz auf dem Sperrbildschirm | Privatsphäre | Mitteilung immer ohne Name und Text (Server und Push-Funktion erzwingen das, getestet) |
+| Viele Mitteilungen | Belästigung | Höchstens 1 pro 10 Minuten; blockierte Personen und ausgeschaltete Mitteilungen → keine (getestet) |
+| Fremde markieren als gelesen | Manipulation | mark_notes_seen wirkt nur auf eigene Nachrichten; Tabelle für die App gesperrt (getestet) |
+| Fremdes Ziel beim Tippen | Phishing über Link | App öffnet nur bekannte Ziele (/admirers neu erlaubt, sonst nichts) |

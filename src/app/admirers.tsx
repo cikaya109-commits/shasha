@@ -22,7 +22,8 @@ import { isRTL, type Language } from '@/i18n/languages';
 import { useAuth } from '@/lib/auth';
 import { cardGender, expressInterest, loadAdmirerCount, loadAdmirers, skipProfile, type Admirer } from '@/lib/discover';
 import { loadPlan } from '@/lib/gold';
-import { loadInterestNotes } from '@/lib/notes';
+import { loadInterestNotes, markNotesSeen } from '@/lib/notes';
+import { notifyInboxChange } from '@/lib/inbox';
 import { loadPhotoLinks } from '@/lib/photos';
 import { useEndorsements } from '@/lib/tazkiya';
 import { useTheme } from '@/theme/ThemeContext';
@@ -54,6 +55,8 @@ export default function Admirers() {
     setGold(!!plan?.is_gold);
     setCount(n);
     const withNote = notes ?? [];
+    // Nachrichten sind jetzt gesehen → grüne Zahl und Zahl am App-Symbol aktualisieren
+    if (withNote.length > 0) markNotesSeen().then(notifyInboxChange, () => undefined);
     if (!plan?.is_gold) {
       setList(withNote);
       if (!notes) setError(true);

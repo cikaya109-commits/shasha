@@ -14,6 +14,7 @@ import { isRTL, type Language } from '@/i18n/languages';
 import { activeCount, DEFAULT_FOCUS_MAX, isFreshMatch, loadFocusMax, loadMatches, silenceDaysLeft, type Match } from '@/lib/matches';
 import { loadAdmirerCount } from '@/lib/discover';
 import { loadPlan } from '@/lib/gold';
+import { loadUnseenNoteCount } from '@/lib/notes';
 import { useNotifications } from '@/lib/notifications';
 import { loadPhotoLinks } from '@/lib/photos';
 import { useTheme } from '@/theme/ThemeContext';
@@ -35,9 +36,11 @@ export default function Matches() {
 
   const [admirers, setAdmirers] = useState<number | null>(null);
   const [gold, setGold] = useState(false);
+  const [newNotes, setNewNotes] = useState(0);
   const load = useCallback(async () => {
     setError(false);
     loadAdmirerCount().then(setAdmirers);
+    loadUnseenNoteCount().then(setNewNotes);
     loadPlan().then((p) => setGold(!!p?.is_gold));
     const res = await loadMatches();
     if (!res.ok) {
@@ -106,6 +109,11 @@ export default function Matches() {
             <View style={{ flex: 1 }}>
               <Text style={[styles.admirersTitle, { textAlign: align }]}>{admirers === 1 ? t('matches.admirersTitleOne') : t('matches.admirersTitle', { n: admirers > 99 ? '99+' : admirers })}</Text>
               <Text style={[styles.admirersHint, { textAlign: align }]}>{t('matches.admirersHint')}</Text>
+              {newNotes > 0 ? (
+                <Text accessibilityRole="alert" style={[styles.newNotes, { textAlign: align }]}>
+                  {`✉️ ${newNotes === 1 ? t('matches.newNoteOne') : t('matches.newNotes', { n: newNotes > 99 ? '99+' : newNotes })}`}
+                </Text>
+              ) : null}
             </View>
           </View>
           <Pressable
@@ -114,7 +122,7 @@ export default function Matches() {
             style={({ pressed }) => [styles.admirersBtn, { opacity: pressed ? 0.8 : 1 }]}
           >
             <AwardIcon color={brand.navy} size={18} />
-            <Text style={styles.admirersBtnText}>{t(gold ? 'matches.admirersOpen' : 'matches.admirersGold')}</Text>
+            <Text style={styles.admirersBtnText}>{t(gold ? 'matches.admirersOpen' : newNotes > 0 ? 'matches.notesOpen' : 'matches.admirersGold')}</Text>
           </Pressable>
         </View>
       ) : null}
@@ -205,6 +213,7 @@ const styles = StyleSheet.create({
   circle2: { marginLeft: -12 },
   admirersTitle: { fontFamily: fonts.bodySemiBold, fontSize: 17, lineHeight: 23, color: '#FFFFFF' },
   admirersHint: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: 'rgba(255,255,255,0.8)', marginTop: 4 },
+  newNotes: { fontFamily: fonts.bodySemiBold, fontSize: 14, lineHeight: 20, color: brand.gold, marginTop: 6 },
   admirersBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: brand.gold, borderRadius: 999, paddingVertical: 14 },
   admirersBtnText: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: brand.navy },
   sectionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 4 },

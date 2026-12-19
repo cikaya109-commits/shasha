@@ -621,7 +621,7 @@ export default function Chat() {
             }
             ListFooterComponent={loadingOlder ? <ActivityIndicator color={app.accent} style={{ marginVertical: 12 }} /> : undefined}
             ListEmptyComponent={
-              <View style={[styles.empty, { transform: [{ scaleY: -1 }] }]}>
+              <View style={[styles.empty, { transform: Platform.OS === 'android' ? [{ scale: -1 }] : [{ scaleY: -1 }] }]}>
                 <View style={{ gap: 12 }}>
                   {features.common_ground ? <CommonGroundCard items={common} /> : null}
                   <PlaceholderCard heading={t('chat.emptyTitle')} text={t('chat.empty', ctx)} />

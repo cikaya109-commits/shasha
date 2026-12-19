@@ -12,7 +12,7 @@ import { useAuth } from './auth';
 import type { Message } from './chat';
 import { bannerPreview, getActiveChat, loadInboxCount, onInboxChange, shouldShowBanner, subscribeInbox, type BannerPreview } from './inbox';
 import { findMatch, loadMatches } from './matches';
-import { setAppBadge } from './push';
+import { onPushReceived, setAppBadge } from './push';
 
 export const BANNER_MS = 6000;
 
@@ -81,12 +81,14 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
       bump,
     );
     const offChange = onInboxChange(refresh);
+    const offPush = onPushReceived(bump);
     const appState = AppState.addEventListener('change', (s) => {
       if (s === 'active') bump();
     });
     return () => {
       unsubscribe();
       offChange();
+      offPush();
       appState.remove();
     };
   }, [on, me, refresh, show, hide]);

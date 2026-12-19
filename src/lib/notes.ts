@@ -84,3 +84,16 @@ export async function loadInterestNotes(): Promise<(Admirer & { note: string })[
   if (error) return null;
   return (data ?? []) as (Admirer & { note: string })[];
 }
+
+/** Wie viele Nachrichten mit Interesse habe ich noch nicht angeschaut? (Karte auf der Matches-Seite) */
+export async function loadUnseenNoteCount(): Promise<number> {
+  if (!supabase) return 0;
+  const { data, error } = await supabase.rpc('get_unseen_note_count');
+  return error ? 0 : Number(data ?? 0);
+}
+
+/** Seite «Wer hat Interesse gezeigt» geöffnet → Nachrichten gelten als gesehen (Zahlen verschwinden). */
+export async function markNotesSeen(): Promise<void> {
+  if (!supabase) return;
+  await supabase.rpc('mark_notes_seen');
+}

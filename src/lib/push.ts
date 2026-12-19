@@ -24,7 +24,7 @@ export const pushSupported = Platform.OS === 'ios' || Platform.OS === 'android';
 /** Nur bekannte Ziele in der App öffnen (Chat oder Match), nichts anderes. */
 export function safePushUrl(url: unknown): string | null {
   if (typeof url !== 'string') return null;
-  if (url === '/discover') return url; // tägliche Erinnerung
+  if (url === '/discover' || url === '/admirers') return url; // tägliche Erinnerung, Interesse mit Nachricht
   return new RegExp(`^/(chat|match)/${UUID}$`, 'i').test(url) ? url : null;
 }
 
@@ -130,6 +130,13 @@ export function listenForPushTaps(open: (url: string) => void): () => void {
     Notifications.clearLastNotificationResponse();
   }
   const sub = Notifications.addNotificationResponseReceivedListener(handle);
+  return () => sub.remove();
+}
+
+/** Benachrichtigung kommt an, während die App offen ist (wird nicht angezeigt) → z. B. Zahlen neu laden. */
+export function onPushReceived(cb: () => void): () => void {
+  if (!pushSupported) return () => undefined;
+  const sub = Notifications.addNotificationReceivedListener(() => cb());
   return () => sub.remove();
 }
 

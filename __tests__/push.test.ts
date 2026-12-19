@@ -169,3 +169,19 @@ describe('Push: tägliche Erinnerung', () => {
     }
   });
 });
+
+describe('Push: Interesse mit Nachricht', () => {
+  it('nur ohne Gespräch, nie mit Name oder Text', () => {
+    expect(parseJob({ recipient: R, match: null, kind: 'note', name: 'Omar', text: 'Hallo' })).toEqual({ recipient: R, match: null, kind: 'note', name: null, text: null });
+    expect(parseJob({ recipient: R, match: M, kind: 'note' })).toBeNull();
+  });
+  it('öffnet «Wer hat Interesse gezeigt», Text in allen Sprachen ohne Namen', () => {
+    for (const l of ['de', 'en', 'fr', 'tr', 'ar', 'ur', 'id'] as const) {
+      const n = buildNotification({ recipient: R, match: null, kind: 'note', name: null, text: null }, l);
+      expect(n).toEqual({ title: 'shayra.', body: TEXTS[l].note, url: '/admirers' });
+      expect(TEXTS[l].note.length).toBeGreaterThan(5);
+    }
+    expect(safePushUrl('/admirers')).toBe('/admirers');
+    expect(safePushUrl('/admirers/x')).toBeNull();
+  });
+});
