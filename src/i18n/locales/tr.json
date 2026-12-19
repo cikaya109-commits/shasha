@@ -787,7 +787,11 @@
     "farewellText_female": "Sohbet için teşekkür ederim. Arayışında sana gönülden en iyisini diliyorum.",
     "farewellText_male": "Sohbet için teşekkür ederim. Arayışında sana gönülden en iyisini diliyorum.",
     "endedByOther_female": "{{name}} sohbeti nazikçe sonlandırdı. Artık yazamazsınız. Geçmiş {{date}} tarihine kadar görünür kalır.",
-    "endedByOther_male": "{{name}} sohbeti nazikçe sonlandırdı. Artık yazamazsınız. Geçmiş {{date}} tarihine kadar görünür kalır."
+    "endedByOther_male": "{{name}} sohbeti nazikçe sonlandırdı. Artık yazamazsınız. Geçmiş {{date}} tarihine kadar görünür kalır.",
+    "fullTitle": "Zaten {{n}} sohbet",
+    "fullText": "Zaten {{n}} sohbetin var. Önce birini nazikçe sonlandır, sonra yeniden ilgi gösterebilirsin. Böylece her sohbet hak ettiği ilgiyi görür.",
+    "fullToMatches": "Sohbetlerim",
+    "fullCancel": "Vazgeç"
   },
   "gold": {
     "title": "shayra. Gold",
@@ -945,7 +949,8 @@
       "generic": "Bu işe yaramadı. Lütfen tekrar dene.",
       "buy_error": "Satın alma başarısız oldu. Hiçbir ücret alınmadı.",
       "buy_pending": "Satın alma hâlâ onaylanıyor. Kredi hemen ardından görünecek.",
-      "buy_waiting": "Teşekkürler! Kredi ekleniyor. Lütfen bu pencereyi birazdan tekrar aç."
+      "buy_waiting": "Teşekkürler! Kredi ekleniyor. Lütfen bu pencereyi birazdan tekrar aç.",
+      "focus_full": "Zaten en fazla sayıda sohbetin var. Önce birini nazikçe sonlandır. Bakiyen korunur."
     }
   },
   "ghost": {

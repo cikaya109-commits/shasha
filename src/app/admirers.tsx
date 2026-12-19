@@ -24,6 +24,8 @@ import { cardGender, expressInterest, loadAdmirerCount, loadAdmirers, skipProfil
 import { loadPlan } from '@/lib/gold';
 import { loadInterestNotes, markNotesSeen } from '@/lib/notes';
 import { notifyInboxChange } from '@/lib/inbox';
+import { loadFocusStatus } from '@/lib/matches';
+import { FocusFullDialog } from '@/components/FocusFullDialog';
 import { loadPhotoLinks } from '@/lib/photos';
 import { useEndorsements } from '@/lib/tazkiya';
 import { useTheme } from '@/theme/ThemeContext';
@@ -48,6 +50,7 @@ export default function Admirers() {
   const [photos, setPhotos] = useState<Record<string, PhotoLink[]>>({});
   const [celebration, setCelebration] = useState<CelebrationMatch | null>(null);
   const features = useFeatures();
+  const [focusFull, setFocusFull] = useState<number | null>(null);
 
   const load = useCallback(async () => {
     setError(false);
@@ -100,6 +103,7 @@ export default function Admirers() {
     setBusy(null);
     if (!res.ok) {
       if (res.error === 'not_available') next();
+      else if (res.error === 'focus_full') setFocusFull((await loadFocusStatus())?.max ?? 3);
       else setError(true);
       return;
     }
@@ -205,6 +209,7 @@ export default function Admirers() {
         )}
       </ScrollView>
 
+      <FocusFullDialog visible={focusFull !== null} max={focusFull ?? 3} onClose={() => setFocusFull(null)} />
       <MatchCelebration
         match={celebration}
         onLater={() => {

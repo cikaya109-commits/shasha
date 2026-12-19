@@ -787,7 +787,11 @@
     "farewellText_female": "Thank you for the conversation. I sincerely wish you all the best in your search.",
     "farewellText_male": "Thank you for the conversation. I sincerely wish you all the best in your search.",
     "endedByOther_female": "{{name}} has kindly ended the conversation. You can no longer write. The history stays visible until {{date}}.",
-    "endedByOther_male": "{{name}} has kindly ended the conversation. You can no longer write. The history stays visible until {{date}}."
+    "endedByOther_male": "{{name}} has kindly ended the conversation. You can no longer write. The history stays visible until {{date}}.",
+    "fullTitle": "Already {{n}} conversations",
+    "fullText": "You already have {{n}} conversations. Kindly end one first, then you can show interest again. This way every conversation gets the attention it deserves.",
+    "fullToMatches": "My conversations",
+    "fullCancel": "Cancel"
   },
   "gold": {
     "title": "shayra. Gold",
@@ -945,7 +949,8 @@
       "generic": "That did not work. Please try again.",
       "buy_error": "The purchase did not work. Nothing was charged.",
       "buy_pending": "The purchase is still being confirmed. The credit will appear right after.",
-      "buy_waiting": "Thank you! The credit is being added. Please open this window again in a moment."
+      "buy_waiting": "Thank you! The credit is being added. Please open this window again in a moment.",
+      "focus_full": "You already have the maximum number of conversations. Kindly end one first. Your credit stays."
     }
   },
   "ghost": {

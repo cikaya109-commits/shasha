@@ -250,7 +250,8 @@ Preise werden in App Store Connect und Google Play pro Land hinterlegt; RevenueC
 ### Fokus-Regel
 
 - Höchstens 3 aktive Gespräche gleichzeitig, für Frauen und Männer gleich, auch mit Gold.
-- Ein Match zählt als aktives Gespräch, sobald er entsteht. Bei 3 aktiven Gesprächen kann man weiter Interesse zeigen, aber ein neuer Match bleibt «wartend», bis ein Platz frei wird; beide sehen das.
+- Wer schon 3 aktive Gespräche hat, kann kein neues Interesse zeigen (auch nicht mit Nachricht): Die App zeigt vorher den Hinweis «Beende zuerst ein Gespräch freundlich». Kein Kauf von mehr Plätzen (Entscheid der Gründerin 19.12.2026: seriös bleiben).
+- Ein Match zählt als aktives Gespräch, sobald er entsteht. Hat die andere Person beim Match schon 3 aktive Gespräche, bleibt er «wartend», bis ein Platz frei wird; beide sehen das. Wartende Gespräche zählen nicht in der Zahl am Tab.
 - Ein Platz wird frei, wenn ein Gespräch freundlich beendet wird (Standardnachricht: «Danke für das Gespräch. Ich wünsche dir von Herzen alles Gute bei deiner Suche.») oder wenn 14 Tage niemand geschrieben hat (vorher Erinnerung).
 - Die Zahl 3 steht in app\_config und lässt sich ohne neue App-Version ändern.
 

@@ -127,11 +127,11 @@ export function cardGender(viewer: Gender): Gender {
   return viewer === 'female' ? 'male' : 'female';
 }
 
-export type ServerError = 'not_available' | 'profile_incomplete' | 'account_banned' | 'invalid_filters' | 'gold_required' | 'network' | 'unknown';
+export type ServerError = 'not_available' | 'profile_incomplete' | 'account_banned' | 'invalid_filters' | 'gold_required' | 'focus_full' | 'network' | 'unknown';
 
 export function mapServerError(message: string | undefined): ServerError {
   const m = message ?? '';
-  for (const code of ['not_available', 'profile_incomplete', 'account_banned', 'invalid_filters', 'gold_required'] as const) {
+  for (const code of ['not_available', 'profile_incomplete', 'account_banned', 'invalid_filters', 'gold_required', 'focus_full'] as const) {
     if (m.includes(code)) return code;
   }
   if (/network|fetch/i.test(m)) return 'network';

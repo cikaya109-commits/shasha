@@ -41,6 +41,8 @@ import { loadMyAnswers, QUESTIONS } from '@/lib/values';
 import { brand } from '@/theme/tokens';
 import { isRTL, type Language } from '@/i18n/languages';
 import { loadPhotoLinks } from '@/lib/photos';
+import { loadFocusStatus } from '@/lib/matches';
+import { FocusFullDialog } from '@/components/FocusFullDialog';
 import { useTheme } from '@/theme/ThemeContext';
 import { fonts } from '@/theme/tokens';
 
@@ -68,6 +70,14 @@ export default function Discover() {
   const [busy, setBusy] = useState<'interest' | 'skip' | 'undo' | null>(null);
   /** Interesse mit Nachricht: Dialog für diese Person offen */
   const [noteFor, setNoteFor] = useState<{ id: string; name: string } | null>(null);
+  /** Fokus-Regel: alle Gespräche belegt → Hinweis (Zahl = Höchstzahl) */
+  const [focusFull, setFocusFull] = useState<number | null>(null);
+  const showFocusFull = async () => setFocusFull((await loadFocusStatus())?.max ?? 3);
+  const openNote = async (who: { id: string; name: string }) => {
+    const f = await loadFocusStatus();
+    if (f?.full) setFocusFull(f.max);
+    else setNoteFor(who);
+  };
   /** Zuletzt übersprungen (für «Rückgängig», Gold) */
   const [lastSkipped, setLastSkipped] = useState<string | null>(null);
   const [links, setLinks] = useState<Record<string, { photos: PhotoLink[]; at: number }>>({});
@@ -149,6 +159,7 @@ export default function Discover() {
     setBusy(null);
     if (!res.ok) {
       if (res.error === 'not_available') await load();
+      else if (res.error === 'focus_full') await showFocusFull();
       else setActionError(true);
       return;
     }
@@ -308,7 +319,7 @@ export default function Discover() {
           accessibilityRole="button"
           accessibilityLabel={t('note.button')}
           disabled={!!busy}
-          onPress={() => setNoteFor({ id: current.id, name: current.first_name })}
+          onPress={() => openNote({ id: current.id, name: current.first_name })}
           hitSlop={6}
           style={({ pressed }) => [styles.undoBtn, { borderColor: brand.gold, backgroundColor: app.surface, opacity: pressed || busy ? 0.6 : 1 }]}
         >
@@ -512,6 +523,7 @@ export default function Discover() {
         </>
       )}
 
+      <FocusFullDialog visible={focusFull !== null} max={focusFull ?? 3} onClose={() => setFocusFull(null)} />
       <NoteDialog
         visible={!!noteFor}
         to={noteFor?.id ?? ''}

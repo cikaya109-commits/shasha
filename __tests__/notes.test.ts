@@ -44,3 +44,22 @@ describe('Interesse mit Nachricht', () => {
     }
   });
 });
+
+describe('Fokus-Regel beim Interesse', () => {
+  it('erkennt «alle Gespräche belegt»', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { mapServerError } = require('../src/lib/discover');
+    expect(mapServerError('focus_full')).toBe('focus_full');
+    expect(noteErrorOf('focus_full')).toBe('focus_full');
+  });
+  it('Hinweis-Texte in allen Sprachen', () => {
+    for (const l of ['de', 'en', 'fr', 'tr', 'ar', 'ur', 'id']) {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const loc = require(`../src/i18n/locales/${l}.json`);
+      expect(loc.focus.fullTitle).toContain('{{n}}');
+      expect(loc.focus.fullText).toContain('{{n}}');
+      expect(loc.focus.fullToMatches).toBeTruthy();
+      expect(loc.note.errors.focus_full).toBeTruthy();
+    }
+  });
+});

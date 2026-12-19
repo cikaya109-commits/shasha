@@ -1166,3 +1166,18 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 | Viele Mitteilungen | Belästigung | Höchstens 1 pro 10 Minuten; blockierte Personen und ausgeschaltete Mitteilungen → keine (getestet) |
 | Fremde markieren als gelesen | Manipulation | mark_notes_seen wirkt nur auf eigene Nachrichten; Tabelle für die App gesperrt (getestet) |
 | Fremdes Ziel beim Tippen | Phishing über Link | App öffnet nur bekannte Ziele (/admirers neu erlaubt, sonst nichts) |
+
+## 19.12.2026 – Fokus-Hinweis vor dem Interesse (von der Gründerin freigegeben, ohne Boost)
+- Gründerin fragte nach Boost (mehr Gespräche gegen Geld, max. 5). Nach Beratung entschieden: kein Boost (Seriosität), nur Hinweis.
+- Server: express_interest und express_interest_with_note → «focus_full», wenn man schon max_active_conversations (3) aktive Gespräche hat (Guthaben wird nicht abgezogen). Überspringen geht weiter. get_focus_status für die App.
+- App: Hinweis-Fenster «Schon 3 Gespräche … beende zuerst eines freundlich» mit «Meine Gespräche» / «Abbrechen» in Entdecken, beim ✉️-Knopf (vorher geprüft) und in «Wer hat Interesse gezeigt». 7 Sprachen.
+- Fehler behoben: wartende Gespräche zählten als «neu» in grüner/roter Zahl, konnten aber nicht geöffnet werden → Zahl blieb stehen. Jetzt zählen sie erst, wenn sie offen sind.
+- «Wartend» gibt es weiterhin, wenn die ANDERE Person inzwischen 3 Gespräche hat (z. B. Demo-Profil Yusuf mit Elif, Fatima, Leyla).
+- Tests: DB 195/195, Jest 654/654, tsc sauber, Fingerprints unverändert → nur OTA. SPEC.md Fokus-Regel ergänzt.
+
+### Sicherheits-Check Fokus-Hinweis
+| Problem | Risiko | Lösung |
+|---|---|---|
+| App umgehen (Server direkt aufrufen) | Mehr als 3 Gespräche | Regel im Server (express_interest, express_interest_with_note), getestet |
+| Guthaben weg bei Ablehnung | Kunde verliert Geld | Prüfung vor dem Abziehen; Test «Guthaben unverändert» |
+| Alte App-Version kennt «focus_full» nicht | Nur allgemeine Fehlermeldung | Kein Schaden; OTA bringt das Fenster |

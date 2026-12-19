@@ -787,7 +787,11 @@
     "farewellText_female": "Terima kasih atas percakapannya. Aku dengan tulus mendoakan yang terbaik dalam pencarianmu.",
     "farewellText_male": "Terima kasih atas percakapannya. Aku dengan tulus mendoakan yang terbaik dalam pencarianmu.",
     "endedByOther_female": "{{name}} mengakhiri percakapan dengan baik. Kalian tidak bisa menulis lagi. Riwayat tetap terlihat sampai {{date}}.",
-    "endedByOther_male": "{{name}} mengakhiri percakapan dengan baik. Kalian tidak bisa menulis lagi. Riwayat tetap terlihat sampai {{date}}."
+    "endedByOther_male": "{{name}} mengakhiri percakapan dengan baik. Kalian tidak bisa menulis lagi. Riwayat tetap terlihat sampai {{date}}.",
+    "fullTitle": "Sudah {{n}} percakapan",
+    "fullText": "Kamu sudah punya {{n}} percakapan. Akhiri salah satunya dengan baik terlebih dahulu, lalu kamu bisa menunjukkan ketertarikan lagi. Dengan begitu setiap percakapan mendapat perhatian yang layak.",
+    "fullToMatches": "Percakapanku",
+    "fullCancel": "Batal"
   },
   "gold": {
     "title": "shayra. Gold",
@@ -945,7 +949,8 @@
       "generic": "Tidak berhasil. Silakan coba lagi.",
       "buy_error": "Pembelian tidak berhasil. Tidak ada biaya yang ditagih.",
       "buy_pending": "Pembelian masih dikonfirmasi. Kredit akan muncul setelahnya.",
-      "buy_waiting": "Terima kasih! Kredit sedang ditambahkan. Silakan buka jendela ini lagi sebentar lagi."
+      "buy_waiting": "Terima kasih! Kredit sedang ditambahkan. Silakan buka jendela ini lagi sebentar lagi.",
+      "focus_full": "Kamu sudah mencapai jumlah percakapan maksimal. Akhiri salah satunya dengan baik terlebih dahulu. Saldomu tetap tersimpan."
     }
   },
   "ghost": {

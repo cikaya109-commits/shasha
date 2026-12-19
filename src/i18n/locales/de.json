@@ -787,7 +787,11 @@
     "farewellText_female": "Danke für das Gespräch. Ich wünsche dir von Herzen alles Gute bei deiner Suche.",
     "farewellText_male": "Danke für das Gespräch. Ich wünsche dir von Herzen alles Gute bei deiner Suche.",
     "endedByOther_female": "{{name}} hat das Gespräch freundlich beendet. Schreiben geht nicht mehr. Der Verlauf bleibt bis {{date}} sichtbar.",
-    "endedByOther_male": "{{name}} hat das Gespräch freundlich beendet. Schreiben geht nicht mehr. Der Verlauf bleibt bis {{date}} sichtbar."
+    "endedByOther_male": "{{name}} hat das Gespräch freundlich beendet. Schreiben geht nicht mehr. Der Verlauf bleibt bis {{date}} sichtbar.",
+    "fullTitle": "Schon {{n}} Gespräche",
+    "fullText": "Du führst schon {{n}} Gespräche. Beende zuerst eines freundlich, dann kannst du wieder Interesse zeigen. So bekommt jedes Gespräch die Aufmerksamkeit, die es verdient.",
+    "fullToMatches": "Meine Gespräche",
+    "fullCancel": "Abbrechen"
   },
   "gold": {
     "title": "shayra. Gold",
@@ -945,7 +949,8 @@
       "generic": "Das hat nicht geklappt. Bitte versuche es nochmals.",
       "buy_error": "Der Kauf hat nicht geklappt. Es wurde nichts abgebucht.",
       "buy_pending": "Der Kauf wird noch bestätigt. Das Guthaben erscheint gleich danach.",
-      "buy_waiting": "Danke! Das Guthaben wird gerade gutgeschrieben. Bitte öffne das Fenster gleich nochmals."
+      "buy_waiting": "Danke! Das Guthaben wird gerade gutgeschrieben. Bitte öffne das Fenster gleich nochmals.",
+      "focus_full": "Du führst schon alle möglichen Gespräche. Beende zuerst eines freundlich. Dein Guthaben bleibt erhalten."
     }
   },
   "ghost": {

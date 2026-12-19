@@ -78,6 +78,16 @@ export async function loadFocusMax(): Promise<number> {
   return Number.isInteger(n) && n > 0 ? n : DEFAULT_FOCUS_MAX;
 }
 
+/** Fokus-Regel: Wie viele Gespräche sind belegt? (vor dem Interesse prüfen) */
+export type FocusStatus = { active: number; max: number; full: boolean };
+export async function loadFocusStatus(): Promise<FocusStatus | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('get_focus_status');
+  if (error || !data) return null;
+  const d = data as Partial<FocusStatus>;
+  return { active: Number(d.active ?? 0), max: Number(d.max ?? DEFAULT_FOCUS_MAX), full: !!d.full };
+}
+
 export const activeCount = (list: Pick<Match, 'status'>[]) => list.filter((m) => m.status === 'active').length;
 
 /** Ganze Tage bis zum Ende wegen Stille, wenn der Hinweis fällig ist; sonst null. */

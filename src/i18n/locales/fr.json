@@ -787,7 +787,11 @@
     "farewellText_female": "Merci pour la conversation. Je te souhaite sincèrement le meilleur dans ta recherche.",
     "farewellText_male": "Merci pour la conversation. Je te souhaite sincèrement le meilleur dans ta recherche.",
     "endedByOther_female": "{{name}} a terminé la conversation avec bienveillance. Vous ne pouvez plus écrire. L'historique reste visible jusqu'au {{date}}.",
-    "endedByOther_male": "{{name}} a terminé la conversation avec bienveillance. Vous ne pouvez plus écrire. L'historique reste visible jusqu'au {{date}}."
+    "endedByOther_male": "{{name}} a terminé la conversation avec bienveillance. Vous ne pouvez plus écrire. L'historique reste visible jusqu'au {{date}}.",
+    "fullTitle": "Déjà {{n}} conversations",
+    "fullText": "Tu as déjà {{n}} conversations. Termine d'abord l'une d'elles avec bienveillance, puis tu pourras à nouveau montrer ton intérêt. Ainsi, chaque conversation reçoit l'attention qu'elle mérite.",
+    "fullToMatches": "Mes conversations",
+    "fullCancel": "Annuler"
   },
   "gold": {
     "title": "shayra. Gold",
@@ -945,7 +949,8 @@
       "generic": "Cela n'a pas fonctionné. Réessaie.",
       "buy_error": "L'achat n'a pas fonctionné. Rien n'a été débité.",
       "buy_pending": "L'achat est encore en cours de confirmation. Le crédit apparaîtra juste après.",
-      "buy_waiting": "Merci ! Le crédit est en cours d'ajout. Rouvre cette fenêtre dans un instant."
+      "buy_waiting": "Merci ! Le crédit est en cours d'ajout. Rouvre cette fenêtre dans un instant.",
+      "focus_full": "Tu as déjà le nombre maximal de conversations. Termine d'abord l'une d'elles avec bienveillance. Ton crédit est conservé."
     }
   },
   "ghost": {

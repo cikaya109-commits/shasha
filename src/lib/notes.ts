@@ -20,6 +20,7 @@ export type NoteError =
   | 'not_available'
   | 'no_credits'
   | 'too_many_attempts'
+  | 'focus_full'
   | 'generic';
 
 /** Leerzeichen zusammenfassen wie der Server */
@@ -47,6 +48,7 @@ export function noteErrorOf(message: string | null | undefined): NoteError {
     'not_available',
     'no_credits',
     'too_many_attempts',
+    'focus_full',
   ] as const) {
     if (m.includes(e)) return e;
   }
