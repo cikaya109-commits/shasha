@@ -1061,4 +1061,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 
 - Reihenfolge wichtig: Der Baustein ändert den Android-Fingerprint (38b7265… → 5efdc35…). Deshalb zuerst das OTA **ohne** `modules/` veröffentlichen (erreicht Build 7), danach `modules/call-lockscreen` hinzufügen und Android Build 8 bauen. iOS-Fingerprint bleibt 91086b1… (Baustein nur Android).
 - Prüfungen: tsc sauber, jest 611/611, Android-Export OK.
-- ✅ 19.12.: Android Build 8 (mit `modules/call-lockscreen`) bei EAS fehlerfrei gebaut und in den internen Test geladen («hat geklappt»). Offen: Bestätigung beider Tests (gesperrt anrufen → nach Auflegen PIN; App offen sperren → PIN).
+- ✅ 19.12.: Android Build 8 (mit `modules/call-lockscreen`) bei EAS fehlerfrei gebaut und in den internen Test geladen («hat geklappt»). Beide Tests von der Gründerin bestätigt: gesperrt anrufen → nach Auflegen PIN ✔; App offen sperren → PIN ✔. **Sicherheitslücke Sperrbildschirm erledigt.**
