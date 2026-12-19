@@ -1223,7 +1223,8 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Abweichung vom Plan: Willkommensseite/Webseite noch nicht – Besucher ohne Konto dürfen keine Server-Funktionen mit erweiterten Rechten aufrufen (Sicherheitsregel). Die Erlaubnis «Webseite» wird schon gespeichert; für die Webseite später eine eigene, geprüfte Lösung.
 - Datenschutz DE/EN ergänzt (Anwalt: Geschichte bleibt nach Kontolöschung mit Initiale/Vorname, bis jemand widerruft). Foto: später.
 - Tests: DB 198/198, Jest 665/665, tsc sauber, Fingerprints unverändert → nur OTA. Webseite (Verwaltung) neu veröffentlicht.
-- Auf dem iPhone getestet (19.12.): Karim schreibt → Elif (Demo, per SQL) stimmt zu → Gründerin gibt in der Verwaltung frei → erscheint in Entdecken. Vor Start löschen: Geschichte Karim↔Elif.
+- Auf dem iPhone getestet (19.12.): Karim schreibt → Elif (Demo, per SQL) stimmt zu → Gründerin gibt in der Verwaltung frei → erscheint in Entdecken. Zurückziehen getestet (Entdecken lädt beim Öffnen neu). Anzeige als Karussell (bis 10, seitlich wischen, keine Anzahl sichtbar).
+- Vor Start löschen: Geschichte Karim↔Elif + 3 Beispiel-Geschichten ohne Match (match_id null, S./Yusuf, Amina/O., M./R.).
 
 ### Sicherheits-Check Erfolgsgeschichten
 | Problem | Risiko | Lösung |
