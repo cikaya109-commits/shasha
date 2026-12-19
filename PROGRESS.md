@@ -1213,3 +1213,24 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 | Name auf Sperrbildschirm | Privatsphäre | Mitteilung ohne Name/Text (Server + Push-Funktion erzwingen, getestet) |
 | Vorspielen durch normale Nutzer | Falsche Anzeige | Nur Testkonten (is_tester), Tabelle für die App gesperrt (getestet) |
 | Falsches Datum (Mondsichtung) | Gruss am falschen Tag | Datum in app_config, ohne App-Update änderbar |
+
+## 19.12.2026 – Erfolgsgeschichten, zuerst nur Text (von der Gründerin freigegeben)
+- Einstieg: Chat → ⋯ → «Wir haben uns über shayra. gefunden 💍» (/story/[matchId]); zusätzlich Link im Pause-Fenster und auf «Konto löschen» (/story = Person wählen).
+- Eine Person schreibt (20–600 Zeichen, freiwillig Stadt + Nikah), wählt Initiale/Vorname und Webseite ja/nein. Die andere bekommt eine Mitteilung (Art 'story', öffnet /story/…) und wählt «Ja, teilen» / «Nein, danke» mit eigener Namens- und Webseite-Wahl.
+- Danach Prüfung in der Verwaltung (neuer Reiter «Erfolgsgeschichten»): freigeben (Text kürzbar), ablehnen, später entfernen; im Protokoll.
+- Sichtbar in «Entdecken» ganz unten (max. 3, leer = unsichtbar). Jede Person kann jederzeit zurückziehen → sofort weg.
+- Tabelle private.success_stories (für die App gesperrt), Funktionen start/answer/withdraw_success_story, get_story_for_match, get_success_stories, admin_success_stories, admin_review_story. Export enthält die eigenen Geschichten. Push-Funktion Version 32.
+- Abweichung vom Plan: Willkommensseite/Webseite noch nicht – Besucher ohne Konto dürfen keine Server-Funktionen mit erweiterten Rechten aufrufen (Sicherheitsregel). Die Erlaubnis «Webseite» wird schon gespeichert; für die Webseite später eine eigene, geprüfte Lösung.
+- Datenschutz DE/EN ergänzt (Anwalt: Geschichte bleibt nach Kontolöschung mit Initiale/Vorname, bis jemand widerruft). Foto: später.
+- Tests: DB 198/198, Jest 665/665, tsc sauber, Fingerprints unverändert → nur OTA.
+
+### Sicherheits-Check Erfolgsgeschichten
+| Problem | Risiko | Lösung |
+|---|---|---|
+| Veröffentlichung ohne Zustimmung | Privatsphäre | Nur mit Zustimmung beider + Prüfung durch Verwaltung (getestet) |
+| Kontaktdaten/unerlaubte Inhalte im Text | Missbrauch | Server prüft Text, Stadt, Nikah (contact_kind/text_flag), Länge, unsichtbare Zeichen (getestet) |
+| Fremde lesen/ändern Geschichten | Datenleck | Nur die zwei aus dem Match; Tabelle für App gesperrt; Besucher ohne Konto kein Zugriff (getestet) |
+| Nur Admin darf freigeben | Missbrauch | require_admin mit 2FA + Protokoll (getestet) |
+| Widerruf | DSG/DSGVO | Jede Person jederzeit, sofort unsichtbar überall (getestet) |
+| Spam | Belästigung | Max. 10 Versuche pro Tag, eine aktive Geschichte pro Match, Mitteilung ohne Text |
+| Mitteilung zeigt Name | Privatsphäre | Name nur mit eingeschalteter Vorschau (wie alle Mitteilungen) |

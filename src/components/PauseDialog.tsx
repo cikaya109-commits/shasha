@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/AppText';
@@ -43,6 +44,14 @@ export function PauseDialog({ visible, onClose, onConfirm }: { visible: boolean;
             {busy ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.primaryText}>{t('pause.confirm')}</Text>}
           </Pressable>
           <LinkButton label={t('pause.cancel')} onPress={onClose} disabled={busy} />
+          <LinkButton
+            label={t('story.foundLink')}
+            onPress={() => {
+              onClose();
+              router.push('/story');
+            }}
+            disabled={busy}
+          />
         </View>
       </View>
     </Modal>

@@ -68,6 +68,7 @@ describe('Push in der App', () => {
   it('nur Chat- und Match-Ziele öffnen', () => {
     expect(safePushUrl(`/chat/${M}`)).toBe(`/chat/${M}`);
     expect(safePushUrl(`/match/${M}`)).toBe(`/match/${M}`);
+    expect(safePushUrl(`/story/${M}`)).toBe(`/story/${M}`);
     expect(safePushUrl('https://boese.example')).toBeNull();
     expect(safePushUrl(`/chat/${M}/../../profile`)).toBeNull();
     expect(safePushUrl(42)).toBeNull();
@@ -203,5 +204,16 @@ describe('Push: Eid-Gruss', () => {
     for (const l of ['de', 'en', 'fr', 'tr', 'ar', 'ur', 'id'] as const) {
       expect(buildNotification({ recipient: R, match: null, kind: 'eid', name: null, text: null }, l)).toEqual({ title: 'shayra.', body: TEXTS[l].eid, url: '/discover' });
     }
+  });
+});
+
+describe('Push: Erfolgsgeschichte', () => {
+  it('öffnet die Geschichte, Name nur mit Vorschau', () => {
+    for (const l of ['de', 'en', 'fr', 'tr', 'ar', 'ur', 'id'] as const) {
+      expect(buildNotification({ recipient: R, match: M, kind: 'story', name: null, text: null }, l)).toEqual({ title: 'shayra.', body: TEXTS[l].focus.story[0], url: `/story/${M}` });
+      expect(buildNotification({ recipient: R, match: M, kind: 'story', name: 'Elif', text: null }, l).body).toContain('Elif');
+    }
+    expect(parseJob({ recipient: R, match: null, kind: 'story' })).toBeNull();
+    expect(safePushUrl(`/story/${M}`)).toBe(`/story/${M}`);
   });
 });

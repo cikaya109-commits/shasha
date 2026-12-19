@@ -782,6 +782,17 @@ export default function Chat() {
               accessibilityRole="button"
               onPress={() => {
                 setMenu(false);
+                if (match) router.push({ pathname: '/story/[id]', params: { id: match.match_id } });
+              }}
+              style={styles.menuItem}
+            >
+              <Text style={[styles.menuText, { color: app.text }]}>{t('story.menu')}</Text>
+            </Pressable>
+            <View style={[styles.sep, { backgroundColor: app.border }]} />
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => {
+                setMenu(false);
                 if (match) router.push({ pathname: '/report/[id]', params: { id: match.id, name: match.first_name, from: 'chat' } });
               }}
               style={styles.menuItem}

@@ -44,6 +44,7 @@ import { loadPhotoLinks } from '@/lib/photos';
 import { loadFocusStatus } from '@/lib/matches';
 import { FocusFullDialog } from '@/components/FocusFullDialog';
 import { FestiveCard } from '@/components/FestiveCard';
+import { SuccessStories } from '@/components/SuccessStories';
 import { loadFestive, type Festive } from '@/lib/festive';
 import { useTheme } from '@/theme/ThemeContext';
 import { fonts } from '@/theme/tokens';
@@ -528,6 +529,7 @@ export default function Discover() {
               </Pressable>
             </View>
           )}
+          {focused ? null : <SuccessStories />}
         </>
       )}
 

@@ -30,7 +30,7 @@ import { supabase } from '@/lib/supabase';
 import { brand, fonts } from '@/theme/tokens';
 
 type Stage = 'loading' | 'login' | 'enroll' | 'verify' | 'ready' | 'denied';
-type Tab = 'reports' | 'photos' | 'search' | 'log';
+type Tab = 'reports' | 'photos' | 'stories' | 'search' | 'log';
 
 const C = { bg: '#F4F2F6', card: '#FFFFFF', border: '#E2E1E6', text: '#1B1B1D', muted: '#5C5F66', red: '#C2373C', green: '#2E7D4F', navy: brand.navy };
 
@@ -215,11 +215,11 @@ function Verify({ onDone, setError }: { onDone: () => void; setError: (e: string
 // ---------------------------------------------------------------
 function Dashboard({ setError }: { setError: (e: string | null) => void }) {
   const [tab, setTab] = useState<Tab>('reports');
-  const [counts, setCounts] = useState({ reports: 0, photos: 0 });
+  const [counts, setCounts] = useState({ reports: 0, photos: 0, stories: 0 });
   const reload = useCallback(async () => {
     try {
-      const [r, p] = await Promise.all([adminApi.reports(), adminApi.photoQueue()]);
-      setCounts({ reports: r.length, photos: p.length });
+      const [r, p, s] = await Promise.all([adminApi.reports(), adminApi.photoQueue(), adminApi.stories()]);
+      setCounts({ reports: r.length, photos: p.length, stories: s.filter((x) => x.status === 'review').length });
     } catch (e) {
       setError(adminError(e));
     }
@@ -231,6 +231,7 @@ function Dashboard({ setError }: { setError: (e: string | null) => void }) {
   const tabs: [Tab, string][] = [
     ['reports', `Meldungen (${counts.reports})`],
     ['photos', `Fotos prüfen (${counts.photos})`],
+    ['stories', `Erfolgsgeschichten (${counts.stories})`],
     ['search', 'Konto suchen'],
     ['log', 'Protokoll'],
   ];
@@ -245,6 +246,7 @@ function Dashboard({ setError }: { setError: (e: string | null) => void }) {
       </View>
       {tab === 'reports' ? <Reports setError={setError} onChange={reload} /> : null}
       {tab === 'photos' ? <PhotoQueue setError={setError} onChange={reload} /> : null}
+      {tab === 'stories' ? <Stories setError={setError} onChange={reload} /> : null}
       {tab === 'search' ? <Search setError={setError} /> : null}
       {tab === 'log' ? <Log setError={setError} /> : null}
     </View>
@@ -598,6 +600,74 @@ function Search({ setError }: { setError: (e: string | null) => void }) {
       {list?.map((p) => (
         <Box key={p.id}>
           <PersonCard person={p} actions onAction={(np) => setList((l) => l?.map((x) => (x.id === np.id ? np : x)) ?? null)} />
+        </Box>
+      ))}
+    </View>
+  );
+}
+
+// Erfolgsgeschichten: beide haben zugestimmt → freigeben (auch gekürzt) oder ablehnen.
+// Freigegebene können später noch abgelehnt (entfernt) werden.
+function Stories({ setError, onChange }: { setError: (e: string | null) => void; onChange: () => void }) {
+  const [list, setList] = useState<Awaited<ReturnType<typeof adminApi.stories>> | null>(null);
+  const [edit, setEdit] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState<string | null>(null);
+  const load = useCallback(() => {
+    adminApi.stories().then(setList).catch((e) => setError(adminError(e)));
+  }, [setError]);
+  useEffect(load, [load]);
+  const decide = async (id: string, approve: boolean, original: string) => {
+    setBusy(id);
+    setError(null);
+    try {
+      const text = edit[id];
+      const res = await adminApi.reviewStory(id, approve, approve && text !== undefined && text.trim() !== original ? text : undefined);
+      if (res?.error) setError(adminError(res.error));
+    } catch (e) {
+      setError(adminError(e));
+    }
+    setBusy(null);
+    load();
+    onChange();
+  };
+  if (!list) return <ActivityIndicator />;
+  return (
+    <View style={{ gap: 12 }}>
+      <Text style={styles.muted}>
+        Beide Personen haben zugestimmt. Erst nach «Freigeben» erscheint die Geschichte in der App (Entdecken, ganz unten). Du kannst den Text vorher kürzen. Zieht eine Person zurück, verschwindet die Geschichte sofort.
+      </Text>
+      {list.length === 0 ? (
+        <Box>
+          <Text style={styles.p}>Keine Geschichten.</Text>
+        </Box>
+      ) : null}
+      {list.map((s) => (
+        <Box key={s.id}>
+          <View style={styles.rowBetween}>
+            <Text style={styles.h}>{s.names}</Text>
+            <Text style={[styles.badge, s.status === 'approved' && { color: C.green }]}>{s.status === 'approved' ? 'Freigegeben' : 'Wartet auf Prüfung'}</Text>
+          </View>
+          <Text style={styles.muted}>
+            {[s.city, s.nikah, s.website ? 'Webseite: beide erlaubt' : 'Webseite: nein', new Date(s.created_at).toLocaleDateString('de-CH')].filter(Boolean).join(' · ')}
+          </Text>
+          {s.status === 'review' ? (
+            <TextInput
+              style={[styles.input, { minHeight: 120, maxWidth: 640 }]}
+              multiline
+              maxLength={600}
+              value={edit[s.id] ?? s.story}
+              onChangeText={(v) => setEdit((e) => ({ ...e, [s.id]: v }))}
+            />
+          ) : (
+            <Text style={styles.quote}>«{s.story}»</Text>
+          )}
+          <Text style={styles.muted}>
+            {s.a ? `${s.a.first_name ?? '–'} (${formatPhone(s.a.phone)})` : 'Konto gelöscht'} · {s.b ? `${s.b.first_name ?? '–'} (${formatPhone(s.b.phone)})` : 'Konto gelöscht'}
+          </Text>
+          <View style={styles.buttons}>
+            {s.status === 'review' ? <SmallButton label="Freigeben" onPress={() => decide(s.id, true, s.story)} disabled={busy === s.id} /> : null}
+            <SmallButton label={s.status === 'approved' ? 'Entfernen' : 'Ablehnen'} danger onPress={() => decide(s.id, false, s.story)} disabled={busy === s.id} />
+          </View>
         </Box>
       ))}
     </View>

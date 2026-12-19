@@ -68,6 +68,8 @@ export const ACTION_LABELS: Record<string, string> = {
   photo_reject: 'Foto abgelehnt',
   read_chat: 'Chat einer Meldung gelesen',
   warn: 'Verwarnt',
+  story_approve: 'Erfolgsgeschichte freigegeben',
+  story_reject: 'Erfolgsgeschichte abgelehnt',
 };
 
 /** Gründe für eine Verwarnung (die Person sieht den Grund in ihrer Sprache). */
@@ -135,6 +137,7 @@ export function adminError(e: unknown): string {
   if (msg.toLowerCase().includes('email not confirmed')) return 'Bitte zuerst die E-Mail-Adresse bestätigen (Link in der E-Mail).';
   if (msg.toLowerCase().includes('invalid totp') || msg.toLowerCase().includes('invalid code')) return 'Der Code stimmt nicht. Bitte den aktuellen Code eingeben.';
   if (msg.includes('note_required')) return 'Bei «Sonstiges» bitte einen kurzen Satz schreiben.';
+  if (msg.includes('story_length')) return 'Die Geschichte muss 20 bis 600 Zeichen haben.';
   if (msg.includes('note_too_long')) return 'Der Satz ist zu lang (höchstens 300 Zeichen).';
   if (msg.toLowerCase().includes('password')) return 'Das Passwort muss mindestens 12 Zeichen haben.';
   return 'Das hat nicht geklappt. Bitte nochmal versuchen.';
@@ -160,6 +163,11 @@ export const adminApi = {
   resolve: (reportId: string, action: 'dismiss' | 'pause' | 'ban', note?: string) => rpc<void>('admin_resolve_report', { p_report: reportId, p_action: action, p_note: note ?? null }),
   warn: (id: string, reason: WarnReason, note?: string, reportId?: string) =>
     rpc<Person>('admin_warn', { p_user: id, p_reason: reason, p_note: note?.trim() || null, p_report: reportId ?? null }),
+  stories: () =>
+    rpc<{ id: string; status: 'review' | 'approved'; names: string; story: string; city: string | null; nikah: string | null; website: boolean; created_at: string; a: Person | null; b: Person | null }[]>(
+      'admin_success_stories',
+    ),
+  reviewStory: (id: string, approve: boolean, story?: string) => rpc<{ ok?: boolean; error?: string }>('admin_review_story', { p_id: id, p_approve: approve, p_story: story?.trim() || null }),
   log: () => rpc<{ action: string; created_at: string; note: string | null; target: string | null; target_name: string | null }[]>('admin_actions_log', { p_limit: 200 }),
   async photoUrls(ids: string[]): Promise<Record<string, string>> {
     if (!supabase || !ids.length) return {};

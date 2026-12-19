@@ -25,7 +25,7 @@ export const pushSupported = Platform.OS === 'ios' || Platform.OS === 'android';
 export function safePushUrl(url: unknown): string | null {
   if (typeof url !== 'string') return null;
   if (url === '/discover' || url === '/admirers') return url; // tägliche Erinnerung, Interesse mit Nachricht
-  return new RegExp(`^/(chat|match)/${UUID}$`, 'i').test(url) ? url : null;
+  return new RegExp(`^/(chat|match|story)/${UUID}$`, 'i').test(url) ? url : null;
 }
 
 /** Sprache fürs Gerät: App-Sprache, sonst Englisch. */

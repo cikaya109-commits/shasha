@@ -95,6 +95,7 @@ export default function DeleteAccount() {
       >
         <Text style={styles.dangerText}>{busy ? '…' : t('deleteAccount.confirm')}</Text>
       </Pressable>
+      <LinkButton label={t('story.foundLink')} onPress={() => router.push('/story')} />
       <LinkButton label={t('deleteAccount.cancel')} onPress={() => (router.canGoBack() ? router.back() : router.replace('/profile'))} />
     </PlainPage>
   );
