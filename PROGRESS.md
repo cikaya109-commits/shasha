@@ -1236,3 +1236,6 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 | Widerruf | DSG/DSGVO | Jede Person jederzeit, sofort unsichtbar überall (getestet) |
 | Spam | Belästigung | Max. 10 Versuche pro Tag, eine aktive Geschichte pro Match, Mitteilung ohne Text |
 | Mitteilung zeigt Name | Privatsphäre | Name nur mit eingeschalteter Vorschau (wie alle Mitteilungen) |
+
+## 19.12.2026 – Entscheid: keine App-Sperre
+- Die Gründerin hat entschieden: keine App-Sperre (Face ID / Code nach 24h). «Code kopieren» (braucht expo-clipboard → neuer Build) ggf. später mit einem ohnehin nötigen Build.
