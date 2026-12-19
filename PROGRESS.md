@@ -1127,3 +1127,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 | Ziel-Link manipuliert | App öffnet fremde Seite | App erlaubt nur /discover, /chat/ID, /match/ID (getestet) |
 | Zu viele Nachrichten | Nervt, Abmeldungen | Max. 1 pro Tag, nur ohne heutigen Besuch, Stopp nach 14 Tagen, eigener Schalter, Notschalter |
 | Neue Daten | Datensammlung | Nur letzter Öffnungs-Zeitpunkt; im Export und Datenschutz erklärt |
+- Live-Test 19.12.: Test-Erinnerung an Karim (iPhone) angekommen, ohne Namen/Foto; Tippen öffnet «Entdecken». Schalter im Profil sichtbar. ✔
