@@ -6,6 +6,11 @@ describe('Gold-Geschenk: Code', () => {
     expect(normalizeGiftCode(' ABCD EFGH JKMN ')).toBe('ABCD-EFGH-JKMN');
     expect(normalizeGiftCode('ABCDEFGH2345')).toBe('ABCD-EFGH-2345');
   });
+  it('findet den Code in der ganzen geteilten Nachricht', () => {
+    const msg = 'Ich schenke dir 1 Monat Gold bei shayra. 🎁\nDein Code: QWER-TZUP-ASDF\nSo löst du ihn ein: …\nhttps://shasha.expo.app/gift/redeem#QWER-TZUP-ASDF';
+    expect(normalizeGiftCode(msg)).toBe('QWER-TZUP-ASDF');
+    expect(normalizeGiftCode('ICH SCHENKE DIR 1 MO')).toBeNull();
+  });
   it('lehnt falsche Codes ab (Länge, 0/1, Sonderzeichen)', () => {
     expect(normalizeGiftCode('ABCD-EFGH')).toBeNull();
     expect(normalizeGiftCode('ABCD-EFGH-JKM0')).toBeNull();

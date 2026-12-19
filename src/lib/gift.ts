@@ -18,7 +18,11 @@ export const GIFT_PRODUCTS: Record<GiftMonths, string> = {
 
 /** Eingabe säubern: Kleinbuchstaben, Leerzeichen, Striche egal → «ABCD-EFGH-JKLM» oder null */
 export function normalizeGiftCode(input: string | null | undefined): string | null {
-  const raw = (input ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const text = (input ?? '').toUpperCase();
+  // Ganze geteilte Nachricht eingefügt? Dann den Code darin suchen
+  const inText = text.match(/(?:^|[^A-Z0-9])([A-Z2-9]{4})-([A-Z2-9]{4})-([A-Z2-9]{4})(?![A-Z0-9])/);
+  if (inText) return `${inText[1]}-${inText[2]}-${inText[3]}`;
+  const raw = text.replace(/[^A-Z0-9]/g, '');
   if (!/^[A-Z2-9]{12}$/.test(raw)) return null;
   return `${raw.slice(0, 4)}-${raw.slice(4, 8)}-${raw.slice(8, 12)}`;
 }

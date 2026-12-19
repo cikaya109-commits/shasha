@@ -85,7 +85,7 @@ export default function RedeemGift() {
           <Field label={t('gift.codeLabel')}>
             <Input
               value={code}
-              onChangeText={(v) => setCode(v.toUpperCase().slice(0, 20))}
+              onChangeText={(v) => setCode(normalizeGiftCode(v) ?? v.toUpperCase().slice(0, 40))}
               autoCapitalize="characters"
               autoCorrect={false}
               placeholder="ABCD-EFGH-JKLM"
