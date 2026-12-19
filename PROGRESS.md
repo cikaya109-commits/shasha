@@ -1051,3 +1051,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Android: Patch für `@stream-io/react-native-callingx` 0.13.0 (`patches/`, `postinstall: patch-package`): eingehender Anruf als Video markiert (`CallStyle.setIsVideo`) → «Eingehender Videoanruf». Braucht **Android Build 7**. Lokal nicht kompilierbar (kein Android-SDK) – wird beim EAS-Build geprüft.
 - Prüfungen: tsc sauber, jest 602/602 (call-token-Test prüft `video`).
 - **Gründerin, nächste Schritte:** iOS Build 25 bauen + TestFlight; Android Build 7 bauen + AAB in den internen Test laden. Danach testen: Mahr bei Karim (Match mit Jenna), Gold-Abzeichen, Entdecken, Video-Anruf-Anzeige auf beiden.
+- ✅ 19.12.: iOS Build 25 in TestFlight (Mahr bei Karim sichtbar ✔). Android Build 7 (mit callingx-Patch, kompiliert bei EAS ✔) im internen Test «Für interne Tester verfügbar». Offen: Videoanruf-Anzeige auf beiden testen.
