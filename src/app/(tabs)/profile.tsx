@@ -152,17 +152,18 @@ export default function Profile() {
     // Benachrichtigungen kommen danach in der neuen Sprache
     if (pushOn) registerPush(code, false).catch(() => undefined);
   };
-  const tile = (key: string, icon: ReactNode, label: string, onPress: () => void) => (
+  // fill: Kachel ausgefüllt (z. B. «Freunde einladen»: dunkles Pink bei Frauen, dunkles Blau bei Männern, weisse Schrift)
+  const tile = (key: string, icon: ReactNode, label: string, onPress: () => void, fill?: string) => (
     <Pressable
       key={key}
       accessibilityRole="button"
       onPress={onPress}
-      style={({ pressed }) => [styles.tile, { borderColor: app.border, backgroundColor: app.surface, opacity: pressed ? 0.7 : 1 }]}
+      style={({ pressed }) => [styles.tile, { borderColor: fill ?? app.border, backgroundColor: fill ?? app.surface, opacity: pressed ? 0.7 : 1 }]}
     >
       {icon}
-      <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[styles.tileText, { color: app.text }]}>{label}</Text>
+      <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[styles.tileText, { color: fill ? brand.white : app.text }]}>{label}</Text>
       <View style={rtl ? { transform: [{ scaleX: -1 }] } : undefined}>
-        <ChevronIcon color={app.textMuted} size={16} />
+        <ChevronIcon color={fill ? brand.white : app.textMuted} size={16} />
       </View>
     </Pressable>
   );
@@ -313,7 +314,7 @@ export default function Profile() {
         {tile('endorse', <FamilyIcon color={app.accent} size={20} />, t('profile.tileEndorse'), () => router.push('/endorsements'))}
         {tile('verify', <ShieldIcon color={app.accent} size={20} />, t('profile.tileVerify'), () => router.push('/verify'))}
         {tile('gold', <AwardIcon color={brand.gold} size={20} />, t('profile.tileGold'), () => router.push('/gold'))}
-        {tile('invite', <InviteIcon color={app.accent} size={20} />, t('profile.tileInvite'), () => router.push('/invite'))}
+        {tile('invite', <InviteIcon color={brand.white} size={20} />, t('profile.tileInvite'), () => router.push('/invite'), theme.gender === 'female' ? brand.roseDeep : brand.navy)}
       </View>
 
       {/* Rechtliches, Daten und Konto stehen auf der Startseite – hier nur der Weg dorthin */}
