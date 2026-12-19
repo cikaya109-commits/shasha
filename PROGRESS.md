@@ -1299,3 +1299,9 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 | Fremde fragen Hinweise ab | Rückschlüsse auf Matches | Nur Beteiligte, nur angemeldet, Tabelle privat (getestet) |
 | Zu aufdringlich | Nutzer genervt | Max. 1 Karte, jede nur einmal, abschaltbar, Notschalter (getestet) |
 | Treffen-Tipp falsch verstanden | Sicherheit | Öffentlicher Ort, Familie/Wali, Adresse nicht zu früh teilen |
+
+## 20.12.2026 – Android-Abschlusstests (alle bestanden)
+- Leerer Chat auf Android richtig herum (nicht gespiegelt) ✔ (Test-Match Jenna↔Yusuf dafür auf «active» gesetzt – mit den Testdaten löschen).
+- Videoanruf iPhone (Karim) → Android (Jenna) entsperrt ✔, Android gesperrt («Eingehender Videoanruf», danach wieder PIN) ✔, Android → iPhone gesperrt (CallKit) ✔. Bild und Ton beidseitig.
+- Testkauf Nachrichten-Paket auf Android war schon am 19.12. erfolgreich (2 Käufe play_store, gutgeschrieben). Gold-Abo (18.12.) und Gold-Geschenk (19.12.) ebenfalls schon getestet.
+- → Android ist fertig getestet. Offen nur noch iPhone-Testkäufe (nach Apple-Vertrag).
