@@ -1309,3 +1309,5 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 ## 20.12.2026 – Grosser Sicherheits-Check vor dem Start (nur Bericht, nichts geändert)
 - Bericht: `docs/sicherheits-check-start.md`. Datenbank, Speicher, Server-Funktionen, Bezahlen, Verifizierung, SMS, Schlüssel, Git-Verlauf, Sentry, Verwaltung geprüft: in Ordnung.
 - Gefunden (warten auf OK): 1 Test-Nummern mit festem Code (54, bis 31.01.2027) vor dem Start auf 1 Prüfkonto reduzieren · 2 E-Mail-Anmeldung nur für Admin · 3 Website-Adresse localhost → shasha.expo.app · 4 Vorname nach Verifizierung (Entscheid) · 5 npm audit: nicht ausnutzbar, beim nächsten Build aktualisieren · 6 net-Rechte optional · 7 bekannt: iPhone-Klingeln 35 s.
+
+- 20.12. umgesetzt (OK Gründerin): Punkt 3 behoben (Website-Adresse https://shasha.expo.app, Weiterleitung nur /admin). Punkt 2 war ein Irrtum – Regel guard_email_signup besteht schon, jetzt mit Test 500. Punkt 6 nicht möglich (Rechte gehören Supabase, ignoriert), von aussen nicht erreichbar → bleibt.
