@@ -27,14 +27,15 @@ Stand Probelauf 20.12.:
 
 | Was | Anzahl |
 |---|---|
-| Persönliche Testkonten löschen (Amina, Jenna) | 2 (+4 Dateien) |
+| Testkonten + eigenes Konto löschen (Cigdem, Jenna, Amina) | 3 (+6 Dateien) |
 | Angefangene Anmeldungen ohne Code | 7 |
 | Beispiel-Erfolgsgeschichten | 3 |
 | Festtags-Testeinstellungen | 2 |
 | Prüfkonto «Karim» bleibt, für echte Nutzer unsichtbar | 1 |
 | Demo-Profile bleiben (nur für Prüfkonto sichtbar) | 50 |
 | Testnummern mit festem Code | 54 → 1 |
-| Nicht angefasst: eigenes Konto «Cigdem» | 1 |
+
+Cigdem kann sich danach mit ihrer Nummer neu anmelden (sauberes Konto).
 
 Wirklich aufräumen erst nach OK: `node scripts/launch-cleanup.mjs run`
 

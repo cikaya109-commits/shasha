@@ -14,14 +14,16 @@
  *  5. Prüfkonto für Apple/Google bleibt, wird aber für echte Nutzer unsichtbar (is_demo = true).
  *     Demo-Profile bleiben (nur für Testkonten sichtbar) – für die Prüfung jeder neuen Version.
  *  6. Testnummern mit festem Code: nur noch die Nummer des Prüfkontos; tester_phones nur noch Prüfkonto.
- * Nicht angefasst: Konten mit echter Nummer und Profil (z. B. das eigene Konto der Gründerin) – nur gezeigt.
+ * Konten mit echter Nummer, die VOR PRE_LAUNCH_UNTIL angelegt wurden (z. B. das eigene Konto der Gründerin), werden
+ * ebenfalls gelöscht (Entscheidung 20.12.). Später angelegte Konten mit echter Nummer bleiben immer unangetastet.
  *
  * Braucht SUPABASE_ACCESS_TOKEN (nur in der Umgebung) und SUPABASE_PROJECT_REF (.env).
  */
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const REVIEWER_PHONE = '41790000004'; // Prüfkonto «Karim» (in Play Console / App Store Connect hinterlegt)
+export const REVIEWER_PHONE = '41790000004';
+export const PRE_LAUNCH_UNTIL = '2026-12-21'; // nur Konten mit echter Nummer, die davor angelegt wurden // Prüfkonto «Karim» (in Play Console / App Store Connect hinterlegt)
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const envFile = fs.existsSync(path.join(root, '.env'))
@@ -50,25 +52,27 @@ const list = testNumbers.map((n) => `'${n}'`).join(',') || "''";
 
 // Wer ist wer?
 const personal = await sql(`select p.id, p.first_name from public.profiles p join auth.users u on u.id = p.id
-  where u.phone in (${list}) and p.is_tester and not p.is_demo and u.phone <> '${REVIEWER_PHONE}'`);
+  where ((u.phone in (${list}) and p.is_tester) or (u.phone not in (${list}) and p.created_at < '${PRE_LAUNCH_UNTIL}'))
+    and not p.is_demo and u.phone <> '${REVIEWER_PHONE}'`);
 const reviewer = await sql(`select p.id, p.first_name, p.is_demo from public.profiles p join auth.users u on u.id = p.id where u.phone = '${REVIEWER_PHONE}'`);
 const demos = await sql(`select count(*)::int n from public.profiles p join auth.users u on u.id = p.id where p.is_demo and u.phone <> '${REVIEWER_PHONE}'`);
 const unconfirmed = await sql(`select count(*)::int n from auth.users u where u.phone is not null and u.phone_confirmed_at is null
   and u.created_at < now() - interval '1 day' and not exists (select 1 from public.profiles p where p.id = u.id)`);
-const realProfiles = await sql(`select p.first_name from public.profiles p join auth.users u on u.id = p.id where u.phone not in (${list})`);
+const realProfiles = await sql(`select p.first_name from public.profiles p join auth.users u on u.id = p.id
+  where u.phone not in (${list}) and p.created_at >= '${PRE_LAUNCH_UNTIL}'`);
 const ids = personal.map((p) => `'${p.id}'`).join(',') || "'00000000-0000-0000-0000-000000000000'";
 const stories = await sql(`select count(*)::int n from private.success_stories where match_id is null or a_id in (${ids}) or b_id in (${ids})`);
 const festive = await sql(`select count(*)::int n from private.festive_overrides`);
 const files = await sql(`select count(*)::int n from storage.objects where split_part(name, '/', 1) in (${ids})`);
 
 console.log(run ? '== AUFRÄUMEN ==' : '== PROBELAUF (nichts wird geändert) ==');
-console.log(`1. Persönliche Testkonten löschen: ${personal.length} (${personal.map((p) => p.first_name).join(', ') || '–'}), dazu ${files[0].n} Dateien`);
+console.log(`1. Testkonten + eigene Konten (vor Start) löschen: ${personal.length} (${personal.map((p) => p.first_name).join(', ') || '–'}), dazu ${files[0].n} Dateien`);
 console.log(`2. Angefangene Anmeldungen ohne Code löschen: ${unconfirmed[0].n}`);
 console.log(`3. Erfolgsgeschichten (Beispiele/Testkonten) löschen: ${stories[0].n}`);
 console.log(`4. Festtags-Testeinstellungen löschen: ${festive[0].n}`);
 console.log(`5. Prüfkonto behalten und für echte Nutzer verstecken: ${reviewer[0]?.first_name ?? 'NICHT GEFUNDEN'} (jetzt versteckt: ${reviewer[0]?.is_demo ? 'ja' : 'nein'}); Demo-Profile bleiben: ${demos[0].n}`);
 console.log(`6. Testnummern mit festem Code: ${pairs.length} → 1 (nur Prüfkonto), gültig bis ${auth.sms_test_otp_valid_until ?? '–'}`);
-console.log(`Nicht angefasst (echte Nummer mit Profil): ${realProfiles.map((p) => p.first_name).join(', ') || '–'}`);
+console.log(`Nicht angefasst (echte Nummer, nach Start angelegt): ${realProfiles.map((p) => p.first_name).join(', ') || '–'}`);
 
 if (!run) process.exit(0);
 if (!reviewer[0]) throw new Error('Prüfkonto nicht gefunden – abgebrochen, nichts geändert.');
