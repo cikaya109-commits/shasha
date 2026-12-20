@@ -1319,3 +1319,9 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - 20.12.: Vonage-KI: «Conversion» ist das Standard-Preismodell (eigener Code möglich); ob Verify +1 ohne eigene 10DLC/Toll-free-Anmeldung zustellt, unklar → Anfrage an menschlichen Vonage-Support abgeschickt (Konto 97dceaa0). Warten auf Antwort, bis dahin nichts bauen. Vonage-Guthaben nur 8.84 € → vor dem Start aufladen + Auto-Aufladung.
 - 20.12.: Prüf-Dateien in docs/pruefung: religiöse Texte (Imam), arabische Texte (an Prüfer geschickt), Rechtstexte DE mit 7 Fragen (geht Montag an den Anwalt der Gründerin; Entscheid geändert: früher schicken, da kaum noch Änderungen).
 - ✅ 20.12.: Religiöse Texte vom Imam geprüft: alles richtig, keine Änderungen.
+
+## Starttag-Checkliste (20.12.)
+- `docs/starttag-checkliste.md`: Reihenfolge vor Einreichung, Aufräumen, Einreichen, Starttag.
+- `scripts/launch-cleanup.mjs`: Probelauf zählt nur. `run` nur nach OK der Gründerin (nicht ausgeführt).
+- Probelauf: 2 Testkonten, 7 angefangene Anmeldungen, 3 Beispiel-Geschichten, 2 Festtags-Tests; Prüfkonto Karim bleibt (versteckt), 50 Demo-Profile bleiben, Testnummern 54 → 1.
+- Offen: eigenes Konto «Cigdem» behalten? Demo-Profile behalten?

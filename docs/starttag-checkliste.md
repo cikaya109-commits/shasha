@@ -1,0 +1,63 @@
+# Checkliste für den Starttag – shayra.
+
+Reihenfolge von oben nach unten. Abhaken, erst dann weiter.
+
+## A. Vorher erledigt sein muss (bis zur Einreichung)
+
+- [ ] Anwalt: Rechtstexte zurück, Änderungen in der App eingebaut (OTA)
+- [ ] Arabische Korrekturen eingebaut (OTA)
+- [x] Religiöse Texte – vom Imam freigegeben (19.12.)
+- [ ] Apple: Vertrag für bezahlte Apps unterschrieben, Bank + Steuer eingetragen (macht Cigdem)
+- [ ] iPhone: Kauf-Test im Sandbox-Modus (Gold, Notizen) erfolgreich
+- [ ] Sicherheits-Punkt 4 entschieden (Namensänderung nach Verifizierung)
+- [ ] Vonage: Guthaben aufladen + automatische Aufladung an
+- [ ] Sightengine: passender Tarif für echte Nutzerzahlen
+- [ ] Stream (Anrufe): auf «Production» umgestellt
+- [ ] RevenueCat: «note_3» gelöscht, falls noch da
+
+## B. Aufräumen der Testdaten (mit OK von Cigdem)
+
+Probelauf (ändert nichts):
+
+```
+node scripts/launch-cleanup.mjs
+```
+
+Stand Probelauf 20.12.:
+
+| Was | Anzahl |
+|---|---|
+| Persönliche Testkonten löschen (Amina, Jenna) | 2 (+4 Dateien) |
+| Angefangene Anmeldungen ohne Code | 7 |
+| Beispiel-Erfolgsgeschichten | 3 |
+| Festtags-Testeinstellungen | 2 |
+| Prüfkonto «Karim» bleibt, für echte Nutzer unsichtbar | 1 |
+| Demo-Profile bleiben (nur für Prüfkonto sichtbar) | 50 |
+| Testnummern mit festem Code | 54 → 1 |
+| Nicht angefasst: eigenes Konto «Cigdem» | 1 |
+
+Wirklich aufräumen erst nach OK: `node scripts/launch-cleanup.mjs run`
+
+Wichtig: Die Testnummer des Prüfkontos gilt höchstens 90 Tage.
+Alle ~80 Tage verlängern: `npm run testphones -- until <Datum>`.
+
+## C. Einreichen
+
+- [ ] Letztes OTA-Update auf «production» (gleicher Stand wie der Store-Build)
+- [ ] Apple: In-App-Käufe/Abos mit der Version einreichen, Prüfkonto + Hinweise eingetragen
+- [ ] Google Play: Produktions-Release erstellen (32 Länder), zur Prüfung senden
+- [ ] Code auf `main` zusammenführen
+
+## D. Nach der Freigabe (Starttag)
+
+- [ ] Apple: Version veröffentlichen
+- [ ] Google: Release veröffentlichen
+- [ ] Admin-Web aktualisieren: `npx expo export -p web` und `EAS_NO_VCS=1 npx eas-cli@latest deploy --prod`
+- [ ] Selbst-Test mit eigenem Handy: Anmelden mit echter Nummer, SMS kommt, Profil, Foto-Prüfung
+- [ ] Sentry am ersten Tag morgens + abends anschauen
+- [ ] Vonage-Guthaben am Abend prüfen
+
+## Später
+
+- Indien (DLT), USA/Kanada (Antwort Vonage abwarten)
+- Story-Foto/Webseite, Ramadan-Rabatt Gold, Partner rund um die Nikah
