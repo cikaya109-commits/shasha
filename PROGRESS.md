@@ -1311,3 +1311,8 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Gefunden (warten auf OK): 1 Test-Nummern mit festem Code (54, bis 31.01.2027) vor dem Start auf 1 Prüfkonto reduzieren · 2 E-Mail-Anmeldung nur für Admin · 3 Website-Adresse localhost → shasha.expo.app · 4 Vorname nach Verifizierung (Entscheid) · 5 npm audit: nicht ausnutzbar, beim nächsten Build aktualisieren · 6 net-Rechte optional · 7 bekannt: iPhone-Klingeln 35 s.
 
 - 20.12. umgesetzt (OK Gründerin): Punkt 3 behoben (Website-Adresse https://shasha.expo.app, Weiterleitung nur /admin). Punkt 2 war ein Irrtum – Regel guard_email_signup besteht schon, jetzt mit Test 500. Punkt 6 nicht möglich (Rechte gehören Supabase, ignoriert), von aussen nicht erreichbar → bleibt.
+
+## 20.12.2026 – Google Play: Länder gewählt
+- «Verwaltete Veröffentlichung» lässt sich vor der ersten Veröffentlichung nicht einschalten → Android erst zur Prüfung senden, wenn alles fertig ist (zusammen mit Apple; Prüfung neuer Apps einige Tage bis ca. 1 Woche einplanen).
+- 32 Länder ausgewählt und gespeichert (= SMS-Länder ohne Indien): CH, DE, AT, FR, IT, NL, BE, GB, SE, DK, NO, ES, TR, XK, BA, MK, AL, AE, SA, QA, KW, BH, OM, EG, MA, DZ, TN, PK, BD, ID, MY, SG.
+- Offen USA/Kanada: Absendername in +1 verboten. Idee: Anmelde-Codes für +1 über Vonage Verify v2 mit eigenem Code (nur Preismodell «Conversion»; Vonage nutzt eigene zugelassene Kurznummern). Nächste Schritte: Preismodell im Vonage-Dashboard prüfen (Gründerin), Test mit echter US/CA-Nummer, dann sms-hook für +1 umstellen und Länder ergänzen. Indien: Absender-Anmeldung (DLT) nötig.
