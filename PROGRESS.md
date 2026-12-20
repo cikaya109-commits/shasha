@@ -1324,4 +1324,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - `docs/starttag-checkliste.md`: Reihenfolge vor Einreichung, Aufräumen, Einreichen, Starttag.
 - `scripts/launch-cleanup.mjs`: Probelauf zählt nur. `run` nur nach OK der Gründerin (nicht ausgeführt).
 - Probelauf: 2 Testkonten, 7 angefangene Anmeldungen, 3 Beispiel-Geschichten, 2 Festtags-Tests; Prüfkonto Karim bleibt (versteckt), 50 Demo-Profile bleiben, Testnummern 54 → 1.
-- Entschieden: eigenes Konto «Cigdem» wird beim Aufräumen mitgelöscht (nur Konten vor 21.12.). Offen: Demo-Profile behalten?
+- Entschieden: eigenes Konto «Cigdem» wird beim Aufräumen mitgelöscht (nur Konten vor 21.12.). Demo-Profile bleiben für App-Prüfungen (entschieden 20.12.); Kontrolle am Starttag mit echtem Konto.

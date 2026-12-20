@@ -32,7 +32,7 @@ Stand Probelauf 20.12.:
 | Beispiel-Erfolgsgeschichten | 3 |
 | Festtags-Testeinstellungen | 2 |
 | Prüfkonto «Karim» bleibt, für echte Nutzer unsichtbar | 1 |
-| Demo-Profile bleiben (nur für Prüfkonto sichtbar) | 50 |
+| Demo-Profile bleiben (nur für Prüfkonto sichtbar, entschieden 20.12.) | 50 |
 | Testnummern mit festem Code | 54 → 1 |
 
 Cigdem kann sich danach mit ihrer Nummer neu anmelden (sauberes Konto).
@@ -55,6 +55,7 @@ Alle ~80 Tage verlängern: `npm run testphones -- until <Datum>`.
 - [ ] Google: Release veröffentlichen
 - [ ] Admin-Web aktualisieren: `npx expo export -p web` und `EAS_NO_VCS=1 npx eas-cli@latest deploy --prod`
 - [ ] Selbst-Test mit eigenem Handy: Anmelden mit echter Nummer, SMS kommt, Profil, Foto-Prüfung
+- [ ] Mit dem neuen eigenen Konto unter Entdecken prüfen: KEIN Demo-Profil sichtbar
 - [ ] Sentry am ersten Tag morgens + abends anschauen
 - [ ] Vonage-Guthaben am Abend prüfen
 
