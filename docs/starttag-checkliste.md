@@ -62,4 +62,4 @@ Alle ~80 Tage verlängern: `npm run testphones -- until <Datum>`.
 ## Später
 
 - Indien (DLT), USA/Kanada (Antwort Vonage abwarten)
-- Story-Foto/Webseite, Ramadan-Rabatt Gold, Partner rund um die Nikah
+- Story-Foto/Webseite, Ramadan-Rabatt Gold

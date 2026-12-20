@@ -1326,3 +1326,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Probelauf: 2 Testkonten, 7 angefangene Anmeldungen, 3 Beispiel-Geschichten, 2 Festtags-Tests; Prüfkonto Karim bleibt (versteckt), 50 Demo-Profile bleiben, Testnummern 54 → 1.
 - Entschieden: eigenes Konto «Cigdem» wird beim Aufräumen mitgelöscht (nur Konten vor 21.12.). Demo-Profile bleiben für App-Prüfungen (entschieden 20.12.); Kontrolle am Starttag mit echtem Konto.
 - Sicherheits-Punkt 4 (Vorname nach Verifizierung änderbar): so lassen (Entscheid 20.12.).
+- Partner rund um die Nikah (Hochzeitsplaner, Caterer, Brautgeschäfte): verworfen (Entscheid 20.12.).
