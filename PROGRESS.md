@@ -1327,3 +1327,11 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Entschieden: eigenes Konto «Cigdem» wird beim Aufräumen mitgelöscht (nur Konten vor 21.12.). Demo-Profile bleiben für App-Prüfungen (entschieden 20.12.); Kontrolle am Starttag mit echtem Konto.
 - Sicherheits-Punkt 4 (Vorname nach Verifizierung änderbar): so lassen (Entscheid 20.12.).
 - Partner rund um die Nikah (Hochzeitsplaner, Caterer, Brautgeschäfte): verworfen (Entscheid 20.12.).
+
+## Stand 21.12.
+- Apple: Bankkonto eingetragen (Cigdem). Nächster Schritt: Vertrag «Bezahlte Apps» aktiv → Sandbox-Kauftest iPhone.
+- Rechtstexte an Anwältin geschickt. Arabisch: Rückmeldung offen.
+- Vonage-Antwort USA/Kanada: ohne eigenen Absender nur geteilte Kurznummer (unzuverlässig, Kanada gar nicht empfohlen).
+  Empfehlung Vonage: US-Toll-free-Nummer registrieren (deckt USA + Kanada), als «from» im SMS-Schritt von Verify v2.
+  10DLC nur USA (nach Kanada max. 500/Tag). Konto 97dceaa0 hat Verify-Conversion-Preismodell → eigener «code» möglich,
+  danach immer Check-Endpunkt mit PIN aufrufen. Noch nichts gebaut; USA/Kanada nach dem Start.
