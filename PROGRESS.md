@@ -1336,3 +1336,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
   10DLC nur USA (nach Kanada max. 500/Tag). Konto 97dceaa0 hat Verify-Conversion-Preismodell → eigener «code» möglich,
   danach immer Check-Endpunkt mit PIN aufrufen. Noch nichts gebaut; USA/Kanada nach dem Start.
 - iPhone-Kauftest: noch «Bald buchbar». ASC-Abos vollständig, RevenueCat-Angebot default korrekt (Apple+Google je Paket). Vermutlich Apple-Verzögerung nach Bankkonto (bis 24 h). Neuer Test am 22.12. mit Amina.
+- Entscheid 21.12.: Prüfkonto Karim verliert Test-Gold beim Aufräumen (Prüfer sollen Abo-Kauf sehen). Sandbox-Kauf schaltet Gold frei, weil Karim is_tester ist.

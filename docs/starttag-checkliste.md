@@ -33,6 +33,7 @@ Stand Probelauf 20.12.:
 | Festtags-Testeinstellungen | 2 |
 | Prüfkonto «Karim» bleibt, für echte Nutzer unsichtbar | 1 |
 | Demo-Profile bleiben (nur für Prüfkonto sichtbar, entschieden 20.12.) | 50 |
+| Test-Gold von «Karim» entfernen (Prüfer sollen Kauf sehen) | 1 |
 | Testnummern mit festem Code | 54 → 1 |
 
 Cigdem kann sich danach mit ihrer Nummer neu anmelden (sauberes Konto).

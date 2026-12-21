@@ -13,6 +13,7 @@
  *  4. Festtags-Testeinstellungen (private.festive_overrides) → gelöscht.
  *  5. Prüfkonto für Apple/Google bleibt, wird aber für echte Nutzer unsichtbar (is_demo = true).
  *     Demo-Profile bleiben (nur für Testkonten sichtbar) – für die Prüfung jeder neuen Version.
+ *  5b. Test-Gold des Prüfkontos (store = 'test') entfernen, damit die Prüfer den Kauf sehen (Entscheid 21.12.).
  *  6. Testnummern mit festem Code: nur noch die Nummer des Prüfkontos; tester_phones nur noch Prüfkonto.
  * Konten mit echter Nummer, die VOR PRE_LAUNCH_UNTIL angelegt wurden (z. B. das eigene Konto der Gründerin), werden
  * ebenfalls gelöscht (Entscheidung 20.12.). Später angelegte Konten mit echter Nummer bleiben immer unangetastet.
@@ -55,6 +56,7 @@ const personal = await sql(`select p.id, p.first_name from public.profiles p joi
   where ((u.phone in (${list}) and p.is_tester) or (u.phone not in (${list}) and p.created_at < '${PRE_LAUNCH_UNTIL}'))
     and not p.is_demo and u.phone <> '${REVIEWER_PHONE}'`);
 const reviewer = await sql(`select p.id, p.first_name, p.is_demo from public.profiles p join auth.users u on u.id = p.id where u.phone = '${REVIEWER_PHONE}'`);
+const reviewerGold = await sql(`select count(*)::int n from public.subscriptions s join auth.users u on u.id = s.user_id where u.phone = '${REVIEWER_PHONE}' and s.store = 'test'`);
 const demos = await sql(`select count(*)::int n from public.profiles p join auth.users u on u.id = p.id where p.is_demo and u.phone <> '${REVIEWER_PHONE}'`);
 const unconfirmed = await sql(`select count(*)::int n from auth.users u where u.phone is not null and u.phone_confirmed_at is null
   and u.created_at < now() - interval '1 day' and not exists (select 1 from public.profiles p where p.id = u.id)`);
@@ -71,6 +73,7 @@ console.log(`2. Angefangene Anmeldungen ohne Code löschen: ${unconfirmed[0].n}`
 console.log(`3. Erfolgsgeschichten (Beispiele/Testkonten) löschen: ${stories[0].n}`);
 console.log(`4. Festtags-Testeinstellungen löschen: ${festive[0].n}`);
 console.log(`5. Prüfkonto behalten und für echte Nutzer verstecken: ${reviewer[0]?.first_name ?? 'NICHT GEFUNDEN'} (jetzt versteckt: ${reviewer[0]?.is_demo ? 'ja' : 'nein'}); Demo-Profile bleiben: ${demos[0].n}`);
+console.log(`5b. Test-Gold des Prüfkontos entfernen: ${reviewerGold[0].n}`);
 console.log(`6. Testnummern mit festem Code: ${pairs.length} → 1 (nur Prüfkonto), gültig bis ${auth.sms_test_otp_valid_until ?? '–'}`);
 console.log(`Nicht angefasst (echte Nummer, nach Start angelegt): ${realProfiles.map((p) => p.first_name).join(', ') || '–'}`);
 
@@ -84,6 +87,8 @@ await sql(`begin;
   delete from auth.users u where u.phone is not null and u.phone_confirmed_at is null
      and u.created_at < now() - interval '1 day' and not exists (select 1 from public.profiles p where p.id = u.id);
   update public.profiles set is_demo = true where id = '${reviewer[0].id}';
+  delete from public.subscriptions where user_id = '${reviewer[0].id}' and store = 'test';
+  select private.refresh_gold('${reviewer[0].id}');
   update public.app_config set value = '["${REVIEWER_PHONE}"]'::jsonb where key = 'tester_phones';
   commit;`);
 await sql('select private.account_purge_tick()');
