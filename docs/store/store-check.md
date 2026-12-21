@@ -51,7 +51,7 @@ Alle Angaben: mit der Person verknüpft, für «App-Funktionalität».
 | Käufe → Kaufverlauf | Gold-Abo |
 | Sonstige Daten | Geburtsdatum, Wohnort (selbst eingegeben), Grösse/Gewicht, Ausweis-/Selfie-Prüfung über Veriff (freiwillig) |
 
-## Review-Notiz an Apple (Englisch) – in App Store Connect → Version 1.0 → «Informationen zur App-Prüfung» → Notizen
+## Review-Notiz an Apple (Englisch) – VERALTET, neue Fassung: docs/store/pruefer-hinweise.md
 > shayra. is a marriage-focused app for Muslims, not a casual dating app. Unique features: optional Wali
 > (family guardian) mode, photos blurred until mutual interest, a values questionnaire with a match
 > percentage, Tazkiya (endorsements from people who know the user), a focus rule (max. 3 active
