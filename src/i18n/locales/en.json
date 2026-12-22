@@ -130,6 +130,11 @@
     "lockedButton": "Unlock with Gold",
     "undo": "Undo",
     "undoGold": "With shayra. Gold you can bring back the profile you skipped last.",
+    "back": "Back",
+    "backGold": "With shayra. Gold you can look again at the last profile you showed interest in.",
+    "sent": "Interest sent ✓",
+    "nextSuggestion": "Next suggestion",
+    "continue": "Continue",
     "gold": "Gold",
     "goldA11y": "has shayra. Gold"
   },

@@ -88,6 +88,10 @@ export default function Discover() {
   };
   /** Zuletzt übersprungen (für «Rückgängig», Gold) */
   const [lastSkipped, setLastSkipped] = useState<string | null>(null);
+  /** Zuletzt Interesse gezeigt (Gold: «Zurück» zeigt das Profil nochmals – nur ansehen) */
+  const [lastInterest, setLastInterest] = useState<string | null>(null);
+  /** Dieses Profil bleibt sichtbar (nach Interesse bzw. Gold-Zurück), bis «Nächster Vorschlag» */
+  const [viewId, setViewId] = useState<string | null>(null);
   const [links, setLinks] = useState<Record<string, { photos: PhotoLink[]; at: number }>>({});
   const [celebration, setCelebration] = useState<CelebrationMatch | null>(null);
   const features = useFeatures();
@@ -137,11 +141,15 @@ export default function Discover() {
   const idx = cards ? currentIndex(cards) : -1;
   const current = cards && idx >= 0 ? cards[idx] : null;
   const next = cards && idx >= 0 ? cards.slice(idx + 1).find((c) => c.my_action === null) : undefined;
-  const endorsements = useEndorsements(current?.id);
+  /** Nach Interesse bzw. Gold-Zurück: dieses Profil statt des nächsten zeigen */
+  const viewCard = viewId && cards ? cards.find((c) => c.id === viewId) ?? null : null;
+  const shown = viewCard ?? current;
+  const shownIdx = shown && cards ? cards.findIndex((c) => c.id === shown.id) : -1;
+  const endorsements = useEndorsements(shown?.id);
 
   // Foto-Links für die aktuelle und die nächste Karte holen (bzw. auffrischen)
   useEffect(() => {
-    const need = [current?.id, next?.id].filter((id): id is string => !!id && (!links[id] || Date.now() - links[id].at > LINK_REFRESH_MS));
+    const need = [shown?.id, current?.id, next?.id].filter((id): id is string => !!id && (!links[id] || Date.now() - links[id].at > LINK_REFRESH_MS));
     if (need.length === 0) return;
     loadPhotoLinks(need).then((list) => {
       const now = Date.now();
@@ -151,7 +159,7 @@ export default function Discover() {
         return out;
       });
     });
-  }, [current?.id, next?.id, links]);
+  }, [shown?.id, current?.id, next?.id, links]);
 
   const afterRating = (id: string, action: 'interest' | 'pass') => {
     setCards((c) => (c ? markRated(c, id, action) : c));
@@ -183,6 +191,9 @@ export default function Discover() {
     }
     afterRating(current.id, 'interest');
     setLastSkipped(null);
+    setLastInterest(current.id);
+    // Beim Profil bleiben, bis man selbst weitergeht
+    setViewId(current.id);
   };
 
   const onSkip = async () => {
@@ -198,6 +209,13 @@ export default function Discover() {
     }
     afterRating(current.id, 'pass');
     setLastSkipped(current.id);
+    setLastInterest(null);
+    setViewId(null);
+  };
+
+  const goNext = () => {
+    setViewId(null);
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
   };
 
   // Gold: letzten übersprungenen Vorschlag zurückholen; ohne Gold zur Gold-Seite
@@ -205,6 +223,13 @@ export default function Discover() {
     if (busy) return;
     if (!isGold) {
       router.push('/gold');
+      return;
+    }
+    // Nach Interesse: das Profil nur nochmals zeigen (das Interesse bleibt bestehen)
+    if (!lastSkipped && lastInterest) {
+      setViewId(lastInterest);
+      setFocus(true);
+      scrollRef.current?.scrollTo({ y: 0, animated: false });
       return;
     }
     setBusy('undo');
@@ -229,6 +254,8 @@ export default function Discover() {
     setLocked(0);
     setActionError(false);
     setLastSkipped(null);
+    setLastInterest(null);
+    setViewId(null);
     setFocus(false);
     load();
   };
@@ -267,7 +294,7 @@ export default function Discover() {
   const align = rtl ? 'right' : 'left';
   const quote = quoteFor(new Date());
   // Profil-Ansicht nur, solange noch eine Karte da ist; danach wieder die Übersicht
-  const focused = focus && !!current && !paused && !selfPaused;
+  const focused = focus && !!shown && !paused && !selfPaused;
   const backToOverview = () => {
     setFocus(false);
     scrollRef.current?.scrollTo({ y: 0, animated: false });
@@ -283,11 +310,13 @@ export default function Discover() {
     maritalCount: (count) => t('discover.maritalN', { n: count }),
   });
 
-  const undoBtn = lastSkipped ? (
+  const canBack = !!lastSkipped || (!!lastInterest && !!cards?.some((c) => c.id === lastInterest));
+  const undoLabel = lastSkipped ? t('discover.undo') : t('discover.back');
+  const undoBtn = canBack ? (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={t('discover.undo')}
-      accessibilityHint={isGold ? undefined : t('discover.undoGold')}
+      accessibilityLabel={undoLabel}
+      accessibilityHint={isGold ? undefined : t(lastSkipped ? 'discover.undoGold' : 'discover.backGold')}
       disabled={!!busy}
       onPress={onUndo}
       hitSlop={6}
@@ -298,7 +327,22 @@ export default function Discover() {
   ) : null;
 
   const footer =
-    !paused && !selfPaused && !current && lastSkipped ? (
+    !paused && !selfPaused && viewCard ? (
+      <>
+        <View style={styles.sentBox}>
+          <Text numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8} style={[styles.sentText, { color: app.text }]}>{t('discover.sent')}</Text>
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          onPress={goNext}
+          style={({ pressed }) => [styles.interestBtn, { opacity: pressed ? 0.75 : 1 }]}
+        >
+          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[styles.interestText, { flexShrink: 1, color: brand.navy }]}>
+            {t(current ? 'discover.nextSuggestion' : 'discover.continue')}
+          </Text>
+        </Pressable>
+      </>
+    ) : !paused && !selfPaused && !current && canBack ? (
       <Pressable
         accessibilityRole="button"
         disabled={!!busy}
@@ -308,7 +352,7 @@ export default function Discover() {
         {busy === 'undo' ? <ActivityIndicator color={app.text} /> : (
           <>
             <UndoIcon color={isGold ? brand.gold : app.textMuted} size={18} />
-            <Text style={[styles.skipBtnText, { color: app.text }]}>{t('discover.undo')}</Text>
+            <Text style={[styles.skipBtnText, { color: app.text }]}>{undoLabel}</Text>
           </>
         )}
       </Pressable>
@@ -467,7 +511,7 @@ export default function Discover() {
               {/* Filter sind oben schon zweimal erreichbar – hier stattdessen Gold (wer Gold hat, sieht nichts) */}
               {goldButton}
             </View>
-          ) : !current && locked > 0 ? (
+          ) : !shown && locked > 0 ? (
             <View accessibilityRole="summary" style={styles.lockedCard}>
               <View style={styles.lockedFaces}>
                 {[0, 1, 2].map((i) => (
@@ -492,7 +536,7 @@ export default function Discover() {
               </Pressable>
               <Text style={styles.lockedFoot}>{t('discover.doneText')}</Text>
             </View>
-          ) : !current ? (
+          ) : !shown ? (
             <View style={styles.center}>
               <PlaceholderCard
                 heading={t('discover.doneTitle')}
@@ -508,24 +552,24 @@ export default function Discover() {
                   {t(stack === 'filter' ? 'discover.curated' : 'discover.curatedOutside')}
                 </Text>
                 <Text accessibilityRole="header" style={[styles.counter, { color: app.text }]}>
-                  {t('discover.counter', { n: idx + 1, total })}
+                  {t('discover.counter', { n: shownIdx + 1, total })}
                 </Text>
               </View>
               <ProfileCard
-                card={current}
+                card={shown}
                 gender={other}
-                photos={links[current.id]?.photos ?? []}
-                photosLoading={!links[current.id]}
+                photos={links[shown.id]?.photos ?? []}
+                photosLoading={!links[shown.id]}
                 endorsements={endorsements}
               />
               {actionError ? <Text style={[styles.error]}>{t('discover.error')}</Text> : null}
               <Pressable
                 accessibilityRole="button"
-                onPress={() => router.push({ pathname: '/report/[id]', params: { id: current.id, name: current.first_name, from: 'discover' } })}
+                onPress={() => router.push({ pathname: '/report/[id]', params: { id: shown.id, name: shown.first_name, from: 'discover' } })}
                 hitSlop={8}
                 style={({ pressed }) => [styles.report, { opacity: pressed ? 0.5 : 1 }]}
               >
-                <Text style={[styles.reportText, { color: app.textMuted }]}>{t('report.link', { name: current.first_name })}</Text>
+                <Text style={[styles.reportText, { color: app.textMuted }]}>{t('report.link', { name: shown.first_name })}</Text>
               </Pressable>
             </View>
           )}
@@ -544,10 +588,11 @@ export default function Discover() {
           setNoteFor(null);
           if (!id) return;
           if (matched) load();
-          else {
-            afterRating(id, 'interest');
-            setLastSkipped(null);
-          }
+          else afterRating(id, 'interest');
+          setLastSkipped(null);
+          setLastInterest(id);
+          // Beim Profil bleiben, bis man selbst weitergeht
+          setViewId(id);
         }}
       />
 
@@ -602,6 +647,8 @@ const styles = StyleSheet.create({
   skipBtnText: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
   interestBtn: { flex: 1.5, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 999, paddingVertical: 14, minHeight: 50, backgroundColor: brand.yellow },
   interestText: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
+  sentBox: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 50, paddingHorizontal: 6 },
+  sentText: { fontFamily: fonts.bodySemiBold, fontSize: 15, textAlign: 'center' },
   lockedCard: { backgroundColor: brand.navy, borderRadius: 24, paddingVertical: 28, paddingHorizontal: 22, gap: 12, alignItems: 'center' },
   lockedFaces: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
   lockedFace: {

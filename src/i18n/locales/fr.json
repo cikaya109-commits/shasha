@@ -130,6 +130,11 @@
     "lockedButton": "Débloquer avec Gold",
     "undo": "Annuler",
     "undoGold": "Avec shayra. Gold, tu peux récupérer le dernier profil passé.",
+    "back": "Retour",
+    "backGold": "Avec shayra. Gold, tu peux revoir le dernier profil auquel tu as montré de l’intérêt.",
+    "sent": "Intérêt envoyé ✓",
+    "nextSuggestion": "Suggestion suivante",
+    "continue": "Continuer",
     "gold": "Gold",
     "goldA11y": "a shayra. Gold"
   },

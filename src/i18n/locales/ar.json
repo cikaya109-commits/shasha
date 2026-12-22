@@ -130,6 +130,11 @@
     "lockedButton": "افتح مع Gold",
     "undo": "تراجع",
     "undoGold": "مع shayra. Gold يمكنك استعادة آخر ملف شخصي تخطيته.",
+    "back": "رجوع",
+    "backGold": "مع shayra. Gold يمكنك مشاهدة آخر ملف شخصي أبديت اهتمامك به مرة أخرى.",
+    "sent": "تم إرسال الاهتمام ✓",
+    "nextSuggestion": "الاقتراح التالي",
+    "continue": "متابعة",
     "gold": "Gold",
     "goldA11y": "عضوية shayra. Gold"
   },

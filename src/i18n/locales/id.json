@@ -130,6 +130,11 @@
     "lockedButton": "Buka dengan Gold",
     "undo": "Urungkan",
     "undoGold": "Dengan shayra. Gold kamu bisa mengembalikan profil terakhir yang kamu lewati.",
+    "back": "Kembali",
+    "backGold": "Dengan shayra. Gold kamu bisa melihat lagi profil terakhir yang kamu tunjukkan ketertarikan.",
+    "sent": "Ketertarikan terkirim ✓",
+    "nextSuggestion": "Saran berikutnya",
+    "continue": "Lanjut",
     "gold": "Gold",
     "goldA11y": "punya shayra. Gold"
   },

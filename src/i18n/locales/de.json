@@ -130,6 +130,11 @@
     "lockedButton": "Mit Gold freischalten",
     "undo": "Rückgängig",
     "undoGold": "Mit shayra. Gold kannst du den zuletzt übersprungenen Vorschlag zurückholen.",
+    "back": "Zurück",
+    "backGold": "Mit shayra. Gold kannst du das letzte Profil, dem du Interesse gezeigt hast, nochmals ansehen.",
+    "sent": "Interesse gesendet ✓",
+    "nextSuggestion": "Nächster Vorschlag",
+    "continue": "Weiter",
     "gold": "Gold",
     "goldA11y": "hat shayra. Gold"
   },

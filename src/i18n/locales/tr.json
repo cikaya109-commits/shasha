@@ -130,6 +130,11 @@
     "lockedButton": "Gold ile kilidi aç",
     "undo": "Geri al",
     "undoGold": "shayra. Gold ile son geçtiğin profili geri getirebilirsin.",
+    "back": "Geri",
+    "backGold": "shayra. Gold ile ilgi gösterdiğin son profili tekrar görebilirsin.",
+    "sent": "İlgi gönderildi ✓",
+    "nextSuggestion": "Sonraki öneri",
+    "continue": "Devam",
     "gold": "Gold",
     "goldA11y": "shayra. Gold üyesi"
   },
