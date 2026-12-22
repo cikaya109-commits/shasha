@@ -1345,3 +1345,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - 22.12.: iPhone-Kauftest erfolgreich: Amina kauft gold.1m (App Store, Sandbox), Server: subscriptions active, is_gold true. Preise in USD wegen Sandbox-Konto-Land.
 - 22.12.: iPhone Einmalkäufe ok: gift.1m (Code erstellt), note.1 (Guthaben gutgeschrieben). Alle Käufe auf iPhone und Android getestet.
 - 22.12.: Entdecken: nach Interesse (auch mit Nachricht) bleibt das Profil stehen («Interesse gesendet ✓» + «Nächster Vorschlag»), für alle. Gold: Zurück-Knopf zeigt auch das letzte Profil nach Interesse nochmals (nur ansehen, Interesse bleibt; nur Client, keine Server-Änderung nötig). 7 Sprachen. Jest 676/676, tsc ok. OTA.
+- 22.12.: «Heute sorgfältig für dich ausgewählt» in Entdecken entfernt (7 Sprachen), damit es nicht nach Vermittlung (Art. 406a OR) klingt. «Heute ausserhalb deines Filters» bleibt. OTA.

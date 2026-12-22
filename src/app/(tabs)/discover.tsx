@@ -549,7 +549,8 @@ export default function Discover() {
             <View style={styles.stack}>
               <View style={styles.counterRow}>
                 <Text style={[styles.counterLead, { color: app.textMuted, textAlign: align }]}>
-                  {t(stack === 'filter' ? 'discover.curated' : 'discover.curatedOutside')}
+                  {/* Kein «für dich ausgewählt» – wir wählen nicht aus, die Vorschläge folgen dem eigenen Filter */}
+                  {stack === 'outside' ? t('discover.curatedOutside') : ''}
                 </Text>
                 <Text accessibilityRole="header" style={[styles.counter, { color: app.text }]}>
                   {t('discover.counter', { n: shownIdx + 1, total })}
