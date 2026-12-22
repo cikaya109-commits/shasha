@@ -1347,3 +1347,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - 22.12.: Entdecken: nach Interesse (auch mit Nachricht) bleibt das Profil stehen («Interesse gesendet ✓» + «Nächster Vorschlag»), für alle. Gold: Zurück-Knopf zeigt auch das letzte Profil nach Interesse nochmals (nur ansehen, Interesse bleibt; nur Client, keine Server-Änderung nötig). 7 Sprachen. Jest 676/676, tsc ok. OTA.
 - 22.12.: «Heute sorgfältig für dich ausgewählt» in Entdecken entfernt (7 Sprachen), damit es nicht nach Vermittlung (Art. 406a OR) klingt. «Heute ausserhalb deines Filters» bleibt. OTA.
 - 22.12.: Getestet auf iPhone: Interesse → Profil bleibt, Nächster Vorschlag, Gold-Zurück, Text «ausgewählt» weg.
+- 22.12.: «Abmelden» auf Seite Rechtliches, Daten & Konto ergänzt (fehlte seit eigener Seite). OTA.

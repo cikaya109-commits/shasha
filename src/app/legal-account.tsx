@@ -21,7 +21,7 @@ export default function LegalAccount() {
   const { t, i18n } = useTranslation();
   const { theme } = useTheme();
   const app = theme.app;
-  const { loading, profile } = useAuth();
+  const { loading, profile, signOut } = useAuth();
   const rtl = isRTL(i18n.language as Language);
   const align = rtl ? 'right' : 'left';
 
@@ -57,6 +57,16 @@ export default function LegalAccount() {
       <Text style={[styles.head, { color: app.textMuted, textAlign: align }]}>{t('legal.sectionTitle')}</Text>
       {box(legal)}
       {box(account)}
+      <Pressable
+        accessibilityRole="button"
+        onPress={async () => {
+          await signOut();
+          router.replace('/');
+        }}
+        style={({ pressed }) => [styles.signOut, { backgroundColor: app.surface, borderColor: app.border, opacity: pressed ? 0.6 : 1 }]}
+      >
+        <Text style={[styles.signOutText, { color: app.text }]}>{t('profile.signOut')}</Text>
+      </Pressable>
       <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.push('/delete-account')} style={({ pressed }) => [styles.delete, { opacity: pressed ? 0.6 : 1 }]}>
         <Text style={styles.deleteText}>{t('deleteAccount.title')}</Text>
       </Pressable>
@@ -69,6 +79,8 @@ const styles = StyleSheet.create({
   box: { borderRadius: 18, borderWidth: 1, paddingHorizontal: 16 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 52, gap: 12 },
   text: { flexShrink: 1, fontFamily: fonts.body, fontSize: 15 },
+  signOut: { minHeight: 50, borderRadius: 999, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  signOutText: { fontFamily: fonts.bodySemiBold, fontSize: 15 },
   delete: { height: 44, alignItems: 'center', justifyContent: 'center' },
   deleteText: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: '#B42318', textAlign: 'center' },
 });
