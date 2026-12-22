@@ -4,10 +4,10 @@ Reihenfolge von oben nach unten. Abhaken, erst dann weiter.
 
 ## A. Vorher erledigt sein muss (bis zur Einreichung)
 
-- [ ] Anwalt: Rechtstexte zurück, Änderungen in der App eingebaut (OTA)
-- [ ] Arabische Korrekturen eingebaut (OTA)
+- [~] Anwalt: verschoben (Angebot 3500 CHF zu teuer, 22.12.). Später evtl. nur Art. 406a OR + Religionsdaten
+- [~] Arabische Korrekturen: Start ohne, später per OTA einbauen
 - [x] Religiöse Texte – vom Imam freigegeben (19.12.)
-- [ ] Apple: Vertrag für bezahlte Apps unterschrieben, Bank + Steuer eingetragen (macht Cigdem)
+- [x] Apple: Vertrag für bezahlte Apps, Bank + Steuer aktiv (21.12.)
 - [x] iPhone: Kauf-Test Gold im Sandbox-Modus erfolgreich (22.12.)
 - [x] iPhone: Kauf-Test «Interesse mit Nachricht» und «Gold verschenken» (22.12.)
 - [x] Sicherheits-Punkt 4 entschieden: Namensänderung bleibt erlaubt (20.12.)
