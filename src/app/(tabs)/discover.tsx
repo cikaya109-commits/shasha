@@ -92,6 +92,8 @@ export default function Discover() {
   const [lastInterest, setLastInterest] = useState<string | null>(null);
   /** Dieses Profil bleibt sichtbar (nach Interesse bzw. Gold-Zurück), bis «Nächster Vorschlag» */
   const [viewId, setViewId] = useState<string | null>(null);
+  /** Das gezeigte Profil ist gerade ein Match geworden → «Match ✓» statt «Interesse gesendet ✓» */
+  const [viewMatched, setViewMatched] = useState(false);
   const [links, setLinks] = useState<Record<string, { photos: PhotoLink[]; at: number }>>({});
   const [celebration, setCelebration] = useState<CelebrationMatch | null>(null);
   const features = useFeatures();
@@ -194,6 +196,7 @@ export default function Discover() {
     setLastInterest(current.id);
     // Beim Profil bleiben, bis man selbst weitergeht
     setViewId(current.id);
+    setViewMatched(!!res.matched);
   };
 
   const onSkip = async () => {
@@ -215,6 +218,7 @@ export default function Discover() {
 
   const goNext = () => {
     setViewId(null);
+    setViewMatched(false);
     scrollRef.current?.scrollTo({ y: 0, animated: false });
   };
 
@@ -228,6 +232,7 @@ export default function Discover() {
     // Nach Interesse: das Profil nur nochmals zeigen (das Interesse bleibt bestehen)
     if (!lastSkipped && lastInterest) {
       setViewId(lastInterest);
+      setViewMatched(false);
       setFocus(true);
       scrollRef.current?.scrollTo({ y: 0, animated: false });
       return;
@@ -330,7 +335,7 @@ export default function Discover() {
     !paused && !selfPaused && viewCard ? (
       <>
         <View style={styles.sentBox}>
-          <Text numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8} style={[styles.sentText, { color: app.text }]}>{t('discover.sent')}</Text>
+          <Text numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8} style={[styles.sentText, { color: app.text }]}>{t(viewMatched ? 'discover.matchedNow' : 'discover.sent')}</Text>
         </View>
         <Pressable
           accessibilityRole="button"
@@ -594,6 +599,7 @@ export default function Discover() {
           setLastInterest(id);
           // Beim Profil bleiben, bis man selbst weitergeht
           setViewId(id);
+          setViewMatched(!!matched);
         }}
       />
 

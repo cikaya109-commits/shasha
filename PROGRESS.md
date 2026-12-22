@@ -1348,3 +1348,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - 22.12.: «Heute sorgfältig für dich ausgewählt» in Entdecken entfernt (7 Sprachen), damit es nicht nach Vermittlung (Art. 406a OR) klingt. «Heute ausserhalb deines Filters» bleibt. OTA.
 - 22.12.: Getestet auf iPhone: Interesse → Profil bleibt, Nächster Vorschlag, Gold-Zurück, Text «ausgewählt» weg.
 - 22.12.: «Abmelden» auf Seite Rechtliches, Daten & Konto ergänzt (fehlte seit eigener Seite). OTA.
+- 22.12.: Bei sofortigem Match zeigt Entdecken «Match ✓» statt «Interesse gesendet ✓» (7 Sprachen). OTA.
