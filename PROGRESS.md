@@ -1349,3 +1349,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - 22.12.: Getestet auf iPhone: Interesse → Profil bleibt, Nächster Vorschlag, Gold-Zurück, Text «ausgewählt» weg.
 - 22.12.: «Abmelden» auf Seite Rechtliches, Daten & Konto ergänzt (fehlte seit eigener Seite). OTA.
 - 22.12.: Bei sofortigem Match zeigt Entdecken «Match ✓» statt «Interesse gesendet ✓» (7 Sprachen). OTA.
+- 22.12.: Stream auf Production umgestellt (gleiche App/Keys, zurück jederzeit möglich), Testanruf ok. Tarif Video Build gratis + 100 $/Monat Gratisverbrauch.

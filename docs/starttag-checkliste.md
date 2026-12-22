@@ -14,7 +14,7 @@ Reihenfolge von oben nach unten. Abhaken, erst dann weiter.
 - [ ] Vonage: Guthaben aufladen + automatische Aufladung an
 - [x] Sightengine: Start mit Free (2'000/Monat, max. 500/Tag ≈ 60–80 neue Personen/Tag). Bei Werbung Usage täglich prüfen; bei ~1'500/Monat oder Tagen nahe 500 sofort Starter (29 $, 10'000) (22.12.)
 - [ ] Vonage: Ticket für 10-€-Limit/Auto-Reload abgeschickt (22.12.), Antwort abwarten
-- [ ] Stream (Anrufe): auf «Production» umgestellt
+- [x] Stream (Anrufe): auf «Production» umgestellt, Testanruf Jenna↔Karim ok (22.12.)
 - [ ] RevenueCat: «note_3» gelöscht, falls noch da
 
 ## B. Aufräumen der Testdaten (mit OK von Cigdem)
