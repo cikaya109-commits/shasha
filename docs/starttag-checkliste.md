@@ -12,7 +12,8 @@ Reihenfolge von oben nach unten. Abhaken, erst dann weiter.
 - [x] iPhone: Kauf-Test «Interesse mit Nachricht» und «Gold verschenken» (22.12.)
 - [x] Sicherheits-Punkt 4 entschieden: Namensänderung bleibt erlaubt (20.12.)
 - [ ] Vonage: Guthaben aufladen + automatische Aufladung an
-- [ ] Sightengine: passender Tarif für echte Nutzerzahlen
+- [x] Sightengine: Start mit Free (2'000/Monat, max. 500/Tag ≈ 60–80 neue Personen/Tag). Bei Werbung Usage täglich prüfen; bei ~1'500/Monat oder Tagen nahe 500 sofort Starter (29 $, 10'000) (22.12.)
+- [ ] Vonage: Ticket für 10-€-Limit/Auto-Reload abgeschickt (22.12.), Antwort abwarten
 - [ ] Stream (Anrufe): auf «Production» umgestellt
 - [ ] RevenueCat: «note_3» gelöscht, falls noch da
 
@@ -60,6 +61,7 @@ Alle ~80 Tage verlängern: `npm run testphones -- until <Datum>`.
 - [ ] Mit dem neuen eigenen Konto unter Entdecken prüfen: KEIN Demo-Profil sichtbar
 - [ ] Sentry am ersten Tag morgens + abends anschauen
 - [ ] Vonage-Guthaben am Abend prüfen
+- [ ] Sightengine «Usage» morgens + abends prüfen, Verwaltung: Fotos zur Prüfung von Hand?
 
 ## Später
 
