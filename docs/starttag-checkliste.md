@@ -9,7 +9,7 @@ Reihenfolge von oben nach unten. Abhaken, erst dann weiter.
 - [x] Religiöse Texte – vom Imam freigegeben (19.12.)
 - [ ] Apple: Vertrag für bezahlte Apps unterschrieben, Bank + Steuer eingetragen (macht Cigdem)
 - [x] iPhone: Kauf-Test Gold im Sandbox-Modus erfolgreich (22.12.)
-- [ ] iPhone: Kauf-Test «Interesse mit Nachricht» und «Gold verschenken»
+- [x] iPhone: Kauf-Test «Interesse mit Nachricht» und «Gold verschenken» (22.12.)
 - [x] Sicherheits-Punkt 4 entschieden: Namensänderung bleibt erlaubt (20.12.)
 - [ ] Vonage: Guthaben aufladen + automatische Aufladung an
 - [ ] Sightengine: passender Tarif für echte Nutzerzahlen
