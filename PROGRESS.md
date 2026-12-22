@@ -1337,3 +1337,6 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
   danach immer Check-Endpunkt mit PIN aufrufen. Noch nichts gebaut; USA/Kanada nach dem Start.
 - iPhone-Kauftest: noch «Bald buchbar». ASC-Abos vollständig, RevenueCat-Angebot default korrekt (Apple+Google je Paket). Vermutlich Apple-Verzögerung nach Bankkonto (bis 24 h). Neuer Test am 22.12. mit Amina.
 - Entscheid 21.12.: Prüfkonto Karim verliert Test-Gold beim Aufräumen (Prüfer sollen Abo-Kauf sehen). Sandbox-Kauf schaltet Gold frei, weil Karim is_tester ist.
+- 22.12.: Anwältin-Prüfung (3500 CHF) abgelehnt, Start vorerst ohne Rechtsprüfung und ohne arabische Korrektur (Entscheid Gründerin).
+  Interne Notiz «[ZU PRÜFEN: Art. 406a OR]» aus Nutzungsbedingungen DE/EN gelöscht (war für Nutzer sichtbar). Jest 675/675, tsc ok. OTA nötig.
+  Später günstig: nur Art. 406a OR + Einwilligung Religionsdaten prüfen lassen.
