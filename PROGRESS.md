@@ -1340,3 +1340,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - 22.12.: Anwältin-Prüfung (3500 CHF) abgelehnt, Start vorerst ohne Rechtsprüfung und ohne arabische Korrektur (Entscheid Gründerin).
   Interne Notiz «[ZU PRÜFEN: Art. 406a OR]» aus Nutzungsbedingungen DE/EN gelöscht (war für Nutzer sichtbar). Jest 675/675, tsc ok. OTA nötig.
   Später günstig: nur Art. 406a OR + Einwilligung Religionsdaten prüfen lassen.
+- 22.12.: Profil → «Rechtliches, Daten & Konto» öffnet jetzt eigene Seite /legal-account (vorher Startseite, wirkte wie abgemeldet). Hinweistext in 7 Sprachen. Jest 676/676, tsc ok. OTA.

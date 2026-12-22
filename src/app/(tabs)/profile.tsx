@@ -377,10 +377,10 @@ export default function Profile() {
         {tile('invite', <InviteIcon color={brand.white} size={20} />, t('profile.tileInvite'), () => router.push('/invite'), theme.gender === 'female' ? brand.roseDeep : brand.navy)}
       </View>
 
-      {/* Rechtliches, Daten und Konto stehen auf der Startseite – hier nur der Weg dorthin */}
+      {/* Rechtliches, Daten und Konto: eigene Seite (nicht mehr über die Startseite) */}
       <Pressable
         accessibilityRole="link"
-        onPress={() => router.replace('/')}
+        onPress={() => router.push('/legal-account')}
         style={({ pressed }) => [styles.row, styles.legalLinkRow, { backgroundColor: app.surface, borderColor: app.border, opacity: pressed ? 0.7 : 1 }]}
       >
         <View style={{ flex: 1, gap: 2 }}>
