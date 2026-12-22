@@ -125,7 +125,7 @@ const terms: LegalDoc = {
     {
       h: '2. Wer mitmachen darf',
       p: [
-        'shayra. ist für Musliminnen und Muslime ab 18 Jahren, die ernsthaft eine Ehe suchen. Du darfst nur ein Konto haben und musst wahre Angaben machen.',
+        'shayra. ist für Musliminnen und Muslime ab 18 Jahren, die eine ernsthafte Verbindung suchen. Du darfst nur ein Konto haben und musst wahre Angaben machen.',
         'Wir können ein Konto ablehnen, pausieren oder sperren, wenn diese Voraussetzungen fehlen oder die Regeln von shayra verletzt werden.',
       ],
     },

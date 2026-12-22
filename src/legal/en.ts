@@ -123,7 +123,7 @@ const terms: LegalDoc = {
     {
       h: '2. Who may take part',
       p: [
-        'shayra. is for Muslim women and men aged 18 and over who are seriously looking for marriage. You may only have one account and must provide truthful information.',
+        'shayra. is for Muslim women and men aged 18 and over who are looking for a serious connection. You may only have one account and must provide truthful information.',
         'We may refuse, pause or ban an account if these requirements are not met or if the rules of shayra are broken.',
       ],
     },
