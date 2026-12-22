@@ -1350,3 +1350,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - 22.12.: «Abmelden» auf Seite Rechtliches, Daten & Konto ergänzt (fehlte seit eigener Seite). OTA.
 - 22.12.: Bei sofortigem Match zeigt Entdecken «Match ✓» statt «Interesse gesendet ✓» (7 Sprachen). OTA.
 - 22.12.: Stream auf Production umgestellt (gleiche App/Keys, zurück jederzeit möglich), Testanruf ok. Tarif Video Build gratis + 100 $/Monat Gratisverbrauch.
+- 22.12.: ASC Einmalkäufe (note.1, note.3, gift.1m, gift.3m) vollständig: Verfügbarkeit alle Länder ergänzt, Lokalisierung DE/EN/AR. Status wie Gold-Abos «In Vorbereitung zur Übermittlung». note.3 bleibt (3er-Paket).
