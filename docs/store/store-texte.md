@@ -72,47 +72,51 @@ Datenschutz: https://shasha.expo.app/legal/privacy
 
 ## English (en)
 
+Stand 27.12.: neutral formuliert (keine Vermittlung).
+
 **App-Name** (7/30)
 ```
 shayra.
 ```
 
-**Untertitel (Apple)** (27/30)
+**Untertitel (Apple)**
 ```
-Muslim marriage with values
-```
-
-**Werbetext (Apple)** (135/170)
-```
-Meet someone serious about marriage: photos protected until mutual interest, a Wali mode for your family and a values match in percent.
+Serious & halal introductions
 ```
 
-**Stichwörter (Apple, mit Komma, ohne Leerzeichen)** (88/100)
+**Werbetext (Apple)**
 ```
-nikah,muslim,islam,halal,wali,hijab,spouse,matrimony,wife,husband,singles,rishta,partner
-```
-
-**Kurzbeschreibung (Google)** (64/80)
-```
-Muslim marriage: photo protection, Wali mode and a values match.
+Meet Muslim women and men looking for a serious connection with the goal of marriage – with protected photos, Wali mode and a values questionnaire.
 ```
 
-**Neu in dieser Version** (39/4000)
+**Stichwörter (Apple, mit Komma, ohne Leerzeichen)**
+```
+nikah,muslim,muslima,islam,halal,wali,hijab,marriage,singles,meet,connection,family,deen
+```
+
+**Kurzbeschreibung (Google)**
+```
+Serious & halal introductions: photo protection, Wali mode, values questions.
+```
+
+**Neu in dieser Version**
 ```
 The first version of shayra. – welcome!
 ```
 
-**Beschreibung** (1570/4000)
+**Beschreibung**
 ```
-shayra. is the app for Muslim women and men who are serious about marriage. No endless swiping – instead, getting to know each other with respect, shared values and, if you wish, your family.
+shayra. is a platform for Muslim women and men looking for a serious connection with the goal of marriage. No endless swiping – instead, getting to know each other with respect, shared values and, if you wish, your family.
 
-WHY SHAYRA.
+You decide who you get to know. shayra. does not arrange partners or marriages – it offers a protected space where you can get to know each other yourselves.
+
+WHAT MAKES SHAYRA. DIFFERENT
 • Protected photos: your photos stay blurred until you both show interest.
 • Wali mode: invite a family member who can read your conversations.
-• Values match: a short questionnaire about faith, family and the future shows how well you fit – in percent.
+• Values questionnaire: a short questionnaire about faith, family and the future shows in percent where you think alike.
 • Tazkiya: people who know you can recommend you. That builds trust.
 • Focus, not numbers: at most 3 conversations at a time, so everyone gets your full attention.
-• Questions before Nikah: 12 important topics, from children to finances, that you can tick off together.
+• Questions before Nikah: 12 important topics, from children to finances, that you can talk through together.
 • What you have in common at a glance, plus ideas for your first message.
 
 SAFETY
@@ -126,7 +130,7 @@ IN 7 LANGUAGES
 German, English, French, Turkish, Arabic, Urdu and Indonesian.
 
 SHAYRA. GOLD
-More daily suggestions, see who showed interest in you, advanced filters and Ghost mode. Gold is available for 1, 3 or 12 months. Payment is charged to your Apple ID. The subscription renews automatically unless you cancel it at least 24 hours before the end of the period in your Apple ID settings.
+More profiles per day, see who showed interest in you, advanced filters and Ghost mode. Gold is available for 1, 3 or 12 months. Payment is charged to your Apple ID. The subscription renews automatically unless you cancel it at least 24 hours before the end of the period in your Apple ID settings.
 
 Terms of Use: https://shasha.expo.app/legal/terms
 Privacy Policy: https://shasha.expo.app/legal/privacy
@@ -258,47 +262,51 @@ Gizlilik: https://shasha.expo.app/legal/privacy
 
 ## العربية (ar)
 
+Stand 27.12.: neutral formuliert (keine Vermittlung). Arabisch noch nicht vom Übersetzer geprüft.
+
 **App-Name** (7/30)
 ```
 shayra.
 ```
 
-**Untertitel (Apple)** (26/30)
+**Untertitel (Apple)**
 ```
-زواج إسلامي على أساس القيم
-```
-
-**Werbetext (Apple)** (105/170)
-```
-تعارف جادّ بهدف الزواج: صور محمية حتى يظهر الاهتمام من الطرفين، ووضع الولي للعائلة، ونسبة توافق في القيم.
+تعارف جادّ وحلال
 ```
 
-**Stichwörter (Apple, mit Komma, ohne Leerzeichen)** (61/100)
+**Werbetext (Apple)**
 ```
-زواج,نكاح,مسلم,مسلمة,إسلام,حلال,ولي,حجاب,زوجة,زوج,خطوبة,تعارف
-```
-
-**Kurzbeschreibung (Google)** (53/80)
-```
-زواج إسلامي: حماية الصور، وضع الولي، وتوافق في القيم.
+تعرّف على مسلمات ومسلمين يبحثون عن علاقة جادّة بهدف الزواج، مع صور محمية ووضع الولي واستبيان للقيم.
 ```
 
-**Neu in dieser Version** (40/4000)
+**Stichwörter (Apple, mit Komma, ohne Leerzeichen)**
+```
+زواج,نكاح,مسلم,مسلمة,إسلام,حلال,ولي,حجاب,تعارف,عائلة,جاد
+```
+
+**Kurzbeschreibung (Google)**
+```
+تعارف جادّ وحلال: حماية الصور، وضع الولي، واستبيان للقيم.
+```
+
+**Neu in dieser Version**
 ```
 الإصدار الأول من shayra. – أهلاً وسهلاً!
 ```
 
-**Beschreibung** (1299/4000)
+**Beschreibung**
 ```
-shayra. تطبيق للمسلمات والمسلمين الراغبين في الزواج بجدية. لا تمرير بلا نهاية، بل تعارف باحترام وقيم مشتركة، ومع عائلتك إن رغبت.
+shayra. منصّة للمسلمات والمسلمين الذين يبحثون عن علاقة جادّة بهدف الزواج. لا تمرير بلا نهاية، بل تعارف باحترام وقيم مشتركة، ومع عائلتك إن رغبت.
 
-لماذا shayra.
+أنت من يقرّر مع من تتعارف. shayra. لا تتوسّط في اختيار الشريك ولا في الزواج، بل توفّر إطاراً آمناً تتعارفان فيه بأنفسكما.
+
+ما يميّز shayra.
 • صور محمية: تبقى صورك ضبابية حتى يُظهر الطرفان الاهتمام.
 • وضع الولي: ادعُ أحد أفراد عائلتك ليطّلع على محادثاتك.
-• توافق القيم: استبيان قصير عن الإيمان والعائلة والمستقبل يبيّن نسبة التوافق بينكما.
+• استبيان القيم: استبيان قصير عن الإيمان والعائلة والمستقبل يبيّن بالنسبة المئوية أين تتقارب آراؤكما.
 • التزكية: يمكن لمن يعرفك أن يزكّيك، وهذا يبني الثقة.
 • التركيز لا الكثرة: 3 محادثات كحدّ أقصى في الوقت نفسه.
-• أسئلة قبل النكاح: 12 موضوعاً مهماً، من الأطفال إلى المال، يمكنكما وضع علامة عليها معاً.
+• أسئلة قبل النكاح: 12 موضوعاً مهماً، من الأطفال إلى المال، يمكنكما مناقشتها معاً.
 • ما يجمعكما في لمحة، وأفكار للرسالة الأولى.
 
 الأمان
@@ -312,7 +320,7 @@ shayra. تطبيق للمسلمات والمسلمين الراغبين في ا�
 الألمانية والإنجليزية والفرنسية والتركية والعربية والأردية والإندونيسية.
 
 shayra. Gold
-اقتراحات يومية أكثر، ومعرفة من أبدى اهتماماً بك، وفلاتر متقدمة، ووضع التخفي. يتوفر Gold لمدة شهر أو 3 أشهر أو 12 شهراً. يُدفع الاشتراك عبر Apple ID ويتجدد تلقائياً ما لم يُلغَ قبل 24 ساعة على الأقل من نهاية المدة في إعدادات Apple ID.
+ملفات شخصية أكثر يومياً، ومعرفة من أبدى اهتماماً بك، وفلاتر متقدمة، ووضع التخفي. يتوفر Gold لمدة شهر أو 3 أشهر أو 12 شهراً. يُدفع الاشتراك عبر Apple ID ويتجدد تلقائياً ما لم يُلغَ قبل 24 ساعة على الأقل من نهاية المدة في إعدادات Apple ID.
 
 شروط الاستخدام: https://shasha.expo.app/legal/terms
 سياسة الخصوصية: https://shasha.expo.app/legal/privacy
