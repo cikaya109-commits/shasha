@@ -6,6 +6,8 @@ Keine Namen von anderen Apps in den Stichwörtern (Apple lehnt das ab).
 
 ## Deutsch (de)
 
+Stand 27.12.: neutral formuliert, damit es nicht nach Partner-/Ehevermittlung aussieht (Plattform, du entscheidest selbst; «Ziel Ehe» bleibt erlaubt).
+
 **App-Name** (7/30)
 ```
 shayra.
@@ -13,40 +15,42 @@ shayra.
 
 **Untertitel (Apple)** (30/30)
 ```
-Muslimisch heiraten mit Werten
+Ernsthaft & halal kennenlernen
 ```
 
-**Werbetext (Apple)** (154/170)
+**Werbetext (Apple)** (150/170)
 ```
-Ernsthaft kennenlernen mit dem Ziel Ehe: Fotos geschützt bis zum gegenseitigen Interesse, Wali-Modus für die Familie und Werte-Übereinstimmung in Prozent.
-```
-
-**Stichwörter (Apple, mit Komma, ohne Leerzeichen)** (90/100)
-```
-nikah,ehe,partnersuche,muslim,islam,halal,wali,hijab,heirat,partnerin,partner,kennenlernen
+Lerne Musliminnen und Muslime kennen, die eine ernsthafte Verbindung mit dem Ziel Ehe suchen – mit geschützten Fotos, Wali-Modus und Werte-Fragebogen.
 ```
 
-**Kurzbeschreibung (Google)** (70/80)
+**Stichwörter (Apple, mit Komma, ohne Leerzeichen)** (88/100)
 ```
-Muslimisch heiraten: Fotoschutz, Wali-Modus und Werte-Übereinstimmung.
+nikah,ehe,muslim,muslima,islam,halal,wali,hijab,heiraten,kennenlernen,verbindung,familie
 ```
 
-**Neu in dieser Version** (43/4000)
+**Kurzbeschreibung (Google)**
+```
+Ernsthaft & halal kennenlernen: Fotoschutz, Wali-Modus, Werte-Fragebogen.
+```
+
+**Neu in dieser Version**
 ```
 Die erste Version von shayra. – willkommen!
 ```
 
-**Beschreibung** (1671/4000)
+**Beschreibung**
 ```
-shayra. ist die App für Musliminnen und Muslime, die ernsthaft heiraten möchten. Kein endloses Wischen, sondern Kennenlernen mit Respekt, Werten und – wenn du willst – mit deiner Familie.
+shayra. ist eine Plattform für Musliminnen und Muslime, die eine ernsthafte Verbindung mit dem Ziel Ehe suchen. Kein endloses Wischen, sondern Kennenlernen mit Respekt, Werten und – wenn du willst – mit deiner Familie.
 
-WARUM SHAYRA.
+Du entscheidest selbst, wen du kennenlernst. shayra. vermittelt keine Partner und keine Ehen, sondern bietet einen geschützten Rahmen, in dem ihr euch selbst kennenlernen könnt.
+
+WAS SHAYRA. BESONDERS MACHT
 • Fotos geschützt: Deine Fotos bleiben unscharf, bis ihr beide Interesse zeigt.
 • Wali-Modus: Lade ein Familienmitglied ein, das deine Gespräche mitlesen kann.
-• Werte-Übereinstimmung: Ein kurzer Fragebogen zu Glaube, Familie und Zukunft zeigt in Prozent, wie gut ihr zusammenpasst.
+• Werte-Fragebogen: Ein kurzer Fragebogen zu Glaube, Familie und Zukunft zeigt in Prozent, wo ihr ähnlich denkt.
 • Tazkiya: Menschen, die dich kennen, können dich empfehlen. Das schafft Vertrauen.
 • Fokus statt Masse: Höchstens 3 Gespräche gleichzeitig – jede Person bekommt deine volle Aufmerksamkeit.
-• Fragen vor der Nikah: 12 wichtige Themen, von Kindern bis Finanzen, die ihr gemeinsam abhaken könnt.
+• Fragen vor der Nikah: 12 wichtige Themen, von Kindern bis Finanzen, die ihr gemeinsam besprechen könnt.
 • Gemeinsamkeiten auf einen Blick und Ideen für die erste Nachricht.
 
 SICHERHEIT
@@ -60,7 +64,7 @@ IN 7 SPRACHEN
 Deutsch, Englisch, Französisch, Türkisch, Arabisch, Urdu und Indonesisch.
 
 SHAYRA. GOLD
-Mehr Vorschläge pro Tag, sehen, wer dir Interesse gezeigt hat, erweiterte Filter und Ghost-Modus. Gold gibt es für 1, 3 oder 12 Monate. Die Zahlung erfolgt über deine Apple-ID. Das Abo verlängert sich automatisch, wenn du es nicht spätestens 24 Stunden vor Ablauf in den Einstellungen deiner Apple-ID kündigst.
+Mehr Profile pro Tag, sehen, wer dir Interesse gezeigt hat, erweiterte Filter und Ghost-Modus. Gold gibt es für 1, 3 oder 12 Monate. Die Zahlung erfolgt über deine Apple-ID. Das Abo verlängert sich automatisch, wenn du es nicht spätestens 24 Stunden vor Ablauf in den Einstellungen deiner Apple-ID kündigst.
 
 Nutzungsbedingungen: https://shasha.expo.app/legal/terms
 Datenschutz: https://shasha.expo.app/legal/privacy
