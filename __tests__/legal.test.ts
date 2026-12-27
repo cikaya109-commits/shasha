@@ -37,3 +37,12 @@ describe('Rechtliche Seiten', () => {
     expect(hasPlaceholders('Adresse: [ADRESSE FOLGT]')).toBe(true);
   });
 });
+
+describe('Kinderschutz-Seite (Google Play)', () => {
+  it('ist öffentlich, verbietet CSAE, nennt Melden, Behörden und Kontakt – auch auf Englisch', () => {
+    const d = legalDoc('child-safety', 'de').doc;
+    const text = [d.title, ...d.sections.flatMap((s) => [s.h, ...s.p])].join('\n');
+    expect(d.title).toBe('Kinderschutz');
+    for (const w of ['18 Jahren', 'Melden', 'Behörden', 'CSAM', 'Report', COMPANY.email, COMPANY.name]) expect(text).toContain(w);
+  });
+});

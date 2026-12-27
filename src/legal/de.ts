@@ -6,7 +6,7 @@ import { COMPANY, LEGAL_UPDATED } from './company';
 
 export type LegalSection = { h: string; p: string[] };
 export type LegalDoc = { title: string; sections: LegalSection[] };
-export type LegalDocId = 'privacy' | 'terms' | 'rules' | 'imprint' | 'delete';
+export type LegalDocId = 'privacy' | 'terms' | 'rules' | 'imprint' | 'delete' | 'child-safety';
 
 const c = COMPANY;
 
@@ -268,4 +268,51 @@ const deletion: LegalDoc = {
   ],
 };
 
-export const DOCS_DE: Record<LegalDocId, LegalDoc> = { privacy, terms, rules, imprint, delete: deletion };
+/** Für Google Play («Sicherheitsstandards zum Schutz von Kindern»): öffentlich unter /legal/child-safety, mit englischer Fassung. */
+const childSafety: LegalDoc = {
+  title: 'Kinderschutz',
+  sections: [
+    {
+      h: 'Null Toleranz',
+      p: [
+        `shayra. (Anbieterin: ${c.name}) ist nur für Erwachsene ab 18 Jahren. Sexueller Missbrauch und sexuelle Ausbeutung von Kindern sind bei shayra. ausnahmslos verboten. Dazu gehören Darstellungen von sexuellem Missbrauch von Kindern, sexualisierte Inhalte mit Minderjährigen, das gezielte Ansprechen oder Anwerben von Minderjährigen (Grooming) und jede Form von Kinderhandel oder Zwangsheirat von Minderjährigen.`,
+      ],
+    },
+    {
+      h: 'Wie wir Kinder schützen',
+      p: [
+        'Bei der Anmeldung geben alle ihr Geburtsdatum an; unter 18 Jahren ist keine Anmeldung möglich. Konten von Minderjährigen löschen wir, sobald wir davon erfahren.',
+        'Jedes Foto wird vor der Freigabe geprüft. Telefonnummern und Links sind in den ersten Nachrichten ausgeblendet. Eine freiwillige Prüfung mit Ausweis und Selfie ist möglich.',
+      ],
+    },
+    {
+      h: 'Melden',
+      p: [
+        `In jedem Profil und in jedem Chat gibt es «Melden». Du kannst uns auch jederzeit an ${c.email} schreiben. Meldungen zum Kinderschutz prüfen wir vorrangig.`,
+      ],
+    },
+    {
+      h: 'Was wir tun',
+      p: [
+        'Bei einem Verdacht sperren wir das Konto sofort und entfernen die Inhalte. Wir sichern die nötigen Informationen und melden Darstellungen von sexuellem Missbrauch von Kindern und andere Fälle an die zuständigen Behörden (in der Schweiz an die Polizei bzw. fedpol). Wir halten die geltenden Gesetze zum Schutz von Kindern ein.',
+        'Wenn ein Kind in Gefahr ist, wende dich sofort an die Polizei.',
+      ],
+    },
+    {
+      h: 'Kontakt für Kinderschutz',
+      p: [`${c.name}, ${c.address}. E-Mail: ${c.email}`],
+    },
+    {
+      h: 'English',
+      p: [
+        `shayra. (provider: ${c.name}) is for adults aged 18 and over only. Child sexual abuse and exploitation (CSAE) are strictly prohibited, including child sexual abuse material (CSAM), sexualised content involving minors, grooming, and any form of child trafficking or forced marriage of minors.`,
+        'Everyone enters their date of birth when signing up; people under 18 cannot register, and we delete accounts of minors as soon as we learn about them. Every photo is checked before it is shown, and phone numbers and links are hidden in the first messages.',
+        `Every profile and chat has a "Report" button. You can also write to us at any time at ${c.email}. Reports about child safety are handled with priority.`,
+        'If we suspect abuse, we block the account immediately, remove the content, preserve the necessary information and report CSAM and other cases to the competent authorities (in Switzerland the police or fedpol). We comply with all applicable child safety laws. If a child is in danger, contact the police immediately.',
+        `Child safety contact: ${c.name}, ${c.address}. Email: ${c.email}`,
+      ],
+    },
+  ],
+};
+
+export const DOCS_DE: Record<LegalDocId, LegalDoc> = { privacy, terms, rules, imprint, delete: deletion, 'child-safety': childSafety };

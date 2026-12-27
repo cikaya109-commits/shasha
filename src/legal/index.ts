@@ -2,7 +2,7 @@ import { DOCS_DE, type LegalDoc, type LegalDocId } from './de';
 
 export type { LegalDoc, LegalDocId };
 
-export const LEGAL_DOC_IDS: LegalDocId[] = ['privacy', 'terms', 'rules', 'imprint', 'delete'];
+export const LEGAL_DOC_IDS: LegalDocId[] = ['privacy', 'terms', 'rules', 'imprint', 'delete', 'child-safety'];
 
 /** Übersetzungen kommen hier dazu, sobald die deutsche Fassung geprüft ist. */
 const BY_LANG: Partial<Record<string, Record<LegalDocId, LegalDoc>>> = { de: DOCS_DE };

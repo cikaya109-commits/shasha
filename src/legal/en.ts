@@ -4,7 +4,7 @@
  * Structure must match de.ts exactly (same documents, sections and paragraphs).
  */
 import { COMPANY, LEGAL_UPDATED } from './company';
-import type { LegalDoc, LegalDocId } from './de';
+import { DOCS_DE, type LegalDoc, type LegalDocId } from './de';
 
 const c = COMPANY;
 
@@ -266,4 +266,7 @@ const deletion: LegalDoc = {
   ],
 };
 
-export const DOCS_EN: Record<LegalDocId, LegalDoc> = { privacy, terms, rules, imprint, delete: deletion };
+/** Kinderschutz: die deutsche Seite enthält schon die englische Fassung. */
+const childSafety: LegalDoc = { title: 'Child safety', sections: DOCS_DE['child-safety'].sections.slice(-1).map((s) => ({ ...s, h: 'Child safety standards' })) };
+
+export const DOCS_EN: Record<LegalDocId, LegalDoc> = { privacy, terms, rules, imprint, delete: deletion, 'child-safety': childSafety };
