@@ -1352,3 +1352,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - 22.12.: Stream auf Production umgestellt (gleiche App/Keys, zurück jederzeit möglich), Testanruf ok. Tarif Video Build gratis + 100 $/Monat Gratisverbrauch.
 - 22.12.: ASC Einmalkäufe (note.1, note.3, gift.1m, gift.3m) vollständig: Verfügbarkeit alle Länder ergänzt, Lokalisierung DE/EN/AR. Status wie Gold-Abos «In Vorbereitung zur Übermittlung». note.3 bleibt (3er-Paket).
 - 27.12.: Testdaten aufgeräumt (launch-cleanup run): Jenna/Cigdem/Amina gelöscht, 7 offene Anmeldungen + 1 alte Testnummer ohne Profil, 3 Geschichten, 2 Festtags-Tests. Karim versteckt, ohne Gold. Nur Karims Testnummer (bis 31.01.2027). Skript-Fix: PATCH braucht auch sms_test_otp_valid_until. Admin-Login (E-Mail) unangetastet.
+- 27.12.: Store-Texte DE/EN/AR neutral (keine Vermittlung, «Ziel Ehe» bleibt); Store-Bilder 1/3/7 angepasst; Prüferhinweise neu (Karim statt Amina).
