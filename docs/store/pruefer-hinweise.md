@@ -1,6 +1,6 @@
 # Hinweise für die Prüfer (Apple und Google)
 
-Stand 21.12.2026. Ersetzt den alten Entwurf in `store-check.md`.
+Stand 27.12.2026. Ersetzt den alten Entwurf in `store-check.md`.
 **[CODE]** = fester SMS-Code des Prüfkontos. Nur beim Einfügen eintragen, nicht hier.
 
 ---
@@ -37,7 +37,7 @@ SAFETY
 Every photo is checked automatically before it is shown. Texts are filtered (phone numbers, links, insults). Users can report and block from every profile and chat. 3 reports pause an account until a moderator reviews it; our team reviews reports within 24 hours. If someone takes a screenshot in a chat, both people see a notice. Identity verification (selfie and ID via Veriff) is optional.
 
 ACCOUNT DELETION
-Profile → "Delete account" (also on the start screen). The account is deleted after 30 days; signing in again during this time cancels the deletion.
+Profile → "Legal, data & account" → "Delete account" (also on the start screen). The account is deleted after 30 days; signing in again during this time cancels the deletion.
 
 Contact: support@unickataesthetics.ch
 ```
@@ -54,5 +54,5 @@ Auswahl: «Alle oder einige Funktionen sind eingeschränkt» → Anleitung hinzu
 - Weitere Informationen (Englisch, max. 500 Zeichen):
 
 ```
-Sign in with the phone number and the fixed code above; no real SMS is sent. The account is complete and only sees labelled demo profiles. "Elif" is already matched: open Matches → chat. Gold subscription: Profile → shayra. Gold. Calls: Profile → Allow calls (demo profiles cannot answer). Delete account: Profile → Delete account.
+Sign in with the phone number and the fixed code above; no real SMS is sent. The account is complete and only sees labelled demo profiles. "Elif" is already matched: open Matches → chat. Gold subscription: Profile → shayra. Gold. Calls: Profile → Allow calls (demo profiles cannot answer). Delete account: Profile → Legal, data & account → Delete account.
 ```
