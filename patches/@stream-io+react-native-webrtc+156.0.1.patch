@@ -1,0 +1,15 @@
+diff --git a/node_modules/@stream-io/react-native-webrtc/android/src/main/AndroidManifest.xml b/node_modules/@stream-io/react-native-webrtc/android/src/main/AndroidManifest.xml
+index 3213151..6fda9b5 100644
+--- a/node_modules/@stream-io/react-native-webrtc/android/src/main/AndroidManifest.xml
++++ b/node_modules/@stream-io/react-native-webrtc/android/src/main/AndroidManifest.xml
+@@ -3,9 +3,6 @@
+           xmlns:tools="http://schemas.android.com/tools"
+     >
+     <application>
+-        <service
+-                android:name=".MediaProjectionService"
+-                android:foregroundServiceType="mediaProjection">
+-        </service>
++        <!-- shayra.: Bildschirmübertragung wird nicht genutzt (Google-Play-Erklärung) -->
+     </application>
+ </manifest>
