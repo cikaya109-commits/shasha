@@ -93,6 +93,6 @@ await sql(`begin;
   commit;`);
 await sql('select private.account_purge_tick()');
 const keep = pairs.filter((p) => p.split('=')[0] === REVIEWER_PHONE);
-const r = await fetch(`${api}/config/auth`, { method: 'PATCH', headers, body: JSON.stringify({ sms_test_otp: keep.join(',') }) });
+const r = await fetch(`${api}/config/auth`, { method: 'PATCH', headers, body: JSON.stringify({ sms_test_otp: keep.join(','), sms_test_otp_valid_until: auth.sms_test_otp_valid_until }) });
 if (!r.ok) throw new Error(`Testnummern: ${r.status} ${await r.text()}`);
 console.log('✔ Aufgeräumt. Die Lösch-Funktion entfernt Konten und Dateien in den nächsten Minuten (stündlich nachprüfen).');

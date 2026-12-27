@@ -40,10 +40,11 @@ Stand Probelauf 20.12.:
 
 Cigdem kann sich danach mit ihrer Nummer neu anmelden (sauberes Konto).
 
-Wirklich aufräumen erst nach OK: `node scripts/launch-cleanup.mjs run`
+- [x] **Aufgeräumt am 27.12.** (OK von Cigdem): Jenna, Cigdem, Amina gelöscht; 7 Anmeldungen, 3 Geschichten, 2 Festtags-Tests gelöscht; Karim versteckt + ohne Gold; nur noch Karims Testnummer (gültig bis 31.01.2027). Danach geprüft: 0 sichtbare Profile, 51 versteckte (50 Demo + Karim).
 
 Wichtig: Die Testnummer des Prüfkontos gilt höchstens 90 Tage.
 Alle ~80 Tage verlängern: `npm run testphones -- until <Datum>`.
+**Vor dem 31.01.2027 verlängern**, sonst kann sich der Prüfer nicht mehr anmelden.
 
 ## C. Einreichen
 
