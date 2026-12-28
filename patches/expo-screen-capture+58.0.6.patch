@@ -8,3 +8,33 @@ index 925088a..6dece3a 100644
 -  <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" android:minSdkVersion="33" android:maxSdkVersion="33"/>
    <uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE" android:minSdkVersion="34" />
  </manifest>
+diff --git a/node_modules/expo-screen-capture/expo-module.config.json b/node_modules/expo-screen-capture/expo-module.config.json
+index c6ae298..6335e1d 100644
+--- a/node_modules/expo-screen-capture/expo-module.config.json
++++ b/node_modules/expo-screen-capture/expo-module.config.json
+@@ -1,14 +1,17 @@
+ {
+-  "platforms": ["apple", "android", "web"],
++  "platforms": [
++    "apple",
++    "android",
++    "web"
++  ],
+   "apple": {
+-    "modules": ["ScreenCaptureModule"]
++    "modules": [
++      "ScreenCaptureModule"
++    ]
+   },
+   "android": {
+-    "modules": ["expo.modules.screencapture.ScreenCaptureModule"],
+-    "publication": {
+-      "groupId": "host.exp.exponent",
+-      "artifactId": "expo.modules.screencapture",
+-      "repository": "local-maven-repo"
+-    }
++    "modules": [
++      "expo.modules.screencapture.ScreenCaptureModule"
++    ]
+   }
+ }

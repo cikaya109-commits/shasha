@@ -1356,3 +1356,10 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - 27.12.: Apple-Einreichung: iOS 1.0 (Build 25) + Abo-Gruppe shayra. Gold + 3 Abos + 4 Einmalkäufe = 9 Elemente zur Prüfung übermittelt (21:59). Preis gratis, 31 Länder, nur iPhone (kein Mac/Vision Pro), manuell veröffentlichen. Datenschutz-URL für Arabisch ergänzt. Altersfreigabe 18+.
 - 27.12.: Google Play Store-Eintrag DE/EN/AR neutral (Texte, Vorstellungsgrafik «Ernsthaft & halal kennenlernen», Bilder 1/3/7 neu; play-store/). Werbe-ID: Nein. Neue Seite /legal/child-safety (Kinderschutz DE+EN) online, Play-Erklärung Kinderschutz.
 - 27.12.: Android Build 9 vorbereitet: Patches entfernen READ_MEDIA_IMAGES (expo-screen-capture; wurde nie angefragt, Android 13 erkannte Screenshots ohnehin nicht) und den MediaProjection-Dienst (Bildschirmübertragung, nicht genutzt) aus den Android-Manifesten. fingerprint.config.js ignoriert genau diese 2 Patch-Dateien → Fingerprints unverändert (iOS 91086b1 = Build 25 bei Apple in Prüfung, Android 5efdc35). Offen: Play-Erklärung «Dienste im Vordergrund» (phoneCall/microphone/camera/mediaPlayback) mit Video eines Anrufs.
+
+### 28.12. – Android Build 10 vorbereitet (Fotos-Berechtigung wirklich entfernt)
+- Ursache: expo-screen-capture wird bei Android als fertiges Paket (local-maven-repo AAR) eingebunden; der Patch am Quell-Manifest in Build 9 griff deshalb nicht → Build 9 enthielt weiter READ_MEDIA_IMAGES.
+- Lösung: Patch entfernt zusätzlich «publication» aus expo-module.config.json → Modul wird aus dem gepatchten Quellcode gebaut.
+- Geprüft mit echtem Gradle-Manifest-Merge (Release): mit Patch kein READ_MEDIA_IMAGES/READ_MEDIA_VIDEO; Gegenprobe ohne Patch zeigt READ_MEDIA_IMAGES. Dienste im Vordergrund unverändert (phoneCall/microphone/camera/mediaPlayback).
+- Fingerprints: iOS 91086b1 unverändert (Apple-Build 25), Android neu 0902916 → Build 10 nötig.
+- Regel ab jetzt: vor jedem Android-Build fertiges Manifest prüfen, nicht nur Quellcode.
