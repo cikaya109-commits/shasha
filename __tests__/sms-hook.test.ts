@@ -1,4 +1,4 @@
-import { asCheck, hookError, needsUnicode, smsLanguage, smsText, vonageSent, vonageSmsBody } from '../supabase/functions/sms-hook/logic';
+import { asCheck, hookError, needsUnicode, smsAllowedFor, smsLanguage, smsText, vonageSent, vonageSmsBody } from '../supabase/functions/sms-hook/logic';
 import { mapError } from '../src/lib/registration';
 
 jest.mock('../src/lib/supabase', () => ({ supabase: null }));
@@ -14,6 +14,18 @@ describe('Anmelde-SMS', () => {
     expect(smsLanguage('33612345678')).toBe('fr');
     expect(smsLanguage('447700900123')).toBe('en');
     expect(smsLanguage('0041791234567')).toBe('de');
+  });
+
+  it('Keine SMS an Festnetz-, Sonder- und Fantasienummern', () => {
+    expect(smsAllowedFor({ valid: true, type: 'MOBILE' })).toBe(true);
+    expect(smsAllowedFor({ valid: true, type: 'FIXED_LINE_OR_MOBILE' })).toBe(true);
+    expect(smsAllowedFor({ valid: true, type: undefined })).toBe(true);
+    expect(smsAllowedFor({ valid: true, type: 'FIXED_LINE' })).toBe(false);
+    expect(smsAllowedFor({ valid: true, type: 'PREMIUM_RATE' })).toBe(false);
+    expect(smsAllowedFor({ valid: true, type: 'TOLL_FREE' })).toBe(false);
+    expect(smsAllowedFor({ valid: false, type: undefined })).toBe(false);
+    expect(smsAllowedFor(null)).toBe(false);
+    expect(mapError({ message: hookError('invalid').message })).toBe('invalidPhone');
   });
 
   it('Text mit Code, Unicode nur wenn nötig', () => {

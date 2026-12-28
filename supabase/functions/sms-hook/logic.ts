@@ -67,6 +67,18 @@ export function hookError(check: Exclude<Check, 'ok'> | 'send_failed'): { status
   }
 }
 
+/** Nummernarten (libphonenumber), an die keine Anmelde-SMS geht: Festnetz und Sondernummern. */
+const NO_SMS_TYPES = ['FIXED_LINE', 'PREMIUM_RATE', 'SHARED_COST', 'TOLL_FREE', 'UAN', 'VOICEMAIL', 'PAGER'];
+
+/**
+ * Keine SMS an Nummern, die es nicht gibt oder die sicher kein Handy sind (spart Guthaben und Tages-Grenze bei Vonage).
+ * Unbekannte Art bei gültiger Nummer (z. B. «FIXED_LINE_OR_MOBILE» in den USA) wird durchgelassen.
+ */
+export function smsAllowedFor(info: { valid: boolean; type?: string } | null): boolean {
+  if (!info || !info.valid) return false;
+  return !info.type || !NO_SMS_TYPES.includes(info.type);
+}
+
 export function asCheck(v: unknown): Check {
   return (['ok', 'country', 'banned', 'per_number', 'daily_cap', 'invalid'] as const).find((c) => c === v) ?? 'invalid';
 }

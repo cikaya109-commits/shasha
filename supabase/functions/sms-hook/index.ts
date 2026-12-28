@@ -3,8 +3,9 @@
 // Den Code erzeugt Supabase; er wird hier nur weitergegeben und nirgends gespeichert oder geloggt.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { Webhook } from 'npm:standardwebhooks@1.0.0';
+import { parsePhoneNumberFromString } from 'npm:libphonenumber-js@1.13.19/max';
 
-import { asCheck, hookError, pickKey, VONAGE_SMS_URL, vonageSent, vonageSmsBody } from './logic.ts';
+import { asCheck, hookError, pickKey, smsAllowedFor, VONAGE_SMS_URL, vonageSent, vonageSmsBody } from './logic.ts';
 
 const url = Deno.env.get('SUPABASE_URL')!;
 const serviceKey = pickKey(Deno.env.get('SUPABASE_SECRET_KEYS'), Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'))!;
@@ -29,6 +30,10 @@ Deno.serve(async (req) => {
   const phone = String(payload.user?.phone ?? '');
   const code = String(payload.sms?.otp ?? '');
   if (!phone || !/^\d{4,10}$/.test(code)) return fail(hookError('invalid'));
+
+  // Festnetz- und Fantasienummern: keine SMS, kein Zählen; die App zeigt «Nummer ungültig»
+  const parsed = parsePhoneNumberFromString('+' + phone.replace(/\D/g, '').replace(/^00/, ''));
+  if (!smsAllowedFor(parsed ? { valid: parsed.isValid(), type: parsed.getType() } : null)) return fail(hookError('invalid'));
 
   const { data, error } = await admin.rpc('sms_login_check', { p_phone: phone });
   if (error) {
