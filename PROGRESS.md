@@ -1370,3 +1370,9 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Anmeldedaten: Prüfkonto +41790000004 (Code = Apple-Passwortfeld), Anleitung ergänzt.
 - Produktions-Release 10 (1.0.0) mit «Verwaltete Veröffentlichung» (geht erst nach Klick live). Länder: 31 (+ Bangladesch, falls in der Liste gefunden).
 - Offen: Google-Prüfung (1–7 Tage), Apple-Prüfung; danach gemeinsam veröffentlichen.
+
+### 28.12. – SMS: keine Codes mehr an Festnetz-/Fantasienummern (live)
+- Vonage: Auto-Reload abgelehnt (neues Konto), Tages-Grenze 10 € → Ticket mit Vorlagen, Firma, UID vorbereitet (sie sendet es). Low-balance-Warnung bei 20 € eingeschaltet.
+- SMS-Logs geprüft: 21 SMS seit 8.12., kein Betrug (eigene Tests, Prüfer, 2 Festnetz-Versuche von Google-Robotern).
+- sms-hook: libphonenumber-js 1.13.19 (max); keine SMS an FIXED_LINE/Sondernummern/ungültige Nummern → «invalid phone» → App «Nummer ungültig». Handy-Nummern unverändert. Kein App-Update nötig.
+- Deploy Version 5 (Projekt ftqwvcghdjifdwbmqxvb), Test: Festnetz CH und Fantasienummer → 400 «invalid phone», keine SMS. Tests 6/6.
