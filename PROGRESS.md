@@ -1376,3 +1376,10 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - SMS-Logs geprüft: 21 SMS seit 8.12., kein Betrug (eigene Tests, Prüfer, 2 Festnetz-Versuche von Google-Robotern).
 - sms-hook: libphonenumber-js 1.13.19 (max); keine SMS an FIXED_LINE/Sondernummern/ungültige Nummern → «invalid phone» → App «Nummer ungültig». Handy-Nummern unverändert. Kein App-Update nötig.
 - Deploy Version 5 (Projekt ftqwvcghdjifdwbmqxvb), Test: Festnetz CH und Fantasienummer → 400 «invalid phone», keine SMS. Tests 6/6.
+
+## 28.12.2026 – Store-Video (YouTube / Play / App Store) freigegeben
+- `docs/store/video/shayra-store-video-{de,en,ar}.mp4`: 1920×1080, 30 fps, 44 s, mit Musik (instrumental, Oud/Darbuka, KI-generiert).
+- Ablauf: Logo-Animation → Yusuf schreibt → Leyla antwortet → Gemeinsamkeiten → Vater liest als Wali mit → Fotos erst bei gegenseitigem Interesse → 12 Fragen vor der Nikah → Hochzeit Leyla & Yusuf (Ring) → Logo + Stores.
+- Alle Personen KI-generiert (Everygen, Kling 3.0 Turbo / Nano Banana 3), keine echten Menschen. Kein Vermittlungs-Wording.
+- Zusammenbau: `scripts/store-video-render.py` (braucht die Film-Clips im Arbeitsordner, nicht im Repo).
+- Offen: Cigdem lädt bei YouTube hoch und trägt den Link in Google Play ein. Apple nimmt nur App-Vorschau-Videos im Hochformat (eigenes Format, später).
