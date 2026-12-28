@@ -1363,3 +1363,10 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Geprüft mit echtem Gradle-Manifest-Merge (Release): mit Patch kein READ_MEDIA_IMAGES/READ_MEDIA_VIDEO; Gegenprobe ohne Patch zeigt READ_MEDIA_IMAGES. Dienste im Vordergrund unverändert (phoneCall/microphone/camera/mediaPlayback).
 - Fingerprints: iOS 91086b1 unverändert (Apple-Build 25), Android neu 0902916 → Build 10 nötig.
 - Regel ab jetzt: vor jedem Android-Build fertiges Manifest prüfen, nicht nur Quellcode.
+
+### 28.12. – Google Play: Build 10 intern + Produktion eingereicht
+- Build 10 (Datei selbst geprüft mit bundletool: kein READ_MEDIA_*) im internen Test veröffentlicht.
+- App-Inhalte: «Alles erledigt», 14 Erklärungen (Dienste im Vordergrund mit Drive-Video, Kinderschutz, Werbe-ID …). Fotos/Videos-Erklärung entfällt.
+- Anmeldedaten: Prüfkonto +41790000004 (Code = Apple-Passwortfeld), Anleitung ergänzt.
+- Produktions-Release 10 (1.0.0) mit «Verwaltete Veröffentlichung» (geht erst nach Klick live). Länder: 31 (+ Bangladesch, falls in der Liste gefunden).
+- Offen: Google-Prüfung (1–7 Tage), Apple-Prüfung; danach gemeinsam veröffentlichen.
