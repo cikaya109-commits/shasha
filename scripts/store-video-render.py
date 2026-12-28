@@ -160,12 +160,15 @@ def scene_shot(t, n, l1, l2, dur=5.0):
     g = glow(420, (40, 60, 92))
     f.alpha_composite(g, ((W - g.width) // 2 + (380 if not RTL else -380), -500))
     card, shadow = phone_card(n)
-    rise = 1 - ease(t / 0.9)
-    drift = t * 6
+    rise = 0
+    drift = 0
     px = (1400 if not RTL else 520) - card.width // 2
     py = int(110 + 260 * rise - drift)
-    f.alpha_composite(shadow, (px - 60, py - 40))
-    f.alpha_composite(card, (px, py))
+    ca = ease(t / 0.5)
+    sh2 = shadow.copy(); sh2.putalpha(sh2.getchannel('A').point(lambda v: int(v * ca)))
+    cd2 = card.copy(); cd2.putalpha(cd2.getchannel('A').point(lambda v: int(v * ca)))
+    f.alpha_composite(sh2, (px - 60, py - 40))
+    f.alpha_composite(cd2, (px, py))
     d = ImageDraw.Draw(f)
     a = ease((t - 0.5) / 0.6)
     tx = 150 if not RTL else W - 150

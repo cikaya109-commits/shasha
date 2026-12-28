@@ -1383,3 +1383,11 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Alle Personen KI-generiert (Everygen, Kling 3.0 Turbo / Nano Banana 3), keine echten Menschen. Kein Vermittlungs-Wording.
 - Zusammenbau: `scripts/store-video-render.py` (braucht die Film-Clips im Arbeitsordner, nicht im Repo).
 - Offen: Cigdem lädt bei YouTube hoch und trägt den Link in Google Play ein. Apple nimmt nur App-Vorschau-Videos im Hochformat (eigenes Format, später).
+
+## 28.12.2026 – Werbevideo (kurz) freigegeben
+- `docs/store/video/shayra-werbevideo-{de,en,ar}-{quer,hoch}.mp4`: 27 s. Quer 1920×1080 (YouTube, Google Play), hoch 1080×1920 (Instagram, TikTok, Shorts).
+- Ablauf: Yusuf schreibt («Er sucht etwas Ernsthaftes.») → Leyla («Sie auch.») → Match-Animation wie in der App («Gegenseitiges Interesse!», Werte-Match 94 %) → animierter Chat → Vater liest als Wali mit → Foto wird scharf → Hochzeit Leyla & Yusuf → Logo + Stores.
+- Moderne Musik mit leichtem arabischem Klang (KI, instrumental). Alle Personen KI-generiert.
+- Wackeln beim Einblenden behoben (Szenen starteten nach der Überblendung neu). Die lange Version (`shayra-store-video-*.mp4`, 44 s) ist ebenfalls neu gerendert.
+- Skripte: `scripts/werbevideo-render.py`, `scripts/store-video-render.py` (brauchen die Film-Clips im Arbeitsordner, nicht im Repo).
+- Everygen-Credits: 58 von 200 übrig.
