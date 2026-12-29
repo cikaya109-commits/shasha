@@ -1408,3 +1408,7 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 ## 29.12.2026 – Social-Videos Paket 1 (ohne KI-Credits)
 - 5 Kurzvideos × DE/EN/AR, 1080×1920: «3 Dinge», «Wali-Modus» (App-Texte), Umfrage Glaube/Charakter, Green Flags, «12 Fragen vor der Nikah – Frage 1» (App-Text). Ende jeweils «Bald im App Store und bei Google Play».
 - docs/store/social/videos/, Skript scripts/social-video-render.py (nutzt werbevideo-render.py).
+
+## 29.12.2026 – Social-Videos: Nikah-Folgen 2–5 mit KI-Alltagsszenen
+- 4 Szenen (Kling 3.0 Turbo, 1080p, Startbilder Nano Banana 3 mit Leyla/Yusuf/Vater als Referenz), jeweils Familie dabei. 56 Credits.
+- 12 Videos (DE/EN/AR) in docs/store/social/videos/shayra-social-nikah{2..5}-*.mp4; Rohclips in docs/store/social/clips/; Skript scripts/social-nikah-scene-render.py.
