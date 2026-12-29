@@ -1391,3 +1391,7 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Wackeln beim Einblenden behoben (Szenen starteten nach der Überblendung neu). Die lange Version (`shayra-store-video-*.mp4`, 44 s) ist ebenfalls neu gerendert.
 - Skripte: `scripts/werbevideo-render.py`, `scripts/store-video-render.py` (brauchen die Film-Clips im Arbeitsordner, nicht im Repo).
 - Everygen-Credits: 58 von 200 übrig.
+
+## 29.12.2026 – Werbevideo «Bald»-Versionen
+- `docs/store/video/shayra-werbevideo-{de,en,ar}-{quer,hoch}-bald.mp4`: Schlusstext «Bald im App Store und bei Google Play», für Veröffentlichung vor dem Start. Am Starttag die Versionen ohne «-bald» veröffentlichen.
+- Render: `BALD=1 python3 scripts/werbevideo-render.py <sprache> h|v`.

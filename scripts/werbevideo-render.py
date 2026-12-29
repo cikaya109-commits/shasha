@@ -19,6 +19,7 @@ F_LAT_R = f'{ROOT}/node_modules/@expo-google-fonts/afacad-flux/400Regular/Afacad
 F_AR = f'{ROOT}/node_modules/@expo-google-fonts/noto-naskh-arabic/700Bold/NotoNaskhArabic_700Bold.ttf'
 F_AR_R = f'{ROOT}/node_modules/@expo-google-fonts/noto-naskh-arabic/500Medium/NotoNaskhArabic_500Medium.ttf'
 RTL = LANG == 'ar'
+BALD = os.environ.get('BALD') == '1'
 
 T = {
     'de': dict(hook1='Er sucht etwas Ernsthaftes.', hook2='Sie auch.',
@@ -492,7 +493,7 @@ def scene_end(t, dur):
     col = (220, 226, 236) + (b,)
     sy = cy + 395
     if RTL:
-        runs = ['Google Play', 'و', 'App Store', 'الآن على']
+        runs = ['Google Play', 'و', 'App Store', 'قريباً على' if BALD else 'الآن على']
         gap = 14
         ws = [tlen(d, r_, 46) for r_ in runs]
         x = W // 2 - (sum(ws) + gap * 3) / 2
@@ -500,7 +501,8 @@ def scene_end(t, dur):
             text(d, (x, sy), r_, 46, col, 'ls')
             x += w_ + gap
     else:
-        lines = wrap(d, T['stores'], 46, W * 0.86)
+        st = {'de': 'Bald im App Store und bei Google Play', 'en': 'Coming soon to the App Store and Google Play'}[LANG] if BALD else T['stores']
+        lines = wrap(d, st, 46, W * 0.86)
         for i, ln in enumerate(lines):
             text(d, (W // 2, sy + i * 62), ln, 46, col, 'ms')
     f.alpha_composite(layer)
@@ -544,7 +546,7 @@ def frames():
 
 
 def main():
-    out = f'{HERE}/v4-{LANG}-{ORI}-silent.mp4'
+    out = f'{HERE}/v4-{LANG}-{ORI}{"-bald" if BALD else ""}-silent.mp4'
     p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
     for img in frames():
