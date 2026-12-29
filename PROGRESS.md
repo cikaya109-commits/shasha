@@ -1400,3 +1400,7 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - App Store Review abgeschlossen (eingereicht 27.12.2026, 9 Elemente: Build 25 + Abos/Käufe). Status: bereit zur Veröffentlichung (manuell).
 - App-Store-Link: https://apps.apple.com/app/shayra/id6845102005
 - Noch nicht veröffentlicht. Wartet auf Google-Freigabe, dann gemeinsamer Starttag.
+
+## 29.12.2026 – Werbevideo «Jetzt»: offizielle Store-Abzeichen
+- Schlussbild der 6 «Jetzt»-Versionen (DE/EN/AR, quer/hoch) zeigt die offiziellen Abzeichen (Apple «Download on the App Store» schwarz, Google «Get it on Google Play»), App Store zuerst, gleiche Höhe, plus Markenhinweis.
+- Abzeichen in docs/store/badges/. Bald-Versionen unverändert.

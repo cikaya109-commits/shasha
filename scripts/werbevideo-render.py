@@ -481,6 +481,18 @@ def logo(f, cx, cy, a, size):
     f.alpha_composite(layer)
 
 
+_BADGE = {}
+
+
+def badge(kind, h):
+    k = (kind, h)
+    if k not in _BADGE:
+        im = Image.open(f'{ROOT}/docs/store/badges/{kind}-{LANG}.png').convert('RGBA')
+        im = im.crop(im.getbbox())
+        _BADGE[k] = im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
+    return _BADGE[k]
+
+
 def scene_end(t, dur):
     f = navy_bg()
     cy = H // 2 - (130 if ORI == 'h' else 200)
@@ -492,7 +504,7 @@ def scene_end(t, dur):
     b = int(255 * ease((t - 0.9) / 0.5))
     col = (220, 226, 236) + (b,)
     sy = cy + 395
-    if RTL:
+    if RTL and BALD:
         runs = ['Google Play', 'و', 'App Store', 'قريباً على' if BALD else 'الآن على']
         gap = 14
         ws = [tlen(d, r_, 46) for r_ in runs]
@@ -500,6 +512,23 @@ def scene_end(t, dur):
         for r_, w_ in zip(runs, ws):
             text(d, (x, sy), r_, 46, col, 'ls')
             x += w_ + gap
+    elif not BALD:
+        # Offizielle Abzeichen: App Store zuerst, beide gleich hoch
+        bh = 100 if ORI == "h" else 112
+        bs = [badge('apple', bh), badge('google', bh)]
+        gap = 36
+        x = W / 2 - (bs[0].width + bs[1].width + gap) / 2
+        for bimg in bs:
+            bl = bimg.copy()
+            bl.putalpha(bl.getchannel('A').point(lambda v: v * b // 255))
+            layer.alpha_composite(bl, (int(x), int(sy - 30)))
+            x += bimg.width + gap
+        legal = {'de': 'Apple, das Apple-Logo und App Store sind Marken der Apple Inc. Google Play und das Google Play-Logo sind Marken von Google LLC.'}.get(
+            LANG, 'Apple, the Apple logo and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.')
+        lf = font(19 if ORI == 'h' else 17, False, False)
+        lines = wrap(d, legal, 19 if ORI == 'h' else 17, W * 0.9) if ORI == 'v' else [legal]
+        for i, ln in enumerate(lines):
+            d.text((W // 2, H - 40 - (len(lines) - 1 - i) * 26), ln, font=lf, fill=(150, 160, 178, b), anchor='ms')
     else:
         st = {'de': 'Bald im App Store und bei Google Play', 'en': 'Coming soon to the App Store and Google Play'}[LANG] if BALD else T['stores']
         lines = wrap(d, st, 46, W * 0.86)
