@@ -1395,3 +1395,8 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 ## 29.12.2026 – Werbevideo «Bald»-Versionen
 - `docs/store/video/shayra-werbevideo-{de,en,ar}-{quer,hoch}-bald.mp4`: Schlusstext «Bald im App Store und bei Google Play», für Veröffentlichung vor dem Start. Am Starttag die Versionen ohne «-bald» veröffentlichen.
 - Render: `BALD=1 python3 scripts/werbevideo-render.py <sprache> h|v`.
+
+## 29.12.2026 – Apple: Freigabe erhalten 🎉
+- App Store Review abgeschlossen (eingereicht 27.12.2026, 9 Elemente: Build 25 + Abos/Käufe). Status: bereit zur Veröffentlichung (manuell).
+- App-Store-Link: https://apps.apple.com/app/shayra/id6845102005
+- Noch nicht veröffentlicht. Wartet auf Google-Freigabe, dann gemeinsamer Starttag.
