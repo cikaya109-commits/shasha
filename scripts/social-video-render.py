@@ -138,7 +138,7 @@ def rows(f, t, items, t0s, top, size=54, icon_col=GREEN, t1=None):
         lines = R.wrap(d, s, size, tw)
         h = len(lines) * size * 1.2
         if a > 0:
-            d.rounded_rectangle((mx - 30, y - 34, W - mx + 30, y + h + 6), 30, fill=(255, 255, 255, int(20 * a)))
+            d.rounded_rectangle((mx - 30, y - 30, W - mx + 30, y + h + 26), 30, fill=(255, 255, 255, int(20 * a)))
             ix = W - mx - 30 if RTL else mx + 30
             check(d, ix, y + size * 0.55, 30, icon_col, a)
             for i, ln in enumerate(lines):
@@ -146,8 +146,9 @@ def rows(f, t, items, t0s, top, size=54, icon_col=GREEN, t1=None):
                     R.text(d, (W - mx - 90, y + size * 0.95 + i * size * 1.2), ln, size, WHITE + (int(255 * a),), 'rs')
                 else:
                     R.text(d, (mx + 90, y + size * 0.95 + i * size * 1.2), ln, size, WHITE + (int(255 * a),), 'ls')
-        y += h + 80
+        y += h + 96
     f.alpha_composite(L)
+    return y
 
 
 def end_card(f, t):
@@ -211,7 +212,7 @@ def v_wali(t):
         R.text(d, (W // 2, 430), S['head'], 96, GOLD + (int(255 * a),), 'ms')
         ctext(d, 530, S['intro'], 50, SOFT, a, bold=False)
         f.alpha_composite(L)
-    rows(f, t, S['items'], [3.0 + i * 1.9 for i in range(4)], 760, 52, ROSE)
+    rows(f, t, S['items'], [3.0 + i * 1.9 for i in range(4)], 720, 52, ROSE)
     return f, 3.0 + 4 * 1.9 + 1.6
 
 
@@ -253,11 +254,11 @@ def v_flags(t):
         R.text(d, (W // 2, 450), S['hook'][0], 96, GREEN + (int(255 * a),), 'ms')
         ctext(d, 540, S['hook'][1], 52, SOFT, a, bold=False)
         f.alpha_composite(L)
-    rows(f, t, S['items'], [2.9 + i * 1.7 for i in range(4)], 760, 56, GREEN)
+    yb = rows(f, t, S['items'], [2.9 + i * 1.7 for i in range(4)], 720, 56, GREEN)
     t_cta = 2.9 + 4 * 1.7 + 0.3
     L = Image.new('RGBA', f.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(L)
-    ctext(d, 1480, S['cta'], 50, GOLD, fade(t, t_cta))
+    ctext(d, yb + 40, S['cta'], 50, GOLD, fade(t, t_cta))
     f.alpha_composite(L)
     return f, t_cta + 2.4
 
