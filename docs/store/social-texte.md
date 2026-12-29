@@ -5,6 +5,7 @@ Am Starttag: «bald» → «jetzt» und Link in der Bio auf die Store-Seiten set
 
 ## Titelbild (Cover)
 `docs/store/social/titelbild-{de,en,ar}.png` (1080 × 1920). Wichtiges liegt im Bereich, den Instagram im Raster zeigt (4:5).
+Ab Starttag: `docs/store/social/titelbild-{de,en,ar}-jetzt.png` mit offiziellen Store-Abzeichen.
 
 ## Bio kurz (Instagram, max. 150 Zeichen)
 - DE: Ernsthaft & halal kennenlernen 🤍 Mit dem Ziel Ehe. Bald im App Store & Google Play.
