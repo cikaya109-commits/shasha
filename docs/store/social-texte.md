@@ -1,0 +1,56 @@
+# Texte für Instagram und TikTok (Bald-Phase)
+
+Video: `docs/store/video/shayra-werbevideo-{de,en,ar}-hoch-bald.mp4`. Bei beiden Plattformen «KI-generierte Inhalte» angeben.
+Am Starttag: «bald» → «jetzt» und Link in der Bio auf die Store-Seiten setzen.
+
+## Bio
+- DE: Ernsthaft & halal kennenlernen – mit dem Ziel Ehe. 🤍 Wali-Begleitung · Fotoschutz · 12 Fragen vor der Nikah. Bald im App Store & Google Play.
+- EN: Serious & halal introductions – with marriage in mind. 🤍 Wali support · Photo protection · 12 questions before Nikah. Coming soon to the App Store & Google Play.
+- AR: تعارف جادّ وحلال بهدف الزواج 🤍 مرافقة الولي · حماية الصور · 12 سؤالاً قبل النكاح. قريباً على App Store وGoogle Play.
+
+## Instagram (Reels)
+### DE
+Er sucht etwas Ernsthaftes. Sie auch. 🤍
+
+Mit shayra. lernt ihr euch respektvoll und halal kennen:
+✨ Fotos werden erst bei gegenseitigem Interesse scharf
+👨‍👧 Wali-Begleitung, wenn du möchtest
+💬 Gesprächsideen und 12 Fragen vor der Nikah
+
+Bald im App Store und bei Google Play. Folge uns, damit du den Start nicht verpasst!
+
+#muslim #halal #nikah #ehe #shayra
+
+### EN
+He's looking for something serious. So is she. 🤍
+
+With shayra. you get to know each other respectfully and the halal way:
+✨ Photos turn clear only when the interest is mutual
+👨‍👧 Wali support, if you wish
+💬 Conversation ideas and 12 questions before Nikah
+
+Coming soon to the App Store and Google Play. Follow us so you don't miss the launch!
+
+#muslim #halal #nikah #muslimmarriage #shayra
+
+### AR
+يبحث عن علاقة جادة. وهي أيضاً 🤍
+
+مع shayra. تتعرّفان على بعضكما باحترام وبما يرضي الله:
+✨ تظهر الصور بوضوح فقط عند الاهتمام المتبادل
+👨‍👧 بمرافقة الولي إن رغبت
+💬 أفكار للحديث و12 سؤالاً قبل النكاح
+
+قريباً على App Store وGoogle Play. تابعونا حتى لا يفوتكم الإطلاق!
+
+#زواج #حلال #نكاح #مسلم #shayra
+
+## TikTok (kürzer)
+- DE: Er sucht etwas Ernsthaftes. Sie auch. 🤍 Halal kennenlernen – mit Wali-Begleitung und dem Ziel Ehe. Bald im App Store & Google Play. #muslim #halal #nikah #muslimtiktok #shayra
+- EN: He's looking for something serious. So is she. 🤍 Halal introductions – with Wali support and marriage in mind. Coming soon to the App Store & Google Play. #muslim #halal #nikah #muslimtiktok #shayra
+- AR: يبحث عن علاقة جادة. وهي أيضاً 🤍 تعارف حلال بمرافقة الولي وبهدف الزواج. قريباً على App Store وGoogle Play. #زواج #حلال #نكاح #مسلم #shayra
+
+## Erster Kommentar (anheften)
+- DE: Was ist dir beim Kennenlernen am wichtigsten? 🤍 Schreib es uns!
+- EN: What matters most to you when getting to know someone? 🤍 Tell us!
+- AR: ما الأهم بالنسبة لك عند التعارف؟ 🤍 اكتب لنا!
