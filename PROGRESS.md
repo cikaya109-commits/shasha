@@ -1404,3 +1404,7 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 ## 29.12.2026 – Werbevideo «Jetzt»: offizielle Store-Abzeichen
 - Schlussbild der 6 «Jetzt»-Versionen (DE/EN/AR, quer/hoch) zeigt die offiziellen Abzeichen (Apple «Download on the App Store» schwarz, Google «Get it on Google Play»), App Store zuerst, gleiche Höhe, plus Markenhinweis.
 - Abzeichen in docs/store/badges/. Bald-Versionen unverändert.
+
+## 29.12.2026 – Social-Videos Paket 1 (ohne KI-Credits)
+- 5 Kurzvideos × DE/EN/AR, 1080×1920: «3 Dinge», «Wali-Modus» (App-Texte), Umfrage Glaube/Charakter, Green Flags, «12 Fragen vor der Nikah – Frage 1» (App-Text). Ende jeweils «Bald im App Store und bei Google Play».
+- docs/store/social/videos/, Skript scripts/social-video-render.py (nutzt werbevideo-render.py).
