@@ -3,7 +3,15 @@
 Video: `docs/store/video/shayra-werbevideo-{de,en,ar}-hoch-bald.mp4`. Bei beiden Plattformen «KI-generierte Inhalte» angeben.
 Am Starttag: «bald» → «jetzt» und Link in der Bio auf die Store-Seiten setzen.
 
-## Bio
+## Titelbild (Cover)
+`docs/store/social/titelbild-{de,en,ar}.png` (1080 × 1920). Wichtiges liegt im Bereich, den Instagram im Raster zeigt (4:5).
+
+## Bio kurz (Instagram, max. 150 Zeichen)
+- DE: Ernsthaft & halal kennenlernen 🤍 Mit dem Ziel Ehe. Bald im App Store & Google Play.
+- EN: Serious & halal introductions 🤍 With marriage in mind. Coming soon to the App Store & Google Play.
+- AR: تعارف جادّ وحلال 🤍 بهدف الزواج. قريباً على App Store وGoogle Play.
+
+## Bio lang (TikTok)
 - DE: Ernsthaft & halal kennenlernen – mit dem Ziel Ehe. 🤍 Wali-Begleitung · Fotoschutz · 12 Fragen vor der Nikah. Bald im App Store & Google Play.
 - EN: Serious & halal introductions – with marriage in mind. 🤍 Wali support · Photo protection · 12 questions before Nikah. Coming soon to the App Store & Google Play.
 - AR: تعارف جادّ وحلال بهدف الزواج 🤍 مرافقة الولي · حماية الصور · 12 سؤالاً قبل النكاح. قريباً على App Store وGoogle Play.
