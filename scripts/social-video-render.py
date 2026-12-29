@@ -4,6 +4,8 @@ Videos: dinge, wali, umfrage, flags, nikah1
 """
 import os, sys, subprocess
 VID, LANG = sys.argv[1], sys.argv[2]
+KEY = 'nikah1' if VID.startswith('nikah') else VID
+NIK = int(VID[5:]) if VID.startswith('nikah') else 1
 STILL = len(sys.argv) > 3
 os.environ['BALD'] = '1'
 sys.argv = ['render2.py', LANG, 'v']
@@ -85,7 +87,12 @@ S = {
                    q='كيف نعيش الصلاة والصيام والمسجد؟ ما المهم لنا معاً؟',
                    cta='وأنت؟ اكتب رأيك في التعليقات'),
     },
-}[VID][LANG]
+}[KEY][LANG]
+if NIK > 1:
+    import json
+    _T = ['faith', 'family', 'children', 'home', 'money', 'work', 'roles', 'conflict', 'health', 'past', 'lifestyle', 'wedding'][NIK - 1]
+    _J = json.load(open(f'/home/user/shasha/src/i18n/locales/{LANG}.json'))['nikah']['topics'][_T]
+    S = dict(S, title=_J['title'], q=_J['q'], sub={'de': f'Frage {NIK} von 12', 'en': f'Question {NIK} of 12', 'ar': f'السؤال {NIK} من 12'}[LANG])
 
 
 def fade(t, t0, t1=None, fi=0.45, fo=0.35):
@@ -289,7 +296,7 @@ def v_nikah1(t):
 
 
 CACHE = {}
-FN = {'dinge': v_dinge, 'wali': v_wali, 'umfrage': v_umfrage, 'flags': v_flags, 'nikah1': v_nikah1}[VID]
+FN = {'dinge': v_dinge, 'wali': v_wali, 'umfrage': v_umfrage, 'flags': v_flags, 'nikah1': v_nikah1}[KEY]
 END = 3.0 if VID != 'umfrage' else 0.0
 XF = 0.35
 

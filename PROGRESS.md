@@ -1412,3 +1412,6 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 ## 29.12.2026 – Social-Videos: Nikah-Folgen 2–5 mit KI-Alltagsszenen
 - 4 Szenen (Kling 3.0 Turbo, 1080p, Startbilder Nano Banana 3 mit Leyla/Yusuf/Vater als Referenz), jeweils Familie dabei. 56 Credits.
 - 12 Videos (DE/EN/AR) in docs/store/social/videos/shayra-social-nikah{2..5}-*.mp4; Rohclips in docs/store/social/clips/; Skript scripts/social-nikah-scene-render.py.
+
+## 29.12.2026 – Social-Videos: Nikah-Folgen 6–12 (ohne Credits)
+- 21 Videos (DE/EN/AR), Texte aus der App (nikah.topics). docs/store/social/videos/shayra-social-nikah{6..12}-*.mp4.
