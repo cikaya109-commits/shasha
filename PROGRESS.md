@@ -1425,4 +1425,4 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Titelbilder 1280×720, Titel/Beschreibungen/Kapitel in docs/store/youtube-videos.md. Dateien docs/store/social/youtube/, Skript scripts/youtube-long-render.py.
 
 ## 30.12.2026 – Eigene Musik je Video
-- Jedes Social- und YouTube-Video hat eigene ruhige Musik (selbst erzeugt, keine Lizenzfragen): scripts/music-generate.py (20 Varianten: Tonart, Akkordfolge, Tempo, Klavier/Harfe/Glocke/Zupfen), Zuordnung in scripts/music-remix.py. Werbevideos behalten ihre Musik.
+- Jedes Social- und YouTube-Video hat eigene ruhige Musik im arabischen Stil (Maqam Hijaz/Bayati/Nahawand/Kurd/Rast/Saba/Ajam; Ney, Oud, Qanun über Grundton; ohne Schlagzeug, keine Koran-Rezitation; selbst erzeugt, keine Lizenzfragen): scripts/music-generate.py, Zuordnung scripts/music-remix.py. Werbevideos behalten ihre Musik.
