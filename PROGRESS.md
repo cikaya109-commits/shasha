@@ -1423,3 +1423,6 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 ## 30.12.2026 – Lange YouTube-Videos (Querformat)
 - 3 Videos × DE/EN/AR: «12 Fragen vor der Nikah» (2:47, mit 4 KI-Szenen), «So funktioniert shayra.» (1:14, echte Store-Bilder, Beispielprofile), «Was ist der Wali-Modus?» (0:56, Texte aus wali.*). Mit Jetzt-Schluss + Badges.
 - Titelbilder 1280×720, Titel/Beschreibungen/Kapitel in docs/store/youtube-videos.md. Dateien docs/store/social/youtube/, Skript scripts/youtube-long-render.py.
+
+## 30.12.2026 – Eigene Musik je Video
+- Jedes Social- und YouTube-Video hat eigene ruhige Musik (selbst erzeugt, keine Lizenzfragen): scripts/music-generate.py (20 Varianten: Tonart, Akkordfolge, Tempo, Klavier/Harfe/Glocke/Zupfen), Zuordnung in scripts/music-remix.py. Werbevideos behalten ihre Musik.
