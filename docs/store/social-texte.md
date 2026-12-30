@@ -63,3 +63,18 @@ Coming soon to the App Store and Google Play. Follow us so you don't miss the la
 - DE: Was ist dir beim Kennenlernen am wichtigsten? 🤍 Schreib es uns!
 - EN: What matters most to you when getting to know someone? 🤍 Tell us!
 - AR: ما الأهم بالنسبة لك عند التعارف؟ 🤍 اكتب لنا!
+
+## Bios ab Starttag («Jetzt»)
+Instagram (kurz):
+- DE: Ernsthaft & halal kennenlernen 🤍 Mit dem Ziel Ehe. Jetzt im App Store & bei Google Play 👇
+- EN: Serious & halal introductions 🤍 With marriage in mind. Now on the App Store & Google Play 👇
+- AR: تعارف جادّ وحلال 🤍 بهدف الزواج. متوفر الآن على App Store وGoogle Play 👇
+
+TikTok / YouTube (lang):
+- DE: Ernsthaft & halal kennenlernen – mit dem Ziel Ehe 🤍 Wali-Begleitung · Fotoschutz · 12 Fragen vor der Nikah. Jetzt im App Store & bei Google Play 👇
+- EN: Serious & halal introductions – with marriage in mind 🤍 Wali support · Photo protection · 12 questions before Nikah. Now on App Store & Google Play 👇
+- AR: تعارف جادّ وحلال بهدف الزواج 🤍 مرافقة الولي · حماية الصور · 12 سؤالاً قبل النكاح. متوفر الآن على App Store وGoogle Play 👇
+
+Links:
+- App Store: https://apps.apple.com/app/shayra/id6845102005
+- Google Play: https://play.google.com/store/apps/details?id=ch.unickat.shayra
