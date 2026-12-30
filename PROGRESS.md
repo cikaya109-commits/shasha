@@ -1419,3 +1419,7 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 ## 30.12.2026 – Social-Videos «Jetzt»-Fassung
 - Alle 48 Social-Videos neu mit offiziellen Store-Badges (App Store + Google Play) und Markenhinweis: docs/store/social/videos-jetzt/. «Bald»-Fassungen bleiben in docs/store/social/videos/.
 - Skripte: JETZT=1 python3 scripts/social-video-render.py … bzw. social-nikah-scene-render.py.
+
+## 30.12.2026 – Lange YouTube-Videos (Querformat)
+- 3 Videos × DE/EN/AR: «12 Fragen vor der Nikah» (2:47, mit 4 KI-Szenen), «So funktioniert shayra.» (1:14, echte Store-Bilder, Beispielprofile), «Was ist der Wali-Modus?» (0:56, Texte aus wali.*). Mit Jetzt-Schluss + Badges.
+- Titelbilder 1280×720, Titel/Beschreibungen/Kapitel in docs/store/youtube-videos.md. Dateien docs/store/social/youtube/, Skript scripts/youtube-long-render.py.
