@@ -344,6 +344,13 @@ else:
            [Seg(6.0, wali_out, 1.5), Seg(4.5, end_seg(), 2.5)]
 
 XF = 0.4
+VO = os.environ.get('VO') == '1'
+if VO:  # Abschnitte so lang machen, dass die Stimme ganz hineinpasst
+    _D = json.load(open(f'{HERE}/../vo2_dur.json'))
+    for _i, _s in enumerate(SEGS):
+        _a = _D.get(f'l_{VID}_{LANG}_{_i:02d}')
+        if _a:
+            _s.dur = max(_s.dur, XF + 0.25 + _a + 1.0 + XF)
 STARTS, acc = [], 0.0
 for s in SEGS:
     STARTS.append(acc)
@@ -413,12 +420,15 @@ if __name__ == '__main__':
         for i, x in enumerate(ts):
             c.paste(frame(x).resize((480, 270)), (480 * (i % cols), 270 * (i // cols)))
         c.save(f'{HERE}/long/still-{VID}-{LANG}.png'); sys.exit()
-    out = f'{HERE}/long/{VID}_{LANG}_silent.mp4'
+    out = f'{HERE}/long/{VID}_{LANG}_{"vo_" if VO else ""}silent.mp4'
     p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
     for i in range(int(TOTAL * FPS)):
         p.stdin.write(frame(i / FPS).tobytes())
     p.stdin.close(); p.wait()
+    if VO:
+        json.dump({'starts': STARTS, 'total': TOTAL}, open(f'{HERE}/long/{VID}_{LANG}_vo_starts.json', 'w'))
+        print(out, f'{TOTAL:.1f}s'); sys.exit()
     final = f'{HERE}/long/shayra-youtube-{VID}-{LANG}.mp4'
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', out, '-stream_loop', '-1', '-i', f'{HERE}/music2.mp3', '-map', '0:v', '-map', '1:a',
                     '-af', f'volume=0.8,afade=t=in:d=1,afade=t=out:st={TOTAL - 2:.2f}:d=2', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', final], check=True)
