@@ -2,7 +2,8 @@
 import os, sys, subprocess
 N, LANG = int(sys.argv[1]), sys.argv[2]
 STILL = len(sys.argv) > 3
-os.environ['BALD'] = '1'
+JETZT = os.environ.get('JETZT') == '1'
+os.environ['BALD'] = '0' if JETZT else '1'
 sys.argv = ['render2.py', LANG, 'v']
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -135,14 +136,14 @@ if __name__ == '__main__':
             c.paste(frame(x).resize((270, 480)), (270 * i, 0))
         c.save(f'{HERE}/nk_{N}_{LANG}.png')
         sys.exit()
-    out = f'{HERE}/nk_{N}_{LANG}_silent.mp4'
+    out = f'{HERE}/nk_{N}_{LANG}{"_j" if JETZT else ""}_silent.mp4'
     p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
     for i in range(int(TOTAL * FPS)):
         p.stdin.write(frame(i / FPS).tobytes())
     p.stdin.close()
     p.wait()
-    final = f'{HERE}/shayra-social-nikah{N}-{LANG}.mp4'
+    final = f'{HERE}/{"jetzt/" if JETZT else ""}shayra-social-nikah{N}-{LANG}.mp4'
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', out, '-ss', '6', '-i', f'{HERE}/music2.mp3', '-map', '0:v', '-map', '1:a',
                     '-af', f'afade=t=in:d=0.5,afade=t=out:st={TOTAL - 1.2:.2f}:d=1.2', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', final], check=True)
     print(final, f'{TOTAL:.1f}s')

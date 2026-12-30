@@ -1415,3 +1415,7 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 
 ## 29.12.2026 – Social-Videos: Nikah-Folgen 6–12 (ohne Credits)
 - 21 Videos (DE/EN/AR), Texte aus der App (nikah.topics). docs/store/social/videos/shayra-social-nikah{6..12}-*.mp4.
+
+## 30.12.2026 – Social-Videos «Jetzt»-Fassung
+- Alle 48 Social-Videos neu mit offiziellen Store-Badges (App Store + Google Play) und Markenhinweis: docs/store/social/videos-jetzt/. «Bald»-Fassungen bleiben in docs/store/social/videos/.
+- Skripte: JETZT=1 python3 scripts/social-video-render.py … bzw. social-nikah-scene-render.py.

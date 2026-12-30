@@ -7,7 +7,8 @@ VID, LANG = sys.argv[1], sys.argv[2]
 KEY = 'nikah1' if VID.startswith('nikah') else VID
 NIK = int(VID[5:]) if VID.startswith('nikah') else 1
 STILL = len(sys.argv) > 3
-os.environ['BALD'] = '1'
+JETZT = os.environ.get('JETZT') == '1'
+os.environ['BALD'] = '0' if JETZT else '1'
 sys.argv = ['render2.py', LANG, 'v']
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render2 as R  # noqa: E402
@@ -327,7 +328,7 @@ if __name__ == '__main__':
             c.paste(im, (270 * i, 0))
         c.save(f'{HERE}/sv_{VID}_{LANG}.png')
         sys.exit()
-    out = f'{HERE}/sv_{VID}_{LANG}_silent.mp4'
+    out = f'{HERE}/sv_{VID}_{LANG}{"_j" if JETZT else ""}_silent.mp4'
     p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
     for i in range(int(tot * FPS)):
@@ -335,7 +336,7 @@ if __name__ == '__main__':
     p.stdin.close()
     p.wait()
     mus = f'{HERE}/music2.mp3'
-    final = f'{HERE}/shayra-social-{VID}-{LANG}.mp4'
+    final = f'{HERE}/{"jetzt/" if JETZT else ""}shayra-social-{VID}-{LANG}.mp4'
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', out, '-stream_loop', '-1', '-i', mus, '-map', '0:v', '-map', '1:a',
                     '-af', f'afade=t=in:d=0.4,afade=t=out:st={tot - 1.2:.2f}:d=1.2', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', final], check=True)
     print(final, f'{tot:.1f}s')
