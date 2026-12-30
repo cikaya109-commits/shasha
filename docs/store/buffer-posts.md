@@ -1,4 +1,4 @@
-# Erste 8 Posts für Buffer (ab Freigabe Google Play)
+# Posts für Buffer (ab Freigabe Google Play): Tag 1–17
 
 ## So geht's in Buffer
 
@@ -397,6 +397,427 @@ shayra. – تعارف جادّ وحلال. الرابط في البايو.
 #زواج #حلال #نكاح #مسلم #shayra
 ```
 **First comment:** ما أهم علامة إيجابية بالنسبة لك؟ 👇
+
+---
+
+**Hinweis:** Die arabischen Texte bitte vor dem Posten von einer Person mit Arabisch als Muttersprache prüfen lassen.
+
+---
+
+# Posts 9–17: Nikah-Folgen 4 bis 12
+
+Gleich wie oben: Video hochladen, Text einfügen, «KI-generierter Inhalt» einschalten, ersten Kommentar anheften. Tag 17 ist der Abschluss der Serie.
+
+## Deutsch
+
+### Tag 9 – 12 Fragen vor der Nikah, Teil 4
+**Video:** `shayra-social-nikah4-de.mp4`
+**YouTube-Titel:** 12 Fragen vor der Nikah – Teil 4: Wohnort #shorts
+
+```
+12 Fragen vor der Nikah – Teil 4/12: Wohnort 🤍
+
+In welchem Land und welcher Stadt wollen wir leben? Eigene Wohnung oder bei der Familie?
+
+Speicher dir die Serie 📌 – Link zur App in der Bio.
+
+#nikah #wohnen #muslim #halal #shayra
+```
+**Erster Kommentar:** Wo möchtest du später leben? 🌍👇
+
+### Tag 10 – 12 Fragen vor der Nikah, Teil 5
+**Video:** `shayra-social-nikah5-de.mp4`
+**YouTube-Titel:** 12 Fragen vor der Nikah – Teil 5: Geld und Mahr #shorts
+
+```
+12 Fragen vor der Nikah – Teil 5/12: Geld und Mahr 🤍
+
+Mahr, Einkommen, Ausgaben, Sparen, Schulden: Wie regeln wir das?
+
+Speicher dir die Serie 📌 – Link zur App in der Bio.
+
+#nikah #mahr #muslim #halal #shayra
+```
+**Erster Kommentar:** Sollte man über Geld vor der Nikah sprechen? Ja oder nein? 👇
+
+### Tag 11 – 12 Fragen vor der Nikah, Teil 6
+**Video:** `shayra-social-nikah6-de.mp4`
+**YouTube-Titel:** 12 Fragen vor der Nikah – Teil 6: Beruf und Ausbildung #shorts
+
+```
+12 Fragen vor der Nikah – Teil 6/12: Beruf und Ausbildung 🤍
+
+Arbeiten wir beide? Was ändert sich, wenn Kinder kommen?
+
+Speicher dir die Serie 📌 – Link zur App in der Bio.
+
+#nikah #beruf #muslim #halal #shayra
+```
+**Erster Kommentar:** Wie seht ihr das: Arbeiten beide? 👇
+
+### Tag 12 – 12 Fragen vor der Nikah, Teil 7
+**Video:** `shayra-social-nikah7-de.mp4`
+**YouTube-Titel:** 12 Fragen vor der Nikah – Teil 7: Aufgaben im Haushalt #shorts
+
+```
+12 Fragen vor der Nikah – Teil 7/12: Aufgaben im Haushalt 🤍
+
+Wer übernimmt welche Aufgaben? Was erwarten wir voneinander?
+
+Speicher dir die Serie 📌 – Link zur App in der Bio.
+
+#nikah #haushalt #muslim #halal #shayra
+```
+**Erster Kommentar:** Kochen, putzen, einkaufen – wer macht was bei euch? 👇
+
+### Tag 13 – 12 Fragen vor der Nikah, Teil 8
+**Video:** `shayra-social-nikah8-de.mp4`
+**YouTube-Titel:** 12 Fragen vor der Nikah – Teil 8: Umgang mit Streit #shorts
+
+```
+12 Fragen vor der Nikah – Teil 8/12: Umgang mit Streit 🤍
+
+Wie lösen wir Konflikte? Wen fragen wir um Rat, wenn wir nicht weiterkommen?
+
+Speicher dir die Serie 📌 – Link zur App in der Bio.
+
+#nikah #streit #muslim #halal #shayra
+```
+**Erster Kommentar:** Wen würdet ihr bei Streit um Rat fragen? 👇
+
+### Tag 14 – 12 Fragen vor der Nikah, Teil 9
+**Video:** `shayra-social-nikah9-de.mp4`
+**YouTube-Titel:** 12 Fragen vor der Nikah – Teil 9: Gesundheit #shorts
+
+```
+12 Fragen vor der Nikah – Teil 9/12: Gesundheit 🤍
+
+Gibt es gesundheitliche Themen, die der andere wissen sollte?
+
+Speicher dir die Serie 📌 – Link zur App in der Bio.
+
+#nikah #gesundheit #muslim #halal #shayra
+```
+**Erster Kommentar:** Findest du, Gesundheit gehört vor der Nikah auf den Tisch? 👇
+
+### Tag 15 – 12 Fragen vor der Nikah, Teil 10
+**Video:** `shayra-social-nikah10-de.mp4`
+**YouTube-Titel:** 12 Fragen vor der Nikah – Teil 10: Vergangenheit #shorts
+
+```
+12 Fragen vor der Nikah – Teil 10/12: Vergangenheit 🤍
+
+Frühere Ehe, Kinder oder wichtige Erlebnisse: Was sollte der andere wissen?
+
+Speicher dir die Serie 📌 – Link zur App in der Bio.
+
+#nikah #ehrlichkeit #muslim #halal #shayra
+```
+**Erster Kommentar:** Ehrlichkeit von Anfang an – wie wichtig ist sie dir? 🤍👇
+
+### Tag 16 – 12 Fragen vor der Nikah, Teil 11
+**Video:** `shayra-social-nikah11-de.mp4`
+**YouTube-Titel:** 12 Fragen vor der Nikah – Teil 11: Alltag und Freizeit #shorts
+
+```
+12 Fragen vor der Nikah – Teil 11/12: Alltag und Freizeit 🤍
+
+Freunde, Reisen, Hobbys, Handy und soziale Medien: Was ist uns wichtig?
+
+Speicher dir die Serie 📌 – Link zur App in der Bio.
+
+#nikah #alltag #muslim #halal #shayra
+```
+**Erster Kommentar:** Reisen oder lieber gemütlich zu Hause? ✈️🏡👇
+
+### Tag 17 – 12 Fragen vor der Nikah, Teil 12
+**Video:** `shayra-social-nikah12-de.mp4`
+**YouTube-Titel:** 12 Fragen vor der Nikah – Teil 12: Nikah und Hochzeit #shorts
+
+```
+12 Fragen vor der Nikah – Teil 12/12: Nikah und Hochzeit 🤍
+
+Wann und wie soll die Nikah sein? Wie gross die Feier, wer ist dabei?
+
+Das war die letzte Frage der Serie! 🎉 Alle 12 Fragen kannst du in der App shayra. gemeinsam durchgehen – Link in der Bio.
+
+#nikah #hochzeit #muslim #halal #shayra
+```
+**Erster Kommentar:** Grosse Feier oder kleine Nikah im Familienkreis? 👇
+
+## English
+
+### Day 9 – 12 questions before Nikah, Part 4
+**Video:** `shayra-social-nikah4-en.mp4`
+**YouTube title:** 12 questions before Nikah – Part 4: Where to live #shorts
+
+```
+12 questions before Nikah – Part 4/12: Where to live 🤍
+
+Which country and city do we want to live in? Our own home or with family?
+
+Save the series 📌 – app link in bio.
+
+#nikah #home #muslim #halal #shayra
+```
+**First comment:** Where would you like to live? 🌍👇
+
+### Day 10 – 12 questions before Nikah, Part 5
+**Video:** `shayra-social-nikah5-en.mp4`
+**YouTube title:** 12 questions before Nikah – Part 5: Money and mahr #shorts
+
+```
+12 questions before Nikah – Part 5/12: Money and mahr 🤍
+
+Mahr, income, spending, saving, debts: how do we handle them?
+
+Save the series 📌 – app link in bio.
+
+#nikah #mahr #muslim #halal #shayra
+```
+**First comment:** Should you talk about money before Nikah? Yes or no? 👇
+
+### Day 11 – 12 questions before Nikah, Part 6
+**Video:** `shayra-social-nikah6-en.mp4`
+**YouTube title:** 12 questions before Nikah – Part 6: Work and studies #shorts
+
+```
+12 questions before Nikah – Part 6/12: Work and studies 🤍
+
+Will we both work? What changes when children come?
+
+Save the series 📌 – app link in bio.
+
+#nikah #career #muslim #halal #shayra
+```
+**First comment:** What do you think: should both work? 👇
+
+### Day 12 – 12 questions before Nikah, Part 7
+**Video:** `shayra-social-nikah7-en.mp4`
+**YouTube title:** 12 questions before Nikah – Part 7: Household tasks #shorts
+
+```
+12 questions before Nikah – Part 7/12: Household tasks 🤍
+
+Who takes on which tasks? What do we expect from each other?
+
+Save the series 📌 – app link in bio.
+
+#nikah #household #muslim #halal #shayra
+```
+**First comment:** Cooking, cleaning, shopping – who does what? 👇
+
+### Day 13 – 12 questions before Nikah, Part 8
+**Video:** `shayra-social-nikah8-en.mp4`
+**YouTube title:** 12 questions before Nikah – Part 8: Handling conflict #shorts
+
+```
+12 questions before Nikah – Part 8/12: Handling conflict 🤍
+
+How do we resolve disagreements? Whom do we ask for advice when we're stuck?
+
+Save the series 📌 – app link in bio.
+
+#nikah #conflict #muslim #halal #shayra
+```
+**First comment:** Whom would you ask for advice in a conflict? 👇
+
+### Day 14 – 12 questions before Nikah, Part 9
+**Video:** `shayra-social-nikah9-en.mp4`
+**YouTube title:** 12 questions before Nikah – Part 9: Health #shorts
+
+```
+12 questions before Nikah – Part 9/12: Health 🤍
+
+Are there health matters the other should know about?
+
+Save the series 📌 – app link in bio.
+
+#nikah #health #muslim #halal #shayra
+```
+**First comment:** Should health be discussed before Nikah? 👇
+
+### Day 15 – 12 questions before Nikah, Part 10
+**Video:** `shayra-social-nikah10-en.mp4`
+**YouTube title:** 12 questions before Nikah – Part 10: The past #shorts
+
+```
+12 questions before Nikah – Part 10/12: The past 🤍
+
+Previous marriage, children or important experiences: what should the other know?
+
+Save the series 📌 – app link in bio.
+
+#nikah #honesty #muslim #halal #shayra
+```
+**First comment:** Honesty from the start – how important is it to you? 🤍👇
+
+### Day 16 – 12 questions before Nikah, Part 11
+**Video:** `shayra-social-nikah11-en.mp4`
+**YouTube title:** 12 questions before Nikah – Part 11: Daily life and free time #shorts
+
+```
+12 questions before Nikah – Part 11/12: Daily life and free time 🤍
+
+Friends, travel, hobbies, phones and social media: what matters to us?
+
+Save the series 📌 – app link in bio.
+
+#nikah #lifestyle #muslim #halal #shayra
+```
+**First comment:** Travel or cosy at home? ✈️🏡👇
+
+### Day 17 – 12 questions before Nikah, Part 12
+**Video:** `shayra-social-nikah12-en.mp4`
+**YouTube title:** 12 questions before Nikah – Part 12: Nikah and wedding #shorts
+
+```
+12 questions before Nikah – Part 12/12: Nikah and wedding 🤍
+
+When and how should the Nikah be? How big the celebration, and who is there?
+
+That was the last question of the series! 🎉 You can go through all 12 questions together in the shayra. app – link in bio.
+
+#nikah #wedding #muslim #halal #shayra
+```
+**First comment:** Big celebration or a small Nikah with family? 👇
+
+## العربية
+
+### اليوم 9 – 12 سؤالاً قبل النكاح, الجزء 4
+**Video:** `shayra-social-nikah4-ar.mp4`
+**YouTube title:** 12 سؤالاً قبل النكاح – الجزء 4: مكان السكن #shorts
+
+```
+12 سؤالاً قبل النكاح – الجزء 4/12: مكان السكن 🤍
+
+في أي بلد ومدينة نريد أن نعيش؟ مسكن مستقل أم مع العائلة؟
+
+احفظ السلسلة 📌 – رابط التطبيق في البايو.
+
+#نكاح #سكن #زواج #حلال #shayra
+```
+**First comment:** أين تحب أن تعيش؟ 🌍👇
+
+### اليوم 10 – 12 سؤالاً قبل النكاح, الجزء 5
+**Video:** `shayra-social-nikah5-ar.mp4`
+**YouTube title:** 12 سؤالاً قبل النكاح – الجزء 5: المال والمهر #shorts
+
+```
+12 سؤالاً قبل النكاح – الجزء 5/12: المال والمهر 🤍
+
+المهر والدخل والمصاريف والادخار والديون: كيف ننظمها؟
+
+احفظ السلسلة 📌 – رابط التطبيق في البايو.
+
+#نكاح #مهر #زواج #حلال #shayra
+```
+**First comment:** هل يجب الحديث عن المال قبل النكاح؟ نعم أم لا؟ 👇
+
+### اليوم 11 – 12 سؤالاً قبل النكاح, الجزء 6
+**Video:** `shayra-social-nikah6-ar.mp4`
+**YouTube title:** 12 سؤالاً قبل النكاح – الجزء 6: العمل والدراسة #shorts
+
+```
+12 سؤالاً قبل النكاح – الجزء 6/12: العمل والدراسة 🤍
+
+هل نعمل كلانا؟ ماذا يتغير عند قدوم الأطفال؟
+
+احفظ السلسلة 📌 – رابط التطبيق في البايو.
+
+#نكاح #عمل #زواج #حلال #shayra
+```
+**First comment:** ما رأيكم: هل يعمل الطرفان؟ 👇
+
+### اليوم 12 – 12 سؤالاً قبل النكاح, الجزء 7
+**Video:** `shayra-social-nikah7-ar.mp4`
+**YouTube title:** 12 سؤالاً قبل النكاح – الجزء 7: مهام البيت #shorts
+
+```
+12 سؤالاً قبل النكاح – الجزء 7/12: مهام البيت 🤍
+
+من يتولى أي مهام؟ ماذا نتوقع من بعضنا؟
+
+احفظ السلسلة 📌 – رابط التطبيق في البايو.
+
+#نكاح #بيت #زواج #حلال #shayra
+```
+**First comment:** الطبخ والتنظيف والتسوق – من يفعل ماذا؟ 👇
+
+### اليوم 13 – 12 سؤالاً قبل النكاح, الجزء 8
+**Video:** `shayra-social-nikah8-ar.mp4`
+**YouTube title:** 12 سؤالاً قبل النكاح – الجزء 8: التعامل مع الخلاف #shorts
+
+```
+12 سؤالاً قبل النكاح – الجزء 8/12: التعامل مع الخلاف 🤍
+
+كيف نحل الخلافات؟ ممن نطلب النصيحة إذا لم نتفق؟
+
+احفظ السلسلة 📌 – رابط التطبيق في البايو.
+
+#نكاح #خلاف #زواج #حلال #shayra
+```
+**First comment:** ممن تطلبون النصيحة عند الخلاف؟ 👇
+
+### اليوم 14 – 12 سؤالاً قبل النكاح, الجزء 9
+**Video:** `shayra-social-nikah9-ar.mp4`
+**YouTube title:** 12 سؤالاً قبل النكاح – الجزء 9: الصحة #shorts
+
+```
+12 سؤالاً قبل النكاح – الجزء 9/12: الصحة 🤍
+
+هل هناك أمور صحية يجب أن يعرفها الطرف الآخر؟
+
+احفظ السلسلة 📌 – رابط التطبيق في البايو.
+
+#نكاح #صحة #زواج #حلال #shayra
+```
+**First comment:** هل يجب الحديث عن الصحة قبل النكاح؟ 👇
+
+### اليوم 15 – 12 سؤالاً قبل النكاح, الجزء 10
+**Video:** `shayra-social-nikah10-ar.mp4`
+**YouTube title:** 12 سؤالاً قبل النكاح – الجزء 10: الماضي #shorts
+
+```
+12 سؤالاً قبل النكاح – الجزء 10/12: الماضي 🤍
+
+زواج سابق أو أطفال أو تجارب مهمة: ماذا يجب أن يعرف الآخر؟
+
+احفظ السلسلة 📌 – رابط التطبيق في البايو.
+
+#نكاح #صدق #زواج #حلال #shayra
+```
+**First comment:** الصدق من البداية – ما أهميته بالنسبة لك؟ 🤍👇
+
+### اليوم 16 – 12 سؤالاً قبل النكاح, الجزء 11
+**Video:** `shayra-social-nikah11-ar.mp4`
+**YouTube title:** 12 سؤالاً قبل النكاح – الجزء 11: الحياة اليومية والفراغ #shorts
+
+```
+12 سؤالاً قبل النكاح – الجزء 11/12: الحياة اليومية والفراغ 🤍
+
+الأصدقاء والسفر والهوايات والهاتف ووسائل التواصل: ما المهم لنا؟
+
+احفظ السلسلة 📌 – رابط التطبيق في البايو.
+
+#نكاح #حياة #زواج #حلال #shayra
+```
+**First comment:** السفر أم الراحة في البيت؟ ✈️🏡👇
+
+### اليوم 17 – 12 سؤالاً قبل النكاح, الجزء 12
+**Video:** `shayra-social-nikah12-ar.mp4`
+**YouTube title:** 12 سؤالاً قبل النكاح – الجزء 12: النكاح والعرس #shorts
+
+```
+12 سؤالاً قبل النكاح – الجزء 12/12: النكاح والعرس 🤍
+
+متى وكيف يكون النكاح؟ ما حجم الحفل ومن يحضر؟
+
+كان هذا آخر سؤال في السلسلة! 🎉 يمكنكما مراجعة الأسئلة الـ12 معاً في تطبيق shayra. – الرابط في البايو.
+
+#نكاح #عرس #زواج #حلال #shayra
+```
+**First comment:** حفل كبير أم نكاح صغير مع العائلة؟ 👇
 
 ---
 
