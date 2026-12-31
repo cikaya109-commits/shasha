@@ -1435,3 +1435,6 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Titelbilder 1080×1920 (Person, Frage, Untertitel, «shayra.», KI-Hinweis): docs/store/social/ehe/titelbilder/, Skript scripts/ehe/cover.py. Für TikTok/Instagram als Titelbild hochladen; YouTube Shorts: Bild im Video wählen.
 - Post-Texte für Buffer (YouTube-Titel, Text mit Hashtags, YouTube-Tags, erster Kommentar): docs/store/social/ehe/texte/texte-{de,en,ar}.md, Skript scripts/ehe/posts.py (baut auch die 3 Ordner mit Videos und Titelbildern).
 - Offen: Arabische Texte und religiöse Zitate von einer kundigen Person gegenlesen lassen.
+
+## 31.12.2026 – Hauptzweig aktualisiert
+- main auf den Stand von etappe-7/anrufe gebracht (Fast-Forward, keine Konflikte). Vorher geprüft: Typprüfung ok, App-Tests 678/678, Suche nach Schlüsseln und privaten Daten in Dateien und Verlauf ohne Fund. DB-Tests nicht neu gelaufen (keine Datenbank-Änderung seit 19.12., letzter Lauf 185/185).
