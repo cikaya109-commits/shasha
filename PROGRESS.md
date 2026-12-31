@@ -1432,4 +1432,5 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Aufbau: sprechender KI-Clip (ElevenLabs, heygen-avatar6-turbo) mit Titel, dann 4 Tipp-Karten + Zitat (Koran/Hadith) bei weiterlaufender Stimme, Schluss-Clip «Was denkst du? Schreib es in die Kommentare.» und Store-Schlussbild. Hinweis «KI-generiert» in jedem Video, Untertitel, leise Musik.
 - Stimmen wie bisher (DE Mone/Jakob, EN Alexis/Alexander, AR Kuwther Salman/Riyadh); im Arabischen Frau mit weiblicher, Mann mit männlicher Anrede.
 - Dateien: docs/store/social/ehe/shayra-ehe-{frau1..5,mann1..5}-{de,en,ar}.mp4. Texte und Einstellungen: scripts/ehe/ (texts_*.json, cfg_*.json, ehe.py; mkcfg.py baut die Einstellungen aus den Wortzeiten). Die KI-Clips selbst liegen nicht im Repo.
+- Titelbilder 1080×1920 (Person, Frage, Untertitel, «shayra.», KI-Hinweis): docs/store/social/ehe/titelbilder/, Skript scripts/ehe/cover.py. Für TikTok/Instagram als Titelbild hochladen; YouTube Shorts: Bild im Video wählen.
 - Offen: Arabische Texte und religiöse Zitate von einer kundigen Person gegenlesen lassen.
