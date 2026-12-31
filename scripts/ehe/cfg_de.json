@@ -1,0 +1,1569 @@
+{
+ "frau1": {
+  "img": "frau.png",
+  "full": "frau_full.mp3",
+  "a": "frau_a.mp4",
+  "b": "frau_b.mp4",
+  "title": "Welchen Mann solltest du besser nicht heiraten?",
+  "mid": [
+   5.0,
+   32.2
+  ],
+  "head": "4 Warnzeichen",
+  "items": [
+   [
+    5.12,
+    "Er respektiert deine Grenzen nicht"
+   ],
+   [
+    9.76,
+    "Er wird schnell wütend und gibt anderen die Schuld"
+   ],
+   [
+    14.24,
+    "Er zeigt seinen Glauben nur nach aussen"
+   ],
+   [
+    19.44,
+    "Er will dich von Familie und Freundinnen fernhalten"
+   ]
+  ],
+  "quote": [
+   24.48,
+   "Die Besten unter euch sind die, die am besten zu ihrer Familie sind.",
+   "Hadith, sinngemäss"
+  ],
+  "wa": [
+   [
+    "Welchen",
+    0,
+    0.4
+   ],
+   [
+    "Mann",
+    0.48,
+    0.72
+   ],
+   [
+    "solltest",
+    0.76,
+    1.12
+   ],
+   [
+    "du",
+    1.16,
+    1.2
+   ],
+   [
+    "besser",
+    1.24,
+    1.52
+   ],
+   [
+    "nicht",
+    1.6,
+    1.92
+   ],
+   [
+    "heiraten?",
+    2,
+    2.64
+   ],
+   [
+    "Hier",
+    2.96,
+    3.12
+   ],
+   [
+    "sind",
+    3.2,
+    3.44
+   ],
+   [
+    "vier",
+    3.52,
+    3.76
+   ],
+   [
+    "Warnzeichen.",
+    3.92,
+    4.96
+   ]
+  ],
+  "wb": [
+   [
+    "Achte",
+    0,
+    0.32
+   ],
+   [
+    "also",
+    0.4,
+    0.64
+   ],
+   [
+    "auf",
+    0.72,
+    0.8
+   ],
+   [
+    "seinen",
+    0.84,
+    1.04
+   ],
+   [
+    "Charakter,",
+    1.12,
+    2.08
+   ],
+   [
+    "nicht",
+    2.16,
+    2.4
+   ],
+   [
+    "nur",
+    2.45,
+    2.56
+   ],
+   [
+    "auf",
+    2.64,
+    2.72
+   ],
+   [
+    "schöne",
+    2.76,
+    3.04
+   ],
+   [
+    "Worte.",
+    3.12,
+    3.8
+   ],
+   [
+    "Was",
+    4.08,
+    4.24
+   ],
+   [
+    "ist",
+    4.32,
+    4.4
+   ],
+   [
+    "für",
+    4.48,
+    4.56
+   ],
+   [
+    "dich",
+    4.61,
+    4.72
+   ],
+   [
+    "ein",
+    4.8,
+    4.88
+   ],
+   [
+    "Warnzeichen?",
+    4.96,
+    6.08
+   ],
+   [
+    "Schreib",
+    6.12,
+    6.32
+   ],
+   [
+    "es",
+    6.4,
+    6.48
+   ],
+   [
+    "in",
+    6.52,
+    6.56
+   ],
+   [
+    "die",
+    6.64,
+    6.72
+   ],
+   [
+    "Kommentare.",
+    6.8,
+    7.68
+   ]
+  ]
+ },
+ "mann1": {
+  "img": "mann.png",
+  "full": "mann_full.mp3",
+  "a": "mann_a.mp4",
+  "b": "mann_b.mp4",
+  "title": "Welche Frau solltest du heiraten?",
+  "mid": [
+   2.1,
+   28.8
+  ],
+  "head": "Achte auf ihren Charakter",
+  "quote_first": true,
+  "quote": [
+   2.24,
+   "Eine Frau wird wegen vier Dingen geheiratet: Vermögen, Herkunft, Schönheit und Glaube. Wähle die mit dem Glauben.",
+   "Hadith, sinngemäss"
+  ],
+  "quote_end": 16.7,
+  "items": [
+   [
+    18.8,
+    "Ist sie ehrlich?"
+   ],
+   [
+    19.92,
+    "Geht sie respektvoll mit ihrer Familie um?"
+   ],
+   [
+    22.24,
+    "Teilt sie deine Werte und Ziele?"
+   ],
+   [
+    24.24,
+    "Könnt ihr offen reden, auch bei verschiedenen Meinungen?"
+   ]
+  ],
+  "wa": [
+   [
+    "Welche",
+    0,
+    0.4
+   ],
+   [
+    "Frau",
+    0.48,
+    0.64
+   ],
+   [
+    "solltest",
+    0.72,
+    1.04
+   ],
+   [
+    "du",
+    1.08,
+    1.12
+   ],
+   [
+    "heiraten?",
+    1.2,
+    2.04
+   ],
+   [
+    "Darauf",
+    2.24,
+    2.64
+   ],
+   [
+    "solltest",
+    2.72,
+    3.04
+   ],
+   [
+    "du",
+    3.08,
+    3.12
+   ],
+   [
+    "achten.",
+    3.2,
+    3.92
+   ]
+  ],
+  "wb": [
+   [
+    "Schönheit",
+    0,
+    0.48
+   ],
+   [
+    "vergeht,",
+    0.56,
+    1.44
+   ],
+   [
+    "ein",
+    1.52,
+    1.6
+   ],
+   [
+    "guter",
+    1.68,
+    1.92
+   ],
+   [
+    "Charakter",
+    2,
+    2.48
+   ],
+   [
+    "bleibt.",
+    2.56,
+    3.48
+   ],
+   [
+    "Was",
+    3.92,
+    4.08
+   ],
+   [
+    "ist",
+    4.16,
+    4.24
+   ],
+   [
+    "dir",
+    4.32,
+    4.4
+   ],
+   [
+    "bei",
+    4.48,
+    4.56
+   ],
+   [
+    "einer",
+    4.61,
+    4.72
+   ],
+   [
+    "Frau",
+    4.88,
+    5.12
+   ],
+   [
+    "am",
+    5.2,
+    5.28
+   ],
+   [
+    "wichtigsten?",
+    5.36,
+    6.08
+   ],
+   [
+    "Schreib",
+    6.48,
+    6.72
+   ],
+   [
+    "es",
+    6.8,
+    6.88
+   ],
+   [
+    "in",
+    6.92,
+    6.96
+   ],
+   [
+    "die",
+    7,
+    7.04
+   ],
+   [
+    "Kommentare.",
+    7.12,
+    8.08
+   ]
+  ]
+ },
+ "frau2": {
+  "img": "frau.png",
+  "full": "mid_frau2.mp3",
+  "a": "frau2_a.mp4",
+  "b": "end_frau.mp4",
+  "title": "Wie machst du als Ehefrau deinen Mann glücklich?",
+  "mid": [
+   0.125,
+   28.82
+  ],
+  "head": "4 Tipps",
+  "items": [
+   [
+    0,
+    "Zeig ihm Wertschätzung, ein ehrliches Danke"
+   ],
+   [
+    5.36,
+    "Sprich offen, statt Ärger in dir zu tragen"
+   ],
+   [
+    9.84,
+    "Gönn ihm Zeit für sich"
+   ],
+   [
+    14.48,
+    "Unterstütze seine Ziele, wie du es dir von ihm wünschst"
+   ]
+  ],
+  "quote": [
+   20,
+   "Er hat zwischen euch Zuneigung und Barmherzigkeit gesetzt.",
+   "Koran, Sure 30, Vers 21"
+  ],
+  "wa": [
+   [
+    "Wie",
+    0,
+    0.24
+   ],
+   [
+    "kannst",
+    0.28,
+    0.56
+   ],
+   [
+    "du",
+    0.68,
+    0.8
+   ],
+   [
+    "als",
+    0.88,
+    1.04
+   ],
+   [
+    "Ehefrau",
+    1.12,
+    1.68
+   ],
+   [
+    "deinen",
+    1.76,
+    2
+   ],
+   [
+    "Mann",
+    2.08,
+    2.24
+   ],
+   [
+    "glücklich",
+    2.32,
+    2.72
+   ],
+   [
+    "machen?",
+    2.76,
+    3.44
+   ],
+   [
+    "Hier",
+    3.52,
+    3.68
+   ],
+   [
+    "sind",
+    3.76,
+    4
+   ],
+   [
+    "vier",
+    4.08,
+    4.32
+   ],
+   [
+    "Tipps.",
+    4.4,
+    5.04
+   ]
+  ],
+  "wb": [
+   [
+    "Was",
+    0,
+    0.24
+   ],
+   [
+    "denkst",
+    0.32,
+    0.56
+   ],
+   [
+    "du?",
+    0.68,
+    1.2
+   ],
+   [
+    "Schreib",
+    1.28,
+    1.52
+   ],
+   [
+    "es",
+    1.56,
+    1.6
+   ],
+   [
+    "in",
+    1.68,
+    1.76
+   ],
+   [
+    "die",
+    1.8,
+    1.84
+   ],
+   [
+    "Kommentare.",
+    1.92,
+    2.88
+   ]
+  ]
+ },
+ "frau3": {
+  "img": "frau.png",
+  "full": "mid_frau3.mp3",
+  "a": "frau3_a.mp4",
+  "b": "end_frau.mp4",
+  "title": "Kinder mit Liebe und Werten erziehen",
+  "mid": [
+   0.125,
+   28.82
+  ],
+  "head": "4 Gedanken",
+  "items": [
+   [
+    0,
+    "Sei ein Vorbild, Kinder lernen durch dein Tun"
+   ],
+   [
+    6.88,
+    "Erkläre den Glauben mit Liebe, nicht mit Angst"
+   ],
+   [
+    11.28,
+    "Hör jeden Tag wirklich zu"
+   ],
+   [
+    15.68,
+    "Seid euch als Eltern einig"
+   ]
+  ],
+  "quote": [
+   20.56,
+   "Jeder von euch ist ein Hirte und verantwortlich für die, die ihm anvertraut sind.",
+   "Hadith, sinngemäss"
+  ],
+  "wa": [
+   [
+    "Wie",
+    0,
+    0.24
+   ],
+   [
+    "erziehen",
+    0.36,
+    0.72
+   ],
+   [
+    "wir",
+    0.747,
+    0.8
+   ],
+   [
+    "unsere",
+    0.88,
+    1.2
+   ],
+   [
+    "Kinder",
+    1.28,
+    1.68
+   ],
+   [
+    "mit",
+    1.8,
+    1.92
+   ],
+   [
+    "Liebe",
+    2,
+    2.4
+   ],
+   [
+    "und",
+    2.48,
+    2.64
+   ],
+   [
+    "guten",
+    2.72,
+    3.04
+   ],
+   [
+    "Werten?",
+    3.12,
+    4
+   ],
+   [
+    "Vier",
+    4.08,
+    4.24
+   ],
+   [
+    "Gedanken",
+    4.32,
+    4.72
+   ],
+   [
+    "dazu.",
+    4.8,
+    5.52
+   ]
+  ],
+  "wb": [
+   [
+    "Was",
+    0,
+    0.24
+   ],
+   [
+    "denkst",
+    0.32,
+    0.56
+   ],
+   [
+    "du?",
+    0.68,
+    1.2
+   ],
+   [
+    "Schreib",
+    1.28,
+    1.52
+   ],
+   [
+    "es",
+    1.56,
+    1.6
+   ],
+   [
+    "in",
+    1.68,
+    1.76
+   ],
+   [
+    "die",
+    1.8,
+    1.84
+   ],
+   [
+    "Kommentare.",
+    1.92,
+    2.88
+   ]
+  ]
+ },
+ "frau4": {
+  "img": "frau.png",
+  "full": "mid_frau4.mp3",
+  "a": "frau4_a.mp4",
+  "b": "end_frau.mp4",
+  "title": "Kind und Karriere: Wie bringt man das unter einen Hut?",
+  "mid": [
+   0.125,
+   22.81
+  ],
+  "head": "4 Tipps",
+  "items": [
+   [
+    0,
+    "Sprecht vor der Ehe über eure Pläne"
+   ],
+   [
+    4.4,
+    "Teilt die Aufgaben fair auf"
+   ],
+   [
+    8,
+    "Plant feste Familienzeit ein"
+   ],
+   [
+    12.32,
+    "Kein schlechtes Gewissen, jede Familie findet ihren Weg"
+   ]
+  ],
+  "quote": [
+   17.52,
+   "Allah erlegt keiner Seele mehr auf, als sie tragen kann.",
+   "Koran, Sure 2, Vers 286"
+  ],
+  "wa": [
+   [
+    "Kind",
+    0,
+    0.32
+   ],
+   [
+    "und",
+    0.4,
+    0.48
+   ],
+   [
+    "Karriere,",
+    0.56,
+    1.52
+   ],
+   [
+    "wie",
+    1.6,
+    1.76
+   ],
+   [
+    "bringt",
+    1.84,
+    2.08
+   ],
+   [
+    "man",
+    2.12,
+    2.16
+   ],
+   [
+    "das",
+    2.24,
+    2.4
+   ],
+   [
+    "heute",
+    2.48,
+    2.72
+   ],
+   [
+    "unter",
+    2.84,
+    2.96
+   ],
+   [
+    "einen",
+    3,
+    3.2
+   ],
+   [
+    "Hut?",
+    3.28,
+    4
+   ],
+   [
+    "Hier",
+    4.08,
+    4.16
+   ],
+   [
+    "sind",
+    4.24,
+    4.48
+   ],
+   [
+    "vier",
+    4.56,
+    4.72
+   ],
+   [
+    "Tipps.",
+    4.8,
+    5.44
+   ]
+  ],
+  "wb": [
+   [
+    "Was",
+    0,
+    0.24
+   ],
+   [
+    "denkst",
+    0.32,
+    0.56
+   ],
+   [
+    "du?",
+    0.68,
+    1.2
+   ],
+   [
+    "Schreib",
+    1.28,
+    1.52
+   ],
+   [
+    "es",
+    1.56,
+    1.6
+   ],
+   [
+    "in",
+    1.68,
+    1.76
+   ],
+   [
+    "die",
+    1.8,
+    1.84
+   ],
+   [
+    "Kommentare.",
+    1.92,
+    2.88
+   ]
+  ]
+ },
+ "frau5": {
+  "img": "frau.png",
+  "full": "mid_frau5.mp3",
+  "a": "frau5_a.mp4",
+  "b": "end_frau.mp4",
+  "title": "Gut mit der Familie deines Mannes auskommen",
+  "mid": [
+   0.125,
+   30.26
+  ],
+  "head": "4 Tipps",
+  "items": [
+   [
+    0,
+    "Begegne ihnen mit Respekt und Freundlichkeit"
+   ],
+   [
+    6.24,
+    "Sprich Probleme zuerst mit deinem Mann"
+   ],
+   [
+    10.36,
+    "Setz klare, freundliche Grenzen"
+   ],
+   [
+    16.2,
+    "Zeig Interesse: ein Anruf, eine kleine Geste"
+   ]
+  ],
+  "quote": [
+   22.4,
+   "Dein Lächeln für deinen Bruder ist eine Sadaqa.",
+   "Hadith, sinngemäss"
+  ],
+  "wa": [
+   [
+    "Wie",
+    0,
+    0.16
+   ],
+   [
+    "kommst",
+    0.24,
+    0.48
+   ],
+   [
+    "du",
+    0.56,
+    0.64
+   ],
+   [
+    "gut",
+    0.68,
+    0.88
+   ],
+   [
+    "mit",
+    0.96,
+    1.04
+   ],
+   [
+    "der",
+    1.08,
+    1.12
+   ],
+   [
+    "Familie",
+    1.2,
+    1.68
+   ],
+   [
+    "deines",
+    1.72,
+    2
+   ],
+   [
+    "Mannes",
+    2.08,
+    2.4
+   ],
+   [
+    "zurecht?",
+    2.56,
+    3.28
+   ],
+   [
+    "Hier",
+    3.4,
+    3.52
+   ],
+   [
+    "sind",
+    3.56,
+    3.84
+   ],
+   [
+    "vier",
+    3.92,
+    4.08
+   ],
+   [
+    "Tipps.",
+    4.24,
+    4.88
+   ]
+  ],
+  "wb": [
+   [
+    "Was",
+    0,
+    0.24
+   ],
+   [
+    "denkst",
+    0.32,
+    0.56
+   ],
+   [
+    "du?",
+    0.68,
+    1.2
+   ],
+   [
+    "Schreib",
+    1.28,
+    1.52
+   ],
+   [
+    "es",
+    1.56,
+    1.6
+   ],
+   [
+    "in",
+    1.68,
+    1.76
+   ],
+   [
+    "die",
+    1.8,
+    1.84
+   ],
+   [
+    "Kommentare.",
+    1.92,
+    2.88
+   ]
+  ]
+ },
+ "mann2": {
+  "img": "mann.png",
+  "full": "mid_mann2.mp3",
+  "a": "mann2_a.mp4",
+  "b": "end_mann.mp4",
+  "title": "Wie unterstützt du deine Frau, wenn sie emotional ist?",
+  "mid": [
+   0.125,
+   24.74
+  ],
+  "head": "4 Tipps",
+  "items": [
+   [
+    0,
+    "Hör zu, ohne sofort Lösungen zu suchen"
+   ],
+   [
+    4.64,
+    "Nimm ihre Gefühle ernst"
+   ],
+   [
+    9.6,
+    "Bleib ruhig und sanft"
+   ],
+   [
+    13.6,
+    "Frag: Was brauchst du gerade von mir?"
+   ]
+  ],
+  "quote": [
+   17.68,
+   "Die Besten von euch sind die, die am besten zu ihren Frauen sind.",
+   "Hadith, sinngemäss"
+  ],
+  "wa": [
+   [
+    "Wie",
+    0,
+    0.16
+   ],
+   [
+    "kannst",
+    0.24,
+    0.44
+   ],
+   [
+    "du",
+    0.48,
+    0.56
+   ],
+   [
+    "deine",
+    0.6,
+    0.8
+   ],
+   [
+    "Frau",
+    0.88,
+    1.12
+   ],
+   [
+    "unterstützen,",
+    1.28,
+    2
+   ],
+   [
+    "wenn",
+    2.053,
+    2.16
+   ],
+   [
+    "sie",
+    2.24,
+    2.4
+   ],
+   [
+    "emotional",
+    2.48,
+    3.04
+   ],
+   [
+    "ist?",
+    3.12,
+    3.76
+   ],
+   [
+    "Hier",
+    3.84,
+    4
+   ],
+   [
+    "sind",
+    4.04,
+    4.24
+   ],
+   [
+    "vier",
+    4.32,
+    4.48
+   ],
+   [
+    "Tipps.",
+    4.56,
+    5.28
+   ]
+  ],
+  "wb": [
+   [
+    "Was",
+    0,
+    0.24
+   ],
+   [
+    "denkst",
+    0.32,
+    0.48
+   ],
+   [
+    "du?",
+    0.56,
+    1.12
+   ],
+   [
+    "Schreib",
+    1.2,
+    1.36
+   ],
+   [
+    "es",
+    1.44,
+    1.52
+   ],
+   [
+    "in",
+    1.56,
+    1.6
+   ],
+   [
+    "die",
+    1.64,
+    1.68
+   ],
+   [
+    "Kommentare.",
+    1.76,
+    2.72
+   ]
+  ]
+ },
+ "mann3": {
+  "img": "mann.png",
+  "full": "mid_mann3.mp3",
+  "a": "mann3_a.mp4",
+  "b": "end_mann.mp4",
+  "title": "Wie unterstützt du deine Frau im Haushalt?",
+  "mid": [
+   0.125,
+   27.3
+  ],
+  "head": "4 Tipps",
+  "items": [
+   [
+    0,
+    "Warte nicht, bis sie fragt"
+   ],
+   [
+    5.04,
+    "Übernimm feste Aufgaben"
+   ],
+   [
+    10.48,
+    "Kümmere dich auch um die Kinder"
+   ],
+   [
+    14.8,
+    "Bedank dich für ihre Arbeit"
+   ]
+  ],
+  "quote": [
+   19.12,
+   "Er half seiner Familie bei der Arbeit.",
+   "Aischa, Hadith, sinngemäss"
+  ],
+  "wa": [
+   [
+    "Wie",
+    0,
+    0.16
+   ],
+   [
+    "kannst",
+    0.24,
+    0.44
+   ],
+   [
+    "du",
+    0.48,
+    0.56
+   ],
+   [
+    "deine",
+    0.6,
+    0.8
+   ],
+   [
+    "Frau",
+    0.88,
+    1.12
+   ],
+   [
+    "im",
+    1.2,
+    1.28
+   ],
+   [
+    "Haushalt",
+    1.36,
+    1.76
+   ],
+   [
+    "unterstützen?",
+    1.88,
+    2.8
+   ],
+   [
+    "Hier",
+    2.88,
+    2.96
+   ],
+   [
+    "sind",
+    3.04,
+    3.2
+   ],
+   [
+    "vier",
+    3.36,
+    3.52
+   ],
+   [
+    "Tipps.",
+    3.6,
+    4.24
+   ]
+  ],
+  "wb": [
+   [
+    "Was",
+    0,
+    0.24
+   ],
+   [
+    "denkst",
+    0.32,
+    0.48
+   ],
+   [
+    "du?",
+    0.56,
+    1.12
+   ],
+   [
+    "Schreib",
+    1.2,
+    1.36
+   ],
+   [
+    "es",
+    1.44,
+    1.52
+   ],
+   [
+    "in",
+    1.56,
+    1.6
+   ],
+   [
+    "die",
+    1.64,
+    1.68
+   ],
+   [
+    "Kommentare.",
+    1.76,
+    2.72
+   ]
+  ]
+ },
+ "mann4": {
+  "img": "mann.png",
+  "full": "mid_mann4.mp3",
+  "a": "mann4_a.mp4",
+  "b": "end_mann.mp4",
+  "title": "Die Familie mit Liebe und Verständnis führen",
+  "mid": [
+   0.125,
+   23.93
+  ],
+  "head": "4 Gedanken",
+  "items": [
+   [
+    0,
+    "Führen heisst dienen, nicht bestimmen"
+   ],
+   [
+    4.48,
+    "Entscheidet Wichtiges gemeinsam"
+   ],
+   [
+    8.96,
+    "Sei geduldig und gerecht"
+   ],
+   [
+    13.52,
+    "Zeig deine Liebe offen"
+   ]
+  ],
+  "quote": [
+   18.32,
+   "Und ihre Angelegenheiten regeln sie durch gegenseitige Beratung.",
+   "Koran, Sure 42, Vers 38"
+  ],
+  "wa": [
+   [
+    "Wie",
+    0,
+    0.24
+   ],
+   [
+    "führst",
+    0.32,
+    0.56
+   ],
+   [
+    "du",
+    0.6,
+    0.64
+   ],
+   [
+    "als",
+    0.72,
+    0.8
+   ],
+   [
+    "Familienoberhaupt",
+    0.88,
+    1.84
+   ],
+   [
+    "deine",
+    1.92,
+    2.16
+   ],
+   [
+    "Familie",
+    2.24,
+    2.72
+   ],
+   [
+    "mit",
+    2.84,
+    2.96
+   ],
+   [
+    "Liebe",
+    3.04,
+    3.36
+   ],
+   [
+    "und",
+    3.44,
+    3.52
+   ],
+   [
+    "Verständnis?",
+    3.6,
+    4.4
+   ],
+   [
+    "Vier",
+    4.88,
+    5.04
+   ],
+   [
+    "Gedanken",
+    5.08,
+    5.52
+   ],
+   [
+    "dazu.",
+    5.56,
+    6.24
+   ]
+  ],
+  "wb": [
+   [
+    "Was",
+    0,
+    0.24
+   ],
+   [
+    "denkst",
+    0.32,
+    0.48
+   ],
+   [
+    "du?",
+    0.56,
+    1.12
+   ],
+   [
+    "Schreib",
+    1.2,
+    1.36
+   ],
+   [
+    "es",
+    1.44,
+    1.52
+   ],
+   [
+    "in",
+    1.56,
+    1.6
+   ],
+   [
+    "die",
+    1.64,
+    1.68
+   ],
+   [
+    "Kommentare.",
+    1.76,
+    2.72
+   ]
+  ]
+ },
+ "mann5": {
+  "img": "mann.png",
+  "full": "mid_mann5.mp3",
+  "a": "mann5_a.mp4",
+  "b": "end_mann.mp4",
+  "title": "Die Rechte deiner Frau schützen, auch vor deiner Familie",
+  "mid": [
+   0.125,
+   22.42
+  ],
+  "head": "4 Tipps",
+  "items": [
+   [
+    0,
+    "Steh hinter ihr, wenn sie ungerecht behandelt wird"
+   ],
+   [
+    4.56,
+    "Sorge für ein eigenes, sicheres Zuhause"
+   ],
+   [
+    8.96,
+    "Ehre deine Eltern, ohne dass sie über sie bestimmen"
+   ],
+   [
+    14.16,
+    "Was zwischen euch ist, bleibt zwischen euch"
+   ]
+  ],
+  "quote": [
+   18.48,
+   "Und geht in gütiger Weise mit ihnen um.",
+   "Koran, Sure 4, Vers 19"
+  ],
+  "wa": [
+   [
+    "Wie",
+    0,
+    0.24
+   ],
+   [
+    "schützt",
+    0.32,
+    0.56
+   ],
+   [
+    "du",
+    0.6,
+    0.64
+   ],
+   [
+    "die",
+    0.72,
+    0.8
+   ],
+   [
+    "Rechte",
+    0.88,
+    1.12
+   ],
+   [
+    "deiner",
+    1.2,
+    1.44
+   ],
+   [
+    "Frau,",
+    1.52,
+    2.24
+   ],
+   [
+    "auch",
+    2.28,
+    2.48
+   ],
+   [
+    "gegenüber",
+    2.52,
+    2.96
+   ],
+   [
+    "deiner",
+    3,
+    3.28
+   ],
+   [
+    "eigenen",
+    3.32,
+    3.6
+   ],
+   [
+    "Familie?",
+    3.68,
+    4.24
+   ],
+   [
+    "Hier",
+    4.64,
+    4.8
+   ],
+   [
+    "sind",
+    4.84,
+    5.04
+   ],
+   [
+    "vier",
+    5.12,
+    5.28
+   ],
+   [
+    "Tipps.",
+    5.44,
+    6.08
+   ]
+  ],
+  "wb": [
+   [
+    "Was",
+    0,
+    0.24
+   ],
+   [
+    "denkst",
+    0.32,
+    0.48
+   ],
+   [
+    "du?",
+    0.56,
+    1.12
+   ],
+   [
+    "Schreib",
+    1.2,
+    1.36
+   ],
+   [
+    "es",
+    1.44,
+    1.52
+   ],
+   [
+    "in",
+    1.56,
+    1.6
+   ],
+   [
+    "die",
+    1.64,
+    1.68
+   ],
+   [
+    "Kommentare.",
+    1.76,
+    2.72
+   ]
+  ]
+ }
+}
