@@ -22,18 +22,18 @@ Links für die Beschreibung:
 Glaube, Familie, Kinder, Wohnort, Mahr – über diese 12 Themen solltet ihr sprechen, bevor ihr heiratet. 🤍
 
 00:00 Einleitung
-00:06 Glaube im Alltag
-00:19 Familie und Schwiegerfamilie
-00:31 Kinder
-00:44 Wohnort
-00:56 Geld und Mahr
-01:09 Beruf und Ausbildung
-01:21 Aufgaben im Haushalt
-01:34 Umgang mit Streit
-01:46 Gesundheit
-01:59 Vergangenheit
-02:12 Alltag und Freizeit
-02:24 Nikah und Hochzeit
+00:07 Glaube im Alltag
+00:20 Familie und Schwiegerfamilie
+00:33 Kinder
+00:45 Wohnort
+00:58 Geld und Mahr
+01:10 Beruf und Ausbildung
+01:23 Aufgaben im Haushalt
+01:36 Umgang mit Streit
+01:48 Gesundheit
+02:01 Vergangenheit
+02:13 Alltag und Freizeit
+02:26 Nikah und Hochzeit
 
 In der App shayra. könnt ihr alle 12 Fragen gemeinsam durchgehen und abhaken, was ihr besprochen habt.
 
@@ -44,6 +44,8 @@ Die Personen in diesem Video sind KI-generiert.
 
 #nikah #ehe #halal #muslim #shayra
 ```
+**YouTube-Tags:** nikah, ehe, heiraten, muslimische ehe, halal kennenlernen, fragen vor der ehe, mahr, islam, muslim, shayra  
+**Erster Kommentar (anheften):** Welche der 12 Fragen findest du am wichtigsten? Schreib die Nummer in die Kommentare 👇
 
 **EN – Title:** 12 questions before Nikah – what to talk about before marriage
 
@@ -53,16 +55,16 @@ Faith, family, children, home, mahr – talk about these 12 topics before you ge
 00:00 Intro
 00:06 Faith in daily life
 00:19 Family and in-laws
-00:31 Children
+00:32 Children
 00:44 Where to live
-00:56 Money and mahr
+00:57 Money and mahr
 01:09 Work and studies
-01:21 Household tasks
-01:34 Handling conflict
-01:46 Health
-01:59 The past
+01:22 Household tasks
+01:35 Handling conflict
+01:47 Health
+02:00 The past
 02:12 Daily life and free time
-02:24 Nikah and wedding
+02:25 Nikah and wedding
 
 In the shayra. app you can go through all 12 questions together and tick off what you have discussed.
 
@@ -73,6 +75,8 @@ The people in this video are AI-generated.
 
 #nikah #muslimmarriage #halal #muslim #shayra
 ```
+**YouTube tags:** nikah, marriage, muslim marriage, questions before marriage, halal, mahr, islam, muslim, getting married, shayra  
+**Erster Kommentar (anheften):** Which of the 12 questions matters most to you? Write the number in the comments 👇
 
 **AR – العنوان:** 12 سؤالاً قبل النكاح – ما يجب الحديث عنه قبل الزواج
 
@@ -80,18 +84,18 @@ The people in this video are AI-generated.
 الإيمان والعائلة والأطفال والسكن والمهر – تحدّثا عن هذه المواضيع الـ12 قبل الزواج. 🤍
 
 00:00 مقدمة
-00:06 الإيمان في الحياة اليومية
-00:19 العائلة والأصهار
-00:31 الأطفال
-00:44 مكان السكن
-00:56 المال والمهر
-01:09 العمل والدراسة
-01:21 مهام البيت
-01:34 التعامل مع الخلاف
-01:46 الصحة
-01:59 الماضي
-02:12 الحياة اليومية والفراغ
-02:24 النكاح والعرس
+00:08 الإيمان في الحياة اليومية
+00:21 العائلة والأصهار
+00:33 الأطفال
+00:46 مكان السكن
+00:58 المال والمهر
+01:11 العمل والدراسة
+01:24 مهام البيت
+01:36 التعامل مع الخلاف
+01:49 الصحة
+02:01 الماضي
+02:14 الحياة اليومية والفراغ
+02:27 النكاح والعرس
 
 في تطبيق shayra يمكنكما مراجعة الأسئلة الـ12 معاً ووضع علامة على ما تحدثتما عنه.
 
@@ -102,6 +106,9 @@ The people in this video are AI-generated.
 
 #نكاح #زواج #حلال #مسلم #shayra
 ```
+
+**YouTube-Tags:** نكاح, زواج, أسئلة قبل الزواج, الزواج في الإسلام, حلال, المهر, إسلام, مسلم, تعارف, shayra  
+**Erster Kommentar (anheften):** أي سؤال من الأسئلة الـ12 هو الأهم بالنسبة لك؟ اكتب رقمه في التعليقات 👇
 
 ---
 
