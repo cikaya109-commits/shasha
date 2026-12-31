@@ -1433,4 +1433,5 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 - Stimmen wie bisher (DE Mone/Jakob, EN Alexis/Alexander, AR Kuwther Salman/Riyadh); im Arabischen Frau mit weiblicher, Mann mit männlicher Anrede.
 - Dateien: docs/store/social/ehe/shayra-ehe-{frau1..5,mann1..5}-{de,en,ar}.mp4. Texte und Einstellungen: scripts/ehe/ (texts_*.json, cfg_*.json, ehe.py; mkcfg.py baut die Einstellungen aus den Wortzeiten). Die KI-Clips selbst liegen nicht im Repo.
 - Titelbilder 1080×1920 (Person, Frage, Untertitel, «shayra.», KI-Hinweis): docs/store/social/ehe/titelbilder/, Skript scripts/ehe/cover.py. Für TikTok/Instagram als Titelbild hochladen; YouTube Shorts: Bild im Video wählen.
+- Post-Texte für Buffer (YouTube-Titel, Text mit Hashtags, YouTube-Tags, erster Kommentar): docs/store/social/ehe/texte/texte-{de,en,ar}.md, Skript scripts/ehe/posts.py (baut auch die 3 Ordner mit Videos und Titelbildern).
 - Offen: Arabische Texte und religiöse Zitate von einer kundigen Person gegenlesen lassen.
