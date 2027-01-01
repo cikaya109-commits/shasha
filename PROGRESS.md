@@ -1438,3 +1438,8 @@ Seit 13.12.2026 eingeschaltet (Migration 20261231130000), nachdem das OTA-Update
 
 ## 31.12.2026 – Hauptzweig aktualisiert
 - main auf den Stand von etappe-7/anrufe gebracht (Fast-Forward, keine Konflikte). Vorher geprüft: Typprüfung ok, App-Tests 678/678, Suche nach Schlüsseln und privaten Daten in Dateien und Verlauf ohne Fund. DB-Tests nicht neu gelaufen (keine Datenbank-Änderung seit 19.12., letzter Lauf 185/185).
+
+## 01.01.2027 – Letzter Server-Check vor dem Start
+- `npm run db:test` auf dem echten Server: **202 bestanden, 0 fehlgeschlagen**. Keine Testdaten übrig (Probelauf launch-cleanup: 0 Testkonten, 0 Geschichten, Karim versteckt, 50 Demo-Profile versteckt).
+- Token: neuer Supabase-Token «shayra Tests» (nur Database, nur Projekt shasha, 30 Tage) als Netzwerk-Schlüssel der Umgebung. Node braucht `NODE_USE_ENV_PROXY=1 SUPABASE_ACCESS_TOKEN=proxy-injected`.
+- Google Play: Einreichung 1 genehmigt, «Bereit zur Veröffentlichung» (verwaltete Veröffentlichung). Apple freigegeben. Start durch Gründerin.
