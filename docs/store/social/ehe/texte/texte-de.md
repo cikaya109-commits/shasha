@@ -29,7 +29,7 @@ Welchen Mann solltest du besser nicht heiraten? 🤍
 Welches Warnzeichen fehlt noch? Schreib es in die Kommentare.
 
 Die Person im Video ist KI-generiert.
-shayra. – ernsthaft und halal kennenlernen. Link in der Bio.
+shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
 
 #muslim #nikah #ehe #halal #muslima #shayra
 ```
@@ -53,7 +53,7 @@ Welche Frau solltest du heiraten? 🤍
 Was ist dir am wichtigsten? Schreib es in die Kommentare.
 
 Die Person im Video ist KI-generiert.
-shayra. – ernsthaft und halal kennenlernen. Link in der Bio.
+shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
 
 #muslim #nikah #ehe #halal #heiraten #shayra
 ```
@@ -77,7 +77,7 @@ Wie machst du als Ehefrau deinen Mann glücklich? 🤍
 Was ist dein Tipp? Schreib es in die Kommentare.
 
 Die Person im Video ist KI-generiert.
-shayra. – ernsthaft und halal kennenlernen. Link in der Bio.
+shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
 
 #muslim #nikah #ehe #ehefrau #muslima #shayra
 ```
@@ -101,7 +101,7 @@ Wie unterstützt du deine Frau, wenn sie emotional ist? 🤍
 Was hilft bei euch? Schreib es in die Kommentare.
 
 Die Person im Video ist KI-generiert.
-shayra. – ernsthaft und halal kennenlernen. Link in der Bio.
+shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
 
 #muslim #ehe #ehemann #nikah #liebe #shayra
 ```
@@ -125,7 +125,7 @@ Wie erziehen wir unsere Kinder mit Liebe und guten Werten? 🤍
 Was ist dir bei der Erziehung wichtig? Schreib es in die Kommentare.
 
 Die Person im Video ist KI-generiert.
-shayra. – ernsthaft und halal kennenlernen. Link in der Bio.
+shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
 
 #muslim #erziehung #muslimischefamilie #eltern #ehe #shayra
 ```
@@ -149,7 +149,7 @@ Wie unterstützt du deine Frau im Haushalt? 🤍
 Was übernimmst du zu Hause? Schreib es in die Kommentare.
 
 Die Person im Video ist KI-generiert.
-shayra. – ernsthaft und halal kennenlernen. Link in der Bio.
+shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
 
 #muslim #ehe #ehemann #haushalt #sunnah #shayra
 ```
@@ -173,7 +173,7 @@ Kind und Karriere: Wie bringt man das heute unter einen Hut? 🤍
 Wie macht ihr das? Schreib es in die Kommentare.
 
 Die Person im Video ist KI-generiert.
-shayra. – ernsthaft und halal kennenlernen. Link in der Bio.
+shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
 
 #muslim #ehe #karriere #muslima #familie #shayra
 ```
@@ -197,7 +197,7 @@ Wie führst du als Familienoberhaupt deine Familie mit Liebe und Verständnis? �
 Was denkst du? Schreib es in die Kommentare.
 
 Die Person im Video ist KI-generiert.
-shayra. – ernsthaft und halal kennenlernen. Link in der Bio.
+shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
 
 #muslim #ehe #ehemann #familie #shura #shayra
 ```
@@ -221,7 +221,7 @@ Wie kommst du gut mit der Familie deines Mannes aus? 🤍
 Was hat dir geholfen? Schreib es in die Kommentare.
 
 Die Person im Video ist KI-generiert.
-shayra. – ernsthaft und halal kennenlernen. Link in der Bio.
+shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
 
 #muslim #ehe #schwiegereltern #familie #muslima #shayra
 ```
@@ -245,7 +245,7 @@ Wie schützt du die Rechte deiner Frau, auch gegenüber deiner Familie? 🤍
 Was denkst du? Schreib es in die Kommentare.
 
 Die Person im Video ist KI-generiert.
-shayra. – ernsthaft und halal kennenlernen. Link in der Bio.
+shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
 
 #muslim #ehe #ehemann #rechtederfrau #familie #shayra
 ```

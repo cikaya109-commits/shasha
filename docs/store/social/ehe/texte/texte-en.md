@@ -29,7 +29,7 @@ Which man should you not marry? 🤍
 Which red flag is missing? Tell us in the comments.
 
 The person in this video is AI-generated.
-shayra. – serious, halal introductions. Link in bio.
+shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
 
 #muslim #nikah #marriage #halal #muslimah #shayra
 ```
@@ -53,7 +53,7 @@ Which woman should you marry? 🤍
 What matters most to you? Tell us in the comments.
 
 The person in this video is AI-generated.
-shayra. – serious, halal introductions. Link in bio.
+shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
 
 #muslim #nikah #marriage #halal #muslimmarriage #shayra
 ```
@@ -77,7 +77,7 @@ How can you make your husband happy as a wife? 🤍
 What is your tip? Tell us in the comments.
 
 The person in this video is AI-generated.
-shayra. – serious, halal introductions. Link in bio.
+shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
 
 #muslim #nikah #marriage #wife #muslimah #shayra
 ```
@@ -101,7 +101,7 @@ How do you support your wife when she is emotional? 🤍
 What works for you? Tell us in the comments.
 
 The person in this video is AI-generated.
-shayra. – serious, halal introductions. Link in bio.
+shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
 
 #muslim #marriage #husband #nikah #love #shayra
 ```
@@ -125,7 +125,7 @@ How do we raise our children with love and good values? 🤍
 What matters most to you in parenting? Tell us in the comments.
 
 The person in this video is AI-generated.
-shayra. – serious, halal introductions. Link in bio.
+shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
 
 #muslim #parenting #muslimfamily #islamicparenting #marriage #shayra
 ```
@@ -149,7 +149,7 @@ How do you help your wife at home? 🤍
 What do you take care of at home? Tell us in the comments.
 
 The person in this video is AI-generated.
-shayra. – serious, halal introductions. Link in bio.
+shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
 
 #muslim #marriage #husband #sunnah #family #shayra
 ```
@@ -173,7 +173,7 @@ Kids and career: how do you balance both today? 🤍
 How do you manage it? Tell us in the comments.
 
 The person in this video is AI-generated.
-shayra. – serious, halal introductions. Link in bio.
+shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
 
 #muslim #marriage #career #muslimah #family #shayra
 ```
@@ -197,7 +197,7 @@ How do you lead your family with love and understanding? 🤍
 What do you think? Tell us in the comments.
 
 The person in this video is AI-generated.
-shayra. – serious, halal introductions. Link in bio.
+shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
 
 #muslim #marriage #husband #family #shura #shayra
 ```
@@ -221,7 +221,7 @@ How do you get along well with your husband's family? 🤍
 What helped you? Tell us in the comments.
 
 The person in this video is AI-generated.
-shayra. – serious, halal introductions. Link in bio.
+shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
 
 #muslim #marriage #inlaws #family #muslimah #shayra
 ```
@@ -245,7 +245,7 @@ How do you protect your wife's rights, even towards your own family? 🤍
 What do you think? Tell us in the comments.
 
 The person in this video is AI-generated.
-shayra. – serious, halal introductions. Link in bio.
+shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
 
 #muslim #marriage #husband #wiferights #family #shayra
 ```
