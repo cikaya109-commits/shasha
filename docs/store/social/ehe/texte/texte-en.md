@@ -15,7 +15,9 @@ Links für Bio und YouTube-Beschreibung:
 
 ---
 
-## 1. Which man should you not marry? 4 red flags
+# Videos for women (frau1–frau5)
+
+## Woman 1: Which man should you not marry? 4 red flags
 
 **Video:** `shayra-ehe-frau1-en.mp4`  
 **Titelbild:** `shayra-ehe-frau1-en-titelbild.jpg`  
@@ -39,31 +41,7 @@ shayra. – serious and halal introductions. Download free on the App Store and 
 
 ---
 
-## 2. Which woman should you marry? What really matters
-
-**Video:** `shayra-ehe-mann1-en.mp4`  
-**Titelbild:** `shayra-ehe-mann1-en-titelbild.jpg`  
-**YouTube-Titel:** Which woman should you marry? What really matters #shorts
-
-**Text:**
-```
-Which woman should you marry? 🤍
-4 questions to help you choose.
-
-What matters most to you? Tell us in the comments.
-
-The person in this video is AI-generated.
-shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
-
-#muslim #nikah #marriage #halal #muslimmarriage #shayra
-```
-**YouTube-Tags:** muslim, marriage, nikah, halal, islam, muslim marriage, shayra, choosing a wife, marriage, getting to know, character, nikah
-
-**Erster Kommentar:** Which question is most important to you? 👇
-
----
-
-## 3. How to make your husband happy – 4 tips
+## Woman 2: How to make your husband happy – 4 tips
 
 **Video:** `shayra-ehe-frau2-en.mp4`  
 **Titelbild:** `shayra-ehe-frau2-en-titelbild.jpg`  
@@ -87,31 +65,7 @@ shayra. – serious and halal introductions. Download free on the App Store and 
 
 ---
 
-## 4. How to support your wife when she is emotional
-
-**Video:** `shayra-ehe-mann2-en.mp4`  
-**Titelbild:** `shayra-ehe-mann2-en-titelbild.jpg`  
-**YouTube-Titel:** How to support your wife when she is emotional #shorts
-
-**Text:**
-```
-How do you support your wife when she is emotional? 🤍
-4 tips for more understanding in marriage.
-
-What works for you? Tell us in the comments.
-
-The person in this video is AI-generated.
-shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
-
-#muslim #marriage #husband #nikah #love #shayra
-```
-**YouTube-Tags:** muslim, marriage, nikah, halal, islam, muslim marriage, shayra, support your wife, emotions, listening, husband, marriage tips
-
-**Erster Kommentar:** What do you need when you are not feeling well? 👇
-
----
-
-## 5. Raising children with love and values – 4 thoughts
+## Woman 3: Raising children with love and values – 4 thoughts
 
 **Video:** `shayra-ehe-frau3-en.mp4`  
 **Titelbild:** `shayra-ehe-frau3-en-titelbild.jpg`  
@@ -135,31 +89,7 @@ shayra. – serious and halal introductions. Download free on the App Store and 
 
 ---
 
-## 6. How to help your wife at home – 4 tips
-
-**Video:** `shayra-ehe-mann3-en.mp4`  
-**Titelbild:** `shayra-ehe-mann3-en-titelbild.jpg`  
-**YouTube-Titel:** How to help your wife at home – 4 tips #shorts
-
-**Text:**
-```
-How do you help your wife at home? 🤍
-4 tips – the Prophet ﷺ helped his family at home too.
-
-What do you take care of at home? Tell us in the comments.
-
-The person in this video is AI-generated.
-shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
-
-#muslim #marriage #husband #sunnah #family #shayra
-```
-**YouTube-Tags:** muslim, marriage, nikah, halal, islam, muslim marriage, shayra, helping at home, housework, sunnah, husband, marriage tips
-
-**Erster Kommentar:** Which task do you like to take on? 👇
-
----
-
-## 7. Kids and career – can you have both? 4 tips
+## Woman 4: Kids and career – can you have both? 4 tips
 
 **Video:** `shayra-ehe-frau4-en.mp4`  
 **Titelbild:** `shayra-ehe-frau4-en-titelbild.jpg`  
@@ -183,31 +113,7 @@ shayra. – serious and halal introductions. Download free on the App Store and 
 
 ---
 
-## 8. Leading your family with love and understanding
-
-**Video:** `shayra-ehe-mann4-en.mp4`  
-**Titelbild:** `shayra-ehe-mann4-en-titelbild.jpg`  
-**YouTube-Titel:** Leading your family with love and understanding #shorts
-
-**Text:**
-```
-How do you lead your family with love and understanding? 🤍
-4 thoughts: leading means serving.
-
-What do you think? Tell us in the comments.
-
-The person in this video is AI-generated.
-shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
-
-#muslim #marriage #husband #family #shura #shayra
-```
-**YouTube-Tags:** muslim, marriage, nikah, halal, islam, muslim marriage, shayra, head of the family, leadership, husband, shura, family
-
-**Erster Kommentar:** What makes a good husband for you? 👇
-
----
-
-## 9. Getting along with your husband's family – 4 tips
+## Woman 5: Getting along with your husband's family – 4 tips
 
 **Video:** `shayra-ehe-frau5-en.mp4`  
 **Titelbild:** `shayra-ehe-frau5-en-titelbild.jpg`  
@@ -231,7 +137,105 @@ shayra. – serious and halal introductions. Download free on the App Store and 
 
 ---
 
-## 10. Protecting your wife's rights – even with your family
+# Videos for men (mann1–mann5)
+
+## Man 1: Which woman should you marry? What really matters
+
+**Video:** `shayra-ehe-mann1-en.mp4`  
+**Titelbild:** `shayra-ehe-mann1-en-titelbild.jpg`  
+**YouTube-Titel:** Which woman should you marry? What really matters #shorts
+
+**Text:**
+```
+Which woman should you marry? 🤍
+4 questions to help you choose.
+
+What matters most to you? Tell us in the comments.
+
+The person in this video is AI-generated.
+shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
+
+#muslim #nikah #marriage #halal #muslimmarriage #shayra
+```
+**YouTube-Tags:** muslim, marriage, nikah, halal, islam, muslim marriage, shayra, choosing a wife, marriage, getting to know, character, nikah
+
+**Erster Kommentar:** Which question is most important to you? 👇
+
+---
+
+## Man 2: How to support your wife when she is emotional
+
+**Video:** `shayra-ehe-mann2-en.mp4`  
+**Titelbild:** `shayra-ehe-mann2-en-titelbild.jpg`  
+**YouTube-Titel:** How to support your wife when she is emotional #shorts
+
+**Text:**
+```
+How do you support your wife when she is emotional? 🤍
+4 tips for more understanding in marriage.
+
+What works for you? Tell us in the comments.
+
+The person in this video is AI-generated.
+shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
+
+#muslim #marriage #husband #nikah #love #shayra
+```
+**YouTube-Tags:** muslim, marriage, nikah, halal, islam, muslim marriage, shayra, support your wife, emotions, listening, husband, marriage tips
+
+**Erster Kommentar:** What do you need when you are not feeling well? 👇
+
+---
+
+## Man 3: How to help your wife at home – 4 tips
+
+**Video:** `shayra-ehe-mann3-en.mp4`  
+**Titelbild:** `shayra-ehe-mann3-en-titelbild.jpg`  
+**YouTube-Titel:** How to help your wife at home – 4 tips #shorts
+
+**Text:**
+```
+How do you help your wife at home? 🤍
+4 tips – the Prophet ﷺ helped his family at home too.
+
+What do you take care of at home? Tell us in the comments.
+
+The person in this video is AI-generated.
+shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
+
+#muslim #marriage #husband #sunnah #family #shayra
+```
+**YouTube-Tags:** muslim, marriage, nikah, halal, islam, muslim marriage, shayra, helping at home, housework, sunnah, husband, marriage tips
+
+**Erster Kommentar:** Which task do you like to take on? 👇
+
+---
+
+## Man 4: Leading your family with love and understanding
+
+**Video:** `shayra-ehe-mann4-en.mp4`  
+**Titelbild:** `shayra-ehe-mann4-en-titelbild.jpg`  
+**YouTube-Titel:** Leading your family with love and understanding #shorts
+
+**Text:**
+```
+How do you lead your family with love and understanding? 🤍
+4 thoughts: leading means serving.
+
+What do you think? Tell us in the comments.
+
+The person in this video is AI-generated.
+shayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.
+
+#muslim #marriage #husband #family #shura #shayra
+```
+**YouTube-Tags:** muslim, marriage, nikah, halal, islam, muslim marriage, shayra, head of the family, leadership, husband, shura, family
+
+**Erster Kommentar:** What makes a good husband for you? 👇
+
+---
+
+## Man 5: Protecting your wife's rights – even with your family
 
 **Video:** `shayra-ehe-mann5-en.mp4`  
 **Titelbild:** `shayra-ehe-mann5-en-titelbild.jpg`  

@@ -23,7 +23,7 @@ Links für Bio und YouTube-Beschreibung:
 - Google Play: {android}
 """,
  'L': {'video': 'Video', 'cover': 'Titelbild', 'yt': 'YouTube-Titel', 'text': 'Text', 'tags': 'YouTube-Tags', 'first': 'Erster Kommentar'},
- 'foot': 'Die Person im Video ist KI-generiert.\nshayra. – ernsthaft und halal kennenlernen. Link in der Bio.',
+ 'foot': 'Die Person im Video ist KI-generiert.\nshayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.',
  'tagsbase': 'muslim, ehe, nikah, halal, islam, muslimische ehe, shayra',
  'posts': {
   'frau1': ('Welchen Mann solltest du nicht heiraten? 4 Warnzeichen #shorts',
@@ -82,7 +82,7 @@ P['en'] = {
  'head': '# Marriage videos – texts for Buffer (English)',
  'how': P['de']['how'],
  'L': P['de']['L'],
- 'foot': 'The person in this video is AI-generated.\nshayra. – serious, halal introductions. Link in bio.',
+ 'foot': 'The person in this video is AI-generated.\nshayra. – serious and halal introductions. Download free on the App Store and Google Play – link in bio.',
  'tagsbase': 'muslim, marriage, nikah, halal, islam, muslim marriage, shayra',
  'posts': {
   'frau1': ('Which man should you not marry? 4 red flags #shorts',
@@ -141,8 +141,8 @@ P['ar'] = {
  'head': '# فيديوهات الزواج – نصوص لـ Buffer (العربية)',
  'how': P['de']['how'],
  'L': P['de']['L'],
- 'foot_frau': 'الشخصية في الفيديو مُنشأة بالذكاء الاصطناعي.\nshayra. – تعارف جادّ وحلال. الرابط في البايو.',
- 'foot_mann': 'الشخصية في الفيديو مُنشأة بالذكاء الاصطناعي.\nshayra. – تعارف جادّ وحلال. الرابط في البايو.',
+ 'foot_frau': 'الشخصية في الفيديو مُنشأة بالذكاء الاصطناعي.\nshayra – تعارف جادّ وحلال. حمّله مجاناً الآن من App Store وGoogle Play – الرابط في البايو.',
+ 'foot_mann': 'الشخصية في الفيديو مُنشأة بالذكاء الاصطناعي.\nshayra – تعارف جادّ وحلال. حمّله مجاناً الآن من App Store وGoogle Play – الرابط في البايو.',
  'tagsbase': 'زواج, نكاح, حلال, إسلام, مسلم, الزواج في الإسلام, shayra',
  'posts': {
   'frau1': ('أي رجل يجب ألّا تتزوجيه؟ ٤ علامات تحذيرية #shorts',
@@ -203,12 +203,12 @@ def build():
     for L, d in P.items():
         dirp = f'{out_root}/{d["folder"]}'; os.makedirs(dirp)
         lb = d['L']; md = [d['head'], '', d['how'].format(**APP), '---', '']
-        for i, k in enumerate(['frau1', 'mann1', 'frau2', 'mann2', 'frau3', 'mann3', 'frau4', 'mann4', 'frau5', 'mann5']):
+        for i, k in enumerate(['frau1', 'frau2', 'frau3', 'frau4', 'frau5', 'mann1', 'mann2', 'mann3', 'mann4', 'mann5']):
             yt, text, tags, ytt, first = d['posts'][k]
             foot = d.get('foot') or d['foot_' + k[:4]]
             v = f'shayra-ehe-{k}-{L}.mp4'; c = f'shayra-ehe-{k}-{L}-titelbild.jpg'
             shutil.copy(f'{HERE}/out/{v}', dirp); shutil.copy(f'{HERE}/covers/{c}', dirp)
-            md += [f'## {i+1}. {yt.replace(" #shorts", "")}', '',
+            md += [f'## {"Frau" if k.startswith("frau") else "Mann"} {k[-1]}: {yt.replace(" #shorts", "")}', '',
                    f'**{lb["video"]}:** `{v}`  ', f'**{lb["cover"]}:** `{c}`  ',
                    f'**{lb["yt"]}:** {yt}', '', f'**{lb["text"]}:**', '```', f'{text}\n\n{foot}\n\n{tags}', '```',
                    f'**{lb["tags"]}:** {d["tagsbase"]}, {ytt}', '', f'**{lb["first"]}:** {first}', '', '---', '']

@@ -15,7 +15,9 @@ Links für Bio und YouTube-Beschreibung:
 
 ---
 
-## 1. Welchen Mann solltest du nicht heiraten? 4 Warnzeichen
+# Videos für die Frau (frau1–frau5)
+
+## Frau 1: Welchen Mann solltest du nicht heiraten? 4 Warnzeichen
 
 **Video:** `shayra-ehe-frau1-de.mp4`  
 **Titelbild:** `shayra-ehe-frau1-de-titelbild.jpg`  
@@ -39,31 +41,7 @@ shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und b
 
 ---
 
-## 2. Welche Frau solltest du heiraten? Darauf kommt es an
-
-**Video:** `shayra-ehe-mann1-de.mp4`  
-**Titelbild:** `shayra-ehe-mann1-de-titelbild.jpg`  
-**YouTube-Titel:** Welche Frau solltest du heiraten? Darauf kommt es an #shorts
-
-**Text:**
-```
-Welche Frau solltest du heiraten? 🤍
-4 Fragen, die dir bei der Wahl helfen.
-
-Was ist dir am wichtigsten? Schreib es in die Kommentare.
-
-Die Person im Video ist KI-generiert.
-shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
-
-#muslim #nikah #ehe #halal #heiraten #shayra
-```
-**YouTube-Tags:** muslim, ehe, nikah, halal, islam, muslimische ehe, shayra, ehefrau finden, heiraten, kennenlernen, charakter, nikah
-
-**Erster Kommentar:** Welche Frage ist für dich die wichtigste? 👇
-
----
-
-## 3. Wie machst du deinen Mann glücklich? 4 Tipps
+## Frau 2: Wie machst du deinen Mann glücklich? 4 Tipps
 
 **Video:** `shayra-ehe-frau2-de.mp4`  
 **Titelbild:** `shayra-ehe-frau2-de-titelbild.jpg`  
@@ -87,31 +65,7 @@ shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und b
 
 ---
 
-## 4. Wie unterstützt du deine Frau, wenn sie emotional ist?
-
-**Video:** `shayra-ehe-mann2-de.mp4`  
-**Titelbild:** `shayra-ehe-mann2-de-titelbild.jpg`  
-**YouTube-Titel:** Wie unterstützt du deine Frau, wenn sie emotional ist? #shorts
-
-**Text:**
-```
-Wie unterstützt du deine Frau, wenn sie emotional ist? 🤍
-4 Tipps für mehr Verständnis in der Ehe.
-
-Was hilft bei euch? Schreib es in die Kommentare.
-
-Die Person im Video ist KI-generiert.
-shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
-
-#muslim #ehe #ehemann #nikah #liebe #shayra
-```
-**YouTube-Tags:** muslim, ehe, nikah, halal, islam, muslimische ehe, shayra, ehefrau unterstützen, gefühle, zuhören, ehemann, ehe tipps
-
-**Erster Kommentar:** Was brauchst du, wenn es dir nicht gut geht? 👇
-
----
-
-## 5. Kinder mit Liebe und Werten erziehen – 4 Gedanken
+## Frau 3: Kinder mit Liebe und Werten erziehen – 4 Gedanken
 
 **Video:** `shayra-ehe-frau3-de.mp4`  
 **Titelbild:** `shayra-ehe-frau3-de-titelbild.jpg`  
@@ -135,31 +89,7 @@ shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und b
 
 ---
 
-## 6. Wie hilfst du deiner Frau im Haushalt? 4 Tipps
-
-**Video:** `shayra-ehe-mann3-de.mp4`  
-**Titelbild:** `shayra-ehe-mann3-de-titelbild.jpg`  
-**YouTube-Titel:** Wie hilfst du deiner Frau im Haushalt? 4 Tipps #shorts
-
-**Text:**
-```
-Wie unterstützt du deine Frau im Haushalt? 🤍
-4 Tipps – auch der Prophet ﷺ half seiner Familie zu Hause.
-
-Was übernimmst du zu Hause? Schreib es in die Kommentare.
-
-Die Person im Video ist KI-generiert.
-shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
-
-#muslim #ehe #ehemann #haushalt #sunnah #shayra
-```
-**YouTube-Tags:** muslim, ehe, nikah, halal, islam, muslimische ehe, shayra, haushalt, ehemann hilft, sunnah, ehe tipps, familie
-
-**Erster Kommentar:** Welche Aufgabe übernimmst du gerne? 👇
-
----
-
-## 7. Kind und Karriere – wie geht das zusammen? 4 Tipps
+## Frau 4: Kind und Karriere – wie geht das zusammen? 4 Tipps
 
 **Video:** `shayra-ehe-frau4-de.mp4`  
 **Titelbild:** `shayra-ehe-frau4-de-titelbild.jpg`  
@@ -183,31 +113,7 @@ shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und b
 
 ---
 
-## 8. Die Familie mit Liebe und Verständnis führen
-
-**Video:** `shayra-ehe-mann4-de.mp4`  
-**Titelbild:** `shayra-ehe-mann4-de-titelbild.jpg`  
-**YouTube-Titel:** Die Familie mit Liebe und Verständnis führen #shorts
-
-**Text:**
-```
-Wie führst du als Familienoberhaupt deine Familie mit Liebe und Verständnis? 🤍
-4 Gedanken: Führen heisst dienen.
-
-Was denkst du? Schreib es in die Kommentare.
-
-Die Person im Video ist KI-generiert.
-shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
-
-#muslim #ehe #ehemann #familie #shura #shayra
-```
-**YouTube-Tags:** muslim, ehe, nikah, halal, islam, muslimische ehe, shayra, familienoberhaupt, führung, ehemann, schura, familie
-
-**Erster Kommentar:** Was macht für dich einen guten Ehemann aus? 👇
-
----
-
-## 9. Gut mit der Familie deines Mannes auskommen – 4 Tipps
+## Frau 5: Gut mit der Familie deines Mannes auskommen – 4 Tipps
 
 **Video:** `shayra-ehe-frau5-de.mp4`  
 **Titelbild:** `shayra-ehe-frau5-de-titelbild.jpg`  
@@ -231,7 +137,105 @@ shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und b
 
 ---
 
-## 10. Die Rechte deiner Frau schützen – auch vor deiner Familie
+# Videos für den Mann (mann1–mann5)
+
+## Mann 1: Welche Frau solltest du heiraten? Darauf kommt es an
+
+**Video:** `shayra-ehe-mann1-de.mp4`  
+**Titelbild:** `shayra-ehe-mann1-de-titelbild.jpg`  
+**YouTube-Titel:** Welche Frau solltest du heiraten? Darauf kommt es an #shorts
+
+**Text:**
+```
+Welche Frau solltest du heiraten? 🤍
+4 Fragen, die dir bei der Wahl helfen.
+
+Was ist dir am wichtigsten? Schreib es in die Kommentare.
+
+Die Person im Video ist KI-generiert.
+shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
+
+#muslim #nikah #ehe #halal #heiraten #shayra
+```
+**YouTube-Tags:** muslim, ehe, nikah, halal, islam, muslimische ehe, shayra, ehefrau finden, heiraten, kennenlernen, charakter, nikah
+
+**Erster Kommentar:** Welche Frage ist für dich die wichtigste? 👇
+
+---
+
+## Mann 2: Wie unterstützt du deine Frau, wenn sie emotional ist?
+
+**Video:** `shayra-ehe-mann2-de.mp4`  
+**Titelbild:** `shayra-ehe-mann2-de-titelbild.jpg`  
+**YouTube-Titel:** Wie unterstützt du deine Frau, wenn sie emotional ist? #shorts
+
+**Text:**
+```
+Wie unterstützt du deine Frau, wenn sie emotional ist? 🤍
+4 Tipps für mehr Verständnis in der Ehe.
+
+Was hilft bei euch? Schreib es in die Kommentare.
+
+Die Person im Video ist KI-generiert.
+shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
+
+#muslim #ehe #ehemann #nikah #liebe #shayra
+```
+**YouTube-Tags:** muslim, ehe, nikah, halal, islam, muslimische ehe, shayra, ehefrau unterstützen, gefühle, zuhören, ehemann, ehe tipps
+
+**Erster Kommentar:** Was brauchst du, wenn es dir nicht gut geht? 👇
+
+---
+
+## Mann 3: Wie hilfst du deiner Frau im Haushalt? 4 Tipps
+
+**Video:** `shayra-ehe-mann3-de.mp4`  
+**Titelbild:** `shayra-ehe-mann3-de-titelbild.jpg`  
+**YouTube-Titel:** Wie hilfst du deiner Frau im Haushalt? 4 Tipps #shorts
+
+**Text:**
+```
+Wie unterstützt du deine Frau im Haushalt? 🤍
+4 Tipps – auch der Prophet ﷺ half seiner Familie zu Hause.
+
+Was übernimmst du zu Hause? Schreib es in die Kommentare.
+
+Die Person im Video ist KI-generiert.
+shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
+
+#muslim #ehe #ehemann #haushalt #sunnah #shayra
+```
+**YouTube-Tags:** muslim, ehe, nikah, halal, islam, muslimische ehe, shayra, haushalt, ehemann hilft, sunnah, ehe tipps, familie
+
+**Erster Kommentar:** Welche Aufgabe übernimmst du gerne? 👇
+
+---
+
+## Mann 4: Die Familie mit Liebe und Verständnis führen
+
+**Video:** `shayra-ehe-mann4-de.mp4`  
+**Titelbild:** `shayra-ehe-mann4-de-titelbild.jpg`  
+**YouTube-Titel:** Die Familie mit Liebe und Verständnis führen #shorts
+
+**Text:**
+```
+Wie führst du als Familienoberhaupt deine Familie mit Liebe und Verständnis? 🤍
+4 Gedanken: Führen heisst dienen.
+
+Was denkst du? Schreib es in die Kommentare.
+
+Die Person im Video ist KI-generiert.
+shayra. – ernsthaft und halal kennenlernen. Jetzt kostenlos im App Store und bei Google Play – Link in der Bio.
+
+#muslim #ehe #ehemann #familie #shura #shayra
+```
+**YouTube-Tags:** muslim, ehe, nikah, halal, islam, muslimische ehe, shayra, familienoberhaupt, führung, ehemann, schura, familie
+
+**Erster Kommentar:** Was macht für dich einen guten Ehemann aus? 👇
+
+---
+
+## Mann 5: Die Rechte deiner Frau schützen – auch vor deiner Familie
 
 **Video:** `shayra-ehe-mann5-de.mp4`  
 **Titelbild:** `shayra-ehe-mann5-de-titelbild.jpg`  
